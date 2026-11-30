@@ -1,0 +1,27 @@
+digraph decision {
+  rankdir=TB;
+  node [fontname="monospace", fontsize=10, shape=box, style="rounded,filled", fillcolor="#161b22", fontcolor="#c9d1d9", color="#30363d"];
+  edge [fontname="monospace", fontsize=9, color="#8b949e", fontcolor="#8b949e"];
+
+  chart [label="Stage 1: 1H ZECUSDT Vision Read (2026-11-26T09:29:18Z)\nSpot=744.24 (-8.08 / -1.07%) | Live Aster Mark=746.20\nHTF_ret=-40.17% (1244->744.24) | LTF_ret=-14.26% (868->744.24)\nPos=0.0795 of 690-1372 range (91.64% span) | Nov 26 788.78 lower-high rejected"];
+
+  research [label="Stage 2: 5-Class Research & Positioning (jev_decide=parallel_5class_full_search)\n12h VWAP=765.31 | 72h VWAP=743.47 | 120h VWAP=753.72 | 168h VWAP=785.82 | 24h VWAP=720.64\nBinance Coin OI=+3.95% (24h) / +7.09% (48h) to 484,057.4 ZEC ($364.05M)\nTop Trader Position L/S=1.9385 (65.97% Longs trapped) | Funding=+0.0100%/8h\nDeribit DVOL=48.61 | US Thanksgiving Holiday Window (Nov 26-27)"];
+
+  learning [label="Stage 3: Learning Pass & Active Book Audit\nLever #1: Pos=0.08 with HTF=-40.17% & LTF=-14.26% -> veto counter-trend LONG LIMIT\nLever #2: Near-Market LIMIT on immediate ask edge (746.00, +0.24% from 744.24) guarantees fill\nLever #4: Volatility-scaled SL at 789.00 strictly above 788.78 48h wick high & 785.82 168h VWAP\nLever #5: Interior 0.73x target scaling at 703.00 above 674.36-690.00 outer capitulation floor"];
+
+  jev_conclave [label="Stage 4: JEV Conclave (jev_classify P=0.91, jev_decide P=1.00)\nSelected: cand2_short_limit_746_tp703_sl789", shape=diamond, fillcolor="#1f2937", color="#d29922"];
+
+  cand2 [label="SELECTED: Setup A Near-Market SHORT LIMIT @ 746.00\nTP 703.00 (+5.76%) | SL 789.00 (-5.76%) | RR 1.00 | 48h Expiry\nSL strictly above 788.78 24h/48h wick & 785.82 7d VWAP (3.37x 1h ATR)\nInterior 0.73x TP at 703.00 above 674.36 outer low | Zero guardrail warnings", fillcolor="#0d2818", color="#3fb950"];
+
+  cand1 [label="REJECTED: Near-Market SHORT LIMIT @ 746.50 (SL 786.00, TP 706.00)\nSL 786.00 sits 2.78 pts below the 788.78 00:00Z wick tip\nInferior envelope protection against intraday stop sweeps", fillcolor="#2d1215", color="#f85149"];
+
+  cand4 [label="REJECTED: Breakdown SHORT STOP_MARKET @ 741.50 (SL 781.50, TP 701.00)\nGives up 4.50 pts of entry edge after LTF bounce has already stalled\nSL 781.50 sits inside the 784.38-788.78 00:00Z-02:00Z wick block", fillcolor="#2d1215", color="#f85149"];
+
+  cand_long [label="REJECTED: Counter-Trend LONG LIMIT @ 744.00\nViolates Lever #1 falling-knife filter (HTF=-40.17%, LTF=-14.26%)\nCrowded 66% top-trader longs + rising coin OI (+3.95% 24h) create long-squeeze risk", fillcolor="#2d1215", color="#f85149"];
+
+  chart -> research -> learning -> jev_conclave;
+  jev_conclave -> cand2 [label="P=1.00"];
+  jev_conclave -> cand1 [label="P=0.00"];
+  jev_conclave -> cand4 [label="rank #3"];
+  jev_conclave -> cand_long [label="P=0.00"];
+}

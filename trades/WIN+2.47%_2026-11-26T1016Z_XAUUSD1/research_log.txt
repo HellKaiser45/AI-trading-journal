@@ -1,0 +1,44 @@
+THESIS
+(what you expect, why, and what would invalidate it)
+
+DATA CHECKED
+- news:
+- prices:
+- other assets:
+- forums:
+- tokenomics:
+
+LINKS
+-
+
+[2026-11-26T10:16:00Z] Stage 1 Pre-Trade Chart Geometry (XAUUSD1 1h on Aster, 120h 5-day window):
+- Spot = 3570.93, Close Low = 3449.18 (Wick Low = 3430.84), Close High = 3675.93 (Wick High = 3694.59).
+- HTF return (120h) = +0.86%, LTF return (final 30h) = +1.26%, Range Position Pos = 0.537, Range Span = 6.35% of spot (minimum volatility envelope = 1.40%).
+- Structure: Deep capitulation flush on Nov 25 12:00Z to 3430.84 -> high-volume V-bottom reclaim to 3609.57 on Nov 26 00:00Z -> constructive bull-flag consolidation holding 3565.19-3566.68 right above the 5-day Volume POC (3556.12) and 48h VWAP (3555.38).
+
+[2026-11-26T10:17:00Z] Stage 2 Multi-Class Research (jev_decide=parallel_cross_asset_market_scan, jev_screen=pass, jev_verify=6/6 verified):
+- Class 1 (Positioning & Price Geometry - fapi.asterdex.com, Sharpe.ai):
+  * Aster XAUUSD1 24h Quote Volume = $319.19M (#3 most liquid perpetual contract on Aster behind only BTCUSDT and ETHUSDT). Aster OI = 19,037.28 XAU; Funding rate = +0.0040%/8h (near-zero carry cost).
+  * Aster XAUUSD1 1h VWAPs: 12h = 3579.68, 24h = 3545.61, 48h = 3555.38, 72h = 3584.37, 120h = 3586.56, 168h = 3585.90. 5-day Volume POC = 3556.12. 1h ATR(14) = 18.84 (0.53%).
+  * Sharpe.ai Cross-Venue Gold (XAU) Open Interest: $880.03M (-0.04% 1h, -4.82% 24h, -19.86% 7d, -48.65% 30d), confirming that yesterday's flush to 3430.84 completed a massive -19.86% 7d leveraged long liquidation washout before the V-recovery back above 3555.
+- Class 2 (Scheduled Catalysts - FinancialJuice https://www.financialjuice.com/home):
+  * Nov 26: 10:00Z Eurozone Money-M3 Annual Growth Actual 3.6% (vs 3.5% forecast); 13:30Z ECB Meeting Minutes; Japanese Finance Ministry bond issuance assessment remarks.
+  * Nov 27: 00:30Z Tokyo Core CPI YoY (2.9% forecast vs 2.6% previous); 08:45Z French CPI Prelim; 09:00Z Spanish CPI Flash; 14:30Z US Advance Goods Trade Balance (-136.4B forecast); 19:00Z Early Market Close.
+  * Corporate-action gate: Zero splits or contract rolls on XAUUSD1 spot-anchored perpetual within 72h.
+- Class 3 & 4 (Macro Wires & Crowd Probabilities - FinancialJuice, CryptoPanic, Polymarket):
+  * Sovereign debt supply concerns (Japan MOF signaling potential short-term bond sales increase; German Chancellor Merz rejecting current EU budget proposals; S&P downgrade watch on Nvidia governance) combined with -$453.12M Nov 25 US Spot BTC ETF outflows ($5.39B November outflow record) drive macro safe-haven rotation toward physical Gold.
+
+[2026-11-26T10:18:00Z] Stage 3 Learning Pass & Active Book Audit:
+- Active book before this run held 0 LONG and 2 Crypto SHORT (`ASTERUSDT` SHORT STOP_MARKET @ 0.471 and `ZECUSDT` SHORT LIMIT @ 746.0).
+- Pairing `XAUUSD1 LONG` (uncorrelated physical commodity perpetual) alongside `UNIUSDT LONG` balances the active book to an exact 2 LONG / 2 SHORT posture across Commodities, ETH-DeFi, Privacy Crypto, and BSC Perps, eliminating the one-directional short concentration warning in `stats.py`.
+- All 5 empirical gain multipliers are satisfied: Pos = 0.537 (<= 0.80), HTF = +0.86% & LTF = +1.26% aligned, near-market entry at 3566.00 (-0.14% from 3570.93 spot), SL at 3514.00 (-1.46% >= 1.40% min volatility envelope and strictly below the 3516.31 Day 4 floor), and TP at 3654.00 (+2.47%, 0.74x interior scaling of the 3675.93-3694.59 peak).
+
+[2026-11-26T10:19:00Z] Stage 4 JEV Conclave (`jev_classify`, `jev_rerank`, `jev_decide`):
+- `jev_classify`: Classified portfolio architecture as `setup_e_cross_asset_dispersion_pair` (P=1.00, confidence=1.00, auto).
+- `jev_decide`: Selected `pair2_uniusdt_long_and_xauusd1_long` (3/3 portfolio requirements supported) and `xau_long_limit_3566_tp3654_sl3514` (P=1.00, confidence=1.00, 3/3 ticket requirements supported):
+  * Ticket: XAUUSD1 LONG LIMIT @ 3566.00 (-0.14% from 3570.93 spot, right at today's 3565.19-3566.68 defended 1h floor above 3556.12 5d POC & 3555.38 48h VWAP)
+  * TP: 3654.00 (+2.47%, 0.74x interior scaling of the 3675.93-3694.59 upper range, right above Day 4 3651.07 high)
+  * SL: 3514.00 (-1.46%, strictly below the 3516.31 Day 4 structural floor and 3545.61 24h VWAP; 2.76x 1h ATR(14))
+  * R:R: 1.69:1 (+2.47% / -1.46%)
+  * Schedule: Place 2026-11-26T10:16:00Z -> Expire 2026-11-28T10:16:00Z (48h)
+  * Checkmate metadata: group="DISPERSION-20261126-PAIR", role="MACRO_COMMODITY_HEDGE_LONG"

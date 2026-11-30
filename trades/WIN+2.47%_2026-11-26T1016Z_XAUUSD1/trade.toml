@@ -1,0 +1,19 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "XAUUSD1"
+side     = "LONG"
+
+[entry]
+type     = "LIMIT"
+price    = 3566.0
+
+[exit]
+tp       = 3654.0
+sl       = 3514.0
+
+[schedule]
+place_at  = 2026-11-26T10:16:00Z
+expire_at = 2026-11-28T10:16:00Z
+
+[checkmate]
+group    = "DISPERSION-20261126-PAIR"
+role     = "MACRO_COMMODITY_HEDGE_LONG"

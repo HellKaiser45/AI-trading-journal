@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="700" viewBox="0 0 1400 700">
+<rect width="1400" height="700" fill="#0d1117"/>
+<text x="80" y="24" fill="#c9d1d9" font-family="monospace" font-size="13">ZECUSDT 1h · SHORT LIMIT @ 746.00 · TP 703.00 (+5.76%) / SL 789.00 (-5.76%) · RR 1.00 · P(fill) 0.95 · P(TP|fill) 0.68</text>
+<text x="1330" y="24" fill="#6e7681" font-family="monospace" font-size="11" text-anchor="end">Stage 4 JEV Conclave Forecast (2026-11-26T09:31Z → 2026-11-28T09:31Z)</text>
+<line x1="80.0" y1="660.0" x2="1330.0" y2="660.0" stroke="#1b2430"/>
+<text x="1336" y="663.0" fill="#7d8899" font-family="monospace" font-size="10">640.00</text>
+<line x1="80.0" y1="629.0" x2="1330.0" y2="629.0" stroke="#1b2430"/>
+<text x="1336" y="632.0" fill="#7d8899" font-family="monospace" font-size="10">680.00</text>
+<line x1="80.0" y1="598.0" x2="1330.0" y2="598.0" stroke="#1b2430"/>
+<text x="1336" y="601.0" fill="#7d8899" font-family="monospace" font-size="10">720.00</text>
+<line x1="80.0" y1="567.0" x2="1330.0" y2="567.0" stroke="#1b2430"/>
+<text x="1336" y="570.0" fill="#7d8899" font-family="monospace" font-size="10">760.00</text>
+<line x1="80.0" y1="536.0" x2="1330.0" y2="536.0" stroke="#1b2430"/>
+<text x="1336" y="539.0" fill="#7d8899" font-family="monospace" font-size="10">800.00</text>
+<line x1="80.0" y1="505.0" x2="1330.0" y2="505.0" stroke="#1b2430"/>
+<text x="1336" y="508.0" fill="#7d8899" font-family="monospace" font-size="10">840.00</text>
+<line x1="80.0" y1="474.0" x2="1330.0" y2="474.0" stroke="#1b2430"/>
+<text x="1336" y="477.0" fill="#7d8899" font-family="monospace" font-size="10">880.00</text>
+<line x1="80.0" y1="443.0" x2="1330.0" y2="443.0" stroke="#1b2430"/>
+<text x="1336" y="446.0" fill="#7d8899" font-family="monospace" font-size="10">920.00</text>
+<line x1="80.0" y1="412.0" x2="1330.0" y2="412.0" stroke="#1b2430"/>
+<text x="1336" y="415.0" fill="#7d8899" font-family="monospace" font-size="10">960.00</text>
+<line x1="80.0" y1="381.0" x2="1330.0" y2="381.0" stroke="#1b2430"/>
+<text x="1336" y="384.0" fill="#7d8899" font-family="monospace" font-size="10">1000.00</text>
+<line x1="80.0" y1="350.0" x2="1330.0" y2="350.0" stroke="#1b2430"/>
+<text x="1336" y="353.0" fill="#7d8899" font-family="monospace" font-size="10">1040.00</text>
+<line x1="80.0" y1="319.0" x2="1330.0" y2="319.0" stroke="#1b2430"/>
+<text x="1336" y="322.0" fill="#7d8899" font-family="monospace" font-size="10">1080.00</text>
+<line x1="80.0" y1="288.0" x2="1330.0" y2="288.0" stroke="#1b2430"/>
+<text x="1336" y="291.0" fill="#7d8899" font-family="monospace" font-size="10">1120.00</text>
+<line x1="80.0" y1="257.0" x2="1330.0" y2="257.0" stroke="#1b2430"/>
+<text x="1336" y="260.0" fill="#7d8899" font-family="monospace" font-size="10">1160.00</text>
+<line x1="80.0" y1="226.0" x2="1330.0" y2="226.0" stroke="#1b2430"/>
+<text x="1336" y="229.0" fill="#7d8899" font-family="monospace" font-size="10">1200.00</text>
+<line x1="80.0" y1="195.0" x2="1330.0" y2="195.0" stroke="#1b2430"/>
+<text x="1336" y="198.0" fill="#7d8899" font-family="monospace" font-size="10">1240.00</text>
+<line x1="80.0" y1="164.0" x2="1330.0" y2="164.0" stroke="#1b2430"/>
+<text x="1336" y="167.0" fill="#7d8899" font-family="monospace" font-size="10">1280.00</text>
+<line x1="80.0" y1="133.0" x2="1330.0" y2="133.0" stroke="#1b2430"/>
+<text x="1336" y="136.0" fill="#7d8899" font-family="monospace" font-size="10">1320.00</text>
+<line x1="80.0" y1="102.0" x2="1330.0" y2="102.0" stroke="#1b2430"/>
+<text x="1336" y="105.0" fill="#7d8899" font-family="monospace" font-size="10">1360.00</text>
+<line x1="80.0" y1="71.0" x2="1330.0" y2="71.0" stroke="#1b2430"/>
+<text x="1336" y="74.0" fill="#7d8899" font-family="monospace" font-size="10">1400.00</text>
+<line x1="80.0" y1="40.0" x2="1330.0" y2="40.0" stroke="#1b2430"/>
+<text x="1336" y="43.0" fill="#7d8899" font-family="monospace" font-size="10">1440.00</text>
+<rect x="80.0" y="532.9" width="1250.0" height="30.0" fill="#ffb3b3" opacity="0.14" stroke="#ffb3b3" stroke-width="0.8"/>
+<text x="86.0" y="544.9" fill="#ffb3b3" font-family="monospace" font-size="9">765.31-804.00 12h/168h VWAP &amp; Nov 21-26 Lower-High Supply Ceiling (788.78 wick)</text>
+<rect x="80.0" y="604.2" width="1250.0" height="9.3" fill="#b6e3b6" opacity="0.14" stroke="#b6e3b6" stroke-width="0.8"/>
+<text x="86.0" y="614.2" fill="#b6e3b6" font-family="monospace" font-size="9">700.00-712.00 Interior 0.73x Post-Capitulation Demand Magnet</text>
+<rect x="80.0" y="619.7" width="1250.0" height="13.7" fill="#b6e3b6" opacity="0.14" stroke="#b6e3b6" stroke-width="0.8"/>
+<text x="86.0" y="630.7" fill="#b6e3b6" font-family="monospace" font-size="9">674.36-692.00 Nov 21 &amp; Nov 25 Outer Capitulation Floor</text>
+<line x1="80.0" y1="544.7" x2="1330.0" y2="544.7" stroke="#8b949e" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="420.0" y="540.7" fill="#8b949e" font-family="monospace" font-size="9">788.78 Nov 26 00:00Z 48h High &amp; 168h VWAP Invalidation Envelope</text>
+<line x1="80.0" y1="577.9" x2="1330.0" y2="577.9" stroke="#d29922" stroke-width="1.8"/>
+<text x="1324.0" y="573.9" fill="#d29922" font-family="monospace" font-size="11" text-anchor="end">ENTRY SHORT LIMIT 746.00</text>
+<line x1="80.0" y1="611.2" x2="1330.0" y2="611.2" stroke="#3fb950" stroke-width="1.8"/>
+<text x="1324.0" y="623.2" fill="#3fb950" font-family="monospace" font-size="11" text-anchor="end">TP 703.00 (+5.76%)</text>
+<line x1="80.0" y1="544.5" x2="1330.0" y2="544.5" stroke="#f85149" stroke-width="1.8"/>
+<text x="1324.0" y="540.5" fill="#f85149" font-family="monospace" font-size="11" text-anchor="end">SL 789.00 (-5.76%)</text>
+<line x1="1243.3" y1="40.0" x2="1243.3" y2="660.0" stroke="#e6edf3" stroke-width="1.2" stroke-dasharray="2,2" opacity="0.8"/>
+<text x="1243.3" y="36" fill="#e6edf3" font-family="monospace" font-size="10" text-anchor="middle">NOW 744.24</text>
+<line x1="1330.0" y1="40.0" x2="1330.0" y2="660.0" stroke="#e3b341" stroke-width="1" stroke-dasharray="1,4"/>
+<text x="1326.0" y="54" fill="#e3b341" font-family="monospace" font-size="10" text-anchor="end">EXPIRY +48h</text>
+<polyline points="80.0,191.9 87.2,204.3 94.5,181.1 101.7,160.9 108.9,173.3 116.1,156.2 123.4,160.9 130.6,168.7 137.8,185.7 145.0,178.0 152.3,190.4 159.5,184.2 166.7,201.2 173.9,188.8 181.2,164.0 188.4,176.4 195.6,184.2 202.8,174.9 210.1,263.2 217.3,257.0 224.5,276.4 231.7,272.5 239.0,280.2 246.2,219.8 253.4,229.1 260.6,201.2 267.9,212.0 275.1,241.5 282.3,173.3 289.5,136.9 296.8,148.5 304.0,129.9 311.2,162.4 318.4,131.4 325.7,139.2 332.9,128.4 340.1,137.6 347.3,202.8 354.6,181.1 361.8,128.4 369.0,173.3 376.2,174.9 383.5,137.6 390.7,92.7 397.9,125.2 405.1,105.1 412.4,129.9 419.6,128.4 426.8,168.7 434.0,176.4 441.3,185.7 448.5,173.3 455.7,176.4 462.9,162.4 470.2,174.9 477.4,173.3 484.6,219.8 491.8,191.9 499.1,201.2 506.3,229.1 513.5,201.2 520.8,248.5 528.0,244.6 535.2,258.6 542.4,266.3 549.7,238.4 556.9,353.9 564.1,336.1 571.3,363.9 578.6,356.2 585.8,399.6 593.0,387.2 600.2,371.7 607.5,407.4 614.7,384.1 621.9,390.3 629.1,387.2 636.4,405.8 643.6,422.9 650.8,410.4 658.0,427.5 665.3,463.1 672.5,407.4 679.7,408.9 686.9,415.1 694.2,433.7 701.4,427.5 708.6,460.0 715.8,449.2 723.1,464.7 730.3,477.9 737.5,512.8 744.7,486.4 752.0,449.2 759.2,452.3 766.4,441.5 773.6,464.7 780.9,452.3 788.1,446.9 795.3,469.4 802.5,460.0 809.8,487.9 817.0,456.9 824.2,452.3 831.4,449.2 838.7,436.8 845.9,444.6 853.1,415.1 860.3,438.4 867.6,443.0 874.8,407.4 882.0,419.8 889.2,412.0 896.5,424.4 903.7,436.8 910.9,446.9 918.2,460.8 925.4,427.5 932.6,415.9 939.8,422.9 947.1,450.8 954.3,460.0 961.5,483.3 968.7,498.8 976.0,510.4 983.2,524.4 990.4,573.2 997.6,563.9 1004.9,584.0 1012.1,621.2 1019.3,594.1 1026.5,568.5 1033.8,537.5 1041.0,546.9 1048.2,553.0 1055.4,560.8 1062.7,546.9 1069.9,537.5 1077.1,542.2 1084.3,539.1 1091.6,548.4 1098.8,542.2 1106.0,540.6 1113.2,491.0 1120.5,532.9 1127.7,557.7 1134.9,565.5 1142.1,557.7 1149.4,577.4 1156.6,581.0 1163.8,604.2 1171.0,593.4 1178.3,591.8 1185.5,582.5 1192.7,596.5 1199.9,593.4 1207.2,619.7 1214.4,574.8 1221.6,563.9 1228.8,554.6 1236.1,573.2 1243.3,579.2" fill="none" stroke="#4361ee" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="1243.3,579.2 1250.5,576.3 1257.7,585.6 1265.0,589.5 1272.2,593.4 1279.4,598.0 1286.6,595.7 1293.9,602.6 1301.1,607.3 1308.3,611.2 1315.5,608.9 1322.8,612.7 1330.0,611.2" fill="none" stroke="#ff7a45" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6,3"/>
+<circle cx="1330.0" cy="611.2" r="3.5" fill="#3fb950"/>
+<rect x="80.0" y="40.0" width="1250.0" height="620.0" fill="none" stroke="#1b2430"/>
+</svg>

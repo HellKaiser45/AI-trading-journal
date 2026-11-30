@@ -1,0 +1,55 @@
+THESIS
+(what you expect, why, and what would invalidate it)
+
+DATA CHECKED
+- news:
+- prices:
+- other assets:
+- forums:
+- tokenomics:
+
+LINKS
+-
+
+[2026-11-26T09:33:00Z] Stage 1 Vision Read (workspace/261126_10h29m19s_screenshot.png):
+- Instrument: ZECUSDT 1h on Aster. Displayed Last Price = 744.24 (-8.08 / -1.07%) at 10:29:18 UTC+1 (09:29:18Z).
+- Visible multi-day chart window: Oct 30 16:00Z to Nov 26 09:29Z (162 points extracted to graphpoints.csv).
+- Pre-trade geometry (`read_pretrade_geometry`): Spot = 744.24, High = 1372.00 (Nov 6), Low = 690.00 (Nov 21), HTF return = -40.17%, LTF return (final quarter from Nov 19 868.00) = -14.26%, Range Position Pos = 0.0795 (0.08), total chart range span = 91.64% of spot.
+- Key chart structure: Primary descending staircase from 1372 -> 1035 -> 830 -> 966 lower-high -> 690.00 Nov 21 capitulation flush -> 768-804 48h coil (with 858 stop-hunt spike on Nov 23) -> breakdown on Nov 24-25 to retest 692.00 (wick low 674.36 on 1h klines) -> rapid counter-bounce to a lower high of 776.00 (wick 788.78 at 00:00Z Nov 26) rejected right under the broken 768-804 coil floor -> currently rolling over through 752 -> 744.24.
+
+[2026-11-26T09:35:00Z] Stage 2 Multi-Class Research (jev_decide=parallel_5class_full_search, jev_screen=pass, jev_verify=6/6 verified):
+- Class 1 (Positioning & Price Geometry - fapi.asterdex.com, fapi.binance.com, Sharpe.ai):
+  * Aster ZECUSDT 1h VWAPs: 12h VWAP = 765.31 (H=788.78, L=742.92), 24h VWAP = 720.64 (H=788.78, L=674.36), 48h VWAP = 724.47, 72h VWAP = 743.47, 120h (5d) VWAP = 753.72, 168h (7d) VWAP = 785.82.
+  * Binance ZECUSDT 1h VWAPs: 12h VWAP = 762.93, 24h VWAP = 729.62, 48h VWAP = 729.17, 72h VWAP = 759.38, 120h VWAP = 768.08, 168h VWAP = 775.91.
+  * Volatility envelope: Aster 1h ATR(14) = 12.76, 1h ATR(24) = 16.32, 4h ATR(14) = 29.57. Deribit BTC DVOL = 48.61 (down from 56.00 24h ago and 51.70 72h ago).
+  * Coin-denominated Open Interest & Funding: Binance ZECUSDT coin OI rose from 452,025.4 ZEC ($335.30M) at 11-24 10:00Z and 465,672.9 ZEC ($338.57M) at 11-25 10:00Z to 484,057.4 ZEC ($364.05M) at 11-26 09:00Z (+3.95% coin OI in 24h; +7.09% over 47h). Aster ZECUSDT OI = 5,233.53 ZEC. Sharpe.ai cross-venue ZEC OI = $1.12B (+0.54% 1h, +4.81% 24h, -20.50% 7d, -42.14% 30d; Binance 33.50% share).
+  * Top-Trader & Liquidation Skew: Binance Top Trader Long/Short Position Ratio = 1.9385 (65.97% long / 34.03% short). Funding rate = +0.0100% per 8h on both Aster and Binance (longs paying shorts even after a -40% HTF decline). Sharpe.ai 24h global liquidations = $283.86M (+68.26% 24h: Longs $150.12M vs Shorts $133.74M), Fear & Greed = 11 (Extreme Fear), Average RSI = 36.3.
+- Class 2 (Scheduled Catalysts - FinancialJuice https://www.financialjuice.com/home):
+  * Nov 26: 06:00Z US Holiday schedule; 10:00Z Eurozone M3 Actual 3.6% (vs 3.5% forecast); 13:30Z ECB Meeting Minutes.
+  * Nov 27: 00:30Z Tokyo Core CPI YoY (Forecast 2.9%); 08:45Z French CPI Prelim; 09:00Z Spanish CPI Flash; 14:30Z US Advance Goods Trade Balance (-136.4B forecast) & Wholesale/Retail Inventories; 19:00Z Early Market Close.
+  * Corporate-action gate: Zero stock splits or futures contract rolls on ZECUSDT perpetual within 72h.
+- Class 3 (Unscheduled Catalysts & Wires - CryptoPanic https://cryptopanic.com/news/zcash/):
+  * 1h ago: "Zcash Price Slips Under the 200-Day SMA – Is $700 Next?" (coindoo.com).
+  * 20h ago: "Zcash Holders Get Key Update as Gemini Adds Shielded Deposit Support" (u.today / bankless.com) — triggered yesterday's 17:00Z-00:00Z bounce from 694 to 788.78, which has already mean-reverted back below 12h/120h VWAP (745).
+  * 2d-3d ago: Grayscale's new 2x leveraged Zcash ETF (ZECX) tumbled 13%-17% on opening sessions after launch; DCG's Zcash miner Fortitude cleared Nasdaq listing vote.
+- Class 4 (Crowd Probabilities - Polymarket https://polymarket.com/crypto):
+  * BTC Nov 26 bracket: 60,000-62,000 at 75% Yes; Nov 23-29 touch 62,000 at 64% Yes vs 58,000 at 27% Yes. ETH Nov 23-29 touch 1,800 at 30% Yes vs 1,600 at 27% Yes.
+- Class 5 (On-Chain Stablecoin Capital Flows - DefiLlama https://stablecoins.llama.fi/stablecoincharts/):
+  * Global stablecoin supply = $285.99B (-1.11% 7d). Ethereum + L2 (Mainnet + Base + Arbitrum + Optimism) 7d stablecoin netflow = -$2,982.7M (+120.5M 24h); BSC = -$44.5M 7d (-$3.1M 24h); Solana = +$282.7M 7d (-$181.7M 24h); Hyperliquid L1 = -$85.5M 7d (+$10.9M 24h).
+
+[2026-11-26T09:37:00Z] Stage 3 Learning Pass & Active Book Audit:
+- Settled cohorts: Trend/Capitulation-Aligned setups = +2.41% net; Top-Chasing/Falling-Knife LONGs = 1 win / 9 losses (-18.94% net).
+- Expired PENDING orders identified for Stage 6 settlement:
+  1. `PENDING_2026-11-18T1036Z_LITUSDT` (expired 2026-11-25T10:40Z)
+  2. `PENDING_2026-11-23T1054Z_ZECUSDT` (expired 2026-11-25T10:54Z — already hit TP 765.00 for WIN+3.77%)
+  3. `PENDING_2026-11-24T0938Z_ZECUSDT` (expired 2026-11-26T09:38Z — hit TP 705.00 on Nov 24 16:00Z 4h bar or stopped at 772.00 on Nov 25 23:00Z bounce depending on exact 1m/5m fill order; will verify via 5m klines in Stage 6).
+- Remaining active book after expired settlements: only `PENDING_2026-11-25T0846Z_ASTERUSDT` (SHORT STOP_MARKET @ 0.4710), leaving room for 1 high-conviction ZECUSDT setup without correlated stacking.
+
+[2026-11-26T09:38:00Z] Stage 4 JEV Conclave (`jev_classify`, `jev_rerank`, `jev_decide`):
+- `jev_classify`: Selected `setup_a_near_market_trend_short` (P=0.91, confidence=0.89, margin=0.82, decision=auto).
+- `jev_rerank` & `jev_decide`: Selected `cand2_short_limit_746_tp703_sl789` (P=1.00, confidence=1.00, 3/3 requirements supported):
+  * Ticket: ZECUSDT SHORT LIMIT @ 746.00 (+0.24% from 744.24 chart spot, right at 746.20 live Aster mark & 743.47-753.72 72h-120h VWAP shelf)
+  * TP: 703.00 (+5.76%, interior 0.73x scaling of the 674.36-690.00 capitulation floor, below the 720.64 24h VWAP)
+  * SL: 789.00 (-5.76%, strictly outside the full 788.78 24h/48h wick high on Aster and 785.82 168h VWAP, 3.37x 1h ATR(14))
+  * Schedule: Place 2026-11-26T09:31:00Z -> Expire 2026-11-28T09:31:00Z (48h)
+  * Checkmate metadata: group="ZEC-20261126-NEAR-MARKET", role="NEAR_MARKET_TREND_SHORT"

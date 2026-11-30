@@ -1,0 +1,47 @@
+THESIS
+(what you expect, why, and what would invalidate it)
+
+DATA CHECKED
+- news:
+- prices:
+- other assets:
+- forums:
+- tokenomics:
+
+LINKS
+-
+
+[2026-11-26T10:16:00Z] Stage 1 Pre-Trade Chart Geometry (UNIUSDT 1h on Aster, 120h 5-day window):
+- Spot = 4.7360, Close Low = 4.4420 (Wick Low = 4.3640), Close High = 5.1480 (Wick High = 5.3040).
+- HTF return (120h) = +5.06%, LTF return (final 30h) = +2.60%, Range Position Pos = 0.416, Range Span = 14.91% of spot (minimum volatility envelope = 2.24%).
+- Structure: V-bottom reclaim from 4.3640 on Nov 25 12:00Z (52,239 vol climax) -> surge to 4.8480 at Nov 26 00:00Z -> controlled low-volume flag pullback holding the 168h VWAP (4.7025) and 120h VWAP (4.7156) with repeated 4h floor defenses at 4.7170-4.7180.
+
+[2026-11-26T10:17:00Z] Stage 2 Multi-Class Research (jev_decide=parallel_cross_asset_market_scan, jev_screen=pass, jev_verify=6/6 verified):
+- Class 1 (Positioning & Price Geometry - fapi.asterdex.com, fapi.binance.com, Sharpe.ai):
+  * Aster UNIUSDT 1h VWAPs: 12h = 4.7457, 24h = 4.5858, 48h = 4.6222, 72h = 4.7530, 120h = 4.7156, 168h = 4.7025. 5-day Volume POC = 4.6695. 1h ATR(14) = 0.0449 (0.95%).
+  * Binance UNIUSDT Coin-Denominated Open Interest: 16,572,963.0 UNI ($78.61M), down -4.84% over 24h (from 17,415,003.0 UNI) while price rose +5.22%, confirming short covering and clean spot-driven markup rather than over-leveraged long froth. Top Trader Long/Short Position Ratio = 2.9994 (75.0% Long / 25.0% Short). Aster UNIUSDT OI = 82,048.0 UNI; Funding = +0.0100%/8h.
+- Class 2 (Scheduled Catalysts - FinancialJuice https://www.financialjuice.com/home):
+  * Nov 26: 13:30Z ECB Meeting Minutes; US Holiday liquidity schedule.
+  * Nov 27: 00:30Z Tokyo Core CPI YoY (2.9% forecast); 14:30Z US Advance Goods Trade Balance (-136.4B forecast) & Wholesale/Retail Inventories; 19:00Z Early Market Close.
+  * Corporate-action gate: Zero splits or futures contract rolls within 72h.
+- Class 3 & 4 (Wires & Crowd Probabilities - CryptoPanic https://cryptopanic.com/ & Polymarket https://polymarket.com/):
+  * CryptoPanic: Arbitrum private stablecoin on-ramps launched via Hinkal; BTC holding above $60,800 (+6% from Nov 25 low).
+  * Polymarket: BTC Nov 26 $60k-$62k bracket at 75% Yes.
+- Class 5 (On-Chain Ecosystem Aggregation & Protocol Fee Velocity - DefiLlama https://stablecoins.llama.fi/ & https://api.llama.fi/):
+  * Mandatory ETH + L2 Aggregation (Ethereum Mainnet + Base + Arbitrum + Optimism): 24h stablecoin net inflows = +$115.01M (Mainnet +$77.34M, Base +$56.60M, Optimism +$6.79M, Arbitrum -$25.72M) vs BSC 24h stablecoin netflow = -$3.19M (-$44.59M 7d).
+  * DEX Volume Dispersion: Base 24h DEX volume = $1,230.92M (+14.83% 1d, +23.82% 7d), Arbitrum = $178.01M (+11.88% 1d, +28.47% 7d), Ethereum Mainnet = $1,394.92M (+1.15% 1d) -> ETH+L2 total 24h DEX volume = $2,821.75M vs BSC 24h DEX volume = $787.29M (-10.73% 1d, -5.77% 7d).
+  * Direct Protocol Fee Velocity: Uniswap 24h fees = $1.65M (+18.62% 1d, $12.69M 7d) vs PancakeSwap 24h fees = $0.28M (-54.20% 1d, $2.47M 7d).
+
+[2026-11-26T10:18:00Z] Stage 3 Learning Pass & Active Book Audit:
+- Active book before trade: 0 LONG, 2 SHORT (`PENDING_2026-11-25T0846Z_ASTERUSDT` SHORT STOP_MARKET @ 0.471; `PENDING_2026-11-26T0931Z_ZECUSDT` SHORT LIMIT @ 746.0).
+- Adding UNIUSDT LONG pairs the #1 relative-strength ETH+L2 DEX leader (+10.75% historical journal net subtotal) directly against the active BSC perp short (`ASTERUSDT`), while obeying all 5 empirical gain multipliers (Pos=0.416 <= 0.80, HTF=+5.06% & LTF=+2.60% aligned, near-market entry within 0.44% of spot, SL=3.18% >= 2.24% min envelope, TP=0.74x interior scaling).
+
+[2026-11-26T10:19:00Z] Stage 4 JEV Conclave (`jev_classify`, `jev_rerank`, `jev_decide`):
+- `jev_rerank`: Ranked UNIUSDT LONG #1 across all market candidates (relevance = 0.93).
+- `jev_decide`: Selected `pair2_uniusdt_long_and_xauusd1_long` (3/3 portfolio requirements supported) and `uni_long_limit_4715_tp504_sl4565` (P=0.91, confidence=0.86, 3/3 ticket requirements supported):
+  * Ticket: UNIUSDT LONG LIMIT @ 4.7150 (-0.44% from 4.7360 spot, right at 4.7156 120h VWAP & 4.7170 4h shelf)
+  * TP: 5.0400 (+6.89%, 0.74x interior scaling of the 5.1480-5.3040 upper structure, above Day 3 4.9745 VWAP)
+  * SL: 4.5650 (-3.18%, strictly below the 4.5858 24h VWAP and 4.5720 Nov 25 4h pivot low; 3.34x 1h ATR(14))
+  * R:R: 2.17:1 (+6.89% / -3.18%)
+  * Schedule: Place 2026-11-26T10:16:00Z -> Expire 2026-11-28T10:16:00Z (48h)
+  * Checkmate metadata: group="DISPERSION-20261126-PAIR", role="ETH_DEFI_LEADER_LONG"

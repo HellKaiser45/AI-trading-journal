@@ -1,0 +1,24 @@
+digraph DecisionTree {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fontname="monospace", fontsize=10];
+    edge [fontname="monospace", fontsize=9];
+
+    root [label="UNIUSDT 1h Market Scan (2026-11-26T10:16Z)\nSpot: 4.7360 | 120h HTF: +5.06% | 30h LTF: +2.60%\n5d Close Range: [4.4420, 5.1480] | Pos: 0.416 | Span: 14.91%", fillcolor="#1e293b", fontcolor="#f8fafc"];
+
+    class1 [label="Class 1 Positioning & VWAP Geometry\n168h VWAP: 4.7025 | 120h VWAP: 4.7156 | 5d POC: 4.6695\n24h VWAP: 4.5858 | 1h ATR(14): 0.0449 (0.95%)\nBinance 24h Coin OI: -4.84% (16.57M UNI short squeeze)", fillcolor="#0f172a", fontcolor="#38bdf8"];
+
+    class5 [label="Class 5 DefiLlama ETH+L2 vs BSC Dispersion\nETH+L2 24h Stablecoin Netflow: +$115.01M (vs BSC -$3.19M)\nBase DEX Vol: +14.83% 1d (+23.82% 7d) | Uniswap Fees: $1.65M (+18.62% 1d)\nvs BSC DEX Vol: -10.73% 1d | PancakeSwap Fees: -54.20% 1d", fillcolor="#0f172a", fontcolor="#a78bfa"];
+
+    book [label="Stage 3B Active Book Audit\nActive: ASTERUSDT SHORT STOP @ 0.471 + ZECUSDT SHORT LIMIT @ 746.0\nNeed LONG dispersion leg to eliminate 100% short concentration", fillcolor="#312e81", fontcolor="#e0e7ff"];
+
+    jev [label="Stage 4 JEV Conclave\njev_rerank: #1 candidate (0.93)\njev_decide: uni_long_limit_4715_tp504_sl4565 (P=0.91, 3/3 reqs)", fillcolor="#064e3b", fontcolor="#6ee7b7"];
+
+    ticket [label="FINAL TICKET: UNIUSDT LONG LIMIT @ 4.715\nTP: 5.04 (+6.89%, 0.74x interior target) | SL: 4.565 (-3.18%, below 24h VWAP 4.5858)\nR:R = 2.17:1 | Expire: 2026-11-28T10:16:00Z\nGroup: DISPERSION-20261126-PAIR | Role: ETH_DEFI_LEADER_LONG", fillcolor="#14532d", fontcolor="#dcfce7"];
+
+    root -> class1;
+    root -> class5;
+    class1 -> book;
+    class5 -> book;
+    book -> jev;
+    jev -> ticket;
+}

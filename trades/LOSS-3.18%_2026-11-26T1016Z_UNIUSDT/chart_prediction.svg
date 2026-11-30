@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
+  <rect width="1200" height="680" fill="#0d1017"/>
+  <text x="70" y="28" fill="#e2e8f0" font-family="monospace" font-size="14" font-weight="bold">UNIUSDT · 1h · LONG LIMIT @ 4.7150 · TP 5.0400 · SL 4.5650 · 120h/168h VWAP Shelf (4.7025-4.7156) & 5d POC (4.6695)</text>
+  <line x1="70" y1="620.0" x2="1110" y2="620.0" stroke="#1f2430" stroke-width="1"/><text x="1118" y="624.0" fill="#8a93a6" font-family="monospace" font-size="11">4.4065</text><line x1="70" y1="506.0" x2="1110" y2="506.0" stroke="#1f2430" stroke-width="1"/><text x="1118" y="510.0" fill="#8a93a6" font-family="monospace" font-size="11">4.5630</text><line x1="70" y1="392.0" x2="1110" y2="392.0" stroke="#1f2430" stroke-width="1"/><text x="1118" y="396.0" fill="#8a93a6" font-family="monospace" font-size="11">4.7196</text><line x1="70" y1="278.0" x2="1110" y2="278.0" stroke="#1f2430" stroke-width="1"/><text x="1118" y="282.0" fill="#8a93a6" font-family="monospace" font-size="11">4.8761</text><line x1="70" y1="164.0" x2="1110" y2="164.0" stroke="#1f2430" stroke-width="1"/><text x="1118" y="168.0" fill="#8a93a6" font-family="monospace" font-size="11">5.0326</text><line x1="70" y1="50.0" x2="1110" y2="50.0" stroke="#1f2430" stroke-width="1"/><text x="1118" y="54.0" fill="#8a93a6" font-family="monospace" font-size="11">5.1892</text>
+  <!-- Support & Resistance Bands -->
+  <rect x="70" y="394.9" width="1040" height="94.5" fill="#22c55e" fill-opacity="0.12"/>
+  <rect x="70" y="80.0" width="1040" height="126.3" fill="#ef4444" fill-opacity="0.12"/>
+  <!-- Now & Expiry Vertical Lines -->
+  <line x1="1014.7" y1="50" x2="1014.7" y2="620" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,5"/>
+  <text x="984.7" y="42" fill="#94a3b8" font-family="monospace" font-size="11">NOW (10:16Z)</text>
+  <line x1="1110.0" y1="50" x2="1110.0" y2="620" stroke="#64748b" stroke-width="1.2" stroke-dasharray="2,4"/>
+  <text x="1050.0" y="42" fill="#64748b" font-family="monospace" font-size="11">EXPIRY (+48h)</text>
+  <!-- Entry, TP, SL Horizontal Lines -->
+  <line x1="1014.7" y1="395.3" x2="1110.0" y2="395.3" stroke="#eab308" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <text x="1022.7" y="389.3" fill="#eab308" font-family="monospace" font-size="11" font-weight="bold">ENTRY LIMIT 4.7150</text>
+  <line x1="1014.7" y1="158.6" x2="1110.0" y2="158.6" stroke="#22c55e" stroke-width="1.8"/>
+  <text x="1022.7" y="152.6" fill="#22c55e" font-family="monospace" font-size="11" font-weight="bold">TP 5.0400 (0.74x Interior Target)</text>
+  <line x1="1014.7" y1="504.5" x2="1110.0" y2="504.5" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="4,4"/>
+  <text x="1022.7" y="518.5" fill="#ef4444" font-family="monospace" font-size="11" font-weight="bold">SL 4.5650 (Structural Envelope Invalidation)</text>
+  <!-- History & Prediction Polylines -->
+  <polyline fill="none" stroke="#3b82f6" stroke-width="2.2" points="70.0,546.1 77.9,573.7 85.9,390.9 93.8,387.3 101.8,406.2 109.7,385.8 117.6,391.7 125.6,412.8 133.5,409.2 141.5,399.0 149.4,382.2 157.3,393.1 165.3,374.2 173.2,407.7 181.1,382.9 189.1,423.7 197.0,441.2 205.0,475.4 212.9,476.1 220.8,470.3 228.8,479.1 236.7,426.6 244.7,391.7 252.6,394.6 260.5,388.8 268.5,406.2 276.4,408.4 284.4,408.4 292.3,406.2 300.2,384.4 308.2,401.9 316.1,409.2 324.0,415.7 332.0,412.1 339.9,397.5 347.9,422.3 355.8,420.8 363.7,409.2 371.7,420.1 379.6,430.3 387.6,353.8 395.5,352.3 403.4,333.4 411.4,350.9 419.3,367.6 427.3,357.4 435.2,374.2 443.1,364.0 451.1,353.1 459.0,371.3 466.9,211.1 474.9,80.0 482.8,117.9 490.8,153.5 498.7,219.8 506.6,246.0 514.6,260.6 522.5,304.3 530.5,318.9 538.4,339.2 546.3,304.3 554.3,291.9 562.2,286.8 570.2,329.8 578.1,306.5 586.0,283.9 594.0,244.6 601.9,278.1 609.8,327.6 617.8,330.5 625.7,356.7 633.7,369.1 641.6,354.5 649.5,382.9 657.5,412.1 665.4,377.1 673.4,423.7 681.3,418.6 689.2,374.2 697.2,382.9 705.1,409.9 713.1,403.3 721.0,400.4 728.9,382.9 736.9,393.9 744.8,399.7 752.7,473.2 760.7,484.9 768.6,475.4 776.6,473.2 784.5,467.4 792.4,479.8 800.4,511.8 808.3,511.8 816.3,540.2 824.2,540.2 832.1,554.8 840.1,549.7 848.0,594.1 856.0,572.3 863.9,563.5 871.8,549.0 879.8,440.5 887.7,435.4 895.6,389.5 903.6,369.1 911.5,377.1 919.5,396.0 927.4,374.2 935.3,388.0 943.3,357.4 951.2,366.2 959.2,356.7 967.1,364.0 975.0,387.3 983.0,417.9 990.9,394.6 998.9,366.9 1006.8,374.2 1014.7,380.0"/>
+  <polyline fill="none" stroke="#f97316" stroke-width="2.4" stroke-dasharray="6,3" points="1014.7,380.0 1022.7,395.3 1030.6,375.7 1038.5,344.3 1046.5,318.9 1054.4,329.8 1062.4,289.7 1070.3,253.3 1078.2,220.5 1086.2,198.7 1094.1,176.8 1102.1,158.6 1110.0,151.4"/>
+  <circle cx="1014.7" cy="380.0" r="4" fill="#3b82f6"/>
+</svg>
