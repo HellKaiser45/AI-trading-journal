@@ -1,6 +1,9 @@
 # research agent run folders: local only, never committed
 research-logs/
 
+# ad-hoc scan screenshots: local only, never committed
+artifacts_scan/
+
 # python
 __pycache__/
 *.pyc
