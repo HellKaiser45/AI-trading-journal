@@ -1,0 +1,33 @@
+digraph decision {
+  rankdir=TB;
+  node [fontname="monospace", fontsize=10, shape=box, style="rounded,filled", fillcolor="#161b22", fontcolor="#c9d1d9", color="#30363d"];
+  edge [fontname="monospace", fontsize=9, color="#8b949e" fontcolor="#8b949e"];
+
+  chart [label="Stage 1: HYPEUSDT Structure Read (2026-11-28T11:27Z)\nSpot 62.415 (Aster) | mark 62.391 | index 62.4938\nHTF -10.5% off the 69.743 spike | LTF negative (4h closes 64.290 -> 63.974 -> 62.490)\nPos=0.464 of the 56.108-69.743 120h range (span 13.635 = 21.8% of spot)\nDESCENDING TRIANGLE: 4h ceiling 66.840 -> 66.757 -> 66.550 -> 65.026 -> 64.724 -> 64.449 -> 64.020\nFloor 63.035 -> 62.732 -> 62.833 -> 63.496 -> 62.689 -> 62.147 (NEW LOW 11-28T10:45Z)\nThe higher-low sequence that the LONG ticket was built on has FAILED"];
+
+  research [label="Stage 2: 5-Class Research\nClass 1: 1h ATR14 0.7509 (1.20%) | 20% envelope = 2.727 pts\nVWAP 12h 63.4454 / 24h 64.0062 / 48h 63.7886 / 72h 62.1935 / 120h 62.4549 / 168h 62.2939 -> the whole VWAP block is OVERHEAD\n1h RSI14 = 38.2 (no exhaustion bid to fight)\nFunding +0.0048%/8h neutral | coin OI 67,332 HYPE, NO washout -> downside not exhausted yet\n1h lower highs in 9h: 64.700 -> 64.449 -> 64.056 -> 64.020 -> 63.810\nClass 2: no HYPE catalyst in 48h; Nov 30 Chinese PMI 02:30Z, German CPI 14:00Z, Lagarde x2, US ISM Dec 1 16:00Z\nClass 4/5 (confirm-only, never a trigger): Hyperliquid L1 stablecoins 5,882.3M -> 5,928.5M (+46.2M)\nETH L2 aggregate stablecoins 139.14B -> 138.28B over 7d = net dollar OUTFLOW = risk-off\nTape: BTC -3.90%, ETH -4.67%, SOL -3.47%, XRP -4.32%, ZEC -4.49% -> no liquid crypto green"];
+
+  learning [label="Stage 3: Learning Pass & Book Audit\nLONG side 15 filled: 4 pos / 11 neg, sum -18.71%. Falling-knife cohort 1 pos / 10 neg, sum -25.96%\nSHORT side 17 filled: 7 pos / 10 neg, sum +1.35%. Trend-aligned cohort +8.60%\nReversing keeps the crypto-short correlation group at THREE (XMR settled, BZ inert, ETH live, BNB pending) - no 4th added\nLever #1: HTF and LTF BOTH down -> passive LONG is vetoed; the fragile floor flips into a breakdown SHORT STOP_MARKET\nLever #2: a STOP_MARKET never suffers adverse selection - it fills only on favourable momentum\nLever #3: LTF is actively expanding against the book's remaining longs -> use a trigger, not a passive order\nLever #4: SL 65.10 = 4.83% = 4.0x 1h ATR = 22.0% of the 13.635 range span, above the 65.026 wick\nLever #5: TP 57.75 = 0.73 interior scale of the 62.10 -> 56.108 swing, banked inside the Nov 25 57.6-58.3 shelf"];
+
+  jev_conclave [label="Stage 4: JEV Conclave\njev_decide #1 (manage the HYPE long) -> close_reverse_short P=0.76 (close_only 0.11, none 0.10, hold_long 0.00, tighter 0.00)\njev_decide #2 (SL/TP geometry) -> sl6510_tp5775 P=0.98 (sl6665 0.01, sl6485 0.00, sl6510_tp5860 0.00)\njev_decide #3 (second trade slot) -> no_trade P=0.99 (btc_short 0.00, aster_long 0.00, silver_short 0.00)\ncontradicted_requirements: none", shape=diamond, fillcolor="#1f2937", color="#d29922"];
+
+  cand_sel [label="SELECTED: Setup B MTF Re-Alignment / Fragile-Floor Breakdown\nSHORT STOP_MARKET 62.10 | TP 57.75 (+6.99%) | SL 65.10 (-4.83%) | RR 1.45 | 48h expiry 2026-11-30T11:40Z\nTrigger 0.51% below spot: only fills on a CONFIRMED break of the 62.147 floor\nSL above the 65.026 1h wick and the entire 64.724/64.449/64.020 lower-high ladder\nTP at 0.73 interior scale, banked inside the Nov 25 57.6-58.3 volume shelf, short of the 56.108 capitulation low", fillcolor="#0d2818", color="#3fb950"];
+
+  cand_hold [label="REJECTED: hold the LONG @ 62.70\nContradicted on all three requirements - HTF and LTF both decline, the supporting higher low at 62.657/62.689 is broken, and the stop envelope no longer matches a structure that has failed", fillcolor="#2d1215", color="#f85149"];
+  cand_close [label="REJECTED: close only\nP=0.11 - no slot is freed and the confirmed breakdown signal is thrown away", fillcolor="#2d1215", color="#f85149"];
+  cand_tight [label="REJECTED: tighter reverse, SL 64.05\nContradicted twice: 1.95 pts = 14% of the range span (inside the noise envelope) and the TP landed on a wick extreme", fillcolor="#2d1215", color="#f85149"];
+  cand_sl6485 [label="REJECTED: SL 64.85\nSits BELOW the 11-27T16 1h wick high 65.026 - a routine sweep to 65 stops it out before the thesis resolves", fillcolor="#2d1215", color="#f85149"];
+  cand_btc [label="REJECTED: 4th correlated crypto SHORT on BTCUSDT\nContradicts the Stage 3B correlation cap; one macro squeeze fills every leg at once", fillcolor="#2d1215", color="#f85149"];
+  cand_silver [label="REJECTED: XAGUSD1 SHORT\nSaturday: silver is closed and quoting a stale zero-volume mark (a 449k-volume 46.86 spike then a flat 44.00). Levels would be anchored on a mark that cannot be traded", fillcolor="#2d1215", color="#f85149"];
+  cand_aster [label="REJECTED: ASTERUSDT relative-strength LONG\nASTER is only -2.86% vs BTC -3.90%, but its own HTF and LTF are both down and Pos=0.32 - no real relative strength, and it would re-open the falling-knife long that the journal loses money on", fillcolor="#2d1215", color="#f85149"];
+
+  chart -> research -> learning -> jev_conclave;
+  jev_conclave -> cand_sel [label="P=0.98"];
+  jev_conclave -> cand_hold [label="veto: broken structure"];
+  jev_conclave -> cand_close [label="P=0.11"];
+  jev_conclave -> cand_tight [label="veto: envelope"];
+  jev_conclave -> cand_sl6485 [label="veto: wick"];
+  jev_conclave -> cand_btc [label="veto: correlation"];
+  jev_conclave -> cand_silver [label="veto: stale mark"];
+  jev_conclave -> cand_aster [label="veto: no strength"];
+}

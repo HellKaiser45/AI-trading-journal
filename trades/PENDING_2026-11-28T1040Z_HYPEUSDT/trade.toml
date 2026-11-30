@@ -1,0 +1,19 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "HYPEUSDT"
+side     = "LONG"
+
+[entry]
+type     = "LIMIT"
+price    = 62.7
+
+[exit]
+tp       = 66.6
+sl       = 59.2
+
+[schedule]
+place_at  = 2026-11-28T10:40:00Z
+expire_at = 2026-11-30T10:40:00Z
+
+[checkmate]
+group    = "HYPE-20261128-FLOOR-DEFENCE"
+role     = "HIGHER_LOW_DEFENCE_LONG"

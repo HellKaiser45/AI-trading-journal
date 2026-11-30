@@ -1,0 +1,36 @@
+digraph decision {
+  rankdir=TB;
+  // Free-form record of the reasoning (findings, scenarios, Jev answers, rejected alternatives).
+  // No script reads this file.
+
+  regime [label="REGIME 2026-11-27T13:58Z\nBTC 61,528 (+0.90% 24h) but -16.6% 16d\nFear&Greed 12 | avgRSI 37.5 | BTC.dom 58.8%\n24h liqs $131.34M = Longs $43.52M vs Shorts $87.82M\n=> today is a SHORT SQUEEZE inside an HTF bear trend"];
+
+  book [label="ACTIVE BOOK AUDIT (stage 3B)\nZEC SHORT 746 LIMIT -> limit crossed 11-26 10:00 (low 728.54)\n   and TP 703 printed 11-26 14:00 (low 692.65)\n   => un-booked WIN, waits for expiry settlement\nXMR SHORT STOP_MARKET 433.5 -> NOT triggered (low since 436.71)\nUNI LONG 4.715 -> filled 11-26 10:00 (low 4.712), now +4%\nXAU LONG 3566 -> filled, TP 3654 HIT (high >= 3654)\neffective live crypto shorts = XMR only"];
+
+  scan [label="SCAN 42 Aster contracts\nrejected on measured geometry:\nXAG LONG: 7d pos 0.899, structural SL 41.20 = 6.4% risk,\n   interior TP 45.48 = +3.4% => RR 0.55 (earlier 1.31 used a\n   mid-air stop inside the 41.35-41.50 wick) REJECT\nASTER LONG: 5d span 10.8%, SL 0.4920 -3.47%, TP 0.5246 +2.92%\n   => RR 0.84 REJECT\nHYPE LONG: SL 63.40 => RR 0.83 REJECT\nSOXL / EVAA: ATR4h 6.6% / 12.6%, unmanageable REJECT\nNVDA: pos 0.533 mid-range, Dec 1 Huang testimony REJECT\nCL+BZ together = same underlying REJECT\nNEAR SHORT: RR 2.92 but 12% move needed on $2.4M/day"];
+
+  eth [label="ETHUSDT SHORT STOP_MARKET 1698\nHTF -16.1% 16d, 45d pos 0.191; LTF counter-bounce\n+9.1% from 1608.14 -> 1754.46 now lower highs\n1754.46>1743.44>1727.88>1724.70, lost 12h VWAP 1729.01\nLever#3: STOP_MARKET below the 1700.31 impulse base\nSL 1766 above 72h high 1754.46 +0.35 ATR4h = 4.00%\n   risk (min 2.74% of 13.68% 5d span)\nTP 1581 = 0.72x toward 7d low 1535.54, anchored on the\n   Nov 20 swing low exactly 1580.00 = +6.89%  RR 1.72"];
+
+  bz [label="BZUSDT SHORT STOP_MARKET 91.30\nHTF -25.0% from 114.33, 45d pos 0.205\n5-day +8.7% counter-bounce 85.77 -> 93.24 now rolling:\n93.24>92.90>92.18>91.50, below 12h VWAP 92.34 and\n24h VWAP 92.03; sister contract CLUSDT confirms\n(86.66>86.37>85.44>84.47 below its 12h VWAP 85.68)\nSL 93.75 above 30d-stretch high 93.24 +0.5 ATR4h\n   = 2.68% risk (min 1.63% of 8.15% 5d span)\nTP 87.32 = 0.72x toward the 7d low 85.77 = +4.36%\n   RR 1.63; no EIA/OPEC print inside the 48h window"];
+
+  corr [label="CORRELATION / HYGIENE\nETH = index-level crypto short (2nd live crypto short\n  with XMR; ZEC is already a closed win awaiting settlement)\nBZ = crude oil, uncorrelated with ETH and XMR\nboth legs are STOP_MARKET => if the squeeze continues\nthey never fill ($0) — the exact fix for the settled\nHYPEUSDT LOSS-3.43% (2nd correlated crypto SHORT LIMIT\nthat filled into a weekend covering squeeze)"];
+
+  jev1 [label="jev_decide #1 (XAG/ASTER/MSTR/HYPE mix)\nselected p1_xag_aster 0.62 ... then re-measured\nthe real structural stop and p1 FAILED RR 0.55/0.84\n=> input was corrected and the decision re-run", shape=diamond];
+  jev2 [label="jev_decide #2 (corrected geometry)\nselected eth_bz 0.98, confidence 0.98\nall 3 requirements supported\neth_near: req1 contradicted (2 correlated crypto shorts)\nbz_cl:   req1 contradicted (same underlying)\neth_aster: req0/1/2 contradicted", shape=diamond];
+
+  no_trade [label="NO_TRADE alternative rejected\nnot because of bias but because two setups survive\nthe measured-stop test with RR>1.6 and the book is not\ndirectionally crowded (2 short / 2 long pending)", shape=box];
+
+  idea -> regime -> book -> scan -> jev1 -> jev2;
+  jev2 -> eth;
+  jev2 -> bz;
+  jev2 -> no_trade;
+  eth -> corr;
+  bz -> corr;
+  regime -> jev1;
+  book -> corr;
+  scan -> jev2;
+  corr -> decide;
+  decide [label="FINALIZE\nETH SHORT STOP_MARKET 1698 TP 1581 SL 1766\nBZ  SHORT STOP_MARKET 91.30 TP 87.32 SL 93.75\nexpiry 2026-11-29T14:00Z (~48h)", shape=diamond];
+  idea [label=idea];
+  idea -> decide [style=dotted, label="skip"];
+}

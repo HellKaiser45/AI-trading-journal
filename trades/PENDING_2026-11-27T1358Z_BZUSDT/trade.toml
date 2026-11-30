@@ -1,0 +1,19 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "BZUSDT"
+side     = "SHORT"
+
+[entry]
+type     = "STOP_MARKET"
+price    = 91.3
+
+[exit]
+tp       = 87.32
+sl       = 93.75
+
+[schedule]
+place_at  = 2026-11-27T13:58:00Z
+expire_at = 2026-11-29T14:00:00Z
+
+[checkmate]
+group    = "MTF-REALIGN-20261127-PAIR"
+role     = "CRUDE_BREAKDOWN_SHORT"

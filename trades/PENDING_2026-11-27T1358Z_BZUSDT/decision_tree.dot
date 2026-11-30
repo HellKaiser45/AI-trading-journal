@@ -1,0 +1,28 @@
+digraph decision {
+  rankdir=TB;
+  // Free-form record of the reasoning (findings, scenarios, Jev answers, rejected alternatives).
+  // No script reads this file.
+
+  driver [label="WHY CRUDE, NOT ANOTHER CRYPTO\nbook already: XMR SHORT (trigger pending),\nZEC SHORT (limit crossed, TP already printed 11-26),\nUNI LONG (+4%), XAU LONG (TP printed)\nadding a 2nd crypto short is fine ONLY if uncorrelated;\ncrude oil gives a genuinely different driver\n(energy vs crypto beta)"];
+
+  structure [label="BZUSDT STRUCTURE MEASURED\n45d range 85.77-114.33 = -25.0% HTF decline, pos 0.205\nNov 2 111.71->103.50 (-7.4%) and Nov 4 104.35->93.48 (-10.4%)\n   = the two distribution legs\nNov 24 swing low 85.77 then +8.7% five-day counter-bounce\nto 93.24 with the high sequence now SHRINKING\n93.24 > 92.90 > 92.18 > 91.50\nlast sequence of 4h closes 92.20 > 91.80 > 91.63"];
+
+  vwap [label="VWAP MAP\n12h 92.34 (lost) | 24h 92.03 (lost)\n48h 91.21 (being tested) | 72h 90.53 | 7d 89.62\nATR1h 0.43 (0.47%) | ATR4h 1.04 (1.14%) | ATR1D 2.41 (2.63%)\n5d span 8.15% => minimum credible SL = 1.63%"];
+
+  cross [label="CROSS-CONTRACT CONFIRMATION\nCLUSDT (WTI) 24h high 86.66\n86.66 > 86.37 > 85.44 > 84.47, now below\n12h VWAP 85.68 and 24h VWAP 85.35\n=> the whole crude complex is rejecting, not one contract\nCL itself rejected because its own ticket gives RR 1.47\nand holding both would double one underlying"];
+
+  ticket [label="TICKET GEOMETRY\nentry STOP_MARKET 91.30 (below the 91.50 12h/18h pivot,\nabove the 48h VWAP 91.21 so the trigger has room)\nSL 93.75 = above the 30d-stretch high 93.24 +0.5 ATR4h\n   risk 2.68% > 1.63% minimum\nTP 87.32 = interior 0.72x toward the 7d low 85.77\n   reward +4.36%  RR 1.63\nexpiry 2026-11-29T14:00Z -> no EIA crude / OPEC print inside"];
+
+  states [label="STATES OF NATURE\n1) breakdown continues -> trigger fills, TP at 87.32 (win)\n2) crude chops 91.2-93.2 -> no trigger, no loss\n3) crude squeezes back above 93.24 -> no trigger, no loss\n4) fake breakdown then reversal -> SL 93.75 (loss 2.68%)\nstate 4 is the only losing branch and it is bounded\nthe STOP_MARKET structure converts 3 of 4 states to $0"];
+
+  jev [label="jev_decide #2 selected eth_bz\np=0.98, confidence 0.98\nrequirements: 0 supported, 1 supported, 2 supported\nbz_cl and eth_near both contradicted requirement 1", shape=diamond];
+
+  reject [label="REJECTED ALTERNATIVES\nXAG LONG 43.90: 7d pos 0.899 = top of visible range,\n   real stop 41.20 -> RR 0.55\nASTER LONG 0.5097: RR 0.84 after interior scaling\nHYPE LONG: RR 0.83\nMSTR SHORT 83.60: RR 1.22 but 3rd crypto-directional short\n   (the exact settled HYPEUSDT LOSS-3.43% mistake)\nCLUSDT SHORT: RR 1.47, same underlying as BZ", shape=box];
+
+  driver -> structure -> vwap -> cross -> ticket -> states -> jev;
+  jev -> reject;
+  jev -> decide;
+  decide [label="FINALIZE BZ SHORT STOP_MARKET 91.30\nTP 87.32 / SL 93.75 / expire 2026-11-29T14:00Z", shape=diamond];
+  idea [label=idea];
+  idea -> driver;
+}

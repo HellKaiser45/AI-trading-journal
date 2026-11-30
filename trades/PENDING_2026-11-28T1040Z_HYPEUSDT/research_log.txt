@@ -1,0 +1,53 @@
+THESIS
+HYPEUSDT is the only liquid major where the HTF and LTF both point up (+6.5% / +3.1%) and the only one defending a rising higher-low sequence (56.09 -> 59.45 -> 62.657/62.689) while the rest of the complex rolls over on the LTF. Price is pulling back into a dense VWAP shelf (72h 62.14, 168h 62.27) that coincides with the twice-defended Nov 28 floor. Buying that defence with a near-market LIMIT keeps the bullish structure intact and gives a volatility-scaled stop below the 59.45/59.46 higher low. Invalidation: a 1h close below 62.657 that is not reclaimed within an hour, or a break of 59.45 which would end the higher-low sequence.
+
+DATA CHECKED
+- prices: Aster + Binance 1h/4h/1d klines, 168h / 48h / 24h / 12h extremes, VWAP 12/24/48/72/168, ATR14, 168h volume profile, intraday 15m tape.
+- positioning: coin-denominated OI, funding, top-trader position L/S, global L/S.
+- other assets: BTC 59,268 / ETH 1,651 / SOL 70.89 / XRP 0.941 / BNB 550.68 — all flat-to-down on the LTF, so HYPE is the relative-strength leader.
+- macro: Sharpe.ai market brief, FinancialJuice calendar, CryptoPanic wire.
+- on-chain/protocol: DefiLlama fee and DEX summaries for hyperliquid.
+- forums: none used as a trigger (Class 5 only).
+
+LINKS
+- https://api.llama.fi/summary/fees/hyperliquid
+- https://www.sharpe.ai/market-brief
+- https://cryptopanic.com/
+- https://fapi.asterdex.com/fapi/v1/klines?symbol=HYPEUSDT&interval=1h&limit=170
+- https://fapi.binance.com/futures/data/openInterestHist?symbol=HYPEUSDT&period=1h&limit=49
+
+[2026-11-28T10:40:00Z] Stage 1 — chart read (no user image this leg; series read from Aster 1h klines and drawn as chart.svg)
+- Live spot 62.511 on both Aster and Binance (identical). 168h window Nov 21 09Z - Nov 28 09Z.
+- HTF return +8.11% (58.57 -> 63.32 close basis), LTF return (final quarter) +4.64%, Pos = 0.607 of the 56.95-67.45 close range, visible range span 16.58% of spot.
+- Structure: Nov 21 washout to 56.99; a V-bottom with a first higher low 56.09 (Nov 25 12Z, 2.97M volume climax); a second higher low 59.45 (Nov 26 12Z); a Nov 27 impulse to 66.78 / 66.55 which produced a double top; then a controlled retrace to 62.657 (Nov 28 05Z) and 62.689 (12h low) — the floor held twice.
+
+[2026-11-28T10:44:00Z] Stage 2 — Class 1 positioning and price geometry
+- 1h ATR14 = 0.784 = 1.26% of spot (three times BNB's ATR; HYPE is the volatile leg of this book).
+- VWAP 12h 63.52, 24h 64.10, 48h 63.78, 72h 62.14, 168h 62.27. Price 62.51 is under the short VWAPs and just above the 72h/168h shelf — a textbook pullback into the long VWAP.
+- 168h volume POC: 63.0 (5.22M), 62.5 (4.49M), 63.5 (4.04M), 61.0 (4.04M), 60.5 (3.93M) — the 62.5-63.5 block is where 13.7M of volume transacted; the entry sits inside it.
+- Extremes: 48h high 66.757, 48h low 59.462; 24h high 66.55, 24h low 62.689; 12h high 64.724, 12h low 62.689.
+- Highest 1h close in the window 67.446; 168h wick high 69.743 (Nov 23 08Z spike); 168h wick low 56.092.
+- Funding +0.005%/8h (neutral). Coin-denominated OI 4,154,068 HYPE ($261.6M): 24h -3.98%, 48h -4.65% — OI is FALLING as price rises, i.e. the rally is spot-led, not leverage-led. That is the opposite of a crowded long.
+- Top-trader position L/S 2.18-2.21 (moderately long), global account L/S not extreme.
+
+[2026-11-28T10:46:00Z] Stage 2 — Class 2 scheduled catalysts
+- FinancialJuice: Chinese NBS Manufacturing PMI Nov 30 02:30Z, German CPI Prelim 14:00Z, Canadian GDP 14:30Z, US Chicago PMI 15:45Z; Dec 1 US JOLTS + ISM Manufacturing 16:00Z; Dec 2 Eurozone CPI Flash 11:00Z, US ADP 14:15Z.
+- No HYPE-specific unlock, listing or governance event inside the 48h window. The relevant risk is a broad risk-off print, which is why the stop is sized at 5.58% (4.4x ATR) rather than a tight ATR multiple.
+
+[2026-11-28T10:47:00Z] Stage 2 — Class 5 protocol context (confirm only)
+- DefiLlama hyperliquid fees: $3.69M/24h (+62.1% 1d), $25.61M/7d. This is the highest fee velocity of every perp venue tracked in this run (aster $157.7k, uniswap $1.44M, aave $1.11M). Fee growth of that magnitude is a structural tailwind, never a trigger.
+
+[2026-11-28T10:48:00Z] Stage 3 — learning pass and active book audit
+- The live book after this run's settlements is 3 SHORT tickets (XMRUSDT 433.50, BZUSDT 91.30, ETHUSDT 1698.00). A fourth crypto SHORT would breach the Stage 3B correlation cap; a trend-aligned HYPE LONG is the correct balancing leg and is the Setup E dispersion role.
+- Journal precedent on the exact pattern (buying a defended shelf, not a broken one): WIN+5.76% ZECUSDT near-market LIMIT filled in 4 minutes with MAE -0.59%; WIN+1.26% ASTERUSDT and WIN+1.76% XRPUSDT both entered near the defence level. LOSS-3.18% UNIUSDT put its stop at 3.18% inside the noise envelope and was swept while the thesis later proved right.
+- Lever #2: quote the LIMIT on the immediate bid/ask edge to secure ~100% fill participation; 62.70 is 0.30% above spot and fills on the first tick down.
+- Lever #1: LONG LIMIT veto requires Pos > 0.80 or (LTF < -0.5% and Pos > 0.05). Here Pos = 0.61, LTF = +4.64% -> the veto does not fire.
+- Lever #3: HTF and LTF are both up, so a near-market LIMIT is the correct instrument rather than a STOP_MARKET re-alignment trigger.
+- Lever #4: measured range 21.85% of spot -> minimum envelope 3.20%; actual stop 5.58% (4.4x 1h ATR, 25.5% of the range) sits below the 59.45/59.46 higher low, outside the multi-session wick envelope.
+- Lever #5: 0.70-0.75x interior scaling toward the 69.743 outer spike floor gives 67.65, but the Nov 27 double top at 66.55/66.78 has already rejected price twice. jev_decide selected the interior shelf 66.60 (P = 0.86 vs 0.12) — bank before the shelf rather than demand it break. Reward +6.22% vs risk -5.58% = RR 1.11.
+
+[2026-11-28T10:52:00Z] Stage 4 — JEV conclave, HYPEUSDT
+- jev_decide #1 (second-trade selection against 3 SHORTs in book; candidates hype_long_limit / sei_short_breakdown / sol_long_breakout / xau_long_pullback): hype_long_limit selected at P = 0.94 (none 0.05, sei 0.00, sol 0.00, xau 0.00).
+- jev_decide #2 (TP placement: interior shelf 66.60 vs 0.72x scaling 67.65): tp_interior_shelf P = 0.86.
+- jev_decide #3 (entry: floor defence 62.70 vs deeper 72h-VWAP pullback 62.30): entry_floor_defence P = 1.00.
+- Final ticket: LONG LIMIT 62.70, TP 66.60, SL 59.20. Risk 5.58% / reward 6.22% / RR 1.11. Expiry 2026-11-30T10:45:00Z (full 48h structural window).

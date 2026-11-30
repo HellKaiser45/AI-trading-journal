@@ -1,0 +1,28 @@
+THESIS
+(what you expect, why, and what would invalidate it)
+[2026-11-27T13:58Z] BZUSDT (Brent crude perp) is in a multi-week HTF decline from 114.33 to 85.77 (-25.0%) with spot at Pos 0.205 of the 45-day range and only 0.78 of the 7-day range after a five-day +8.7% counter-bounce off 85.77. The bounce has now stalled: the high sequence shrank 93.24 -> 92.90 -> 92.18 -> 91.50, price lost the 12h VWAP 92.34 and the 24h VWAP 92.03, and the last 1h bar closed at 91.63 on the low. The parallel WTI contract CLUSDT shows the identical rollover (86.66 -> 86.37 -> 85.44 -> 84.47, below its own 12h VWAP 85.68), so this is a crude-complex rejection rather than a single-contract artifact. Expect a break of the 91.50 intraday floor toward the 87.3-89.7 volume shelves and then the 85.77 seven-day low, invalidated on a reclaim above 93.24.
+
+DATA CHECKED
+- news:
+  [2026-11-27T13:58Z] CryptoPanic global wire (screened with jev_screen: action=pass, injection=0.03, substance=0.98, relevance=0.92): no fresh crude-specific Class 3 wire in the last 24h; the dominant macro tape is risk-defensive (crypto market cap -1.14% 24h, Fear & Greed 12). Note that CryptoPanic's /news/oil/ slug resolves to an unrelated micro-cap token and returns no news, so crude was confirmed from price structure (both contracts) rather than from a headline.
+  [2026-11-27T13:58Z] FinancialJuice Macro Calendar & Squawk: today (Nov 27) carries US Wholesale Inventories and Advance Goods Trade Balance at 14:30 UTC and a US Early Market Close at 19:00 UTC. The next scheduled energy inventory print (EIA Crude, Class 2) falls after this 48h window, so the trade is not exposed to an unknown inventory shock while open; the risk inside the window is thin Black-Friday liquidity, which is why the stop sits outside the 30-day stretch high.
+- prices:
+  [2026-11-27T13:58Z] Aster REST: lastPrice 91.63, 24h high 93.24, 24h low 91.08, 24h change +0.03%, 24h quote volume $1.1M.
+  [2026-11-27T13:58Z] Aster MTF VWAPs & ATR: 12h VWAP 92.34, 24h VWAP 92.03, 48h VWAP 91.21, 72h VWAP 90.53, 7d VWAP 89.62. ATR1h(14) 0.43 pts (0.47%), ATR4h(14) 1.04 pts (1.14%), ATR1D(14) 2.41 pts (2.63%). 5-day range 85.77-93.24 = 8.15% span, so the minimum structurally credible stop distance is 1.63%.
+  [2026-11-27T13:58Z] Aster 4h structure: Nov 2 111.71 -> 103.50 (-7.4% single bar) and Nov 4 104.35 -> 93.48 (-10.4%) are the two distribution legs. Nov 9 97.10 -> 90.07 and Nov 23 89.39 -> 86.30 mark the continuation legs. Nov 24 printed the swing low 85.77 then reversed to 88.65. The five-day counter-bounce peaked at 93.24 (Nov 27 04:00Z) and the last three 4h bars are 92.20, 91.80, 91.63 with declining highs.
+  [2026-11-27T13:58Z] Cross-check on the sister contract: CLUSDT last 84.47-84.71, 24h high 86.66, 12h VWAP 85.68, 24h VWAP 85.35, 48h VWAP 84.64, 5d range 79.17-86.66. Same lower-high sequence (86.66 -> 86.37 -> 85.44 -> 84.47) and price now below the 12h and 24h VWAPs.
+- other assets:
+  [2026-11-27T13:58Z] Sharpe.ai Market Brief: total market cap $2.10T (-1.14% 24h), global OI $67.27B (+2.10%), 24h liquidations $131.34M (Longs $43.52M / Shorts $87.82M), Fear & Greed 12 (Extreme Fear), average RSI 37.5. Commodity complex is mixed: gold +2.05% (3,651) and silver +5.51% (43.84) bid, crude flat to lower, which distinguishes a metals bid from an energy bid and supports the crude-specific short.
+- forums:
+  [2026-11-27T13:58Z] Positioning: Aster funding is neutral (lastFundingRate 0) on the energy and equity-perp complex with the next stamp at 2026-11-28 00:00Z, so there is no negative-funding short-pressure crowding to squeeze. BZ trades $1.1M per 24h on Aster, which caps practical size; the ticket is sized for a single click with explicit TP/SL and no scaling plan.
+- tokenomics:
+  [2026-11-27T13:58Z] BZ is a crude-oil perpetual, not a token: no unlock, no emissions. The relevant calendar item is the OPEC+/EIA schedule, and neither prints inside the 48h window; futures roll risk was checked and the nearest Brent contract roll does not fall before 2026-11-29T14:00Z expiry.
+
+LINKS
+- https://fapi.asterdex.com/fapi/v1/klines?symbol=BZUSDT&interval=1h&limit=400
+- https://fapi.asterdex.com/fapi/v1/klines?symbol=BZUSDT&interval=4h&limit=180
+- https://fapi.asterdex.com/fapi/v1/klines?symbol=BZUSDT&interval=1d&limit=60
+- https://fapi.asterdex.com/fapi/v1/klines?symbol=CLUSDT&interval=1h&limit=400
+- https://fapi.asterdex.com/fapi/v1/premiumIndex?symbol=BZUSDT
+- https://www.sharpe.ai/market-brief
+- https://www.financialjuice.com/home

@@ -1,0 +1,15 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "AVAXUSDT"
+side     = "SHORT"
+
+[entry]
+type     = "LIMIT"
+price    = 6.42
+
+[exit]
+tp       = 5.88
+sl       = 6.68
+
+[schedule]
+place_at  = 2026-11-29T09:32:00Z
+expire_at = 2026-12-01T09:32:00Z

@@ -1,0 +1,60 @@
+THESIS
+Reverse the HYPEUSDT long. The higher-low sequence the 2026-11-28T10:40Z ticket was built on (56.09 -> 59.45 -> 62.657/62.689) has now failed: 11-28T10:45Z printed 62.147, below both Nov 28 floors. Four days of 4h lower highs (69.743 -> 66.840 -> 66.757 -> 66.550 -> 65.026 -> 64.724 -> 64.449 -> 64.020) compress into a descending-triangle ceiling while the floor gives way, and every VWAP from 12h to 168h now sits above price. A SHORT STOP_MARKET armed just under 62.10 only fills if the floor actually breaks, so a failed breakdown costs nothing. Invalidation: a reclaim of 65.03 (the 11-27T16 1h wick high) ends the lower-high ladder and kills the thesis; that is where the stop lives.
+
+DATA CHECKED
+- prices: Aster 1h/4h/15m klines, 120h/168h / 48h / 24h / 12h extremes, VWAP 12/24/48/72/120/168, ATR14, intraday 15m tape.
+- positioning: Aster funding and coin-denominated OI, premium/index basis.
+- other assets: BTC 59,194 (-3.90%) / ETH 1,645 (-4.67%) / SOL 70.71 (-3.47%) / XRP 0.9374 (-4.32%) / BNB 549.56 (-2.63%) — no liquid crypto is green.
+- macro: FinancialJuice economic calendar and squawk wire.
+- on-chain/protocol: DefiLlama stablecoin charts for Hyperliquid L1 and the ETH L2 aggregate.
+- forums: none used as a trigger (Class 5 only).
+
+LINKS
+- https://fapi.asterdex.com/fapi/v1/klines?symbol=HYPEUSDT&interval=1h&limit=170
+- https://fapi.asterdex.com/fapi/v1/klines?symbol=HYPEUSDT&interval=4h&limit=42
+- https://fapi.asterdex.com/fapi/v1/premiumIndex?symbol=HYPEUSDT
+- https://fapi.asterdex.com/fapi/v1/ticker/24hr
+- https://stablecoins.llama.fi/stablecoincharts/Hyperliquid%20L1
+- https://www.financialjuice.com/home
+
+[2026-11-28T11:20:00Z] Stage 1 — chart read (no user image this leg; series read from Aster 1h klines and drawn as chart.svg)
+- Live spot 62.415 on Aster, mark 62.391, index 62.4938. 24h -5.53%, 24h high 66.55, 24h low 62.147.
+- HTF return negative over the visible window: 69.743 (11-23T12 4h spike) down to 62.415 = -10.5%. LTF return negative: last three 4h closes 64.290 -> 63.974 -> 62.490.
+- Pos = 0.464 of the 56.108-69.743 120h range (span 13.635 = 21.8% of spot). Mid-range, not a capitulation floor.
+- Structure: descending triangle. Ceiling ladder of 4h lower highs 66.840 -> 66.757 -> 66.550 -> 65.026 -> 64.724 -> 64.449 -> 64.020. Floor sequence 63.035 -> 62.732 -> 62.833 -> 63.496 -> 62.689 -> 62.147 (new low today at 10:45Z). The floor is rising-frequency tested and now broken.
+
+[2026-11-28T11:22:00Z] Stage 2 — Class 1 positioning and price geometry
+- 1h ATR14 = 0.7509 = 1.20% of spot. 5-day range span 13.635 -> 20% envelope = 2.727 points.
+- VWAP 12h 63.4454, 24h 64.0062, 48h 63.7886, 72h 62.1935, 120h 62.4549, 168h 62.2939. Price 62.415 sits under 12h/24h/48h/120h and only marginally above 72h/168h, so the VWAP block is overhead resistance, not a defended shelf.
+- 1h RSI14 = 38.2 — nowhere near oversold, so there is no exhaustion bid to fight.
+- Funding +0.0048%/8h (neutral). Coin-denominated OI 67,332 HYPE (~$4.2M) with no washout — the long side has not been liquidated, so the downside is not yet exhausted.
+- Extremes: 48h high 66.757, 48h low 59.462; 24h high 66.55, 24h low 62.147; 12h high 64.724.
+- 1h lower-high ladder into the trigger: 64.700 (11-28T01), 64.449 (04Z), 64.056 (07Z), 64.020 (08Z), 63.810 (09Z) — five consecutive lower highs in nine hours.
+
+[2026-11-28T11:23:00Z] Stage 2 — Class 2 scheduled catalysts
+- FinancialJuice: Nov 30 Chinese NBS Manufacturing PMI 02:30Z, German CPI Prelim 14:00Z, Canadian GDP 14:30Z, Lagarde 15:30Z and 17:30Z, US Chicago PMI 15:45Z; Dec 1 US JOLTS and ISM Manufacturing 16:00Z.
+- No HYPE-specific unlock, listing or governance event inside the 48h window. The live risk is a broad risk-off continuation, which the WIDE 4.83% stop already accommodates.
+- Session note: it is Saturday. Metals, energy and equities are closed and quoting stale zero-volume marks, so only 24/7 crypto venues were eligible for a new setup.
+
+[2026-11-28T11:24:00Z] Stage 2 — Class 4/5 confirm-only context
+- DefiLlama Hyperliquid L1 stablecoin supply: 5,882.3M (11-27) -> 5,928.5M (11-28), +46.2M net dollars into the ecosystem — mildly supportive of the protocol, NOT of the token price inside 48h. Used purely as a veto check (it does not veto a technical breakdown).
+- Aggregate ETH (Mainnet + Base + Arbitrum + Optimism) stablecoins 129,010.9 + 4,793.3 + 4,011.6 + 461.5 = 138.28B, down from 139.14B seven days ago. Net dollar outflow = risk-off, consistent with the tape.
+- Market-wide: BTC -3.90% (24h low 58,757), ETH -4.67%, SOL -3.47%, XRP -4.32%, ZEC -4.49%, DOGE -3.50%, LINK -4.29%, NEAR -4.17%. The only green names on the 24h board are illiquid microcaps (BTW +51.35% on $1.3M, TAG +27.47% on $1.2M, IDOL +27.50% on $1.2M).
+
+[2026-11-28T11:25:00Z] Stage 3A — learning pass against the settled book
+- LONG side of the journal: 15 orders placed, 15 filled, 4 pos / 11 neg, sum -18.71%. The "Top-Chasing/Falling-Knife LONGs" cohort is 11 orders, 1 pos / 10 neg, sum -25.96%. The HYPE ticket being reversed is exactly that cohort.
+- SHORT side: 26 placed, 17 filled, 7 pos / 10 neg, sum +1.35%. The "Trend/Capitulation-Aligned" cohort is the only positive one at +8.60% over 21 fills.
+- Interior target scaling precedent: TP placed on an outer wick that had already rejected price produced the EXPIRED+% near-miss class (5 settled). The 2026-11-26T0931Z ZECUSDT WIN+5.76% and 2026-11-24T0938Z ZECUSDT WIN+4.54% both banked at an interior shelf rather than the outer extreme.
+- Lever #5 hold-horizon precedent: a full ~48h window is required; tight trailing chokes are not used on this ticket.
+
+[2026-11-28T11:25:30Z] Stage 3B — active book and correlation audit
+- Book at decision time: XMRUSDT SHORT 433.5 (already printed TP 409.5 on 11-27T18Z -> WIN+5.54% at settlement), BZUSDT SHORT 91.30 (crude closed, TP 87.32 unreachable before the 11-29T14:00Z expiry, and reopen is Sunday 23:00Z — nine hours after expiry), ETHUSDT SHORT 1698.00 (live +3.11%), BNBUSDT SHORT STOP_MARKET 542.50 (untriggered).
+- Reversing the HYPE long keeps the correlation group at three crypto shorts instead of doubling the long leg; it does not add a fourth.
+- A second NEW ticket was evaluated and vetoed: every non-crypto venue is closed with zero-volume weekend candles (BZUSDT and NVDAUSD1 both print runs of 0.0-volume 4h bars), and no liquid crypto shows relative strength to justify a balancing long.
+
+[2026-11-28T11:26:00Z] Stage 4 — JEV conclave, HYPEUSDT
+- jev_decide #1 (management of the existing HYPE long: hold_long / close_only / close_reverse_short / close_reverse_short_tighter): close_reverse_short selected P = 0.76 (close_only 0.11, none 0.10, hold_long 0.00, tighter 0.00). The tighter reverse was contradicted on both the envelope and the interior-target requirements.
+- jev_decide #2 (exact SL/TP geometry: sl6510_tp5775 / sl6485_tp5780 / sl6665_tp5775 / sl6510_tp5860): sl6510_tp5775 selected P = 0.98. sl6485 was contradicted on the wick-envelope requirement (stop below the 65.026 1h wick high); sl6510_tp5860 was contradicted on interior scaling (target too shallow, RR 1.17).
+- jev_decide #3 (second-trade slot: no_trade / btc_short / aster_long / silver_short): no_trade selected P = 0.99. btc_short contradicted the correlation cap; silver_short contradicted the live-pricing requirement; aster_long contradicted the HTF-alignment requirement.
+- Final ticket: SHORT STOP_MARKET 62.10, TP 57.75, SL 65.10. Risk 3.00 points = 4.83% = 4.0x 1h ATR = 22.0% of the 13.635 5-day range span. Reward 4.35 points = 6.99%. RR 1.45. Trigger is 0.51% below spot, so it only fills on a confirmed floor break; if the floor holds, the order never triggers and costs nothing.
+- Expiry 2026-11-30T11:40:00Z — a full 48h structural window covering the Nov 30 macro block.

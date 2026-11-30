@@ -1,0 +1,64 @@
+digraph decision {
+  rankdir=TB;
+  node [shape=box, fontname="monospace", fontsize=10];
+
+  subgraph cluster_geometry {
+    label="1. CHART GEOMETRY (vision read of the supplied 1h chart + Aster klines)";
+    htf [label="HTF: 9.05-9.16 (Nov 10) -> 6.01 (Nov 21) = -34% one-way downtrend"];
+    ltf [label="LTF: lower highs 7.229 -> 6.822 -> 6.658 -> 6.532\nfresh low 6.300 today => LTF ALIGNED with HTF, not counter-bouncing"];
+    pos [label="Pos = (6.324-6.01)/(9.16-6.01) = 0.10 bottom decile\nRange span 3.15"];
+    vwap [label="Spot below ALL VWAPs:\n12h 6.3609 | 24h 6.4173 | 48h 6.5093\n72h 6.5726 | 5d 6.5566 | 7d 6.7094"];
+    atr [label="ATR14 1h 0.0368 (0.58%) | ATR14 4h 0.0969\n5d range span 0.572 => 20% envelope floor = 0.114"];
+  }
+
+  subgraph cluster_positioning {
+    label="2. POSITIONING (Class 1)";
+    oi [label="coin-denominated OI +4.3% while price -2.8%\n= fresh shorts entering, NOT a washout"];
+    fund [label="funding +0.0020%/8h flat - no squeeze fuel"];
+    crowd [label="retail long/short account ratio 1.47 (59% long)\nand RISING into the decline"];
+    vol [label="volume drying: 2.03M today vs 4.21M Nov 28 vs 7.77M Nov 27"];
+    rel [label="AVAX -3.17% vs BTC -1.67% ETH -1.98% SOL -1.99%\n= third-weakest large-cap in the complex"];
+  }
+
+  subgraph cluster_learning {
+    label="3. LEARNING PASS (stats.py, 45 settled, sum -17.36%)";
+    cohort [label="Trend/Capitulation-Aligned: 30 orders, 10 pos/11 neg, +8.60%"];
+    knife [label="Falling-Knife LONG: 11 orders, 1 pos/10 neg, -25.96%\n=> LONG is FORBIDDEN here (Pos 0.10 > 0.05, no OI washout)"];
+    shorts [label="SHORT: 26 placed, 17 filled (7 pos/10 neg, +1.35%), 9 unfilled $0"];
+    payoff [label="avg win +3.39% vs avg loss -2.57% (1.32)\nbest WIN ever +5.76% | worst LOSS ever -8.00%"];
+  }
+
+  subgraph cluster_book {
+    label="4. ACTIVE BOOK AUDIT";
+    xmr [label="XMR SHORT 433.50 -> TP 409.5 printed Nov 27 17:00Z = WIN+5.54%\n(PENDING only until today's 13:04Z expiry) => slot effectively free"];
+    bz [label="BZ SHORT 91.30 = CALENDAR-DEAD\ncrude reopens Sun 23:00Z, 9h AFTER its 14:00Z expiry => drop, do not manage"];
+    eth [label="ETH SHORT 1698 never triggered (max 1674.74), expires today 14:00Z"];
+    bnb [label="BNB SHORT 542.50 never triggered (low 544.60), still live"];
+    hype [label="HYPE LONG 62.70 underwater | HYPE SHORT 62.10 triggered and working"];
+    cap [label="After today's expiries live crypto shorts = BNB + HYPE + AVAX = 3, one below the cap"];
+  }
+
+  subgraph cluster_structures {
+    label="5. CANDIDATE STRUCTURES (all SLs measured against the real wick block)";
+    s1 [label="A) SHORT LIMIT 6.420 (Nov 28 low 6.412 + 24h VWAP 6.4173)\nSL 6.680 TP 5.880 | risk 4.05% reward 8.41% RR 2.08\nSL clears 6.532 / 6.509 / 6.557 and is 45% of the 5d range"];
+    s2 [label="B) SHORT LIMIT 6.340 near-market\nSL 6.600 TP 5.860 | risk 4.10% reward 7.57% RR 1.85\nentry only 1.6% above the 6.238 floor => jammed"];
+    s3 [label="C) SHORT STOP_MARKET 6.200 breakdown trigger\nSL 6.600 TP 5.820 | risk 6.45% reward 6.13% RR 0.95\nnearest magnet 6.010 only 0.19 away => RR FAILS"];
+    s4 [label="D) LONG LIMIT 6.30 floor defence\nREFUTED: counter-trend, rising OI, no capitulation flush"];
+    s0 [label="E) NO_TRADE\nREFUTED: an aligned HTF/LTF short exists with RR 2.08"];
+  }
+
+  reject [label="REJECTED the 1:1 variant (SL 6.44)\ntoday's high is 6.476 and the 24h high 6.532,\nso 6.44 sits INSIDE today's traded range = mid-air noise", shape=octagon, color=red];
+
+  jev [label="JEV decide: limit_retest 0.99 | near_market 0.00\nbreakdown_stop 0.00 | no_trade 0.01\nrequirements 3/3 supported", shape=diamond];
+
+  pick [label="CHOSEN: SHORT LIMIT 6.420 | TP 5.880 | SL 6.680 | RR 2.08\nexpiry 2026-12-01T09:32Z (full 48h horizon)", shape=doubleoctagon, color=green];
+
+  htf -> pos; ltf -> pos; pos -> vwap; vwap -> atr;
+  oi -> fund -> crowd -> vol -> rel;
+  cohort -> knife -> shorts -> payoff;
+  xmr -> bz -> eth -> bnb -> hype -> cap;
+  s1 -> jev; s2 -> jev; s3 -> jev; s4 -> jev; s0 -> jev;
+  atr -> s1; payoff -> s1; cap -> s1;
+  reject -> jev;
+  jev -> pick;
+}

@@ -1,0 +1,19 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "ETHUSDT"
+side     = "SHORT"
+
+[entry]
+type     = "STOP_MARKET"
+price    = 1698.0
+
+[exit]
+tp       = 1581.0
+sl       = 1766.0
+
+[schedule]
+place_at  = 2026-11-27T13:58:00Z
+expire_at = 2026-11-29T14:00:00Z
+
+[checkmate]
+group    = "MTF-REALIGN-20261127-PAIR"
+role     = "ETH_INDEX_BREAKDOWN_SHORT"

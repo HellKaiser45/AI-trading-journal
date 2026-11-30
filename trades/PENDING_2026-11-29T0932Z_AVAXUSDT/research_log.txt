@@ -1,0 +1,73 @@
+THESIS
+AVAXUSDT is the weakest large-cap in a broad risk-off tape. HTF is a one-way -34% decline
+from 9.16 (Nov 4) to 6.01 (Nov 21). LTF is aligned, not counter-bouncing: lower highs
+7.229 (Nov 23) -> 6.822 (Nov 27) -> 6.658 (Nov 28) -> 6.532 (24h) and a fresh low 6.300
+today. Spot 6.324 sits BELOW all six VWAPs (12h 6.3609, 24h 6.4173, 48h 6.5093, 72h 6.5726,
+5d 6.5566, 7d 6.7094). Plan: SHORT LIMIT 6.420 at the confluence of the broken Nov-28 low
+shelf (6.412) and the 24h VWAP (6.4173), SL 6.680 above the Nov-28 high (6.658) and the
+5d VWAP, TP 5.880 = 0.73 of the distance to the 5.681 June low.
+INVALIDATION: a reclaim and 4h close above 6.68, or a coin-denominated OI washout with a
+volume climax at 6.01 that flips this into the capitulation-long case.
+
+CHART INPUT (vision, 1h Aster chart supplied by user, Nov 6 -> Nov 29)
+- Visible chart high ~9.05-9.10 (Nov 10 spike), visible chart low ~6.01-6.05 (Nov 21 flush).
+- Range position Pos = (6.324 - 6.01) / (9.16 - 6.01) = 0.10 (bottom decile).
+- Pattern: descending lower-high staircase since Nov 23 with a flat 6.24-6.65 distribution shelf.
+
+DATA CHECKED
+- prices (Aster fapi, 400x1h to 2026-11-29T09:00Z): 24h -3.17%, qV 0.20M on Aster.
+- Binance spot 1h: today qV 2.025M vs 4.211M (Nov 28) vs 7.773M (Nov 27) = volume drying.
+- positioning (Class 1): Binance coin-denominated OI 4h 7.4052M (Nov 27 16:00) -> 7.7213M
+  (Nov 29 08:00) = +4.3% while price fell -2.8%. Fresh shorts entering, NOT an OI washout,
+  so the capitulation-long exception does not apply.
+- funding: Aster lastFundingRate 0.00001962 (0.002%/8h), flat, no squeeze fuel.
+- crowd: Binance globalLongShortAccountRatio 1.4353 -> 1.4673 (59% long accounts), rising
+  into the decline = retail still long, more room down.
+- other assets (Aster 24hr, 2026-11-29 ~09:00Z): BTC -1.67% 58,636 (24h low 58,375) |
+  ETH -1.98% 1,619 (broke 1,609.74) | SOL -1.99% | XRP -2.52% | HYPE -2.59% |
+  ZEC -4.60% | XMR -5.01% | AVAX -3.17% | ASTER +0.20%. AVAX is third-weakest large-cap.
+- catalyst (Class 2): no AVAX-specific scheduled event inside the 48h window.
+- news/forums: nothing AVAX-specific that would veto the structural read.
+
+GEOMETRY / LEVEL MATH (Aster 1h)
+- ATR14 1h 0.0368 (0.58%); ATR14 4h 0.0969. 5d range span 0.572 -> 20% envelope floor 0.114.
+- Floors: 6.238/6.243 (Nov 25, tested once), 6.010/6.015 (Nov 21 swing low), 5.681 (Jun-19
+  2026 low, 400-day low).
+- Resistance block: 6.412 (Nov 28 low), 6.476 (today high), 6.532 (24h high),
+  6.658 (Nov 28 high), 6.822 (Nov 27 high).
+- Entry 6.420 = +1.52% above spot. SL 6.680 = 0.260 wide = 45% of the 5d range = 2.68x the
+  4h ATR, and it clears 6.532, 6.509 and 6.557. Risk -4.05%.
+- TP 5.880 = 0.731 x (6.420 - 5.681). Reward +8.41%. R:R = 2.08.
+- 1:1 stop variant at 6.44 was REJECTED: today's high is 6.476 and the 24h high is 6.532, so
+  6.44 sits inside today's already-traded range = mid-air noise, which the manual forbids.
+
+JOURNAL EMPIRICS (scripts/stats.py, 45 settled orders, arithmetic sum -17.36%)
+- Trend/Capitulation-Aligned cohort: 30 orders, 21 filled, 10 pos / 11 neg, +8.60%.
+- Top-Chasing/Falling-Knife LONG cohort: 11 orders, 11 filled, 1 pos / 10 neg, -25.96%.
+  LONG is excluded from this idea for exactly that reason.
+- SHORT: 26 placed, 17 filled (7 pos / 10 neg, +1.35%), 9 unfilled ($0 passes).
+- Avg win +3.39% vs avg loss -2.57%. Best WIN ever +5.76%, worst LOSS ever -8.00%.
+
+ACTIVE BOOK AUDIT
+- XMRUSDT SHORT 433.50 STOP_MARKET: TP 409.5 printed Nov 27 17:00Z (low 395.00) = WIN+5.54%,
+  folder still PENDING only because it expires today 13:04Z. Slot effectively free.
+- BZUSDT SHORT 91.30: calendar-dead. Crude reopens Sun 23:00Z, 9h AFTER its 14:00Z expiry.
+  Drop it rather than manage it.
+- ETHUSDT SHORT 1698: never triggered (max high since placement 1674.74); expires today 14:00Z.
+- BNBUSDT SHORT 542.50: never triggered (low 544.60); still live.
+- HYPEUSDT LONG 62.70: filled and underwater; HYPEUSDT SHORT 62.10 triggered and working.
+After today's expiries the live crypto shorts are BNB, HYPE and this AVAX leg = three, one below
+the cap. No fourth correlated crypto short is added in this run.
+
+LINKS
+- https://fapi.asterdex.com/fapi/v1/klines?symbol=AVAXUSDT&interval=1h&limit=400
+- https://fapi.asterdex.com/fapi/v1/premiumIndex?symbol=AVAXUSDT
+- https://fapi.asterdex.com/fapi/v1/ticker/24hr
+- https://fapi.binance.com/futures/data/openInterestHist?symbol=AVAXUSDT&period=4h&limit=30
+- https://fapi.binance.com/futures/data/globalLongShortAccountRatio?symbol=AVAXUSDT&period=4h&limit=6
+- https://api.binance.com/api/v3/klines?symbol=AVAXUSDT&interval=1d&limit=400
+
+COULD NOT FIND
+- Aster-native OI history endpoint (only the spot snapshot /fapi/v1/openInterest is exposed
+  without auth), so the coin-denominated OI series is taken from Binance as a proxy.
+- No AVAX-specific headline catalyst on the wire today; the move is beta to the complex.

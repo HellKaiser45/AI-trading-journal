@@ -1,0 +1,19 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "BNBUSDT"
+side     = "SHORT"
+
+[entry]
+type     = "STOP_MARKET"
+price    = 542.5
+
+[exit]
+tp       = 514.4
+sl       = 569.5
+
+[schedule]
+place_at  = 2026-11-28T09:57:00Z
+expire_at = 2026-11-30T09:57:00Z
+
+[checkmate]
+group    = "BNB-20261128-BASE-BREAK"
+role     = "FRAGILE_BASE_BREAKDOWN_SHORT"

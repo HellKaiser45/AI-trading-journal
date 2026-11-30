@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="700" viewBox="0 0 1400 700">
+<rect width="1400" height="700" fill="#0d1117"/>
+<text x="80" y="24" fill="#c9d1d9" font-family="monospace" font-size="13">AVAXUSDT 1h | SHORT LIMIT 6.420 | TP 5.880 (+8.41%) | SL 6.680 (-4.05%) | RR 2.08</text>
+<text x="1330" y="24" fill="#6e7681" font-family="monospace" font-size="11" text-anchor="end">Stage 4 JEV Conclave: VWAP-shelf retest short into a declining HTF/LTF</text>
+<line x1="80" y1="660.0" x2="1330" y2="660.0" stroke="#1b2430"/>
+<text x="1336" y="663.0" fill="#7d8899" font-family="monospace" font-size="10">5.479</text>
+<line x1="80" y1="629.0" x2="1330" y2="629.0" stroke="#1b2430"/>
+<text x="1336" y="632.0" fill="#7d8899" font-family="monospace" font-size="10">5.668</text>
+<line x1="80" y1="598.0" x2="1330" y2="598.0" stroke="#1b2430"/>
+<text x="1336" y="601.0" fill="#7d8899" font-family="monospace" font-size="10">5.856</text>
+<line x1="80" y1="567.0" x2="1330" y2="567.0" stroke="#1b2430"/>
+<text x="1336" y="570.0" fill="#7d8899" font-family="monospace" font-size="10">6.045</text>
+<line x1="80" y1="536.0" x2="1330" y2="536.0" stroke="#1b2430"/>
+<text x="1336" y="539.0" fill="#7d8899" font-family="monospace" font-size="10">6.234</text>
+<line x1="80" y1="505.0" x2="1330" y2="505.0" stroke="#1b2430"/>
+<text x="1336" y="508.0" fill="#7d8899" font-family="monospace" font-size="10">6.422</text>
+<line x1="80" y1="474.0" x2="1330" y2="474.0" stroke="#1b2430"/>
+<text x="1336" y="477.0" fill="#7d8899" font-family="monospace" font-size="10">6.611</text>
+<line x1="80" y1="443.0" x2="1330" y2="443.0" stroke="#1b2430"/>
+<text x="1336" y="446.0" fill="#7d8899" font-family="monospace" font-size="10">6.800</text>
+<line x1="80" y1="412.0" x2="1330" y2="412.0" stroke="#1b2430"/>
+<text x="1336" y="415.0" fill="#7d8899" font-family="monospace" font-size="10">6.988</text>
+<line x1="80" y1="381.0" x2="1330" y2="381.0" stroke="#1b2430"/>
+<text x="1336" y="384.0" fill="#7d8899" font-family="monospace" font-size="10">7.177</text>
+<line x1="80" y1="350.0" x2="1330" y2="350.0" stroke="#1b2430"/>
+<text x="1336" y="353.0" fill="#7d8899" font-family="monospace" font-size="10">7.366</text>
+<line x1="80" y1="319.0" x2="1330" y2="319.0" stroke="#1b2430"/>
+<text x="1336" y="322.0" fill="#7d8899" font-family="monospace" font-size="10">7.554</text>
+<line x1="80" y1="288.0" x2="1330" y2="288.0" stroke="#1b2430"/>
+<text x="1336" y="291.0" fill="#7d8899" font-family="monospace" font-size="10">7.743</text>
+<line x1="80" y1="257.0" x2="1330" y2="257.0" stroke="#1b2430"/>
+<text x="1336" y="260.0" fill="#7d8899" font-family="monospace" font-size="10">7.931</text>
+<line x1="80" y1="226.0" x2="1330" y2="226.0" stroke="#1b2430"/>
+<text x="1336" y="229.0" fill="#7d8899" font-family="monospace" font-size="10">8.120</text>
+<line x1="80" y1="195.0" x2="1330" y2="195.0" stroke="#1b2430"/>
+<text x="1336" y="198.0" fill="#7d8899" font-family="monospace" font-size="10">8.309</text>
+<line x1="80" y1="164.0" x2="1330" y2="164.0" stroke="#1b2430"/>
+<text x="1336" y="167.0" fill="#7d8899" font-family="monospace" font-size="10">8.497</text>
+<line x1="80" y1="133.0" x2="1330" y2="133.0" stroke="#1b2430"/>
+<text x="1336" y="136.0" fill="#7d8899" font-family="monospace" font-size="10">8.686</text>
+<line x1="80" y1="102.0" x2="1330" y2="102.0" stroke="#1b2430"/>
+<text x="1336" y="105.0" fill="#7d8899" font-family="monospace" font-size="10">8.875</text>
+<line x1="80" y1="71.0" x2="1330" y2="71.0" stroke="#1b2430"/>
+<text x="1336" y="74.0" fill="#7d8899" font-family="monospace" font-size="10">9.063</text>
+<line x1="80" y1="40.0" x2="1330" y2="40.0" stroke="#1b2430"/>
+<text x="1336" y="43.0" fill="#7d8899" font-family="monospace" font-size="10">9.252</text>
+<rect x="80" y="465.9" width="1250" height="30.2" fill="#ffb3b3" opacity="0.14" stroke="#ffb3b3" stroke-width="0.8"/>
+<text x="86" y="475.9" fill="#ffb3b3" font-family="monospace" font-size="9">6.476-6.660 Nov 28-29 high block / 48h-5d VWAP shelf - SL envelope</text>
+<rect x="80" y="505.4" width="1250" height="2.0" fill="#d2a8ff" opacity="0.14" stroke="#d2a8ff" stroke-width="0.8"/>
+<text x="86" y="515.4" fill="#d2a8ff" font-family="monospace" font-size="9">6.412-6.420 broken Nov 28 low + 24h VWAP 6.4173 - entry shelf</text>
+<rect x="80" y="525.1" width="1250" height="10.2" fill="#b6e3b6" opacity="0.14" stroke="#b6e3b6" stroke-width="0.8"/>
+<text x="86" y="535.1" fill="#b6e3b6" font-family="monospace" font-size="9">6.238-6.300 Nov 25 floor and today's low - fragile support</text>
+<rect x="80" y="571.9" width="1250" height="54.9" fill="#b6e3b6" opacity="0.14" stroke="#b6e3b6" stroke-width="0.8"/>
+<text x="86" y="581.9" fill="#b6e3b6" font-family="monospace" font-size="9">5.681-6.015 Jun 2026 low / Nov 21 capitulation flush - target zone</text>
+<line x1="80" y1="505.4" x2="1330" y2="505.4" stroke="#d29922" stroke-width="1.8"/>
+<text x="1324" y="501.4" fill="#d29922" font-family="monospace" font-size="11" text-anchor="end">ENTRY 6.42</text>
+<line x1="80" y1="594.1" x2="1330" y2="594.1" stroke="#3fb950" stroke-width="1.8"/>
+<text x="1324" y="590.1" fill="#3fb950" font-family="monospace" font-size="11" text-anchor="end">TP 5.88</text>
+<line x1="80" y1="462.6" x2="1330" y2="462.6" stroke="#f85149" stroke-width="1.8"/>
+<text x="1324" y="458.6" fill="#f85149" font-family="monospace" font-size="11" text-anchor="end">SL 6.68</text>
+<polyline points="80.0,196.4 88.6,188.2 97.1,193.2 105.7,180.0 114.2,188.2 122.8,183.3 131.4,188.2 139.9,196.4 148.5,199.7 157.1,188.2 165.6,193.2 174.2,196.4 182.7,188.2 191.3,176.7 199.9,171.8 208.4,180.0 217.0,196.4 225.5,212.9 234.1,221.1 242.7,237.5 251.2,254.0 259.8,237.5 268.4,212.9 276.9,221.1 285.5,196.4 294.0,163.6 302.6,97.9 311.2,73.2 319.7,122.5 328.3,155.4 336.8,163.6 345.4,143.9 354.0,147.2 362.5,163.6 371.1,155.4 379.7,160.3 388.2,147.2 396.8,150.4 405.3,171.8 413.9,180.0 422.5,163.6 431.0,166.9 439.6,171.8 448.2,180.0 456.7,196.4 465.3,221.1 473.8,212.9 482.4,209.6 491.0,254.0 499.5,286.8 508.1,311.5 516.6,311.5 525.2,319.7 533.8,327.9 542.3,341.0 550.9,344.3 559.5,377.2 568.0,385.4 576.6,401.8 585.1,418.3 593.7,369.0 602.3,377.2 610.8,373.9 619.4,377.2 627.9,385.4 636.5,380.5 645.1,377.2 653.6,369.0 662.2,360.8 670.8,377.2 679.3,380.5 687.9,377.2 696.4,373.9 705.0,377.2 713.6,385.4 722.1,393.6 730.7,401.8 739.2,396.9 747.8,393.6 756.4,401.8 764.9,410.1 773.5,418.3 782.1,413.3 790.6,426.5 799.2,442.9 807.7,475.8 816.3,484.0 824.9,467.6 833.4,484.0 842.0,492.2 850.5,492.2 859.1,541.5 867.7,566.2 876.2,541.5 884.8,516.9 893.4,492.2 901.9,484.0 910.5,488.9 919.0,484.0 927.6,475.8 936.2,484.0 944.7,479.1 953.3,475.8 961.8,467.6 970.4,451.1 979.0,401.8 987.5,418.3 996.1,434.7 1004.7,426.5 1013.2,434.7 1021.8,442.9 1030.3,451.1 1038.9,467.6 1047.5,475.8 1056.0,479.1 1064.6,492.2 1073.2,500.4 1081.7,508.6 1090.3,525.1 1098.8,484.0 1107.4,475.8 1116.0,467.6 1124.5,472.5 1133.1,475.8 1141.6,479.1 1150.2,475.8 1158.8,475.8 1167.3,467.6 1175.9,451.1 1184.5,442.9 1193.0,459.4 1201.6,475.8 1210.1,472.5 1218.7,479.1 1227.3,475.8 1235.8,484.0 1244.4,479.1 1252.9,488.9 1261.5,495.5 1270.1,498.8 1278.6,499.4" fill="none" stroke="#4361ee" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="1278.6,499.4 1287.2,498.8 1295.8,502.1 1304.3,503.7 1312.9,505.4 1321.4,525.1 1330.0,594.1" fill="none" stroke="#ff7a45" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6,3"/>
+<line x1="1278.6" y1="40" x2="1278.6" y2="660" stroke="#e6edf3" stroke-width="1.2" stroke-dasharray="2,2" opacity="0.8"/>
+<text x="1278.6" y="36" fill="#e6edf3" font-family="monospace" font-size="10" text-anchor="middle">NOW 6.456</text>
+<line x1="1330" y1="40" x2="1330" y2="660" stroke="#e3b341" stroke-width="1" stroke-dasharray="1,4"/>
+<text x="1324" y="54" fill="#e3b341" font-family="monospace" font-size="10" text-anchor="end">EXPIRY +48h</text>
+<rect x="80" y="40" width="1250" height="620" fill="none" stroke="#1b2430"/>
+</svg>

@@ -1,0 +1,28 @@
+THESIS
+(what you expect, why, and what would invalidate it)
+[2026-11-27T13:58Z] ETHUSDT is in a dominant multi-day HTF downtrend: 45-day range 1,535.54-2,449.60 with spot at Pos 0.191-0.269 and 16-day change -16.1%. The LTF is a counter-bounce, not a trend: from the Nov 25 flush low 1,608.14 price rallied +9.1% to 1,754.46 and has now produced a shrinking high sequence 1,754.46 -> 1,743.44 -> 1,727.88 -> 1,724.70 while losing the 12h VWAP 1,729.01. That is the Lever #3 configuration (HTF bearish, LTF counter-bounce exhausting), so the correct structure is a momentum-confirmed SHORT STOP_MARKET below the impulse base, not a passive limit inside the bounce. Expect a break of the 1,700.31 Nov 27 02:00Z impulse base toward the 1,600-1,645 volume point of control and then the 1,580.00 Nov 20 swing low, invalidated on a reclaim above the 72h high 1,754.46 and the 1,766 stop envelope.
+
+DATA CHECKED
+- news:
+  [2026-11-27T13:58Z] CryptoPanic global wire (screened with jev_screen: action=pass, injection=0.03, substance=0.99, relevance=0.96): the dominant flows are whale accumulation (Abraxas Capital +21,520 BTC / $1.28B this week, Tether +$10M BTDR, Bitcoin whales +121,117 BTC into a 29.5% price drop) against a still-defensive tape. No ETH-specific Class 3 catalyst in the last 24h; the Ethereum Glamsterdam upgrade cleared for the Dec 15 Hoodi test (a dated testnet milestone, not a spot catalyst inside this 48h window).
+  [2026-11-27T13:58Z] FinancialJuice Macro Calendar & Squawk: Nov 27 has US Wholesale Inventories MoM Advance (Forecast 0.5%, Prev 0.7%) and US Advance Goods Trade Balance (Forecast -136B, Prev -135.08B) at 14:30 UTC, then US Early Market Close at 19:00 UTC (post-Thanksgiving half session). Nov 30-Dec 1 carry Chinese NBS Manufacturing PMI (Forecast 49.4, Prev 49.3) and the US ISM Manufacturing PMI (Forecast 55, Prev 55.5) plus US JOLTS. No FOMC/CPI/PCE inside the holding window; the risk is thin-liquidity whipsaw into the 19:00Z early close, which is why the SL is placed outside the full wick envelope rather than just above the highs.
+- prices:
+  [2026-11-27T13:58Z] Aster REST (fapi.asterdex.com): lastPrice 1,725.43-1,726.48, markPrice 1,727.85, 24h high 1,754.46, 24h low 1,667.11, 24h change +0.75% to +1.18%.
+  [2026-11-27T13:58Z] Aster MTF VWAPs & ATR: 12h VWAP 1,729.01, 24h VWAP 1,713.14, 48h VWAP 1,691.34, 72h VWAP 1,679.10, 7d VWAP 1,676.18. ATR1h(14) 13.95 pts (0.81%), ATR4h(14) 33.68 pts (1.95%), ATR1D(14) 112.63 pts (6.53%). 5-day range 1,608.14-1,844.39 = 13.68% span, so the minimum structurally credible stop distance is 2.74%.
+  [2026-11-27T13:58Z] Aster 4h structure: Nov 20 12:00Z distribution bar 1,647.99 -> 1,654.40 on volume 141,483 and Nov 20 16:00Z 1,580.00 low on 155,833 (the two heaviest bars of the window) mark the breakdown origin. Nov 21 capitulation low 1,535.54 on 134,202. Nov 23 stop-hunt spike to 1,844.39 on 106,880 failed and closed back at 1,773.06. Nov 25 flush 1,608.14 on 110,347. Nov 27 bounce 1,754.46 on 31,784 versus 100,000+ on the down bars, i.e. the bounce is on less than a third of the sell volume. 1h volume shelves over 200h: 1,685 (161,155), 1,645 (136,446), 1,655 (122,701), 1,690 (106,049), 1,700 (98,840).
+- other assets:
+  [2026-11-27T13:58Z] Sharpe.ai Market Brief: total market cap $2.10T (-1.14% 24h), global OI $67.27B (+2.10% 24h), 24h liquidations $131.34M with Longs $43.52M versus Shorts $87.82M (-42.82%), Fear & Greed 12 (Extreme Fear), average RSI 37.5, BTC dominance 58.80%, stablecoin supply $285.92B (-0.59% 7d). BTC 61,392-61,528 (+0.90% 24h) but -16.6% over 16 days; SOL +3.17%, XRP +2.19%, HYPE +7.97%: a broad short squeeze inside a bear trend.
+- forums:
+  [2026-11-27T13:58Z] Derivatives positioning: Aster funding is at the 0/neutral print on the majors with the next funding stamp at 1795795200000 (2026-11-28 00:00Z); Sharpe.ai Positioning Risk terminal shows persistent hedge-like short pressure concentrated in small caps (ONE 7.5, LUNC 7.3) rather than in ETH, i.e. ETH shorts are not crowded into a squeeze trap. Global 24h short liquidations running 2x long liquidations confirms today's move is short covering that has already spent fuel.
+- tokenomics:
+  [2026-11-27T13:58Z] No ETH unlock or supply event inside the 48h window. Ethereum Glamsterdam upgrade confirmed for the Dec 15 Hoodi testnet (Class 2 dated milestone, outside the window).
+
+LINKS
+- https://fapi.asterdex.com/fapi/v1/klines?symbol=ETHUSDT&interval=1h&limit=400
+- https://fapi.asterdex.com/fapi/v1/klines?symbol=ETHUSDT&interval=4h&limit=180
+- https://fapi.asterdex.com/fapi/v1/klines?symbol=ETHUSDT&interval=1d&limit=60
+- https://fapi.asterdex.com/fapi/v1/premiumIndex?symbol=ETHUSDT
+- https://www.sharpe.ai/market-brief
+- https://www.sharpe.ai/positioning-risk
+- https://cryptopanic.com/
+- https://www.financialjuice.com/home

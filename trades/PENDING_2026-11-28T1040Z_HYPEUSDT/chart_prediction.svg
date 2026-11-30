@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="700" viewBox="0 0 1400 700">
+<rect width="1400" height="700" fill="#0d1117"/>
+<text x="90" y="26" fill="#c9d1d9" font-family="monospace" font-size="13">HYPEUSDT 1h · LONG LIMIT @ 62.70 · TP 66.60 (+6.22%) / SL 59.20 (-5.58%) · RR 1.11</text>
+<text x="1290" y="26" fill="#6e7681" font-family="monospace" font-size="11" text-anchor="end">Stage 4 JEV conclave forecast (2026-11-28T10:40Z → 2026-11-30T10:40Z)</text>
+<line x1="90" y1="640.0" x2="1290.0" y2="640.0" stroke="#1b2430"/>
+<text x="1296" y="643.0" fill="#7d8899" font-family="monospace" font-size="10">56.09</text>
+<line x1="90" y1="531.5" x2="1290.0" y2="531.5" stroke="#1b2430"/>
+<text x="1296" y="534.5" fill="#7d8899" font-family="monospace" font-size="10">59.82</text>
+<line x1="90" y1="422.9" x2="1290.0" y2="422.9" stroke="#1b2430"/>
+<text x="1296" y="425.9" fill="#7d8899" font-family="monospace" font-size="10">63.55</text>
+<line x1="90" y1="314.3" x2="1290.0" y2="314.3" stroke="#1b2430"/>
+<text x="1296" y="317.3" fill="#7d8899" font-family="monospace" font-size="10">67.28</text>
+<line x1="90" y1="205.7" x2="1290.0" y2="205.7" stroke="#1b2430"/>
+<text x="1296" y="208.7" fill="#7d8899" font-family="monospace" font-size="10">71.01</text>
+<line x1="90" y1="97.2" x2="1290.0" y2="97.2" stroke="#1b2430"/>
+<text x="1296" y="100.2" fill="#7d8899" font-family="monospace" font-size="10">74.74</text>
+<rect x="90.0" y="164.5" width="1200.0" height="58.0" fill="#ffb3b3" opacity="0.13" stroke="#ffb3b3" stroke-width="0.8"/>
+<text x="96.0" y="177.0" fill="#ffb3b3" font-family="monospace" font-size="9">66.55-67.45 Nov 27 Double-Top Close &amp; Highest 1h Close (TP banked at 66.60, just inside)</text>
+<rect x="90.0" y="380.0" width="1200.0" height="36.0" fill="#b6e3b6" opacity="0.13" stroke="#b6e3b6" stroke-width="0.8"/>
+<text x="96.0" y="392.5" fill="#b6e3b6" font-family="monospace" font-size="9">62.66-62.69 Twice-Defended Nov 28 Floor / 72h VWAP 62.14 / 168h VWAP 62.27</text>
+<rect x="90.0" y="470.0" width="1200.0" height="26.0" fill="#b6e3b6" opacity="0.13" stroke="#b6e3b6" stroke-width="0.8"/>
+<text x="96.0" y="482.0" fill="#b6e3b6" font-family="monospace" font-size="9">59.45-59.46 Nov 26 Higher-Low (SL sits below at 59.20)</text>
+<line x1="1216.7" y1="60.0" x2="1216.7" y2="640.0" stroke="#d29922" stroke-width="1" stroke-dasharray="4,4"/>
+<text x="1221.7" y="70.0" fill="#d29922" font-family="monospace" font-size="10">NOW 2026-11-28T10:40Z</text>
+<polyline fill="none" stroke="#3b82f6" stroke-width="2.1" points="90.0,534.7 96.7,537.9 103.3,496.4 110.0,490.1 116.7,423.0 123.3,423.5 130.0,441.2 136.7,438.9 143.3,444.5 150.0,434.6 156.7,421.4 163.3,397.5 170.0,405.7 176.7,428.0 183.3,416.5 190.0,415.9 196.7,417.0 203.3,447.7 210.0,463.3 216.7,468.3 223.3,477.5 230.0,469.3 236.7,467.0 243.3,424.2 250.0,383.7 256.7,374.7 263.3,359.7 270.0,349.7 276.7,369.1 283.3,348.9 290.0,356.6 296.7,338.7 303.3,338.8 310.0,363.5 316.7,373.1 323.3,357.0 330.0,361.1 336.7,372.5 343.3,342.4 350.0,352.6 356.7,384.8 363.3,397.0 370.0,358.0 376.7,351.1 383.3,347.4 390.0,354.1 396.7,348.1 403.3,322.4 410.0,310.6 416.7,298.1 423.3,300.6 430.0,315.5 436.7,179.4 443.3,157.6 450.0,185.0 456.7,212.7 463.3,240.9 470.0,250.7 476.7,282.0 483.3,286.4 490.0,289.1 496.7,316.9 503.3,315.9 510.0,309.4 516.7,323.0 523.3,351.6 530.0,331.5 536.7,317.9 543.3,286.2 550.0,288.5 556.7,309.2 563.3,315.8 570.0,355.4 576.7,354.1 583.3,341.1 590.0,361.7 596.7,375.0 603.3,377.2 610.0,424.2 616.7,440.7 623.3,435.3 630.0,456.1 636.7,478.3 643.3,485.7 650.0,467.2 656.7,458.1 663.3,476.5 670.0,513.7 676.7,522.2 683.3,514.2 690.0,513.9 696.7,521.0 703.3,511.5 710.0,507.7 716.7,536.8 723.3,527.3 730.0,558.0 736.7,554.2 743.3,562.7 750.0,563.4 756.7,603.4 763.3,577.6 770.0,593.8 776.7,555.7 783.3,481.4 790.0,454.6 796.7,428.7 803.3,394.6 810.0,399.4 816.7,409.0 823.3,400.9 830.0,400.0 836.7,397.1 843.3,409.6 850.0,398.4 856.7,394.9 863.3,403.6 870.0,429.4 876.7,422.0 883.3,405.9 890.0,409.4 896.7,451.7 903.3,444.4 910.0,426.0 916.7,417.5 923.3,445.9 930.0,446.6 936.7,452.5 943.3,452.3 950.0,405.0 956.7,387.4 963.3,339.9 970.0,345.2 976.7,377.6 983.3,377.6 990.0,344.4 996.7,354.0 1003.3,266.2 1010.0,216.6 1016.7,220.3 1023.3,219.0 1030.0,211.1 1036.7,244.8 1043.3,236.4 1050.0,228.7 1056.7,211.8 1063.3,224.6 1070.0,220.8 1076.7,211.4 1083.3,322.4 1090.0,291.7 1096.7,283.3 1103.3,306.1 1110.0,313.4 1116.7,304.3 1123.3,299.8 1130.0,305.0 1136.7,318.6 1143.3,323.7 1150.0,315.1 1156.7,279.4 1163.3,289.3 1170.0,291.7 1176.7,302.5 1183.3,349.1 1190.0,319.7 1196.7,305.1 1203.3,321.7 1210.0,332.8 1216.7,367.3"/>
+<polyline fill="none" stroke="#f0883e" stroke-width="2.1" stroke-dasharray="5,3" points="1216.7,367.3 1223.3,363.5 1230.0,359.2 1236.7,346.5 1243.3,316.8 1250.0,287.0 1256.7,257.3 1263.3,231.8 1270.0,210.5 1276.7,193.5"/>
+<text x="1235.0" y="410.0" fill="#f0883e" font-family="monospace" font-size="10">forecast: floor holds, higher-low sequence resumes</text>
+<line x1="90.0" y1="359.2" x2="1290.0" y2="359.2" stroke="#d29922" stroke-width="1.8"/>
+<text x="1284.0" y="355.2" fill="#d29922" font-family="monospace" font-size="11" text-anchor="end">ENTRY LONG LIMIT 62.70</text>
+<line x1="90.0" y1="193.5" x2="1290.0" y2="193.5" stroke="#3fb950" stroke-width="1.8"/>
+<text x="1284.0" y="189.5" fill="#3fb950" font-family="monospace" font-size="11" text-anchor="end">TP 66.60 (+6.22%)</text>
+<line x1="90.0" y1="507.9" x2="1290.0" y2="507.9" stroke="#f85149" stroke-width="1.8"/>
+<text x="1284.0" y="503.9" fill="#f85149" font-family="monospace" font-size="11" text-anchor="end">SL 59.20 (-5.58%)</text>
+<line x1="90.0" y1="531.0" x2="1290.0" y2="531.0" stroke="#8b949e" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="420.0" y="527.0" fill="#8b949e" font-family="monospace" font-size="9">59.45 Nov 26 higher low — SL below the wick envelope, never inside noise</text>
+<text x="1180.0" y="660.0" fill="#8b949e" font-family="monospace" font-size="10" text-anchor="end">expiry 2026-11-30T10:40Z</text>
+</svg>

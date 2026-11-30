@@ -1,0 +1,27 @@
+digraph decision {
+  rankdir=TB;
+  node [fontname="monospace", fontsize=10, shape=box, style="rounded,filled", fillcolor="#161b22", fontcolor="#c9d1d9", color="#30363d"];
+  edge [fontname="monospace", fontsize=9, color="#8b949e", fontcolor="#8b949e"];
+
+  chart [label="Stage 1: 1H BNBUSDT Vision Read (2026-11-28T09:57:18Z)\nSpot=551.87 (+1.35 / +0.25%) | Aster mark 550.68, Binance 550.67\nHTF_ret=-22.49% (712->551.87 visible; 731->507 over 23d) | LTF_ret=-0.02% (final quarter flat)\nPos=0.214 of 503-731 range (41.31% span)\nLower highs 587.49 / 568.78 / 565.44 / 557.50 | Higher lows 503.43 / 521.51 / 537.61 / 543.07 / 548.08\nSymmetric 5-day compression base sitting on the 168h volume POC"];
+
+  research [label="Stage 2: 5-Class Research & Positioning\nClass 1: 1h ATR14=2.53 (0.46%, lowest of all majors) | VWAP 12/24/48/72/168 = 553.04 / 553.75 / 555.61 / 551.41 / 552.65 (flat, overlapping)\n168h volume POC 551.57 (351k), 549.36 (339k), 553.78 (314k) -> spot is on the top node\n48h H 568.78 L 543.07 | 24h H 565.44 L 543.07 | Funding +0.00382%/8h (neutral)\nCoin OI 501,897 BNB ($276.29M): 48h -1.26%, 24h +0.86% (flat, no washout, no build)\nTop-trader pos L/S 1.02 | top-trader acct L/S 3.09 | global acct L/S 2.48\nClass 2: no BNB-specific catalyst in 48h; Chinese PMI 11-30 02:30Z, German CPI 14:00Z, US ISM 12-01 16:00Z\nClass 3/4: Fear&Greed 10, 24h liquidations $213.69M (Longs $174.84M vs Shorts $38.85M) -> no squeeze fuel\nClass 5: aster fees $157.7k/24h (+11.8%); used to confirm, never to trigger"];
+
+  learning [label="Stage 3: Learning Pass & Active Book Audit\nJournal: Trend/Capitulation-Aligned 27 orders -> +3.55% sum | Top-Chasing/Falling-Knife LONGs 11 orders -> -25.96% sum\nWIN+5.76% ZEC (this run): near-market limit, MAE -0.59%, interior 0.73x TP, 5h05m hold\nWIN+4.54% ZEC: fragile-floor breakdown flipped to SHORT STOP_MARKET, MAE -0.87%\nLOSS-3.18% UNI (this run): 3.18% stop inside the noise envelope, swept at 15:00Z\nLever #1: Pos=0.21 + HTF=-22.49% -> no counter-trend LONG bids; flip the fragile base floor into a SHORT STOP_MARKET\nLever #3: HTF down, LTF flat -> MTF re-alignment trigger, not a passive limit\nLever #4: SL 569.50 above the 568.78 48h wick = 2.2x ATR, 12.1% of range\nLever #5: TP 514.40 = 0.72x toward the 503.43 outer floor, above the 508-522 capitulation base\nStage 3B: live book already carries XMRUSDT / BZUSDT / ETHUSDT SHORTs -> refusing a 4th correlated crypto short is the constraint that forces STOP_MARKET discipline here"];
+
+  jev_conclave [label="Stage 4: JEV Conclave\njev_decide(candidates=4, evidence=Class1-5) -> short_breakdown_stop P=0.98\n  coil_straddle 0.02 | long_breakout_stop 0.00 | passive_pair 0.00\ncontradicted_requirements: none", shape=diamond, fillcolor="#1f2937", color="#d29922"];
+
+  cand_sel [label="SELECTED: Setup B Fragile-Base Breakdown SHORT STOP_MARKET @ 542.50\nTP 514.40 (+5.18%) | SL 569.50 (-4.98%) | RR 1.04 | 48h expiry\nTrigger sits 0.55 below the 543.07 twice-tested base floor -> fills only when the base actually gives way\nSL above the 568.78 48h high, outside the multi-session wick envelope\nTP scaled 0.72x inside the 503.43 outer floor (never on the wick)", fillcolor="#0d2818", color="#3fb950"];
+
+  cand_straddle [label="REJECTED: Compressed-Coil Straddle (SHORT 542.50 + LONG 558.00 / 541.50 / 579.20)\nLong leg RR 1.18 but buys INTO a lower-high sequence (587.49 -> 568.78 -> 565.44)\nTwo-leg exposure doubles the fill surface in a 0.46% ATR tape", fillcolor="#2d1215", color="#f85149"];
+  cand_long [label="REJECTED: LONG STOP_MARKET 569.00 / 541.50 / 582.30\nReward only 2.34% to the 587.49 shelf (3.2% of overhead room) -> RR 0.48\nWould also be a counter-HTF long at Pos 0.21", fillcolor="#2d1215", color="#f85149"];
+  cand_limit [label="REJECTED: Passive near-market LIMIT pair at 552\nDouble-limit adverse-selection trap: only the losing side fills in a trend\nNear-market long LIMIT at 551.87 with SL 526.66 scores RR 1.01 while fighting the HTF compass", fillcolor="#2d1215", color="#f85149"];
+  cand_far [label="REJECTED: Far SHORT LIMIT 560-565 above the base\n>1.5% from spot; historical far limits missed ~44% of winning trend moves\nWould also be a passive fade into the 565.42-568.55 lower-high block", fillcolor="#2d1215", color="#f85149"];
+
+  chart -> research -> learning -> jev_conclave;
+  jev_conclave -> cand_sel [label="P=0.98"];
+  jev_conclave -> cand_straddle [label="P=0.02"];
+  jev_conclave -> cand_long [label="P=0.00"];
+  jev_conclave -> cand_limit [label="P=0.00"];
+  jev_conclave -> cand_far [label="rank #5"];
+}

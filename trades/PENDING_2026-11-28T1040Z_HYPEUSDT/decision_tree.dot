@@ -1,0 +1,27 @@
+digraph decision {
+  rankdir=TB;
+  node [fontname="monospace", fontsize=10, shape=box, style="rounded,filled", fillcolor="#161b22", fontcolor="#c9d1d9", color="#30363d"];
+  edge [fontname="monospace", fontsize=9, color="#8b949e" fontcolor="#8b949e"];
+
+  chart [label="Stage 1: HYPEUSDT Structure Read (2026-11-28T10:40Z)\nSpot 62.511 (Aster = Binance, identical)\nHTF_ret=+8.11% | LTF_ret=+4.64% | Pos=0.607 of the 56.95-67.45 close range\n168h wick envelope 56.092 - 69.743 (21.85% of spot)\nHigher lows 56.09 (Nov 25) -> 59.45 (Nov 26) -> 62.657 / 62.689 (Nov 28, defended twice)\nNov 27 double top 66.78 / 66.55 rejected"];
+
+  research [label="Stage 2: 5-Class Research & Positioning\nClass 1: 1h ATR14 0.784 (1.26%) | VWAP 12/24/48/72/168 = 63.52 / 64.10 / 63.78 / 62.14 / 62.27 -> pullback INTO the long-VWAP shelf\n168h volume POC 63.0 (5.22M), 62.5 (4.49M), 63.5 (4.04M) -> 62.5-63.5 is a 13.7M volume block\n48h H 66.757 L 59.462 | 24h H 66.55 L 62.689 | 12h H 64.724 L 62.689 | highest 1h close 67.446\nFunding +0.005%/8h. Coin OI 4,154,068 HYPE: 24h -3.98%, 48h -4.65% -> rally is spot-led, NOT leverage-crowded\nTop-trader position L/S 2.18-2.21\nClass 2: no HYPE-specific catalyst in 48h; macro risk = Chinese PMI 11-30 02:30Z, US ISM 12-01 16:00Z\nClass 5: DefiLlama hyperliquid fees $3.69M/24h (+62.1% 1d), $25.61M/7d = highest fee velocity of every venue tracked"];
+
+  learning [label="Stage 3: Learning Pass & Active Book Audit\nLive book after settlements: XMRUSDT SHORT 433.50, BZUSDT SHORT 91.30, ETHUSDT SHORT 1698.00 -> 3 SHORTs\nStage 3B forbids a 4th correlated crypto SHORT -> the balancing leg must be a trend-aligned LONG (Setup E)\nHYPE is the only liquid major with HTF and LTF both positive (BTC LTF -2.1%, ETH -2.5%, BNB -0.4%)\nLever #1: veto needs Pos>0.80 or LTF<-0.5% -> Pos 0.61, LTF +4.64% -> no veto\nLever #2: 62.70 is 0.30% above spot -> immediate near-market fill, defeats adverse selection\nLever #3: HTF and LTF both up -> near-market LIMIT is correct, not a STOP_MARKET trigger\nLever #4: min envelope 3.20% (0.15 x 21.85%); actual 5.58% = 4.4x ATR, below the 59.45 higher low\nLever #5: TP 66.60 at the interior Nov 27 supply shelf instead of 67.65 at 0.72x (selected P=0.86 vs 0.12)\nPrecedent: LOSS-3.18% UNIUSDT had a 3.18% stop inside noise and was swept"];
+
+  jev_conclave [label="Stage 4: JEV Conclave\njev_decide #1 (which second trade) -> hype_long_limit P=0.94 (none 0.05, sei_short 0.00, sol_long 0.00, xau_long 0.00)\njev_decide #2 (TP placement) -> tp_interior_shelf 66.60 P=0.86 (tp_scaled_072 67.65 0.12)\njev_decide #3 (entry level) -> entry_floor_defence 62.70 P=1.00 (entry_vwap_pullback 62.30 0.00)\ncontradicted_requirements: none", shape=diamond, fillcolor="#1f2937", color="#d29922"];
+
+  cand_sel [label="SELECTED: Setup A Near-Market Trend LONG LIMIT @ 62.70\nTP 66.60 (+6.22%) | SL 59.20 (-5.58%) | RR 1.11 | 48h expiry\nEntry 0.30% above spot, on the 72h VWAP 62.14 / 168h VWAP 62.27 shelf above the twice-defended 62.657/62.689 floor\nSL below the 59.45/59.46 Nov 26 higher low - outside the multi-session wick envelope (4.4x ATR, 25.5% of range)\nTP inside the Nov 27 66.55/66.78 double top, never on the rejected wick", fillcolor="#0d2818", color="#3fb950"];
+
+  cand_sei [label="REJECTED: SEIUSDT SHORT STOP_MARKET 0.03688 / 0.03983 / 0.03267 (RR 1.43)\nWould be the 4th correlated crypto SHORT; the tape just liquidated $174.84M of longs and SEI LTF is -3.3%\nStacking same-direction legs is exactly what a single macro squeeze wipes out at once", fillcolor="#2d1215", color="#f85149"];
+  cand_sol [label="REJECTED: SOLUSDT LONG STOP_MARKET 73.94 / 69.55 / 77.18 (RR 0.74)\nLTF -0.1% and only 5.3% of overhead room to the 78.49 Nov 23 spike", fillcolor="#2d1215", color="#f85149"];
+  cand_xau [label="REJECTED: XAUUSD1 LONG pullback at 3671\nJust printed its 3654 TP today and spiked a 3899.73 wick -> envelope unmeasurable, and it would double the book's existing macro-commodity exposure", fillcolor="#2d1215", color="#f85149"];
+  cand_deep [label="REJECTED: LONG LIMIT 62.30 at the 72h VWAP\nRR improves to 1.39 but it only fills AFTER the 62.657/62.689 higher low breaks -> buying a broken floor is the journal's #1 loss generator (11 falling-knife LONGs, -25.96% sum)", fillcolor="#2d1215", color="#f85149"];
+
+  chart -> research -> learning -> jev_conclave;
+  jev_conclave -> cand_sel [label="P=1.00"];
+  jev_conclave -> cand_deep [label="P=0.00"];
+  jev_conclave -> cand_sei [label="veto: correlation"];
+  jev_conclave -> cand_sol [label="P=0.00"];
+  jev_conclave -> cand_xau [label="veto: exposure"];
+}

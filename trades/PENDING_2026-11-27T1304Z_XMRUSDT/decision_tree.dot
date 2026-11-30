@@ -1,0 +1,27 @@
+digraph decision {
+  rankdir=TB;
+  node [fontname="monospace", fontsize=10, shape=box, style="rounded,filled", fillcolor="#161b22", fontcolor="#c9d1d9", color="#30363d"];
+  edge [fontname="monospace", fontsize=9, color="#8b949e", fontcolor="#8b949e"];
+
+  chart [label="Stage 1: 1H XMRUSDT Vision Read (2026-11-27T13:03:49Z)\nSpot=437.43 (-1.02 / -0.23%) | Live Aster Mark=437.29\nHTF_ret=-26.11% (592->437.43) | LTF_ret=-21.04% (554->437.43)\nPos=0.0417 of 428-654 range (51.67% span) | Nov 27 475.94 lower-high rolled over to 436.71"];
+
+  research [label="Stage 2: 5-Class Research & Positioning (jev_decide=parallel_5class_full_search)\n6h VWAP=451.41 | 12h VWAP=459.89 | 24h VWAP=451.06 | 72h VWAP=473.01 | 1h ATR=8.95\nKuCoin XMR Delisting & Mandatory Collateral Swap (#2 Top Loser 24h vs BTC +1.11%)\nBinance Coin OI=+7.29% (24h) / +13.24% (48h) to 93,284.13 XMR ($40.88M)\nFunding=+0.02871%/8h (Aster) | Global Retail Accounts 51.59% Long | Top Traders 58.29% Short"];
+
+  learning [label="Stage 3: Learning Pass & Active Book Audit\nLever #1: Pos=0.0417 WITHOUT OI washout (Coin OI +13.24% 48h, funding +) -> veto falling-knife LONG\nFlip fragile 434.00 Nov 26 support floor into SHORT STOP_MARKET @ 433.50 ($0 loss if floor holds)\nLever #4: Volatility-scaled SL at 453.50 (-4.61%, 2.23x 1h ATR) strictly above 6h/24h VWAPs (451.06-451.41)\nLever #5: Interior 0.72x target scaling at 409.50 (+5.54%, RR 1.20) at Aug 17-24 404.61-414.18 daily shelf"];
+
+  jev_conclave [label="Stage 4: JEV Conclave (jev_classify P=1.00, jev_decide P=1.00)\nSelected: refined_stop_market_433_50_tp409_50_sl453_50", shape=diamond, fillcolor="#1f2937", color="#d29922"];
+
+  cand_sel [label="SELECTED: Setup B Fragile-Floor Breakdown SHORT STOP_MARKET @ 433.50\nTP 409.50 (+5.54%) | SL 453.50 (-4.61%) | RR 1.20 | 48h Expiry\nTriggers strictly below 434.00 Nov 26 line-chart floor ($0 loss if double-bottom holds)\nInterior 0.72x TP at 409.50 ahead of 404.61-409.59 Aug 17-22 daily demand wall", fillcolor="#0d2818", color="#3fb950"];
+
+  cand_wide [label="REJECTED: Wide Breakdown SHORT STOP_MARKET @ 433.50 (TP 398.00, SL 463.50)\nRequires breaking through the entire 404.61-414.18 Aug 17-24 daily support block\nLower conditional TP probability over 48h window", fillcolor="#2d1215", color="#f85149"];
+
+  cand_limit [label="REJECTED: Near-Market SHORT LIMIT @ 438.00 (TP 400.00, SL 477.00)\nFills immediately above the 434.00 floor without breakdown confirmation\nSub-1:1 R:R (0.97:1) due to 39-pt distance to 475.94 24h bounce high", fillcolor="#2d1215", color="#f85149"];
+
+  cand_long [label="REJECTED: Counter-Trend Capitulation LONG LIMIT @ 435.00\nViolates Lever #1: Coin OI expanded +7.29% 24h / +13.24% 48h with positive funding\nActive KuCoin delisting & forced borrower collateral swap invalidates dip-buying", fillcolor="#2d1215", color="#f85149"];
+
+  chart -> research -> learning -> jev_conclave;
+  jev_conclave -> cand_sel [label="P=1.00"];
+  jev_conclave -> cand_wide [label="P=0.00"];
+  jev_conclave -> cand_limit [label="P=0.00"];
+  jev_conclave -> cand_long [label="P=0.00"];
+}

@@ -1,0 +1,63 @@
+THESIS
+BNBUSDT is coiling in a 5-day symmetric compression base directly on the 168h volume POC (551-556) inside a dominant HTF downtrend (-22.5% from 731 Nov 5 to 503 Nov 21). Lower highs (587.49 -> 568.78 -> 565.44 -> 557.50) against higher lows (503.43 -> 521.51 -> 537.61 -> 543.07 -> 548.08) mean the base must resolve; the HTF compass is down, so resolution lower is the trend-aligned path. Invalidation: a 1h close above 568.78 (48h high) would break the lower-high sequence and convert the base into an accumulation reversal.
+
+DATA CHECKED
+- prices: Aster + Binance 1h/4h/1d klines, 168h, 48h, 24h, 12h extremes, VWAP 12/24/48/72/168, ATR14, 168h volume profile.
+- other assets: BTC 59,268 (-2.2% HTF, -2.1% LTF), ETH 1,651 (LTF -2.5%), SOL 70.89, XRP 0.941, HYPE 62.51. Whole complex is drifting lower on the LTF except HYPE.
+- positioning: coin-denominated OI, funding, top-trader account/position L/S, global L/S.
+- macro: Sharpe.ai market brief, FinancialJuice economic calendar, CryptoPanic wire.
+- on-chain/protocol: DefiLlama fees for aster / hyperliquid / uniswap / aave / chainlink.
+- forums: none used as a trigger (Class 5 only).
+
+LINKS
+- https://www.sharpe.ai/market-brief
+- https://www.financialjuice.com/home
+- https://cryptopanic.com/
+- https://api.llama.fi/summary/fees/aster
+- https://fapi.binance.com/fapi/v1/klines?symbol=BNBUSDT&interval=1h&limit=170
+- https://fapi.binance.com/futures/data/openInterestHist?symbol=BNBUSDT&period=1h&limit=49
+- https://fapi.binance.com/futures/data/topLongShortPositionRatio?symbol=BNBUSDT&period=1h&limit=6
+
+[2026-11-28T09:57:00Z] Stage 1 — chart read (workspace/261128_10h56m06s_screenshot.png, BNBUSDT 1h Aster, last 551.87 +1.35 +0.25%)
+- Visible window Nov 5 - Nov 28. Visible high 731 on Nov 5, visible low 507 on Nov 21 (1h wick 503.43).
+- HTF return -22.49%, LTF return (final quarter) -0.02%, Pos = 0.214, total visible range span 41.31% of spot.
+- Structure: staircase down 731 -> 600 shelf -> 545 -> 507 capitulation on Nov 21, then a 587.49 stop-hunt spike (Nov 23 12Z, 287,704 volume) that failed, and a 5-day base. Lower highs 587.49 / 568.78 / 565.44 / 557.50; higher lows 503.43 / 521.51 / 537.61 / 543.07 / 548.08.
+
+[2026-11-28T10:05:00Z] Stage 2 — Class 1 positioning and price geometry (all fetched, none inferred)
+- 1h ATR14 = 2.53 = 0.46% of spot; the lowest ATR of every liquid major on the board. Range-bound, not trending intraday.
+- VWAP cluster is flat and overlapping: 12h 553.04, 24h 553.75, 48h 555.61, 72h 551.41, 168h 552.65. Spot 551.87 sits inside all five (+/-0.4%) — price is exactly at value.
+- 168h volume POC: 551.57 (351k), 549.36 (339k), 553.78 (314k), 555.98 (312k), 547.16 (285k). Spot is on the single highest-volume node.
+- Extremes: 48h high 568.78, 48h low 543.07, 24h high 565.44, 24h low 543.07, 12h high 557.50, 12h low 548.08.
+- Funding +0.00382%/8h (neutral, no crowded side).
+- Coin-denominated OI 501,897.85 BNB = $276.29M; 48h change -1.26%, 24h change +0.86% — no washout and no build, OI is flat while price compresses.
+- Top-trader position L/S 1.02 (balanced), top-trader account L/S 3.09, global account L/S 2.48 (retail long-heavy).
+
+[2026-11-28T10:08:00Z] Stage 2 — Class 2 scheduled catalysts
+- FinancialJuice calendar for Nov 30 - Dec 2: Chinese NBS Manufacturing PMI 02:30 (Nov 30), German CPI Prelim 14:00, Canadian GDP 14:30, US Chicago PMI 15:45, US JOLTS + ISM Manufacturing 16:00 (Dec 1), Eurozone CPI Flash 11:00 and US ADP 14:15 (Dec 2), EIA Crude 16:30 (Dec 2), Salesforce Q3 earnings 22:00 (Dec 2).
+- No BNB-specific scheduled event inside the 48h window. Macro prints are cross-asset risk events, not BNB idiosyncratic events.
+
+[2026-11-28T10:10:00Z] Stage 2 — Class 4/5 context (veto/confirm only, never a trigger)
+- Sharpe.ai market brief: market cap $2.07T -5.57% 24h; OI $65.20B -3.30%; 24h liquidations $213.69M (+66.12%) with Longs $174.84M vs Shorts $38.85M; Fear & Greed 10 (Extreme Fear); BTC dominance 57.82%; stablecoin supply $285.12B -0.51% 7d; average RSI 38.2. No short squeeze fuel; the flush was long-side.
+- CryptoPanic wire: WLFI -53% in one hour, Solana treasury chairman unstaked 528,000 SOL and sold 144,000 (~$10M), BTC death-cross commentary, EU single crypto watchdog proposal. Risk sentiment is defensive.
+- DefiLlama fees: aster $157.7k 24h (+11.8% 1d) / $1.20M 7d; hyperliquid $3.69M (+62.1%); uniswap $1.44M (+43.5%); aave $1.11M (-22.6%); chainlink $3.2k (-99.7%, data artifact, discarded).
+- Screen/verify: all Class 1 numbers cross-checked between fapi.asterdex.com and fapi.binance.com with identical spot (550.68 vs 550.67).
+
+[2026-11-28T10:20:00Z] Stage 3 — learning pass (settled recaps) and active book audit
+- Journal counters: "Trend/Capitulation-Aligned (27 orders, 18 filled): 8 pos / 10 neg, sum +3.55%"; "Top-Chasing/Falling-Knife LONGs (11 orders, 11 filled): 1 pos / 10 neg, sum -25.96%". The asymmetry is in stops and in buying broken floors, not in targets.
+- WIN+5.76% ZECUSDT (settled this run): near-market SHORT LIMIT filled 4 minutes after placement, MAE -0.59%, TP banked in 5h05m at the interior 0.73x level. Confirms Lever #2 and Lever #5.
+- WIN+4.54% ZECUSDT: fragile-floor breakdown flipped into SHORT STOP_MARKET; MAE -0.87%; +4.54% in 6h. Confirms Lever #1's breakdown flip.
+- WIN+5.01% UNIUSDT: LONG STOP_MARKET above a coil ceiling, MAE -1.46% vs a -4.38% SL, TP at the interior shelf banked before the round trip.
+- LOSS-3.18% UNIUSDT (settled this run): LONG LIMIT 4.715 with a 3.18% stop was swept at 15:00Z. The stop sat inside the noise envelope, not outside it.
+- LOSS-8.54% XMRUSDT, LOSS-7.02% LITUSDT, LOSS-4.24% ZECUSDT: all had stops inside the multi-session wick envelope or entries >1% from spot.
+- Active book before this run: 6 tickets, 2 LONG / 4 SHORT. ZECUSDT SHORT (settled WIN this run), UNIUSDT LONG (settled LOSS this run), XAUUSD1 LONG (settled WIN this run), XMRUSDT SHORT 433.50 pending, BZUSDT SHORT 91.30 pending, ETHUSDT SHORT 1698 pending. After settlement the live residual book is 3 SHORT crypto/commodity tickets (XMR, BZ, ETH) — adding another correlated crypto SHORT would be the 4th same-direction leg in one correlation group, which Stage 3B forbids.
+
+[2026-11-28T10:32:00Z] Stage 4 — JEV conclave, BNBUSDT
+- Candidates measured (entry / SL / TP / risk / reward / RR):
+  1. SHORT STOP_MARKET 542.50 / 569.50 / 514.40 -> 4.98% / 5.18% / 1.04. Trend-aligned, fills only on the breakdown.
+  2. Compressed-coil straddle (SHORT 542.50 leg + LONG 558.00 / 541.50 / 579.20 at RR 1.18). Rejected: the long leg buys into a lower-high sequence.
+  3. LONG STOP_MARKET 569.00 / 541.50 / 582.30 -> 4.83% / 2.34% / 0.48. Rejected: only 3.2% of overhead room to the 587.49 shelf.
+  4. Passive near-market LIMIT pair at spot. Rejected: Lever #1 / the double-limit adverse-selection trap.
+- jev_decide (priorities: HTF compass alignment, momentum confirmation, stop outside the wick envelope, RR >= 1.0, one-click Aster UI): selected candidate 1 at P = 0.98 (straddle 0.02, long breakout 0.00, passive pair 0.00).
+- Final ticket: SHORT STOP_MARKET 542.50, TP 514.40 (0.72x interior scaling toward the 503.43 outer floor), SL 569.50 (above the 568.78 48h high, i.e. strictly outside the multi-session wick envelope; 2.2x ATR, 5.0% of spot, 12.1% of the 41.3% range). Risk 4.98% / reward 5.18% / RR 1.04.
+- Guardrail audit expectation: stop envelope 4.98% vs the required 3.20% floor (0.15 x 41.31%, capped) — passes; no top-of-range long, no passive limit, no LTF counter-bounce conflict.
+- Expiry 2026-11-30T10:45:00Z = a full 48h structural window (Lever #5).

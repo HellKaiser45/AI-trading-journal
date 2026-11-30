@@ -1,0 +1,30 @@
+THESIS
+(what you expect, why, and what would invalidate it)
+[2026-11-27T13:04Z] XMRUSDT is in a dominant multi-day HTF downtrend (-26.11% from 592.00 to 437.43; -33.11% from the Oct 22 654.00 peak) and LTF breakdown (-21.04% from Nov 12 554.00; -16.68% from the Nov 26 525.00 lower-high), pressing on the fragile 428.00-437.00 support floor (Pos = 0.0417 of the 428.00-654.00 visible range). Driven by KuCoin's XMR delisting and mandatory collateral swap for XMR borrowers (announced Nov 26-27), XMR dropped -11.28% over 24h while BTC (+1.11%) and ETH (+1.01%) rose. Crucially, Binance coin-denominated OI expanded +7.29% in 24h (86,944.08 -> 93,284.13 XMR) and +13.24% in 48h (from 82,379.43 XMR), while funding remains positive (+0.02871%/8h on Aster, +0.0100%/8h on Binance) and global retail accounts remain net long (51.59% long, L/S 1.0657), proving that there has NOT been a coin-denominated OI washout and dip-buyers are still adding leveraged longs into the delisting selloff. Expect breakdown below the 434.00-436.71 intraday floor (or continuation from 436-437) toward the August 2026 structural consolidation demand shelf (392.00-414.00), invalidated on a reclaim above the Nov 27 02:00Z bounce high (475.94) and 48h-168h VWAP cluster (470.35-477.48).
+
+DATA CHECKED
+- news:
+  [2026-11-27T13:04Z] CryptoPanic (/news/monero/) & Sharpe.ai (screened via jev_screen: action=pass, injection=0.03, substance=0.99, relevance=0.97; verified via jev_verify): KuCoin announced XMR delisting and required XMR borrowers on KuCoin to swap collateral ("Monero Price Plunges 12% as KuCoin Announces XMR Delisting", "XMR Borrowers on KuCoin Must Swap Collateral as Delisting Hits Monero's Top Venue"). 6-7 days earlier, wrapped Monero token XMR1 on Wagyu/Hyperliquid suffered a $13.5M exploit (-99.8%).
+  [2026-11-27T13:04Z] FinancialJuice Macro Calendar & Squawk: Nov 27 features US Wholesale Inventories MoM Advance (Forecast 0.5%, Prev 0.7%) and US Advance Goods Trade Balance (Forecast -136B, Prev -135.08B) at 14:30 UTC, followed by US Early Market Close at 19:00 UTC (post-Thanksgiving Friday half-session). US equity futures green (Nasdaq 100 +2.0%, S&P 500 +1.5%).
+- prices:
+  [2026-11-27T13:04Z] Aster REST (fapi.asterdex.com/fapi/v1/ticker/24hr?symbol=XMRUSDT & klines): Spot lastPrice = 437.69 (chart screenshot 437.43 at 13:03:49Z), markPrice = 437.29, indexPrice = 436.80, 24h change = -55.65 (-11.280%), 24h high = 495.61, 24h low = 428.90, 24h volume = 3,869.20 XMR ($1.755M). Orderbook best bid = 437.60, best ask = 437.69 (0.02% spread).
+  [2026-11-27T13:04Z] Aster Multi-Timeframe VWAPs & ATR: 6h VWAP = 451.41, 12h VWAP = 459.89, 24h VWAP = 451.06, 48h VWAP = 470.35, 72h VWAP = 473.01, 120h VWAP = 477.48, 168h VWAP = 473.62. 1h ATR(14) = 8.95 pts (2.05%), 4h ATR(14) = 21.41 pts (4.89%).
+  [2026-11-27T13:04Z] Aster 1D Historical Structure (Feb-Nov 2026): Nov 21 capitulation wick low = 422.97 (line chart close 428.00); Nov 26 dump low = 428.90 (line chart close 434.00); Nov 27 bounce high = 475.94 (02:00Z, line chart close 473.62) followed by 11-hour lower-high rollover to 436.71-437.43. Below 422.97, the next major multi-week daily demand shelf from Aug 10-24, 2026 sits at 391.13-414.18 (Aug 15-22 POC/consolidation lows at 399.99-405.67; Aug 10-14 base at 391.13-393.64; May 2026 shelf at 375.06-390.15).
+- other assets:
+  [2026-11-27T13:04Z] Sharpe.ai & Polymarket: BTC = $61,461 (+1.11% 24h, 68% Polymarket odds for 60k-62k on Nov 27), ETH = $1,721.7 (+1.01% 24h, 73% odds for 1,700-1,800). Global Crypto OI = $67.33B (+2.17% 24h), 24h Liquidations = $129.90M ($42.51M Longs vs $87.39M Shorts). Deribit BTC DVOL = 48.11 (down from 51.92 24h ago). XMR is the #2 top loser across the market over the last 24h, demonstrating severe idiosyncratic relative weakness.
+- forums:
+  [2026-11-27T13:04Z] Derivatives Positioning (Aster & Binance REST): Aster XMRUSDT OI = 1,157.675 XMR ($506.2K), lastFundingRate = +0.02871%/8h. Binance XMRUSDT coin-denominated OI jumped +7.29% in 24h (86,944.08 -> 93,284.13 XMR) and +13.24% in 48h (82,379.43 -> 93,284.13 XMR), while USD OI dropped from $42.90M to $40.88M (confirming why coin-denominated OI is mandatory). Binance funding = +0.0100%/8h; Global Account L/S = 1.0657 (51.59% longs); Top Trader Position L/S = 0.7155 (58.29% institutional shorts vs 41.71% longs).
+- tokenomics:
+  [2026-11-27T13:04Z] Circulating supply = 18,836,275.85 XMR; no token unlock cliff (tail emission 0.6 XMR/block), but exchange liquidity contraction from KuCoin delisting forces spot and margin-collateral liquidation prior to the delisting deadline.
+
+LINKS
+- https://fapi.asterdex.com/fapi/v1/ticker/24hr?symbol=XMRUSDT
+- https://fapi.asterdex.com/fapi/v1/klines?symbol=XMRUSDT&interval=1h&limit=180
+- https://fapi.asterdex.com/fapi/v1/klines?symbol=XMRUSDT&interval=1d&limit=300
+- https://fapi.binance.com/futures/data/openInterestHist?symbol=XMRUSDT&period=1h&limit=50
+- https://fapi.binance.com/futures/data/topLongShortPositionRatio?symbol=XMRUSDT&period=1h&limit=25
+- https://www.sharpe.ai/market-brief
+- https://www.sharpe.ai/open-interest
+- https://cryptopanic.com/news/monero/
+- https://www.financialjuice.com/home
+- https://polymarket.com/crypto
