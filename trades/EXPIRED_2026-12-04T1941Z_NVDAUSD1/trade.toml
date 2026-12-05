@@ -1,0 +1,15 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "NVDAUSD1"
+side     = "SHORT"
+
+[entry]
+type     = "LIMIT"
+price    = 144.9
+
+[exit]
+tp       = 130.7
+sl       = 149.9
+
+[schedule]
+place_at  = 2026-12-04T20:00:00Z
+expire_at = 2026-12-06T20:00:00Z

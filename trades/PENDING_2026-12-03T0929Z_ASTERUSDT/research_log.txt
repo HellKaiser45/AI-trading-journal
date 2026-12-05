@@ -1,0 +1,62 @@
+THESIS
+ASTERUSDT printed a fresh all-time low at 0.4000 today after a -21% five-day cascade, on a
+market-wide risk-off tape (BTC -7.50%, Fear & Greed 13). The 0.4000 round-number floor has been
+tested three times in the last 90 minutes and is now the only thing standing between price and
+open air: there is no historical support anywhere below it (the all-time low of the entire
+200-day spot series is 0.4000). Buying that floor is the journal's single worst-documented
+failure mode, and the falling-knife LONG exception does NOT apply because coin-denominated
+open interest did not wash out - it was ADDED through the crash. So instead of bidding the
+fragile floor, the trade is a SHORT STOP_MARKET trigger 1.25% below it: if the floor holds we
+pay nothing, and if it gives way we ride the breakdown cascade with momentum confirmation.
+
+What would invalidate: a reclaim of the 0.4142 post-crash bounce high (the whole flush would
+read as a capitulation wick rather than a breakdown), and obviously the structural SL at 0.4180.
+
+CHART GEOMETRY (vision only, from the supplied ASTERUSD1 1h screenshot, Nov 28 12:00 - Dec 3 09:29)
+- HTF (5-day): one-way DOWN. Lower highs 0.5150 (Nov 29 04:00) -> 0.4890 -> 0.4870 -> 0.4740;
+  the Nov 28-29 distribution block 0.4850-0.5150 caps every bounce.
+- LTF (final quarter): DOWN and accelerating - 60 of the last 60 hours are net down, with a
+  near-vertical final 5 candles from 0.4650 to 0.4046.
+- Multi-day range: 0.4036 (today's low, close basis 0.4046) to 0.5075. Span 0.1039 = 25.4%.
+  Pos = (0.4046 - 0.4046)/(0.5075 - 0.4046) = 0.00. Extreme bottom of the range.
+- Broken shelf: 0.4700-0.4830 was the twice-tested Dec 1-2 floor; it broke and is now resistance.
+- Floor under price: 0.4000, triple-tested intraday at 0.4000 / 0.4008 / 0.4019.
+
+DATA CHECKED
+- news: CryptoPanic ASTER timeline - no fresh headline inside 72h; last relevant items are the
+  2-week-old coordinated-trading mark-price probe and the $9.1M/15min flash crash. Team unlock
+  of 400M tokens was delayed to 2027-09-17, so there is no supply event inside the window.
+  Link: https://cryptopanic.com/news/aster-2/
+- prices (Class 1, Binance/Aster REST): spot 0.4046; 24h -15.57% (open 0.4810, high 0.4850,
+  low 0.4010); 1h ATR14 0.0104 = 2.56%, 1h ATR24-bar 0.0076 = 1.88%.
+- 5-day range: Binance 1h series high 0.5022 / low 0.4000 = 25.55% span, matching the image read.
+- volume climax: crash hours 8.67M / 4.32M / 14.39M / 13.10M contracts vs a 0.10-0.60M baseline
+  (up to ~100x); 15m 08:15Z candle alone 6.74M vs 30-100k typical. Confirmed capitulation volume.
+- coin-denominated open interest (Binance futures openInterestHist 5m): 129.51M coins at 07:05Z
+  -> 131.06M at 08:30Z -> 130.84M at 09:30Z. Daily: 124.08M (Nov 30) -> 127.76M (Dec 1) ->
+  127.25M (Dec 2) -> 126.84M (Dec 3). OI was ADDED into the crash: this is new/martingale
+  positioning, NOT a washout. The USD OI value fell 17% purely because price fell.
+- venue OI: Aster open interest -10.88% over 7d (-$120.06M), the sharpest deleveraging of any
+  tracked venue. Link: https://www.sharpe.ai/open-interest
+- funding: Aster ASTERUSDT funding +0.00010053, +0.00008136, +0.00010055, +0.00017240,
+  +0.00024190, then 0.00000000 - mildly positive, no crowded-short discount to fade.
+- macro tape: BTC 55,359.65 (-7.50%), total market cap -8.13%, OI +1.24%, 24h liquidations
+  $377.24M of which longs $321.73M (87% long-side), Fear & Greed 13 Extreme Fear, avg RSI 36.7.
+  Link: https://www.sharpe.ai/market-brief
+- calendar (Financial Juice): today 14:30Z US Initial Jobless Claims, 16:00Z US ISM Services PMI;
+  Dec 4 13:30Z US Nonfarm Payrolls (f 90k, p 165k); Dec 9 20:00Z FOMC. No ASTER-specific event.
+  Link: https://www.financialjuice.com/home
+- forums/on-chain: stablecoin supply -0.38% 7d and every major chain TVL down 11-25% over 30d;
+  no idiosyncratic ASTER inflow signal. Class 5 is neutral-to-bearish, so it confirms rather than
+  vetoes a continuation short.
+
+LIQUIDATION / STRUCTURAL GEOMETRY FOR THE TRIGGER
+- Preceding down-leg: 0.4830 (Dec 2 10:00Z) -> 0.4000 (Dec 3 08:15Z) = 0.0830.
+- Full measured-move projection below a 0.3950 trigger: 0.3120. Interior 75% = 0.3330 (chosen TP).
+- 3-ATR24 envelope from 0.3950 = 0.0638 -> SL 0.4180 (above the 0.4142 bounce high) clears noise.
+
+COULD NOT FIND
+- No Aster-native 1h OI history endpoint (returns an HTML error shell); used Binance
+  openInterestHist as the coin-denominated proxy, which is the larger venue for ASTER.
+- Sharpe positioning-risk page does not expose a per-asset ASTER short-pressure score.
+- No published ASTER liquidation split by side for 24h; only the aggregate tape split.

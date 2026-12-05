@@ -1,0 +1,15 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "XRPUSDT"
+side     = "SHORT"
+
+[entry]
+type     = "STOP_MARKET"
+price    = 0.759
+
+[exit]
+tp       = 0.7
+sl       = 0.788
+
+[schedule]
+place_at  = 2026-12-04T21:00:00Z
+expire_at = 2026-12-06T21:00:00Z

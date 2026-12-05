@@ -1,0 +1,15 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "XMRUSDT"
+side     = "SHORT"
+
+[entry]
+type     = "STOP_MARKET"
+price    = 342.4
+
+[exit]
+tp       = 312.0
+sl       = 366.5
+
+[schedule]
+place_at  = 2026-12-04T06:45:00Z
+expire_at = 2026-12-06T06:45:00Z

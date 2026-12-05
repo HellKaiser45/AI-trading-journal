@@ -1,0 +1,35 @@
+digraph decision {
+  rankdir=TB;
+  node [shape=box, style=rounded, fontname="monospace", fontsize=10];
+
+  // ---- Stage 1: chart geometry (vision read of the supplied 1h ANTUSD1 screenshot, Dec 1 10:39Z) ----
+  chart [label="ANTUSD1 1h, Nov 24 12Z -> Dec 1 10:39Z\nvisible high 108.82 (Nov 30 20Z spike), visible low 73.95 (Nov 25 14Z)\nspot 103.38, Pos = (103.38-73.95)/(108.82-73.95) = 0.84 of the range\nrange span 34.87 = 33.7% of spot\nHTF (Nov 24 -> now) +24% : V-recovery from the 73.95 capitulation\nLTF (final quarter, Nov 29 12Z -> now) +11% : sequential higher lows\n  91.18 -> 91.97 -> 101.97 -> 103.43"];
+  structure [label="Nov 30 US cash session: 95.66 -> 109.00, closed 106.45 (+16.0%) on 377.5M shares\nPerp followed to 108.82 at 20:00Z, then coiled 101.97-107.30\nDec 1 lower high 107.30 / higher low 101.97 / rebound 104.28\n105 dollar-bucket is the top POC of the whole advance (22.9k)\n12h VWAP 104.19 caps the coil; 24h VWAP 101.27 and 48h 100.16 / 72h 99.97 sit below"];
+
+  // ---- Stage 2: research (Class 1 anchors; Classes 2-5 veto/confirm) ----
+  research [label="Class 1: funding -0.00006 flat-to-negative (shorts NOT paying premium)\nOI 15,868 ANT vs 15,183 the day before (+4.5%) while price +7.3% = not leverage-crowded\nATR14 1h 1.97 (1.91% of spot); qV $9.45M = 6.1x the prior day\nClass 2: US cash open 14:30Z today; FOMC Dec 9 is outside the 48h window\nClass 3: Yahoo ANT feed - lattice-crypto research note (neutral), Amazon selling AI chips\n  to outside customers (supportive), OpenAI funding troubles (relative positive for ANT)\nClass 4-5: no ANT bracket market; Nasdaq cash close 106.45 is the only official benchmark\nTape: BTC +3.2%, ETH +3.5%, SOL +3.05%, NVDA +2.5%, SOXL +4.7%, SKHYNIX +3.7%, MU +3.3%"];
+
+  // ---- Stage 3: learning pass + book audit ----
+  book [label="Settled this run: WIN+6.22% HYPE LONG (MFE +6.27%, MAE -2.87%) and its paired\nSHORT STOP_MARKET 62.10 -> LOSS-4.83%: the floor-defence straddle gave back 78% of the long\nLOSS-4.05% AVAX SHORT LIMIT 6.42 -> the whole crypto complex ripped with ANT; a fifth\ncorrelated short would have been the same bet. Book now holds ONE ticket: the stale ANT\nLONG STOP_MARKET 97.60 whose 103.10 TP already printed, expiring 12-02T10:45Z\nJournal: top-chasing DOUBLE-ENTRY LIMITs 1W/10L (-25.96%); aligned triggers 14W/14L (+13.35%)\nLOSS-1.82% ANT: never short under a defended Nasdaq cash settlement (2h sweep)"];
+
+  // ---- Stage 4: JEV conclave over execution architectures ----
+  jev [label="jev_decide (confidence 0.82, no requirement contradicted)\nstop_breakout_long 0.86\nreject 0.12\nbreakdown_short 0.02\nnear_market_long 0.00 (EV -0.24%, adverse)\nrange_ceiling_short 0.00 (EV -0.17%)", shape=diamond];
+
+  gate_passive [label="Passive / near-market LONG LIMIT?\n103.40: fill 0.96, P(TP|fill) 0.35, P(SL|fill) 0.51, EV -0.24%\n101.20: fill 0.71, P(TP|fill) 0.20, P(SL|fill) 0.45, EV -0.11%\n=> rejected: fills only when the call is wrong (Pos 0.84 top quintile)"];
+  gate_short [label="SHORT the exhausted top or the LTF breakdown?\n101.40 STOP: EV +0.23% but fights the HTF and halves the EV\n108.20 LIMIT: fill 0.45, P(SL|fill) 0.56, EV -0.17%\n=> rejected"];
+  gate_stop [label="STOP_MARKET on momentum confirmation?\n104.60 / SL 99.60 / TP 112.10: fill 0.79, P(TP|fill) 0.26,\nP(SL|fill) 0.30, P(open|fill) 0.43, EV +0.58%\n(1.45x vol regime: fill 0.83, P(TP|fill) 0.40, EV +0.78%)\n=> ACCEPTED"];
+
+  // ---- final ticket geometry ----
+  fill  [label="STOP_MARKET 104.60 fills ONLY above today's rebound high 104.28,\nthe 12h VWAP 104.19 and the lower edge of the 105 POC shelf\nif price rolls over first => never fills, $0 loss"];
+  sl    [label="SL 99.60 = -4.78%\nbelow the 101.97 swing low, the 48h VWAP 100.16, the 72h VWAP 99.97 and the 100 handle\nenvelope 4.78% vs the 3.20% minimum for a 33.7% chart range => outside the noise"];
+  tp    [label="TP 112.10 = +7.17% = 0.70x of the 104.60 -> 115.31 structural swing\n(0.70-0.75 interior band), below the 115.31 wick that already rejected price\nand above the 108.82 spike that must be absorbed"];
+  exp   [label="expire 2026-12-03T10:15Z = full 48h multi-session horizon, no trailing choke"];
+
+  chart -> structure -> research -> book -> jev;
+  jev -> gate_passive [label="reject"];
+  jev -> gate_short [label="reject"];
+  jev -> gate_stop [label="accept"];
+  gate_stop -> fill -> sl;
+  fill -> tp;
+  fill -> exp;
+}

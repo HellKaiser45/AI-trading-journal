@@ -1,0 +1,38 @@
+digraph decision {
+  rankdir=TB;
+  // CLUSD1 second-leg evaluation -- REJECTED. Free-form record; no script reads this file.
+
+  origin [label="origin: market scan flag\nmechanical RR 1.76 on LONG STOP_MARKET\ncandidate 2nd leg vs NVDA short"];
+  uncorr [label="correlation OK\ncrude vs semiconductor equity\ngenuinely uncorrelated -> pairing logic sound"];
+  origin -> uncorr;
+
+  geo [label="geometry\n1h window lo 81.76 hi 88.81\nspan 8.63%  Pos 0.22\nATR1h 0.67%  ATR4h 1.26%  ATR1d 3.50%\nbelow VWAP 48/72/168, above 24h only"];
+  struct [label="structure\n4h lower highs 88.16 -> 87.78\n-> 86.22 -> 84.68 -> 84.35\nnew 5-day low 81.76 today\ncloses back 83.22 (+1.8% off low)"];
+  vp [label="volume profile\nPOC block 82.66-83.90\nprice INSIDE the POC\nnot at a shelf edge"];
+  uncorr -> geo;
+  geo -> struct;
+  struct -> vp;
+
+  fail1 [label="FAIL 1 - cohort\nHTF -1.7%  LTF -4.8%  Pos 0.22\n= falling-knife LONG\ncohort: 12 orders 2 pos 10 neg\n-18.79% summed\nno OI washout (Aster has no\nOI history endpoint at all)", color=red];
+  fail2 [label="FAIL 2 - envelope\nonly stop is 81.60 under 81.76\n1.27% = 1.83x ATR1h\nbut 0.99x ATR1d\ninside daily noise", color=red];
+  fail3 [label="FAIL 3 - reward\nSTOP_MARKET 86.60 -> RR 0.13\n(interior TP 87.27 only 0.67 pts\n above the trigger)\nLIMIT at spot RR 2.30 only by\nmis-sizing the stop = forbidden\nartificial mid-air stop", color=red];
+  vp -> fail1;
+  fail1 -> fail2 -> fail3;
+
+  catalyst [label="Class 3 two-sided distribution\nHormuz sea drone struck (CENTCOM)\nIran FM to Doha Forum same night\nTrump speaks 00:10 + 01:00 Dec 05\n-> fat tails both ways", color=orange];
+  fail2 -> catalyst;
+
+  market [label="MARKET / near LIMIT at 83.22\n-> rejected (fail 1+2)"];
+  stop [label="STOP_MARKET 86.60\n-> rejected (fail 3, RR 0.13)"];
+  limit [label="LIMIT at spot with 81.60 stop\n-> rejected (manufactured ratio)"];
+  fail3 -> market;
+  market -> stop -> limit;
+
+  jev [label="jev_decide #3\nsingle_nvda 0.96\nconfidence 0.95", shape=box];
+  limit -> jev;
+  jev -> rejected [label="finalize.py --reject"];
+
+  rejected [label="REJECTED_2026-12-04T1941Z_CLUSD1\nno trade.toml\nno leg added to the book"];
+  book [label="book unchanged\nASTERUSDT SHORT (triggered)\nXMRUSDT SHORT (triggered)\nNVDAUSD1 SHORT 144.90 (new)"];
+  rejected -> book;
+}

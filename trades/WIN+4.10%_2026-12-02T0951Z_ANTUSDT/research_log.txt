@@ -1,0 +1,36 @@
+THESIS
+ANTUSDT (Anthropic pre-IPO equity perp, Aster) is in a confirmed multi-day uptrend: 90.87 (Nov 28) ->
+113.12 (Dec 1 19:00Z, +24.5%) on an expanding-volume impulse, with the last 14 hours consolidating in a
+tight descending-lower-high flag 113.12 -> 111.15 -> 108.89 -> 108.56 on collapsing volume. The flag floor
+106.67/106.97/107.20/107.37/107.44 has held five tests. Funding is negative (-0.0131%) and Hyperliquid ANT
+shorts were liquidated for $10.3M with OI +11.6%, so the pressure is short-cover, not long liquidation.
+Plan: buy the flag-floor retest with a near-market LIMIT at 107.40 rather than chasing mid-air at 108,
+stop under the whole 48h/72h VWAP block at 103.90, target the interior 111.80 shelf (0.77 of the way to the
+113.12 extreme) instead of the rejected wick.
+Invalidation: a decisive close below the 48h VWAP 105.05 and the Dec 1 pre-breakout base 102.12-104.40
+destroys the trend structure; the 113.12 shelf capping a second time would leave the trade range-bound.
+
+DATA CHECKED
+- chart (vision, ANTUSDT 1h, Nov 28 -> Dec 2): HTF +17.5% up, LTF +5.0% up, Pos 0.78 of the visible
+  close range (excluding the wick extremes inside the last quarter), total range 90.87-113.12 = 20.5%.
+- klines (Aster fapi, 1h/4h/1d): VWAP 6h 107.77 / 12h 108.56 / 24h 108.55 / 48h 105.05 / 72h 104.32 /
+  168h 101.07. ATR14(1h) 1.49 = 1.39%.
+- 4h decay of the impulse: 54,196 (Dec 1 16:00) -> 26,486 -> 10,304 -> 5,711 -> 5,099 -> 2,680 (Dec 2 08:00).
+- funding (Aster fapi fundingRate): last 12 prints between 0.000% and -0.036%, latest -0.0131% - longs are
+  NOT paying a crowded premium.
+- OI: 22,284 ANT (~$2.4M) on Aster; Sharpe.ai RWA Perps shows ANT aggregate OI $899.68M with Aster carry
+  -23.23% APR (i.e. shorts pay longs on Aster), the most negative carry of the tracked venues.
+- news (CryptoPanic /news/autonomi/): "$ANT jumped from about $76 to $106 in six days, ~40%"; "Anthropic
+  Stock Jumps 4%, ANT Approaches Its Post-IPO High"; Baird initiated Outperform; counterweights: Anthropic
+  CFO sold $75M, HSBC projects a ~20% decline into 2027.
+- macro calendar (FinancialJuice 2026-12-02): US ADP 14:15Z, Nvidia Gen. Counsel testimony 16:00Z,
+  Nvidia CEO Huang public testimony 16:00Z on Dec 3, EIA 16:30Z, Salesforce earnings 22:00Z.
+- cash-session anchor: last US cash close for ANT was 110.32 (Dec 1 21:00Z leg); the perp at 107.44 is a
+  2.6% discount into a closed cash market, i.e. the weekend/overnight gap is unresolved.
+
+LINKS
+- https://cryptopanic.com/news/autonomi/
+- https://www.sharpe.ai/rwa-perps
+- https://www.financialjuice.com/home
+- https://fapi.asterdex.com/fapi/v1/klines?symbol=ANTUSDT&interval=1h
+- https://fapi.asterdex.com/fapi/v1/premiumIndex?symbol=ANTUSDT

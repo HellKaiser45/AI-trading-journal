@@ -1,0 +1,15 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "SKHYNIXUSD1"
+side     = "SHORT"
+
+[entry]
+type     = "STOP_MARKET"
+price    = 930.0
+
+[exit]
+tp       = 881.0
+sl       = 964.0
+
+[schedule]
+place_at  = 2026-12-01T10:35:00Z
+expire_at = 2026-12-03T10:15:00Z

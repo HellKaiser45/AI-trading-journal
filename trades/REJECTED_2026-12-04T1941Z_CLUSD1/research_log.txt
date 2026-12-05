@@ -1,0 +1,68 @@
+THESIS
+CLUSD1 (WTI crude perp on Aster) was evaluated as the second leg of a cross-asset
+dispersion pair against the NVDAUSD1 short: physical commodity versus high-beta
+semiconductor equity. The screen flagged it because a mechanical structural
+calculation returned RR 1.76 on a LONG STOP_MARKET breakout. On inspection the leg
+fails on three independent axes and is REJECTED.
+
+2026-12-04T19:44Z DATA CHECKED - prices & positioning (Class 1)
+- Aster ticker CLUSD1: last 83.22-83.35, 24h -1.90%, high 84.68, low 81.76,
+  quoteVol $28.32M. Mark 83.36, index 83.43 (basis -0.08%).
+- 1h klines, 199 closed bars 2026-11-26T12:00Z..2026-12-04T18:00Z. Measured
+  window: low 81.76 (printed today 15:00Z), high 88.81 (11-28). Span 7.05 pts =
+  8.63% of spot. Pos = 0.22.
+- ATR14: 1h 0.5543 (0.67%) | 4h 1.0500 (1.26%) | 1d 2.9179 (3.50%).
+  Envelope minimum = 0.15 x 7.05 = 1.058 pts = 1.28% of spot.
+- VWAPs (1h, anchored at last close): 12h 82.69 | 24h 83.06 | 48h 84.08 |
+  72h 84.92 | 168h 84.62. Price is below 48h/72h/168h and only 0.35% above the
+  24h: the short-term trend is down inside a flat multi-day range.
+- Structure: 4H sequence of lower highs 88.16 -> 87.78 -> 86.22 -> 84.68 -> 84.35;
+  today printed a new 5-day low 81.76 and closed back at 83.22 (+1.8% off the low).
+- Volume profile (1h, last 192h, 40 buckets): heaviest traffic 82.66 (118,972),
+  83.90 (83,250), 83.37 (78,653), 85.83 (75,162). The 82.6-83.4 block is the
+  point of control; price sits inside it, not at a clean shelf edge.
+- Funding 0.0 for ten consecutive prints; OI 168,398 CL = $14.04M.
+
+2026-12-04T19:46Z DATA CHECKED - catalysts (Classes 2 & 3)
+- Class 3: the tape that matters for crude today is supply-side geopolitics.
+  FinancialJuice 19:03 Dec 04: "US Military: CENTCOM forces struck another Iranian
+  sea drone attempting to lay mines in the Strait of Hormuz, December 3rd";
+  18:56: "Iran's Foreign Minister Araghchi will travel to Qatar tonight to
+  participate in the 24th session of the Doha Forum". A de-escalation channel is
+  opening at the same time as a kinetic escalation: the distribution is two-sided
+  and fat-tailed, which is the worst possible environment for a 1.3%-wide stop.
+- Class 2 printed: EIA/Baker Hughes rig counts 19:00 Dec 04 (total 607 unch,
+  oil 470 unch) — no supply signal. Next scheduled crude catalyst outside the 48h
+  window.
+- Class 2 risk inside window: Trump speaks 00:10 and 01:00 Dec 05, which can move
+  the Hormuz risk premium both ways overnight.
+
+2026-12-04T19:48Z REJECTION REASONS (three independent failures)
+1. COHORT: HTF -1.7%, LTF -4.8%, Pos 0.22 is a falling-knife LONG by the journal's
+   own classifier. That cohort is 12 orders / 12 filled / 2 positive / 10 negative
+   / -18.79% summed. The manual's exemption requires Pos <= 0.05 with a
+   coin-denominated OI washout, a volume climax and a wide multi-ATR stop: Pos is
+   0.22, Aster publishes no OI history, and the stop below is 1.28%, not wide.
+2. ENVELOPE: the only structural stop is below today's 81.76 low. At 81.60 that is
+   1.27% = 1.83x ATR14(1h) but only 0.99x ATR14(1d). A one-ATR-daily stop on a
+   Hormuz-headline instrument is inside the noise floor by construction.
+3. REWARD: the two entry modes both fail. A STOP_MARKET breakout at 86.60 with the
+   same 81.60 stop returns RR 0.13 (fill 86.60, target 87.27), because the interior
+   target 0.72x toward the 88.81 outer extreme is only 0.67 pts above the trigger.
+   A LIMIT at spot 83.22 with TP 87.27 returns RR 2.30 only by using the 1.27%
+   stop, i.e. by mis-sizing the stop to manufacture the ratio — precisely the
+   mid-air artificial-stop failure the manual forbids.
+- Cross-check: crude and the NVDA short are genuinely uncorrelated, so the pairing
+  logic itself was sound; the leg dies on its own geometry, not on correlation.
+
+2026-12-04T19:50Z DECISION
+                  jev_decide #3 compared "finalize only NVDAUSD1" against adding an
+                  XAUUSD1, MUUSD1, CLUSD1 or SNDKUSD1 leg and returned
+                  single_nvda at 0.96 (confidence 0.95). CLUSD1 is documented as a
+                  REJECTED non-trade so the scan's RR 1.76 flag has a written
+                  disposition rather than silently disappearing.
+
+LINKS
+- Aster V3 klines/ticker/premiumIndex/openInterest: https://fapi.asterdex.com
+- FinancialJuice squawk + calendar (Hormuz, rig counts): https://www.financialjuice.com/home
+- Sharpe.ai market brief: https://www.sharpe.ai/market-brief

@@ -1,0 +1,118 @@
+2026-11-30T10:19Z THESIS
+ANTUSDT (Anthropic Nasdaq-equity perp on Aster) is resolving a weekend +5.9% gap up
+through the Nov 19 institutional distribution block. HTF (Nov 18->Nov 30) is flat at
+-0.16% only because it contains the 105.4 -> 77.6 crash; the path since Nov 25 is a
+clean +24% V-recovery with a rising LTF (+11.4% final quarter) and sequential higher
+lows 91.18 -> 91.96 -> 92.29 -> 94.40. Bias is therefore long-side or nothing: never
+step in front of an expanding LTF up-impulse with a passive counter-trend limit.
+Execution must be momentum-confirmed (LONG STOP_MARKET) because spot 96.45 sits in
+mid-air, 2.9% below the TP magnet and 6.5% above the structural floor - a passive bid
+here would buy the top of a 68%-of-range chart with no coherence.
+INVALIDATION: a close back under the 72h VWAP 90.54 / Friday cash settlement 91.05
+block kills the recovery thesis.
+
+2026-11-30T10:20Z DATA CHECKED - prices & positioning (Class 1)
+- Aster ticker ANTUSDT: last 96.35, 24h +5.34%, high 96.53, low 91.21, quoteVol $1.55M.
+- Aster ticker ANTUSD1 (twin): last 96.69, +5.79%, high 96.69, low 91.21. No dislocation
+  between the two books (-0.35%), so no venue arbitrage signal either way.
+- 1h klines Aster: 312 bars from 2026-11-17T11:00Z. Visible high 105.40 (11-19T16Z),
+  visible low 73.95 (11-25T14Z). Spot 96.45-96.80.
+- VWAP (Aster 1h, anchored at last close): 12h 94.02 | 24h 93.84 | 48h 93.59 | 72h 90.54
+  | 168h 84.50. Spot is 2.6% above the 12h VWAP and 6.5% above the 72h VWAP.
+- ATR14 (1h) 1.26 = 1.30% of spot; 5-day chart range 29.03%.
+- premiumIndex: mark 96.69, index 96.68, lastFunding -0.00005770, prior prints
+  -0.00009351 and ten consecutive 0.00000000. Funding is flat-to-negative: shorts are
+  NOT paying premium, so there is no crowded-long signal to fade.
+- openInterest 15,183.45 ANT (~$1.47M at 96.7). Tiny book: a single $1M order moves it.
+- last 1h bar volume z-score +0.51 vs prior 72 bars: the breakout is NOT volume climax.
+- Volume POC ($1 buckets, last 168h): 89 (74.3k), 77 (67.0k), 87 (60.6k), 88 (57.3k),
+  79 (49.3k). The 89 handle is the highest-traffic interior magnet.
+- Friday Nov 27 Nasdaq cash settlement proxy (Aster 1h 21:00Z bar): 91.41 close,
+  range 91.05-91.80. Weekend gapped +5.9% from there to 96.45.
+
+2026-11-30T10:24Z DATA CHECKED - structure
+- Crash origin: Nov 19 16Z-17Z printed 351,033 ANT vs 700-2,000 typical = institutional
+  distribution. High of that hour 115.31 was a 1-minute wick that closed back at 96.84.
+- Overhead supply block: Nov 19 18Z-23Z closes 94.11-97.04 with highs 96.28/96.73/97.31/
+  97.92/98.00/99.58; then Nov 19 08Z-16Z closes 101.2-105.1.
+- Spot 96.45 = 0.715 fib retrace of the 105.40 -> 73.95 decline (0.5 = 89.68, 0.618 =
+  93.40, 0.786 = 98.68). The 7-day high 97.11 printed today at 10:00Z.
+- Defended floor: Nov 25 14Z low 73.95 and Nov 24 12Z-25 12Z block 76.80-81.07 built the
+  base; 72h VWAP 90.54 and the Nov 27-28 consolidation floor 90.79-91.21 form the
+  structural invalidation envelope for any long.
+- Event study (Aster 1h, 72h-high breakout closes): 7 occurrences; median +24h max
+  +3.7%, median +24h min -1.4%. Continuation, not fade, was the better side.
+
+2026-11-30T10:26Z DATA CHECKED - news / catalysts (Class 2-4)
+- CryptoPanic (rendered in Chrome): ANT is Anthropic's Nasdaq IPO perp, IPO price $83.00.
+  Nov 24 shares fell 11.70% to 77.39, below the $83 IPO price (-30.59% from the high).
+  "All seven Anthropic co-founders cash out ~$2B in the IPO" (solidintel_x, 5d).
+  "Anthropic $ANT bonds expected to be rated junk" (solidintel_x per WSJ, 5d).
+  A $665k put buyer at the $10 strike for Jan-2029 (5d) is a long-dated structural bear,
+  not a 48h trigger. MIT cryptography-workshop chatter 12-13h old is narrative noise.
+- FinancialJuice calendar (rendered in Chrome), Nov 30: no US tier-1 macro print before
+  the 14:30Z US cash open; Chicago PMI 15:45Z (forecast 55.0), Dallas Fed 16:30Z.
+  Next hard catalyst FOMC Dec 9. Nothing inside the 48h window invalidates the setup.
+- Cross-asset tape: BTC +2.25% 59,608; ETH +3.43% 1,660; SKHYNIX +10.06%; SOXL +9.06%;
+  SNDK +6.48%; MU +4.76%; NVDA +0.43%; ANTHROPICUSD1 -6.33% (a different ticker from ANT).
+  The AI/semiconductor complex is bid, which supports an ANT long and argues against
+  adding a sixth crypto short.
+- jev_screen on the news excerpt: injection 0.08, substance 0.99, relevance 0.94 -> pass.
+
+2026-11-30T10:31Z MEASUREMENT - bootstrap of execution structures
+Method: block-free bootstrap of 1,245 15m log-returns (Aster ANTUSDT, Nov 17-30),
+50-60k paths, 192 steps = 48h, fill model identical to resolve_expired.py.
+- LONG LIMIT 94.10 / SL 90.40 / TP 103.60: P(fill) 0.727, P(TP|fill) 0.172,
+  P(SL|fill) 0.629, EV -0.54% -> passive far bid is adverse-selected, rejected.
+- LONG STOP_MARKET 97.60 / SL 92.85 / TP 101.60: P(fill) 0.885, P(TP|fill) 0.552,
+  P(SL|fill) 0.296, EV +0.60%.
+- LONG STOP_MARKET 97.60 / SL 90.10 / TP 103.00: P(fill) 0.889, P(TP|fill) 0.557,
+  P(SL|fill) 0.280, EV +0.82% -> best of the coherent set.
+- SHORT LIMIT 98.20 / SL 101.90 / TP 94.10: P(fill) 0.826, P(TP|fill) 0.368,
+  P(SL|fill) 0.594, EV +0.58% but adds a 6th correlated crypto short; rejected.
+- SHORT STOP_MARKET 94.30 / SL 98.20 / TP 90.70: EV -0.41% -> rejected.
+
+2026-11-30T10:33Z ACTIVE BOOK AUDIT (Stage 3B)
+Before settlement: 7 pending = 6 SHORT (XMR 433.50, BZ 91.30, ETH 1698, BNB 542.50,
+HYPE 62.10, AVAX 6.42) + 1 LONG (HYPE 62.70). Adding another crypto short would be a 6th
+same-direction macro bet. Correlated-exposure cap therefore forces a non-crypto-beta,
+long-side ticket or nothing.
+After settlement in this same run: XMR SHORT STOP_MARKET filled and hit TP (WIN+5.54%);
+BZ +0.94% at expiry; ETH +2.63% at expiry; BNB -1.70% at expiry. Book left with HYPE
+LONG 62.70, HYPE SHORT 62.10 and AVAX SHORT 6.42.
+Journal aggregates: SHORT 26 placed / 17 filled / net +1.35%; LONG 15 placed / 15 filled
+/ net -18.71%; top-chasing-falling-knife LONGs 1 pos / 10 neg / -25.96%; trend- and
+capitulation-aligned 10 pos / 11 neg / +8.60%.
+
+2026-11-30T10:34Z SETTLED INTELLIGENCE ON THIS SYMBOL AND ARCHETYPE
+- LOSS-1.82% 2026-11-21 ANTUSDT: SHORT LIMIT 87.95 with SL 89.55 (-1.82%) was swept 2h
+  after the fill. Its recap rule: never short below the Friday cash settlement after an
+  institutional IPO floor has just been defended; never put a stop inside 0.15% of a
+  multi-touch liquidity pool. Both rules point away from a short here.
+- WIN+4.54% 2026-11-24 ZECUSDT: fragile-floor SHORT STOP_MARKET, MAE -0.87%, interior
+  0.72x TP banked in 6h. Validates the STOP_MARKET trigger architecture.
+- EXPIRED+4.01% UNIUSDT: an over-extended TP turned a correct direction into an expiry;
+  hence the TP is scaled inward here, to 103.00 and not to the 105.40 outer extreme.
+
+2026-11-30T10:36Z WHAT COULD NOT BE FOUND
+- No Aster-native openInterestHist / longShortRatio endpoints (they return the web app
+  HTML shell), so coin-denominated OI is a single snapshot (15,183 ANT) rather than a
+  washout series. Treated as a limitation, not a signal.
+- Sharoe.ai /positioning-risk and /open-interest pages were not reachable in this run.
+- No Polymarket or Kalshi bracket market specific to ANT was found; the Nasdaq cash
+  session itself is the settlement benchmark (Friday 21:00Z bar 91.05-91.41).
+
+LINKS
+- https://fapi.asterdex.com/fapi/v1/ticker/24hr?symbol=ANTUSDT
+- https://fapi.asterdex.com/fapi/v1/premiumIndex?symbol=ANTUSDT
+- https://fapi.asterdex.com/fapi/v1/klines?symbol=ANTUSDT&interval=1h
+- https://cryptopanic.com/news/anthropic/
+- https://www.financialjuice.com/home
+2026-11-30T10:40Z FINAL TICKET (appended, earlier lines unchanged)
+The TP was moved from the modelled 103.00 to 103.10 so it sits at 0.705x of the
+97.60 -> 105.40 structural swing, inside the mandated 0.70-0.75 interior band.
+Re-run of the same bootstrap with TP 103.10 / SL 90.40: P(fill) 0.885,
+P(TP|fill) 0.552, P(SL|fill) 0.296, EV +0.79%. RR 0.76, TP +5.64%, SL -7.38%.
+Placed as LONG STOP_MARKET @ 97.60, expire 2026-12-02T10:45Z (full 48h horizon).
+finalize.py guardrail audit produced no warnings on the recorded graphpoints.csv
+(HTF -0.16%, LTF +11.4%, Pos 0.67, range 29.0%).

@@ -1,0 +1,100 @@
+2026-12-04T06:07Z  RUN START  XMRUSDT 1h, chart supplied by user (Aster Pro, last 349.26 +0.47%).
+                  Folder created with new_trade.py.
+
+2026-12-04T06:09Z  SETTLEMENT FIRST (stage 6, before the new setup).
+                  PENDING_2026-12-01T0941Z_ANTUSDT -> WIN+7.17%
+                    STOP_MARKET 104.60 filled 2026-12-01T12:15Z, TP 112.10 printed 2026-12-01T17:40Z.
+                    Window high 118.66 — the interior TP banked +7.17% while the window ran further.
+                  PENDING_2026-12-01T1011Z_SKHYNIXUSD1 -> EXPIRED (never filled)
+                    Trigger was 930.00 short; window low 945.90, so the floor never broke.
+                    Order cost nothing. This is the asymmetric payoff the STOP_MARKET trigger is for.
+                  Candles: 5m klines from fapi.asterdex.com, full place_at..expire_at coverage, no holes.
+
+2026-12-04T06:12Z  CLASS 1 — PRICE GEOMETRY (Aster fapi v3 klines, 1h x200 and 15m x44).
+                  Chart read (vision, supplied image, Nov 25 -> Dec 4, y-axis 310-550):
+                    HTF peak 528 on Nov 26, then a two-leg waterfall to 333 on Dec 3, bounce to ~360,
+                    fade to 349. Lower highs and lower lows across the whole visible window.
+                  API precision:
+                    multi-day high 528.96 (2026-11-26T07:00Z), low 328.26 (2026-12-03T12:00Z), span 200.70
+                    spot 350.66; Pos = (350.66-328.26)/200.70 = 0.112  (bottom of the multi-day range)
+                    5-day span high 429.48 / low 328.26 = 101.22; 20% guardrail = 20.24 pts
+                    ATR14 1h = 6.07 (1.73%); ATR48 1h = 7.12
+                    VWAP 12h 353.16 | 24h 346.88 | 48h 375.67 | 72h 377.20
+                      -> spot is pinned at the 24h/12h VWAP band; the 48h/72h VWAP sit 7.1-7.6% ABOVE spot,
+                         in air price has not traded since 2026-12-03T04:00Z.
+                  HTF = one-way downtrend -37.9% over 9 days. LTF (final quarter) = flush 385->328.26,
+                  counter-bounce +11.0% to 364.25, now rolled over to 347.61. LTF slope negative.
+                  Bounce ceiling = four rejections inside 18h: 364.25 / 363.68 / 364.08 / 363.05.
+                  Post-flush higher-low pivot sequence: 333.07 334.53 337.79 346.10 348.09 343.46 345.45
+                  348.62 356.09 358.22 354.57 357.09 353.40 349.80 349.52 349.47 347.61.
+                  Pivot to break = 343.46 (last clean swing low before the bounce leg).
+
+2026-12-04T06:18Z  CLASS 1 — POSITIONING.
+                  fundingRate: latest +0.00041609; previous 12 prints all positive, range
+                  0.00010-0.00097. Longs are still paying to hold into a -38% downtrend.
+                  openInterest: 919.916 contracts (coin-denominated, the metric that does not fall
+                  mechanically with price).
+                  24h ticker: -5.798%, high 378.00, low 328.26, quoteVolume 598,967.
+                  Volume climax at the low: 2026-12-03 09:00 V=221, 14:00 V=366, 15:00 V=195 — the three
+                  largest bars in the nine-day window. The counter-bounce ran on V=0-17. Bounce is
+                  unsponsored; the flush was real distribution.
+
+2026-12-04T06:22Z  CLASS 2 — CATALYSTS. No scheduled XMR-specific unlock, fork or listing event in the
+                  next 48h that would justify a counter-trend entry. Macro window 2026-12-04/05 carries
+                  no FOMC/PCE/CPI print inside the expiry. No stock-split or contract-roll gate applies.
+
+2026-12-04T06:25Z  COULD NOT FIND. fapi.asterdex.com/futures/data/openInterestHist and
+                  /globalLongShortAccountRatio and /takerlongshortRatio all return an HTTP 400 HTML error
+                  page on this venue (not a JSON error), so the OI delta series and the retail long/short
+                  skew could not be pulled from Aster directly. OI is therefore quoted as a single
+                  absolute snapshot, not a delta. Sharpe.ai /open-interest was not reachable inside this
+                  run's budget. No claim in this file depends on the missing series.
+
+2026-12-04T06:30Z  LEARNING PASS — settled recaps.
+                  WIN+5.54%_2026-11-27T1304Z_XMRUSDT (the previous XMR short):
+                    fragile-floor SHORT STOP_MARKET 433.50 filled 66m after placement, MAE -3.01%,
+                    interior 0.72x TP 409.50 printed 25m after fill. Lesson 1: on a fragile floor the
+                    trigger beats the passive bid. Lesson 2: interior scaling converted a +8.88% MFE
+                    into a booked +5.54% instead of a +1.18% expiry give-back.
+                  LOSS-8.00%_2026-11-16T1137Z_XMRUSDT:
+                    LONG LIMIT 490.56 reached +6.39% MFE, missed the outer-wick TP by 1.49%, then the
+                    Nov 20 macro cascade took it to the -8.00% stop. Same instrument, same failure mode
+                    as the manual's Lever 5 — outer-wick TP across a long window.
+                  stats.py headline: "Top-Chasing/Falling-Knife LONGs (11 orders, 11 filled):
+                  1 positive / 10 negative, sum -25.96%". Buying low in a downtrend on this book is a
+                  -25.96% strategy across 11 samples. That single line kills any counter-trend long here.
+                  XMR net across the journal: -3.00%.
+
+2026-12-04T06:34Z  ACTIVE BOOK AUDIT (stage 3B).
+                  ANTUSDT     LONG  LIMIT        107.40  PENDING (expires 2026-12-04T10:00Z)
+                  ASTERUSDT   SHORT STOP_MARKET  0.3950  PENDING
+                  SKHYNIXUSD1 SHORT STOP_MARKET  930.00  -> settled EXPIRED this run
+                  Adding one XMR SHORT gives 2 crypto shorts + 1 crypto long. Below the 3-4 same-direction
+                  correlation cap. No double-limit straddle anywhere on the book. Not adding a second
+                  long, so no correlated same-direction stacking.
+
+2026-12-04T06:40Z  JEV DECIDE — execution structure (jev-1.14.0, confidence 0.98).
+                  Candidates tested with measured geometry:
+                    A short_breakdown_stop  SL 366.50 (24.10 pts = 7.04%, 23.8% of 5d span, 4.0 ATR),
+                                            TP 312.00 (+8.88%), RR 1.26  -> SELECTED, 3/3 requirements supported
+                    B short_shelf_fade      LIMIT 363.00 / SL 369.50 -> stop 1.79% = 1.07 ATR, fails the
+                                            20.24 pt envelope guardrail (requirement 2 contradicted)
+                    C long_flush_retest     LIMIT 348.00 / TP 372.00 / SL 324.00 -> counter-HTF, Pos 0.11
+                                            is above the 0.05 capitulation gate, RR 1.00 (all 3 contradicted)
+                    D short_wide_vwap_stop  SL 379.00 above the 72h VWAP 377.20 -> doctrinally pure but
+                                            RR collapses to 0.83 (requirement 1 contradicted)
+                    E no_trade              -> 0.02
+                  Selected: SHORT STOP_MARKET 342.40, TP 312.00, SL 366.50.
+
+2026-12-04T06:44Z  FINAL TICKET + falsification checks.
+                  SHORT STOP_MARKET 342.40 (below pivot 343.46) | TP 312.00 (+8.88%) | SL 366.50 (-7.04%)
+                  RR 1.26. Trigger sits 2.26% below spot 350.66, so it only fills if the bounce fails and
+                  the post-flush higher-low structure breaks — the HTF direction confirms itself.
+                  If the bounce resumes and reclaims 364.25 the order never fills: $0 loss.
+                  TP interior check: the two prior impulse legs were 446.54->375.34 (-15.9%) and
+                  416.31->328.26 (-21.1%). An -18.5% leg from the 364.25 bounce high projects 296.9, so
+                  312.00 sits at ~0.67x of that distance — inside the 0.70x-0.75x band, not on the wick.
+                  t_extreme < t_fill gate: no conflicting extreme print inside the trigger zone; the
+                  364.25 bounce high printed 2026-12-03T21:00Z, before placement.
+                  Horizon 48h. No trailing stop (Aster Pro cannot combine a Stop Market entry with one).
+                  NOT placed anywhere — this is a journal record; Aster Pro execution is manual.

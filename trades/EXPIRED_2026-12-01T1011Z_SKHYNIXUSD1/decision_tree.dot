@@ -1,0 +1,39 @@
+digraph decision {
+  rankdir=TB;
+  node [fontname="monospace" fontsize=10];
+  idea [label="SKHYNIXUSD1 1h\nspot 962.5 Pos 0.84 range 722.7-1004.7 (29.4%)"];
+
+  geometry [label="HTF +10% impulse over 7d (compass UP)\nLTF: ATH 1004.7 then lower highs 987.1/980.4/960.8\nfloor 942.6 x3 on decaying volume 10673->681\nspot BELOW 12h VWAP 968.1, near 24h VWAP 956.1"];
+  levels [label="VWAP ladder 6h 957.1 / 12h 968.1 / 24h 956.1\n48h 930.7 / 72h 927.0\nATR14(1h) 16.45 = 1.71%\nsupport 913.5 / 902-908 / 895-898 / 868.0 / 862.3"];
+  research [label="OI 12,858 (~$12.4M) thin; funding flat\nSharpe: SKHYNIX OI $523M, Aster carry +3.1% (least crowded)\nF&G 12; news constructively bullish memory (4/4 jev_verify)\ncash 000660.KS closed 5.2% under session high; perp +1.25% premium"];
+
+  idea -> geometry -> levels -> research;
+
+  book [label="ACTIVE BOOK: 2x ANTUSDT LONG (97.60, 104.60)\nstats.py: 100% one-directional long", shape=box, style=filled, fillcolor="#ffe9c7"];
+  gate1 [label="Guardrail #1: LONG at Pos 0.84 -> forbidden\n(hist: 1 pos / 10 neg, -25.96%)\nGuardrail #3: no passive counter-trend fade\n=> SHORT breakdown STOP_MARKET, or NO_TRADE", shape=diamond];
+  research -> gate1;
+  book -> gate1 [label="needs a balancing short"];
+
+  d1 [label="jev_decide #1 structure -> short_break_940 (p 0.97)\nbeat long_ath_break, long_vwap_near, short_vwap_retest"];
+  gate1 -> d1;
+
+  d2 [label="jev_decide #2 envelope -> NONE (escaped)\nno candidate met stop-outside-wick AND 0.72 interior TP\nAND RR>=1.25 simultaneously", shape=diamond];
+  d1 -> d2 [label="ticket rejected, rebuild"];
+
+  d3 [label="jev_decide #3 trigger -> break_930 (p 0.81, conf 0.78)\ntrigger at 48h VWAP 930.7 / Nov30 base 929.7-928.2\nSL 964.0 (24h VWAP +0.8%, above 960.8/963.6 highs)\nTP 881.0 (0.72 of 930->862.3, above 868.0 platform)"];
+  d2 -> d3;
+
+  rej1 [label="REJECT 941 trigger + SL 992: RR 1.12 < 1.25", shape=box];
+  rej2 [label="REJECT 941 trigger + SL 976.5: stop 0.40% under the\n05:00 wick 980.4 = ANTUSDT LOSS-1.82% failure mode", shape=box];
+  rej3 [label="REJECT LONG 1012 ATH break: Pos 1.03, book 3/3 long", shape=box];
+  rej4 [label="REJECT LONG 962 at 24h VWAP: Pos 0.84 guardrail #1", shape=box];
+  d3 -> rej1; d3 -> rej2; d3 -> rej3; d3 -> rej4;
+
+  check [label="falsification: no split/roll within 72h\nsqueeze window 14:30Z (SKHY ADR open) - 16:00Z (Huang)\n930 trigger only fills if that squeeze fails"];
+  d3 -> check;
+
+  fill [label="P(fill) 0.72  P(TP|fill) 0.58\nrisk 3.66% / reward 5.27% / RR 1.44\nSTOP_MARKET never fills unless the floor breaks"],
+   check -> fill;
+  fill -> decide [label="place"];
+  decide [label="SHORT STOP_MARKET 930.00\nTP 881.00 / SL 964.00\nexpire 2026-12-03T10:15Z", shape=diamond, style=filled, fillcolor="#d7f5dd"];
+}

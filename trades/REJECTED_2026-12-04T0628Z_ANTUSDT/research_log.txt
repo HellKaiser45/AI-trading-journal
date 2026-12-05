@@ -1,0 +1,76 @@
+THESIS
+ANTUSDT (Anthropic tokenized-equity perp, Aster) is a parabolic, exhausted advance, not an actionable trend.
+Six days ago it printed ~84.4; it ran +48.6% to a 125.26 spike high at 2026-12-04T02:00Z, then gave back
+-8.4% in five hours. Price now sits at 116.58, mid-range, below the 6h/12h/24h VWAP cluster (119.05 /
+119.82 / 118.88) and above the 48h/72h VWAP shelves (115.11 / 112.33), with the final-quarter LTF still
+expanding downward. Both a with-trend long and a counter-trend fade fail the journal's geometry guardrails
+on the same axis: ANT's ATR14(1h) is 2.20% of price, so the smallest honest stop outside the multi-session
+wick envelope is ~4-5 ATR = 10-13 pts = 24-31% of the visible range, which caps every achievable RR below
+2:1. DECISION: NO TRADE. Documented as REJECTED.
+
+CHART GEOMETRY (vision read of the supplied ANTUSDT 1h image, window 2026-11-27 17:00Z -> 2026-12-04 06:28Z)
+- Visible range low ~84.4 (Nov 27), high ~125.6 (Dec 4 02:00Z). Span 41.2 pts = 48.8% of price.
+- Pos = (116.58 - 84.4) / 41.2 = 0.78. Upper quintile, inside the Lever-1 no-LONG band at its edge.
+- HTF: clean six-day uptrend, higher highs and higher lows, +38% on the visible window.
+- LTF (final quarter, Dec 2 12:00Z onward): +10.6% up, then a parabolic blow-off and a -8.4% reversal.
+- Structure: distribution bar 2026-12-04T02:00Z O124.46 H124.72 L117.76 C117.96 (-5.2% body, closed 0.11%
+  off its low). The bounce reached only 117.10 = 23.6% retrace of the 125.26->114.68 drop, then stalled.
+  Price is now parked under the 117.76 breakdown shelf, which is the first thing a long must reclaim.
+- Support block 111.4-115.4: Dec 3 base tested five times (111.59 / 112.69 / 113.20 / 113.40 / 113.82),
+  48h VWAP 115.11, 72h VWAP 112.33. Resistance block 117.8-119.3: the breakdown shelf plus 24h VWAP 118.88.
+
+CLASS 1 POSITIONING (Aster fapi, fetched 2026-12-04T06:30Z)
+- VWAP: 6h 119.05 / 12h 119.82 / 24h 118.88 / 48h 115.11 / 72h 112.33 / 168h 106.55.
+- ATR14(1h) = 2.5664 = 2.20% of price. Extremely high for a 1h chart.
+- Funding (Aster fapi v3/fundingRate, last 10 prints): -0.00373%, 0.00000%, -0.00640%, -0.03640%,
+  -0.00732%, -0.01793%, -0.03821%, -0.00702%, 0.00000%, -0.04942%. Negative on 9 of 10, latest -0.0494%
+  per 8h, i.e. shorts have been paying longs through a +48% rally. That is short positioning into strength,
+  the raw material of a squeeze, and it argues against initiating new shorts at mid-range.
+- Coin-denominated OI: 25,706 ANT now vs 22,284 ANT logged in this journal on 2026-12-02 = +15.3% real new
+  positioning while price rose 8.4%. Not the USD-denominated optical artifact; genuinely new contracts.
+- 24h: high 125.26, low 113.20, quote volume $9.0M, price +1.21% over 24h.
+- Binance ANTUSDT perp quotes the same index (mark 116.86, index 116.99), so this is a cross-venue tokenized
+  equity, not an Aster-only book.
+
+CLASS 2/3 CATALYSTS
+- 2026-12-03: "Anthropic Now Below Its IPO Price. ANT Tokens Face Their First Stress Test" (The Defiant).
+  The token has already broken its IPO reference, which is the structural backdrop to this blow-off.
+- 2026-12-02: CME Group targets Dec 21 2026 for Anthropic stock futures. A dated, known volatility window
+  sitting 17 days out — outside any 48h horizon, so it cannot be used to justify a short-horizon entry.
+- Anthropic CFO sold $75M (prior session note); HSBC projects a ~20% decline into 2027 (prior session note).
+- RWA perp peers: SK Hynix (SKHYNIXUSD1) sliding today per Investing.com while Benzinga reports after-hours
+  gains and KOSPI strength; the RWA-equity complex is internally conflicted today, so no clean dispersion leg.
+
+CANDIDATE STRUCTURES MEASURED (all rejected)
+- A long near-market LIMIT 116.30 / TP 122.70 / SL 111.00: RR 1.21, SL 2.06xATR = 12.8% of range.
+  Fails Lever 1 (Pos 0.78 upper quintile), Lever 3 (LTF expanding down), Lever 4 (12.8% < 20%).
+- B long STOP_MARKET 117.20 / TP 124.50 / SL 111.00: RR 1.18, SL 2.41xATR = 14.9% of range.
+  Trigger sits 0.53% above spot, so it is a market entry with a 5.3% stop; fails Lever 4.
+- C short LIMIT 118.70 (38.2% retrace 118.72 = 24h VWAP 118.88) / TP 111.50 / SL 123.00: RR 1.67,
+  SL 1.68xATR = 10.4% of range. Counter-HTF into a negative-funding short squeeze build; fails Lever 3/4.
+- D short STOP_MARKET 111.40 / TP 106.50 / SL 117.20: RR 0.84, SL 2.26xATR = 14.0% of range. Weakest RR
+  of the four; fails Lever 4 and the >=2:1 requirement.
+- E ANT/SKHYNIX dispersion long/short pair: both legs individually fail above, and the active book already
+  carries an ASTER short (triggered) plus an XMR short (pending). Adding two more legs adds correlation
+  without adding a clean edge.
+
+ACTIVE BOOK AUDIT (scripts/stats.py, this run)
+- 3 active. ANTUSDT LONG LIMIT 107.40 PENDING, expires 2026-12-04T10:00Z. Since placement the 1h low was
+  107.49 — the limit missed filling by 0.09 (0.08%), so this ticket will expire unfilled at 10:00Z. Nothing
+  to hedge or offset. Do not stack a second ANT ticket on top of an expiring one.
+- ASTERUSDT SHORT STOP_MARKET 0.3950: since placement 2026-12-03T09:50Z the low was 0.3945, so the trigger
+  has fired and the position is live and underwater at 0.4007. This is the real exposure to manage today.
+- XMRUSDT SHORT STOP_MARKET 342.40: 14h low 343.46, not yet reached; still legitimately pending.
+- Cohort context: trend/capitulation-aligned entries aggregate +18.99% (29 fills); top-chasing/falling-knife
+  LONGs aggregate -18.79% (12 fills, 2 pos / 10 neg). ANT at Pos 0.78 with a live LTF reversal is exactly
+  the profile of the second cohort. Base win rate 33.3%, avg win +4.39%, avg loss -2.74%.
+
+LINKS
+- https://fapi.asterdex.com/fapi/v1/klines?symbol=ANTUSDT&interval=1h&limit=200
+- https://fapi.asterdex.com/fapi/v3/fundingRate?symbol=ANTUSDT&limit=10
+- https://fapi.asterdex.com/fapi/v3/openInterest?symbol=ANTUSDT
+- https://fapi.asterdex.com/fapi/v3/ticker/24hr?symbol=ANTUSDT
+- https://news.google.com/rss/search?q=%22Anthropic%22+stock+OR+ANT+token
+- https://news.google.com/rss/search?q=SK+hynix+OR+semiconductor+stocks
+- Browser tool: unavailable this run ("No browser is connected"), so CryptoPanic/Sharpe/FinancialJuice
+  rendered pages could not be read; Google News RSS and Aster REST were used instead.

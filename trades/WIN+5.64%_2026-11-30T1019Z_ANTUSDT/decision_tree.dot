@@ -1,0 +1,33 @@
+digraph decision {
+  rankdir=TB;
+  node [shape=box, style=rounded, fontname="monospace", fontsize=10];
+
+  // ---- Stage 1: chart geometry (vision only, from the supplied 1h ANTUSD1 screenshot) ----
+  chart [label="ANTUSD1 1h, Nov 18 -> Nov 30 11:00 UTC\nhigh 105.4 (Nov 19 16Z), low 77.6 (Nov 25)\nspot 96.45, Pos 0.67, range 27.8 = 29%\nHTF -0.16% (crash + V-recovery)\nLTF +11.4% steady up, higher lows 91.18/91.96/92.29/94.40"];
+  structure [label="Nov 19 16-17Z: 351,033 ANT vs 700-2,000 typical = institutional distribution\noverhead supply 96.3-99.6 (Nov 19) then 101.2-105.1\n0.715 fib retrace of 105.4->74.0 = 96.45 (price sits exactly on it)\n7d high 97.11 printed today; Fri cash close 91.05-91.41, weekend gap +5.9%"];
+
+  // ---- Stage 2: research (Class 1 anchoring, Classes 2-5 veto/confirm) ----
+  research [label="Class 1: funding flat-to-negative (-0.00006, ten 0.00000 prints) => shorts NOT paying premium\nOI 15,183 ANT (~$1.47M) tiny book; 168h POC 89\nATR14 1h 1.26 (1.3%); VWAP 12h 94.02 / 24h 93.84 / 48h 93.59 / 72h 90.54\nClass 2: no tier-1 US print before 14:30Z cash open; FOMC is Dec 9 => window clean\nClass 3-5: co-founders sold ~$2B at IPO, bonds tagged junk, $10-strike puts to 2029\n=> structural bear narrative, but all long-dated: VETO on shorts only, not a 48h trigger\nTape: SKHYNIX +10.1%, SOXL +9.1%, SNDK +6.5%, MU +4.8%, BTC +2.3%, ETH +3.4%"];
+
+  // ---- Stage 3: learning pass + book audit ----
+  book [label="Active book PRE: 6 SHORT (XMR/BZ/ETH/BNB/HYPE/AVAX) + 1 LONG => correlation cap hit\nJournal: top-chasing/falling-knife LONGs 1W/10L (-25.96%); aligned 10W/11L (+8.60%)\nLOSS-1.82% ANT 11-21: short fade under the cash close was swept in 2h\nWIN+4.54% ZEC: STOP_MARKET floor-break architecture, MAE -0.87%\nEXPIRED+4.01% UNI: over-extended TP converted a right direction into an expiry"];
+
+  // ---- Stage 4: JEV conclave over execution architectures ----
+  jev [label="jev_decide (0.99, no requirement contradicted)\nA breakout LONG STOP_MARKET 0.99\nB supply-fade SHORT 0.00 (adds 6th correlated short)\nC checkmate fade+flip 0.00 (counter-trend passive leg)\nD no-trade 0.01", shape=diamond];
+
+  gate_limit  [label="PASSIVE LIMIT below spot?\n94.10 bid: P(fill) 0.727, P(TP|fill) 0.172, P(SL|fill) 0.629, EV -0.54%\n=> rejected: buys only when the call is wrong"];
+  gate_short  [label="SHORT into the expanding LTF?\n98.20 fade: EV +0.58% but P(SL|fill) 0.594 and 6th correlated crypto short\n=> rejected"];
+  gate_stop   [label="STOP_MARKET on momentum confirmation?\n97.60 / SL 90.40 / TP 103.10: P(fill) 0.885, P(TP|fill) 0.552,\nP(SL|fill) 0.296, EV +0.79% => ACCEPTED"];
+
+  // ---- final ticket geometry ----
+  fill  [label="STOP_MARKET 97.60 fills ONLY above 7d high 97.11 + Nov 19 97.31 pool\nif price rolls over first => never fills, $0 loss"];
+  sl    [label="SL 90.40 = -7.38%\nbelow 72h VWAP 90.54, Nov 28 floor 90.79 and Friday cash settlement 91.05\nenvelope 7.38% vs required 3.20% => never inside noise"];
+  tp    [label="TP 103.10 = +5.64% = 0.705x of the 97.60 -> 105.40 structural swing\ninside the interior 70-75% band, below the 105.40 outer wick that already rejected"];
+  exp   [label="expire 2026-12-02T10:45Z = full 48h multi-session horizon, no trailing choke"];
+
+  chart -> structure -> research -> book -> jev;
+  jev -> gate_limit [label="reject"];
+  jev -> gate_short [label="reject"];
+  jev -> gate_stop  [label="select"];
+  gate_stop -> fill -> sl -> tp -> exp;
+}

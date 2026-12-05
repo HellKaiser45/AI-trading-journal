@@ -1,0 +1,139 @@
+THESIS
+NVDAUSD1 (NVIDIA Nasdaq-equity perp on Aster) is in a 4H downtrend that broke its
+8-day low today on a live idiosyncratic governance catalyst, and spot 139.62 sits
+below every VWAP from 12h to 168h (141.01 / 142.79 / 145.71 / 147.46 / 149.36).
+The trade is to sell the first counter-bounce into the 144.86-145.71 supply shelf,
+not to chase the breakdown at market: the fall has already run -14.9% in three
+sessions, so a market short pays 6.07% of stop distance for 6.74% of reward (RR 1.11),
+while the same structural stop quoted from a 144.90 limit pays RR 2.84.
+INVALIDATION: a 1h close above 149.90 (above the 72h VWAP 147.46 and the 148.25 /
+149.65 swing-high block) kills the lower-high sequence and the idea.
+
+2026-12-04T19:20Z DATA CHECKED - prices & positioning (Class 1)
+- Aster ticker NVDAUSD1: last 139.53, 24h -6.66%, high 151.36, low 136.84,
+  quoteVol $100.22M. Mark 139.53, index 139.48 (basis +0.04%, no dislocation).
+- 1h klines Aster, 199 closed bars 2026-11-26T12:00Z..2026-12-04T18:00Z.
+  Measured window (last 192h): low 136.84 (printed today 15:00Z), high 160.78
+  (12-01T00:00Z). Span 23.94 pts = 17.49% of spot. Pos = 0.112.
+- ATR14: 1h 1.924 (1.38%) | 4h 3.973 (2.85%) | 1d 10.806 (7.74%).
+  Envelope minimum = 0.15 x 23.94 = 3.591 pts = 2.57% of spot.
+- VWAPs (Aster 1h, anchored at last close): 12h 141.013 (+1.22% above spot) |
+  24h 142.805 (+2.28%) | 48h 145.711 (+4.36%) | 72h 147.472 (+5.62%) |
+  168h 149.359 (+6.99%). Price is BELOW all five: clean HTF-downtrend structure.
+- 4H descending highs: 160.78 (12-01) -> 153.22 (12-03) -> 151.36 (12-04T00Z)
+  -> 145.62 -> 144.86 -> 140.19. Sequential lower highs, lower lows.
+- Open interest 14,039 NVDA = $1.96M. Very thin book; a single $2M order moves it.
+  Funding 0.0 for ten consecutive prints (stock perp, no funding pressure either way).
+- Volume profile (1h closes, last 192h, 40 buckets): heaviest traffic 149-153 and
+  151-152; the 140-145 shelf is comparatively thin, which is why a bounce there
+  should meet supply rather than absorption.
+
+2026-12-04T19:22Z DATA CHECKED - catalysts (Classes 2 & 3)
+- Class 3 (unscheduled, today): "Nvidia's CEO Huang's security clearance was
+  revoked after he resigned - NYT" 18:48 Dec 04; "NYT cites Dept of Energy official
+  on Huang clearance revocation" 18:50; "US Representative Meeks: Will call Huang
+  and Teter back to testify in 2027 $NVDA" 19:18; "Sen. Cantwell requests joint
+  panel hearing with Lutnick on Dec. 17" 18:27; "Hugging Face CEO: Huang turmoil
+  won't affect deal - Semafor" 18:55. Source: FinancialJuice live squawk wire.
+- Class 3 counterweight: "Trump: TSMC coming with $265b investment into us" 19:27
+  and the Phoenix TSMC plant inauguration with Cook/Tan/Amon/Su attending 19:20.
+  This is a positive-sector headline that argues AGAINST a chase and FOR waiting
+  at a higher price: it can produce exactly the counter-bounce the limit needs.
+- Class 2 (scheduled, already printed) 14:30 Dec 04: US Nonfarm Payrolls -6k vs
+  +90k forecast (previous 165k); US Private Payrolls +6k vs +89k; US Unemployment
+  Rate 4.0% vs 4.1% forecast. A labor-market collapse print, risk-off for high-beta
+  equity. 16:00 Dec 04: UMich Sentiment 55.7 vs 53.2 forecast (beat).
+- Class 2 ahead: no NVDA earnings inside the 48h window; next scheduled US equity
+  catalyst is the Dec 17 congressional panel, outside the horizon.
+
+2026-12-04T19:24Z DATA CHECKED - cross-asset & market context
+- Semis complex broadly lower today: SOXLUSD1 -14.58%, KORUUSD1 -13.79%,
+  SKHYNIXUSD1 -6.40%, MUUSD1 -3.21%; the exception is SNDKUSD1 +3.74% (memory).
+  An NVDA-specific short is therefore NOT purely a sector beta bet, but the sector
+  is not fighting it either.
+- Crypto risk proxy: BTCUSDT -5.12% at 49,358 (below 50k), ETHUSDT -1.97%,
+  SOLUSDT -7.25%, XRPUSDT -7.70%. Crypto is the correlated risk asset here.
+- Sharpe.ai /market-brief: total market cap $1.83T (-6.72% 24h); open interest
+  $64.05B (-2.36%); 24h liquidations $480.42M with longs $332.14M vs shorts
+  $148.28M; Fear & Greed 6 (Extreme Fear); BTC dominance 54.85%; stablecoin supply
+  $283.32B (-0.65% 7d); average RSI 35.4. Longs are being flushed, not squeezed.
+- Coin-denominated OI over the last 24h (Binance futures proxy, the only venue
+  publishing an OI history endpoint this run): BTC 118,408 -> 124,239 (+4.9%);
+  XRP 286.6M -> 313.0M (+9.2%); SOL 9.92M -> 10.57M (+6.6%); ETH 2.70M -> 2.76M
+  (+2.4%). Rising coin-denominated OI INTO a dump = new shorts/longs adding, NOT
+  a washout. This disqualifies every bottom-fishing LONG in crypto right now.
+- Aster does not expose /fapi/v1/openInterestHist, /futures/data/openInterestHist,
+  takerlongshortRatio or globalLongShortAccountRatio (all return the SPA HTML
+  shell, i.e. 404-equivalent). Only the point-in-time /fapi/v3/openInterest works.
+
+2026-12-04T19:26Z DATA CHECKED - market scan (30 symbols, quoteVol >= $3M)
+- Full 646-pair ticker pulled; 38 symbols cleared $3M quote volume; 30 had enough
+  kline history. Mechanical structural RR screen (envelope-compliant stops, 0.72x
+  interior targets) returned RR >= 1.50 on only: ASTERUSDT LONG break 2.80,
+  SOLUSDT LONG near 2.12, QQQUSD1 LONG break 1.96, SPCXUSD1 LONG break 1.87,
+  CLUSD1 LONG break 1.76, SNDKUSD1 SHORT near 1.70, SNDKUSDT SHORT near 1.66.
+- Every one of those was then rejected on coherence: ASTERUSDT/SOLUSDT are
+  falling-knife longs (HTF -19.5% / -11.4%, LTF -15.4% / -12.9%, Pos 0.18 / 0.09)
+  into RISING coin-denominated OI; QQQUSD1/SPCXUSD1/CLUSD1 are sub-1.5% ATR
+  instruments where a 1.3-1.4% stop is inside noise; SNDK's +14.7% LTF impulse is
+  expanding against the fade; and the crypto book already carries two live shorts.
+- Crypto majors all sit at Pos 0.02-0.06 (BTC 0.02, XRP 0.03, BNB 0.04, MSTR 0.04,
+  SOL 0.06) with falling LTF between -12.9% and -22.9% and no structural floor left
+  below them that a 48h target could reach: per Lever #1 they are untouchable long,
+  and a breakdown SHORT below a floor that is already 0.02-0.06 from the range low
+  has no interior target left to scale into.
+
+2026-12-04T19:30Z FINAL TICKET + falsification checks
+                  SHORT LIMIT 144.90 | TP 130.70 (-9.80%) | SL 149.90 (+3.45%)
+                  RR 2.84 on the fill, 2.25 from spot 139.62 if not filled.
+                  Entry 144.90 tags the 12-04T13:00Z rejection high 144.86 and sits
+                  just under the 48h VWAP 145.711; it is 3.78% above spot, so it only
+                  fills if the counter-bounce actually reaches supply. If price just
+                  keeps falling the order never fills: $0 loss (Lever #2/#3).
+                  SL envelope: 149.90 - 144.90 = 5.00 pts = 1.39x the 3.591-pt
+                  minimum and 2.60x ATR14(1h). It clears the 72h VWAP 147.472, the
+                  148.25 swing high and the 149.65 swing high; it is 1.44 pts under
+                  the 168h VWAP 149.359 and under the 151.34/151.36 overshoot block.
+                  TP interior: outer extreme 125.20 (11-20 low). 0.72 x (144.90 -
+                  125.20) = 14.18 pts -> 130.72; booked at 130.70, i.e. 0.717x,
+                  inside the 0.70x-0.75x band and above the outer wick (Lever #5).
+                  t_extreme < t_fill gate: the 144.86 rejection high printed
+                  12-04T13:00Z, before placement; no conflicting extreme inside the
+                  trigger zone. Horizon 48h. No trailing stop (Aster Pro UI cannot
+                  combine a Stop Market or Limit entry with one).
+                  Deliberately NOT a STOP_MARKET breakdown: the -14.9% three-session
+                  fall means the remaining distance to 130.70 is 5.87% while the stop
+                  back above the 48h VWAP is 7.34%, i.e. RR 0.80. Chasing a spent
+                  breakdown fails the reward test, so the momentum-confirmed order
+                  type is the wrong tool here and the fade-into-supply is the right one.
+                  NOT placed anywhere - this is a journal record; Aster Pro execution
+                  is manual.
+
+LINKS
+- FinancialJuice squawk + calendar: https://www.financialjuice.com/home
+- Sharpe.ai market brief: https://www.sharpe.ai/market-brief
+- Aster V3 futures klines/ticker/premiumIndex/openInterest: https://fapi.asterdex.com
+- Binance futures OI history (proxy, Aster has no equivalent): https://fapi.binance.com/futures/data/openInterestHist
+2026-12-04T20:01Z GUARDRAIL ACKNOWLEDGED (finalize.py stderr)
+                  finalize.py emitted: "warning: guardrail #2 (far passive LIMIT): entry is
+                  4.02% away from pre-trade spot (144.9 vs 139.3); historical far limits
+                  missed ~44% of winning trend moves - prefer near-market LIMIT or STOP_MARKET".
+                  Accepted deliberately, with the counter-argument recorded so the cohort
+                  statistics do not get quietly bent:
+                  (a) Guardrail #2 was measured on TREND-CONTINUATION limits, where a far
+                      bid misses the move it was meant to join. This is the opposite case:
+                      a mean-reversion fade into a named supply shelf (Setup C), inside an
+                      HTF downtrend, where NOT filling is the desired outcome in the
+                      state of nature that price simply keeps falling. The trigger is not
+                      "in space" - it is the 12-04T13:00Z rejection high 144.86 plus the
+                      48h VWAP 145.711.
+                  (b) Honest fill estimate: +3.78% above spot against ATR4h 2.85% and a
+                      live positive-sector catalyst (TSMC $265b / Phoenix plant). Judged
+                      P(fill) ~0.50 over 48h. If it does not fill the journal settles
+                      EXPIRED at $0.00, which is a correct outcome, not a miss.
+                  (c) The near-market and STOP_MARKET alternatives were priced and rejected
+                      by jev_decide #1 at 0.00: MARKET gives RR 1.11 and the breakdown
+                      STOP_MARKET gives RR 0.80 after a -14.9% three-session fall.
+                  Total cost of being wrong about the guardrail: one unfilled order and a
+                  regression case for the next learning pass. Total cost of obeying it here:
+                  taking RR 0.80-1.11 on a spent move.

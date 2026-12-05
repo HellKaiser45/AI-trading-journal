@@ -1,0 +1,35 @@
+digraph decision {
+  rankdir=TB;
+  node [shape=box, style=rounded, fontname="monospace", fontsize=10];
+
+  // ---- Stage 1: chart geometry (vision only, supplied ASTERUSD1 1h screenshot) ----
+  chart [label="ASTERUSD1 1h, Nov 28 12:00 -> Dec 3 10:00 UTC\nO0.4114 H0.4120 L0.4036 C0.4046 (-1.68%)\nhigh 0.5075 (Nov 29 04Z), low 0.4036 (Dec 3)\nspot 0.4046, Pos 0.00, range span 25.4%\nHTF -20.9% one-way down; LTF vertical capitulation\nlower highs 0.5075 -> 0.4890 -> 0.4870 -> 0.4740"];
+  structure [label="supply block 0.4850-0.5150 (Nov 28-29 distribution) caps every bounce\nbroken twice-tested shelf 0.4700-0.4830 is now resistance\nALL-TIME-LOW floor 0.4000 triple-tested today (0.4000/0.4008/0.4019)\npost-crash bounce high 0.4142; no historical support below 0.4000"];
+
+  // ---- Stage 2: research (Class 1 anchoring; Classes 2-5 confirm/veto) ----
+  research [label="Class 1 volume climax ~100x (14.39M vs 0.17M baseline)\nClass 1 coin-OI ADDED through crash 129.51M -> 130.84M => NO washout\nClass 1 Aster venue OI -10.88% 7d (-$120.06M), sharpest of any venue\nClass 1 funding mildly positive (+0.0001..+0.00024), no short crowding\nClass 2 today ISM Services 16:00Z, Dec 4 13:30Z NFP; no ASTER event in window\nClass 3 no ASTER headline inside 72h; 400M team unlock delayed to 2027-09-17\nClass 5 stablecoin supply -0.38% 7d, chain TVL -11..-25% 30d => confirms\nTape: BTC -7.50%, mcap -8.13%, liqs $377M (87% longs), F&G 13 Extreme Fear"];
+
+  // ---- Stage 3: learning pass + active book audit ----
+  book [label="Active book PRE: 3 LONG (ANT x3) + 1 SHORT (SKHYNIX) => LONG-skewed\nAdding a crypto SHORT here REDUCES the directional skew, no correlation stack\nJournal cohorts: falling-knife/top-chasing LONG 1W/10L (-25.96%)\ntrend-aligned cohort 14W/14L (+13.35%)\nWIN+5.64% ANT 11-30 (STOP_MARKET breakout, filled 5m later, TP in 6.4h)\nEXPIRED+4.01% UNI: over-extended TP turned a right call into a give-back"];
+
+  // ---- Stage 4: JEV conclave over execution architectures ----
+  jev [label="jev_decide #1 (conf 0.73, 0 requirements contradicted)\nA breakdown SHORT STOP_MARKET 0.76\nB capitulation LONG at market 0.00 (no coin-OI washout)\nC reclaim LONG STOP_MARKET 0.00 (counter-HTF)\nD two-sided coil straddle 0.00\nE far passive SHORT LIMIT 0.4390 0.01\n+ none 0.17, investigate 0.05", shape=diamond];
+  jev2 [label="jev_decide #2 geometry (conf 0.99)\ntight 0.3980 / RR 1.40 => 0.00\nbalanced 0.3950 / RR 1.52 => 0.99\ndeep 0.3920 / RR 1.68 => 0.00", shape=diamond];
+  jev3 [label="jev_decide #3 target (conf 0.59)\nTP 0.3700 RR 1.09 => 0.00 (sub-1.5 RR)\nTP 0.3600 RR 1.52 => 0.29\nTP 0.3450 RR 2.17 => 0.06\nTP 0.3330 RR 2.70 => 0.65 SELECTED", shape=diamond];
+
+  gate_long  [label="Bid the all-time low instead?\njev_decide #1 gave the capitulation LONG 0.00\nfalling-knife exception requires a coin-OI washout that is absent\n(coin OI ROSE through the flush) and the journal's LONG cohort is\n5W/11L for -12.49% => REJECTED"];
+  gate_limit [label="Far passive SHORT LIMIT at 0.4390?\n8.5% above spot; guardrail #2 far-limit adverse selection\nand it needs a counter-trend rally first => REJECTED"];
+  gate_stop  [label="SHORT STOP_MARKET 0.3950 on floor failure?\njev_decide #1 0.76, #2 0.99, #3 0.65\nnever fills unless the floor actually breaks => $0 loss if it holds\n=> ACCEPTED"];
+
+  // ---- final ticket geometry ----
+  fill  [label="TRIGGER 0.3950 = 1.25% below the 0.4000 round number\n= 0.60x ATR24 below it, outside the sweep-wick noise band\nfills only if the floor fails, i.e. on momentum confirmation"];
+  sl    [label="SL 0.4180 = +5.82% above trigger\n0.92% above the 0.4142 post-crash bounce high\n= 21.3% of the 25.4-26.7% multi-day range span (>= 20% guardrail)\n= 3.6x ATR24 => outside the multi-session wick envelope"];
+  tp    [label="TP 0.3330 = -15.70% below trigger = 2.70 RR\n= exactly 0.75x of the 0.0830 measured-move projection (0.3120)\ninterior target scaling, not the outer extreme\nround-number liquidity magnet (0.3330 / 0.33 handle)"];
+  exp   [label="place 2026-12-03T10:40Z, expire 2026-12-05T10:30Z\n= full 48h multi-session structural horizon, no trailing choke"];
+
+  chart -> structure -> research -> book -> jev;
+  jev -> gate_long  [label="reject"];
+  jev -> gate_limit [label="reject"];
+  jev -> gate_stop  [label="select"];
+  gate_stop -> jev2 -> jev3 -> fill -> sl -> tp -> exp;
+}

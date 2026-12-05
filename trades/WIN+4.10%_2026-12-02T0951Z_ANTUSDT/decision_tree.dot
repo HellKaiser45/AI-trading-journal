@@ -1,0 +1,38 @@
+digraph decision {
+  rankdir=TB;
+  node [fontname="monospace" fontsize=10];
+  idea [label="ANTUSDT 1h\nspot 107.44 | Pos 0.78 | range 90.87-113.12 (20.5%)"];
+
+  geometry [label="HTF (Nov28->Dec2) +17.5% up, impulse 90.87 -> 113.12\nLTF +5.0% up but decelerating: lower highs\n113.12 -> 112.61 -> 111.15 -> 108.89 -> 108.56\nflag floor 106.67 / 106.97 / 107.20 / 107.37 / 107.44 x5\nvolume decay 54,196 -> 2,680 per 4h"];
+  levels [label="VWAP ladder 6h 107.77 / 12h 108.56 / 24h 108.55\n48h 105.05 / 72h 104.32 / 168h 101.07\nATR14(1h) 1.49 = 1.39%\nsupport 106.67 / 105.60 / 103.42-104.40 / 101.54\nresistance 108.89 / 110.32 cash close / 111.15 / 113.12"];
+  research [label="funding -0.0131% (longs not crowded)\nOI 22,284 ANT thin on Aster; aggregate $899.68M\nAster carry -23.23% APR: shorts pay longs\nHL ANT shorts liquidated $10.3M, OI +11.6%\nnews: +40% in six days, Baird Outperform\nvs CFO sold $75M, HSBC sees -20% in 2027\ncash close 110.32 -> perp 2.6% discount"];
+
+  idea -> geometry -> levels -> research;
+
+  book [label="ACTIVE BOOK before this run: 2x ANTUSDT LONG\n(STP 97.60 TP 103.10 / STP 104.60 TP 112.10, both\nalready through their triggers, expire 10:15Z/10:45Z)\n+ 1x SKHYNIXUSD1 SHORT 930 (expire 10:15Z)", shape=box, style=filled, fillcolor="#ffe9c7"];
+  research -> book;
+
+  gate1 [label="Guardrail #1 pass: LONG at Pos 0.78 with HTF +17.5%\nand LTF +5.0% is not a top-chase and not a falling knife\n(the 1-pos/10-neg cohort was Pos>0.80 or LTF<0)", shape=diamond];
+  book -> gate1;
+
+  d1 [label="jev_decide #1 structure -> near_limit_10740 (p 0.87)\nbeat break_market_10980 (0), adapt_bull (0.07),\nshort_flag_break (0, all 3 requirements contradicted)"];
+  gate1 -> d1 [label="LONG only, aligned with compass"];
+
+  d2 [label="jev_decide #2 envelope -> env_10390_11180 (p 0.99)\nSL 103.90 sits under 48h VWAP 105.05 AND 72h VWAP 104.32\nAND the Dec1 12:00-13:00 shelf 103.68/103.42\nTP 111.80 = 0.77x of 107.40->113.12, inside the shelf\nRR 1.26 = journal winner band (1.20-1.45)"];
+  d1 -> d2;
+
+  rej1 [label="REJECT env_10290_11180: RR 0.94 < 1.20", shape=box];
+  rej2 [label="REJECT env_10390_11290: TP inside the 112.19-113.12\nrejection block (the XMR 0.4%-beyond-the-low give-back trap)", shape=box];
+  rej3 [label="REJECT env_market_10855: MARKET at the 12h VWAP\npays 1.15 more, RR collapses to 0.70", shape=box];
+  rej4 [label="REJECT break_market_10980: RR 1.41 but TP 118.10 is\n4.4% above the ATH with no overhead structure;\nP(TP|fill) ~0.35 -> expectancy -0.84", shape=box];
+  rej5 [label="REJECT short_flag_break 106.50: fights the HTF\ncompass, Pos 0.78 not top-of-range, shorts already\nbeing squeezed and funding negative", shape=box];
+  d2 -> rej1; d2 -> rej2; d2 -> rej3; d1 -> rej4; d1 -> rej5;
+
+  check [label="falsification: no split / roll / unlock inside 72h\ncash market CLOSED, perp at 2.6% discount to 110.32\nmacro 14:15Z ADP + 16:00Z Nvidia counsel can gap either way\n-> 48h horizon and a 3.26% envelope absorb the print"];
+  d2 -> check;
+
+  fill [label="at-placement geometry: Pos 0.78, HTF +17.5%, LTF +5.0%,\nrange 19.9% -> guardrail #4 min envelope 2.98%, actual 3.26%\nP(fill) 0.90 (entry 0.04% under spot, 09:30 candle already\nprinted 107.37), P(TP|fill) 0.58, RR 1.26\nexpectancy per placement 0.90*(0.58*4.10-0.42*3.26) = +0.91%"];
+  check -> fill;
+  decide [label="LONG LIMIT 107.40\nTP 111.80 / SL 103.90\nplace 2026-12-02T10:05Z expire 2026-12-04T10:00Z", shape=diamond, style=filled, fillcolor="#d7f5dd"];
+  fill -> decide [label="place"];
+}

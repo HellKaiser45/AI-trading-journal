@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="700" viewBox="0 0 1400 700">
+<rect width="1400" height="700" fill="#0d1117"/>
+<text x="80" y="24" fill="#c9d1d9" font-family="monospace" font-size="13">ANTUSDT 1h | LONG LIMIT 107.40 | TP 111.80 (+4.10%) | SL 103.90 (-3.26%) | RR 1.26</text>
+<text x="1330" y="24" fill="#6e7681" font-family="monospace" font-size="11" text-anchor="end">placed 2026-12-02T10:05Z, expire 2026-12-04T10:00Z | fill on flag-floor retest</text>
+<line x1="80" y1="636.2" x2="1340" y2="636.2" stroke="#1b2430"/>
+<text x="1346" y="639.2" fill="#7d8899" font-family="monospace" font-size="10">90</text>
+<line x1="80" y1="588.5" x2="1340" y2="588.5" stroke="#1b2430"/>
+<text x="1346" y="591.5" fill="#7d8899" font-family="monospace" font-size="10">92</text>
+<line x1="80" y1="540.8" x2="1340" y2="540.8" stroke="#1b2430"/>
+<text x="1346" y="543.8" fill="#7d8899" font-family="monospace" font-size="10">94</text>
+<line x1="80" y1="493.1" x2="1340" y2="493.1" stroke="#1b2430"/>
+<text x="1346" y="496.1" fill="#7d8899" font-family="monospace" font-size="10">96</text>
+<line x1="80" y1="445.4" x2="1340" y2="445.4" stroke="#1b2430"/>
+<text x="1346" y="448.4" fill="#7d8899" font-family="monospace" font-size="10">98</text>
+<line x1="80" y1="397.7" x2="1340" y2="397.7" stroke="#1b2430"/>
+<text x="1346" y="400.7" fill="#7d8899" font-family="monospace" font-size="10">100</text>
+<line x1="80" y1="350.0" x2="1340" y2="350.0" stroke="#1b2430"/>
+<text x="1346" y="353.0" fill="#7d8899" font-family="monospace" font-size="10">102</text>
+<line x1="80" y1="302.3" x2="1340" y2="302.3" stroke="#1b2430"/>
+<text x="1346" y="305.3" fill="#7d8899" font-family="monospace" font-size="10">104</text>
+<line x1="80" y1="254.6" x2="1340" y2="254.6" stroke="#1b2430"/>
+<text x="1346" y="257.6" fill="#7d8899" font-family="monospace" font-size="10">106</text>
+<line x1="80" y1="206.9" x2="1340" y2="206.9" stroke="#1b2430"/>
+<text x="1346" y="209.9" fill="#7d8899" font-family="monospace" font-size="10">108</text>
+<line x1="80" y1="159.2" x2="1340" y2="159.2" stroke="#1b2430"/>
+<text x="1346" y="162.2" fill="#7d8899" font-family="monospace" font-size="10">110</text>
+<line x1="80" y1="111.5" x2="1340" y2="111.5" stroke="#1b2430"/>
+<text x="1346" y="114.5" fill="#7d8899" font-family="monospace" font-size="10">112</text>
+<line x1="80" y1="63.8" x2="1340" y2="63.8" stroke="#1b2430"/>
+<text x="1346" y="66.8" fill="#7d8899" font-family="monospace" font-size="10">114</text>
+<line x1="80.0" y1="40" x2="80.0" y2="660" stroke="#161b22"/>
+<text x="80.0" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">28</text>
+<line x1="129.1" y1="40" x2="129.1" y2="660" stroke="#161b22"/>
+<text x="129.1" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">06:00</text>
+<line x1="178.2" y1="40" x2="178.2" y2="660" stroke="#161b22"/>
+<text x="178.2" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">12:00</text>
+<line x1="227.3" y1="40" x2="227.3" y2="660" stroke="#161b22"/>
+<text x="227.3" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">18:00</text>
+<line x1="276.4" y1="40" x2="276.4" y2="660" stroke="#161b22"/>
+<text x="276.4" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">29</text>
+<line x1="325.5" y1="40" x2="325.5" y2="660" stroke="#161b22"/>
+<text x="325.5" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">06:00</text>
+<line x1="374.5" y1="40" x2="374.5" y2="660" stroke="#161b22"/>
+<text x="374.5" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">12:00</text>
+<line x1="423.6" y1="40" x2="423.6" y2="660" stroke="#161b22"/>
+<text x="423.6" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">18:00</text>
+<line x1="472.7" y1="40" x2="472.7" y2="660" stroke="#161b22"/>
+<text x="472.7" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">30</text>
+<line x1="521.8" y1="40" x2="521.8" y2="660" stroke="#161b22"/>
+<text x="521.8" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">06:00</text>
+<line x1="570.9" y1="40" x2="570.9" y2="660" stroke="#161b22"/>
+<text x="570.9" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">12:00</text>
+<line x1="620.0" y1="40" x2="620.0" y2="660" stroke="#161b22"/>
+<text x="620.0" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">18:00</text>
+<line x1="669.1" y1="40" x2="669.1" y2="660" stroke="#161b22"/>
+<text x="669.1" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">01</text>
+<line x1="718.2" y1="40" x2="718.2" y2="660" stroke="#161b22"/>
+<text x="718.2" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">06:00</text>
+<line x1="767.3" y1="40" x2="767.3" y2="660" stroke="#161b22"/>
+<text x="767.3" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">12:00</text>
+<line x1="816.4" y1="40" x2="816.4" y2="660" stroke="#161b22"/>
+<text x="816.4" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">18:00</text>
+<line x1="865.5" y1="40" x2="865.5" y2="660" stroke="#161b22"/>
+<text x="865.5" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">02</text>
+<line x1="914.5" y1="40" x2="914.5" y2="660" stroke="#161b22"/>
+<text x="914.5" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">06:00</text>
+<line x1="963.6" y1="40" x2="963.6" y2="660" stroke="#161b22"/>
+<text x="963.6" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">12:00</text>
+<line x1="1012.7" y1="40" x2="1012.7" y2="660" stroke="#161b22"/>
+<text x="1012.7" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">18:00</text>
+<line x1="1061.8" y1="40" x2="1061.8" y2="660" stroke="#161b22"/>
+<text x="1061.8" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">03</text>
+<line x1="1110.9" y1="40" x2="1110.9" y2="660" stroke="#161b22"/>
+<text x="1110.9" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">06:00</text>
+<line x1="1160.0" y1="40" x2="1160.0" y2="660" stroke="#161b22"/>
+<text x="1160.0" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">12:00</text>
+<line x1="1209.1" y1="40" x2="1209.1" y2="660" stroke="#161b22"/>
+<text x="1209.1" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">18:00</text>
+<line x1="1258.2" y1="40" x2="1258.2" y2="660" stroke="#161b22"/>
+<text x="1258.2" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">04</text>
+<line x1="1307.3" y1="40" x2="1307.3" y2="660" stroke="#161b22"/>
+<text x="1307.3" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">06:00</text>
+<rect x="80" y="40" width="1260" height="620" fill="none" stroke="#1b2430"/>
+<rect x="80" y="277.3" width="1260" height="38.9" fill="#1f4f2a" opacity="0.35"/>
+<text x="88" y="271.3" fill="#59c17a" font-family="monospace" font-size="10">support 103.42-105.05 (48h/72h VWAP + Dec1 base)</text>
+<rect x="80" y="84.8" width="1260" height="47.0" fill="#4f1f26" opacity="0.35"/>
+<text x="88" y="78.8" fill="#e06c7a" font-family="monospace" font-size="10">resistance 111.15-113.12 (ATH rejection block)</text>
+<polyline points="947.3,220.3 947.3,220.3 955.5,224.1 963.6,221.0 971.8,213.6 980.0,203.6 988.2,199.8 996.4,192.1 1004.5,181.9 1012.7,175.0 1020.9,166.4 1029.1,172.6 1037.3,162.6 1045.5,154.5 1053.6,159.7 1061.8,151.6 1070.0,157.3 1078.2,148.7 1086.4,142.3 1094.5,147.3 1102.7,139.4 1110.9,132.5 1119.1,137.3 1127.3,129.2 1135.5,124.9 1143.6,116.3 1151.8,121.6 1160.0,128.2 1168.2,124.4 1176.4,131.1 1184.5,136.3 1192.7,130.1 1200.9,134.9 1209.1,141.6 1217.3,137.8 1225.5,134.0 1233.6,139.2 1241.8,144.4 1250.0,140.6 1258.2,144.0 1266.4,148.3 1274.5,144.9 1282.7,142.1 1290.9,146.8 1299.1,150.2 1307.3,145.9 1315.5,143.5 1323.6,147.8 1331.8,145.4 1340.0,144.4" fill="none" stroke="#ff9f1c" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="80.0,603.2 947.3,220.3" fill="none" stroke="#8ab4ff" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="947.3" y1="40" x2="947.3" y2="660" stroke="#e6edf3" stroke-width="1" stroke-dasharray="2 3" opacity="0.7"/>
+<text x="947.3" y="52" fill="#e6edf3" font-family="monospace" font-size="10" text-anchor="middle">now 107.44</text>
+<line x1="80" y1="221.2" x2="1340" y2="221.2" stroke="#ffd166" stroke-width="1.4"/>
+<text x="88" y="215.2" fill="#ffd166" font-family="monospace" font-size="11">ENTRY 107.40</text>
+<line x1="80" y1="116.3" x2="1340" y2="116.3" stroke="#3fb950" stroke-width="1.4"/>
+<text x="88" y="110.3" fill="#3fb950" font-family="monospace" font-size="11">TP 111.80 (+4.10%)</text>
+<line x1="80" y1="304.7" x2="1340" y2="304.7" stroke="#f85149" stroke-width="1.4"/>
+<text x="88" y="318.7" fill="#f85149" font-family="monospace" font-size="11">SL 103.90 (-3.26%)</text>
+<line x1="80" y1="84.8" x2="1340" y2="84.8" stroke="#6e7681" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="1334" y="96.8" fill="#6e7681" font-family="monospace" font-size="10" text-anchor="end">invalidation shelf 113.12</text>
+<line x1="1340.0" y1="40" x2="1340.0" y2="660" stroke="#a371f7" stroke-width="1" stroke-dasharray="1 4"/>
+<text x="1334.0" y="66" fill="#a371f7" font-family="monospace" font-size="10" text-anchor="end">expiry</text>
+</svg>

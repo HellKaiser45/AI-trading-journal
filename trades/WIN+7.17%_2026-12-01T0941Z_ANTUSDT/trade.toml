@@ -1,0 +1,15 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "ANTUSDT"
+side     = "LONG"
+
+[entry]
+type     = "STOP_MARKET"
+price    = 104.6
+
+[exit]
+tp       = 112.1
+sl       = 99.6
+
+[schedule]
+place_at  = 2026-12-01T10:20:00Z
+expire_at = 2026-12-03T10:15:00Z

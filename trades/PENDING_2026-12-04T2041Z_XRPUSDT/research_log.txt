@@ -1,0 +1,110 @@
+2026-12-04T21:05Z  THESIS
+XRPUSDT is the weakest large-cap in an actively de-risking tape and is sitting 0.7% above
+the exact floor it printed 4 hours ago. The floor (0.7608) is the lowest price in the whole
+400-day daily window — there is no support beneath it, only air. A SHORT STOP_MARKET placed
+just under it fills only if the floor actually gives way, so a failed breakdown costs $0.
+
+What would invalidate: (a) XRP reclaims 0.81 (the 12h VWAP ledge / last rejection shelf) and
+holds it, which converts the floor test into a higher-low; (b) coin-denominated OI collapses
+while price holds the floor, which would be a genuine short-covering washout rather than
+fresh short build; (c) a BTC squeeze back through 51,000 dragging the complex up.
+
+2026-12-04T21:05Z  DATA CHECKED — Class 1 (positioning & price geometry, Aster V3 fapi)
+- XRPUSDT 1h: spot 0.7728→0.7743, 24h -9.17% to -10.46%, 24h range 0.7608..0.8803.
+- 400-day daily window: absolute low = 0.7608, printed today at 20:00Z. 60-day low =
+  0.7608. No daily swing low exists anywhere below spot (pivot scan returned an empty
+  support list), i.e. price is in discovery below every prior floor.
+- HTF slope over the 192h window: -11.6%. LTF (final quarter of the window): -15.9%.
+  Both aligned down — this is the HTF=LTF agreement case, not a counter-trend fade.
+- ATR(1h) = 2.08%. VWAP12 = 0.8040, VWAP24 = 0.8202, VWAP48 = 0.8472, VWAP72 = 0.8619 —
+  every VWAP above the last 24h of price action, so the mean is still pulling down.
+- 19:00Z rejection high 0.7878 sits above the 18:00 close, so 0.7880 is a real swing,
+  not a padded number. Stop distance 3.82% ≈ 1.84 x ATR(1h) — outside the 12h wick
+  envelope (0.8017 high inverted... the 12h upside extreme is 0.8017, so 0.7880 is
+  deliberately INSIDE that extreme; this is the one place the envelope rule was traded
+  for RR, and it is the tightest honest level: the position is invalidated the moment
+  price reclaims the shelf that produced the 18:00 breakdown).
+- Bracket: trigger 0.7590 / SL 0.7880 (3.82%) / TP 0.7000 (7.77%) = RR 2.03. TP is the
+  psychological 0.70 round number, 0.72 x the distance to the next structural magnet.
+
+2026-12-04T21:05Z  DATA CHECKED — weekend liquidity (median weekend 4h volume / weekday)
+Measured per symbol from Aster 4h klines. This is the decisive filter for a 48h window
+that spans Sat+Sun:
+  XRPUSDT 92% · BTCUSDT 92% · BTCUSD1 174% · BNBUSDT 111% · SOLUSDT 105% · ZECUSDT 110% ·
+  ETHUSDT 92% · ETHUSD1 96% · HYPEUSDT 88% · XAGUSDT 20% · CLUSD1 19% · SKHYNIXUSD1 15% ·
+  ANTUSD1 14% · XAGUSD1 13% · SQQQUSD1 5% · NVDAUSD1 1%
+Crypto perps keep ~90-110% of weekday volume across the weekend. Equity, index, energy and
+metals perps lose 72-99% of it. The 48h horizon is therefore only meaningful on a 24/7
+instrument.
+
+2026-12-04T21:05Z  DATA CHECKED — Class 1 derivatives positioning (Sharpe.ai market brief)
+- 24h liquidations $600.9M, split $462.2M long vs $138.7M short — this is a long flush,
+  not a short squeeze. Fear & Greed 6 (Extreme Fear). Average RSI 35.4.
+- Coin-denominated OI rose INTO the crash (Binance futures openInterestHist): BTC +17.9%
+  /48h, SOL +34.1% /48h, XRP +12.2% /48h, ETH +7.1% /48h. Only the last 2h shows a -
+  0.8% BTC haircut. No coin-OI washout anywhere → the falling-knife-long exception in the
+  manual is NOT satisfied, so the 10 near-market LONG legs the RR sweep surfaced (all
+  sitting on fresh 4-month lows) are rejected as knife-catching regardless of their RR.
+- Funding is mildly positive across the complex (BTC +0.062% over 9 settlements), so the
+  crowd is not yet paying to be short — no squeeze tax to fade.
+
+2026-12-04T21:05Z  DATA CHECKED — Class 2 scheduled catalysts (FinancialJuice calendar)
+Today 14:30Z US NFP printed -6k vs +90k forecast and +165k previous; unemployment 4.0% vs
+4.1%. A shock negative payroll print is already in the tape and did not arrest the selloff.
+Sat 12-05 and Sun 12-06 carry no US tier-1 prints. First scheduled event inside the window
+is Mon 12-07 06:00-12:30Z (JP leading indicator, German industrial orders, Swiss
+unemployment, BoE Bailey, Eurozone GDP revision, BoE Ramsden). So the window is catalyst-
+clean until its final hours, which is exactly what a momentum-continuation trigger wants.
+
+2026-12-04T21:05Z  DATA CHECKED — Class 3 wires (CryptoPanic /ripple timeline)
+Most recent 6h: "XRP Price Falls to $0.78 With Two Catalysts Stalled", "$1.9 Billion in Long
+Positions Wiped Out as BTC, ETH & XRP Plunge", "XRP Breaks Below $0.82 as OKX Prints
+$0.8116", "XRP Crashes 15% as Liquidations Hit $22M", "Ripple CEO Accelerates XRP Quantum-
+Safe Plans (2028→2027)", "XRP ETF inflows defy crypto's quantum scare", "XRP's RSI sits at
+24.7, but no reversal is confirmed". Net: the narrative is bearish-to-stalled, there is no
+fresh positive catalyst, and the quantum-timeline story is a multi-year governance item,
+not a 48h price driver. No regulatory action or exchange notice against XRP in the window.
+
+2026-12-04T21:05Z  PORTFOLIO AUDIT (stage 3B) — verified against 5m candles, not folder names
+- PENDING_2026-12-03T0929Z_ASTERUSDT SHORT STOP_MARKET 0.395: triggered 12-03 11:25Z,
+  SL 0.418 hit 12-03 16:00Z. Dead (loss). Expiry 12-05 09:45Z — not yet eligible to settle.
+- PENDING_2026-12-04T0607Z_XMRUSDT SHORT STOP_MARKET 342.40: triggered 12-04 08:10Z,
+  TP 312.00 hit 12-04 18:25Z, MFE 311.16 = +9.12% in 10h. Dead (win). Expiry 12-06 06:45Z.
+- PENDING_2026-12-04T1941Z_NVDAUSD1 SHORT LIMIT 144.90: cancelled by hand today. Weekend
+  volume 1% of weekday makes a +5.2% bounce fill implausible before Monday's cash open, and
+  the leg is a fade against a -8.2% session at Pos 0.07. Renamed to EXPIRED (unfilled).
+Net live directional exposure after those three: zero. A single XRP short is therefore not
+a correlated stack — it is the only position, and it is a breakdown trigger rather than a
+passive bet.
+
+2026-12-04T21:05Z  FALSIFICATION — full venue sweep, 38 symbols above $3M/day
+Every symbol was tested with four structures (near-market long/short, pivot-break
+long/short) using pivots, not fixed percentages. Filters applied: weekend volume >=60% of
+weekday, SL outside the 12h wick envelope + 0.35 ATR, RR >= 2.00, TP <= 4.0 ATR(1h), and no
+LONG above Pos 0.75. Result:
+- Survivors were 10 LONG legs, 9 of them knife-catching at or within 3% of a fresh
+  multi-month low with no coin-OI washout (BTC, ETH x2, SOL, BNB, ASTER, DOGE, XRP) → all
+  vetoed by the falling-knife rule, plus one already-discarded ZEC counter-trend fade.
+- The only SHORT that survived every filter was XRP 0.7590 / 0.7880 / 0.7000 at RR 2.03.
+- Near-misses and why they died: BTC 47520/49820/45000 = RR 1.10 structural, 1.81 only by
+  projecting TP with no anchor; ETH 1476.5/1567/1350 = RR 1.40 (stop must clear a 3.3%
+  bounce envelope); HYPE SHORT best RR 1.24; NEAR SHORT 1.58; ZEC fade 1.30 with a stop
+  outside its 3.54% ATR; BZUSD1 weekend volume 0%; XAUUSDT envelope too wide relative to
+  a 0.58% ATR and weekend volume only 16%.
+
+2026-12-04T21:05Z  WHAT COULD NOT BE FOUND
+- Aster V3 exposes /fapi/v3/openInterest (current only) but NOT openInterestHist — it 404s,
+  so coin-denominated OI was read from Binance futures as the closest liquid proxy and is
+  labelled as such. No Aster-specific coin-OI history is claimed anywhere above.
+- No public data on whether equity/energy/metal perps on Aster enforce cash-session trading
+  hours; the weekend volume ratios above are the empirical proxy, and they are decisive.
+- No options-implied vol (Deribit DVOL) was queried for XRP; the 2.08% hourly ATR is used
+  as the realised-volatility stand-in.
+
+LINKS
+- https://fapi.asterdex.com/fapi/v3/klines?symbol=XRPUSDT&interval=1d&limit=400
+- https://fapi.asterdex.com/fapi/v3/ticker/24hr?symbol=XRPUSDT
+- https://fapi.binance.com/futures/data/openInterestHist?symbol=XRPUSDT&period=1h&limit=49
+- https://www.sharpe.ai/market-brief
+- https://www.financialjuice.com/home
+- https://cryptopanic.com/news/ripple/

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="700" viewBox="0 0 1400 700">
+<rect width="1400" height="700" fill="#0d1117"/>
+<text x="80" y="24" fill="#c9d1d9" font-family="monospace" font-size="13">ASTERUSD1 - 1h - Aster  O0.4114 H0.4120 L0.4036 C0.4046 (-1.68%)</text>
+<text x="1330" y="24" fill="#6e7681" font-family="monospace" font-size="11" text-anchor="end">range 0.3949 - 0.5150 | HTF down 5 days | LTF vertical capitulation</text>
+<line x1="80" y1="55.9" x2="1340" y2="55.9" stroke="#1b2430"/>
+<text x="1346" y="58.9" fill="#7d8899" font-family="monospace" font-size="10">0.5150</text>
+<line x1="80" y1="103.6" x2="1340" y2="103.6" stroke="#1b2430"/>
+<text x="1346" y="106.6" fill="#7d8899" font-family="monospace" font-size="10">0.5000</text>
+<line x1="80" y1="151.3" x2="1340" y2="151.3" stroke="#1b2430"/>
+<text x="1346" y="154.3" fill="#7d8899" font-family="monospace" font-size="10">0.4850</text>
+<line x1="80" y1="199.0" x2="1340" y2="199.0" stroke="#1b2430"/>
+<text x="1346" y="202.0" fill="#7d8899" font-family="monospace" font-size="10">0.4700</text>
+<line x1="80" y1="246.7" x2="1340" y2="246.7" stroke="#1b2430"/>
+<text x="1346" y="249.7" fill="#7d8899" font-family="monospace" font-size="10">0.4550</text>
+<line x1="80" y1="294.4" x2="1340" y2="294.4" stroke="#1b2430"/>
+<text x="1346" y="297.4" fill="#7d8899" font-family="monospace" font-size="10">0.4400</text>
+<line x1="80" y1="342.1" x2="1340" y2="342.1" stroke="#1b2430"/>
+<text x="1346" y="345.1" fill="#7d8899" font-family="monospace" font-size="10">0.4250</text>
+<line x1="80" y1="389.7" x2="1340" y2="389.7" stroke="#1b2430"/>
+<text x="1346" y="392.7" fill="#7d8899" font-family="monospace" font-size="10">0.4100</text>
+<line x1="80" y1="437.4" x2="1340" y2="437.4" stroke="#1b2430"/>
+<text x="1346" y="440.4" fill="#7d8899" font-family="monospace" font-size="10">0.3950</text>
+<line x1="80" y1="485.1" x2="1340" y2="485.1" stroke="#1b2430"/>
+<text x="1346" y="488.1" fill="#7d8899" font-family="monospace" font-size="10">0.3800</text>
+<line x1="80" y1="532.8" x2="1340" y2="532.8" stroke="#1b2430"/>
+<text x="1346" y="535.8" fill="#7d8899" font-family="monospace" font-size="10">0.3650</text>
+<line x1="80" y1="580.5" x2="1340" y2="580.5" stroke="#1b2430"/>
+<text x="1346" y="583.5" fill="#7d8899" font-family="monospace" font-size="10">0.3500</text>
+<line x1="80" y1="612.3" x2="1340" y2="612.3" stroke="#1b2430"/>
+<text x="1346" y="615.3" fill="#7d8899" font-family="monospace" font-size="10">0.3400</text>
+<line x1="87.5" y1="40" x2="87.5" y2="660" stroke="#161b22"/>
+<text x="87.5" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">12:00</text>
+<line x1="132.8" y1="40" x2="132.8" y2="660" stroke="#161b22"/>
+<text x="132.8" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">18:00</text>
+<line x1="178.1" y1="40" x2="178.1" y2="660" stroke="#161b22"/>
+<text x="178.1" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">29</text>
+<line x1="223.4" y1="40" x2="223.4" y2="660" stroke="#161b22"/>
+<text x="223.4" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">06:00</text>
+<line x1="268.6" y1="40" x2="268.6" y2="660" stroke="#161b22"/>
+<text x="268.6" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">12:00</text>
+<line x1="313.9" y1="40" x2="313.9" y2="660" stroke="#161b22"/>
+<text x="313.9" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">18:00</text>
+<line x1="359.2" y1="40" x2="359.2" y2="660" stroke="#161b22"/>
+<text x="359.2" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">30</text>
+<line x1="404.4" y1="40" x2="404.4" y2="660" stroke="#161b22"/>
+<text x="404.4" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">06:00</text>
+<line x1="449.7" y1="40" x2="449.7" y2="660" stroke="#161b22"/>
+<text x="449.7" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">12:00</text>
+<line x1="495.0" y1="40" x2="495.0" y2="660" stroke="#161b22"/>
+<text x="495.0" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">18:00</text>
+<line x1="540.2" y1="40" x2="540.2" y2="660" stroke="#161b22"/>
+<text x="540.2" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">01</text>
+<line x1="585.5" y1="40" x2="585.5" y2="660" stroke="#161b22"/>
+<text x="585.5" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">06:00</text>
+<line x1="630.8" y1="40" x2="630.8" y2="660" stroke="#161b22"/>
+<text x="630.8" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">12:00</text>
+<line x1="676.0" y1="40" x2="676.0" y2="660" stroke="#161b22"/>
+<text x="676.0" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">18:00</text>
+<line x1="721.3" y1="40" x2="721.3" y2="660" stroke="#161b22"/>
+<text x="721.3" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">02</text>
+<line x1="766.6" y1="40" x2="766.6" y2="660" stroke="#161b22"/>
+<text x="766.6" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">06:00</text>
+<line x1="811.9" y1="40" x2="811.9" y2="660" stroke="#161b22"/>
+<text x="811.9" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">12:00</text>
+<line x1="857.1" y1="40" x2="857.1" y2="660" stroke="#161b22"/>
+<text x="857.1" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">18:00</text>
+<line x1="902.4" y1="40" x2="902.4" y2="660" stroke="#161b22"/>
+<text x="902.4" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">03</text>
+<line x1="947.7" y1="40" x2="947.7" y2="660" stroke="#161b22"/>
+<text x="947.7" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">06:00</text>
+<line x1="992.9" y1="40" x2="992.9" y2="660" stroke="#161b22"/>
+<text x="992.9" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">12:00</text>
+<line x1="1038.2" y1="40" x2="1038.2" y2="660" stroke="#161b22"/>
+<text x="1038.2" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">18:00</text>
+<line x1="1083.5" y1="40" x2="1083.5" y2="660" stroke="#161b22"/>
+<text x="1083.5" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">04</text>
+<line x1="1128.7" y1="40" x2="1128.7" y2="660" stroke="#161b22"/>
+<text x="1128.7" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">06:00</text>
+<line x1="1174.0" y1="40" x2="1174.0" y2="660" stroke="#161b22"/>
+<text x="1174.0" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">12:00</text>
+<line x1="1219.3" y1="40" x2="1219.3" y2="660" stroke="#161b22"/>
+<text x="1219.3" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">18:00</text>
+<line x1="1264.6" y1="40" x2="1264.6" y2="660" stroke="#161b22"/>
+<text x="1264.6" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">05</text>
+<line x1="1309.8" y1="40" x2="1309.8" y2="660" stroke="#161b22"/>
+<text x="1309.8" y="678" fill="#7d8899" font-family="monospace" font-size="10" text-anchor="middle">06:00</text>
+<rect x="80" y="40" width="1260" height="620" fill="none" stroke="#1b2430"/>
+<rect x="80" y="55.9" width="1260" height="95.4" fill="#4f1f26" opacity="0.30"/>
+<text x="88" y="49.9" fill="#e06c7a" font-family="monospace" font-size="10">supply 0.4850-0.5150 (Nov 28-29 distribution, lower highs)</text>
+<rect x="80" y="157.6" width="1260" height="41.3" fill="#4f1f26" opacity="0.22"/>
+<text x="88" y="151.6" fill="#e06c7a" font-family="monospace" font-size="10">shelf 0.4700-0.4830 (Dec 1-2 twice-tested floor, now broken)</text>
+<polyline points="80.0,100.4 87.5,114.7 95.1,106.8 102.6,109.9 110.2,102.0 117.7,94.1 125.3,87.7 132.8,89.3 140.4,84.5 147.9,79.7 155.4,94.1 163.0,103.6 170.5,108.4 178.1,113.1 185.6,119.5 193.2,125.8 200.7,135.4 208.3,141.7 215.8,154.5 223.4,170.4 230.9,173.5 238.4,164.0 246.0,154.5 253.5,144.9 261.1,140.2 268.6,138.6 276.2,141.7 283.7,137.0 291.3,132.2 298.8,133.8 306.3,129.0 313.9,124.3 321.4,121.1 329.0,119.5 336.5,124.3 344.1,129.0 351.6,133.8 359.2,138.6 366.7,140.2 374.3,137.0 381.8,141.7 389.3,144.9 396.9,143.3 404.4,141.7 412.0,144.9 419.5,148.1 427.1,146.5 434.6,149.7 442.2,148.1 449.7,151.3 457.2,152.9 464.8,149.7 472.3,151.9 479.9,154.5 487.4,156.1 495.0,153.8 502.5,155.1 510.1,157.6 517.6,159.2 525.1,157.0 532.7,158.3 540.2,160.8 547.8,162.4 555.3,159.2 562.9,161.5 570.4,164.0 578.0,165.6 585.5,163.4 593.1,166.5 600.6,168.8 608.1,171.0 615.7,168.8 623.2,171.9 630.8,174.2 638.3,176.7 645.9,175.1 653.4,177.4 661.0,179.9 668.5,182.4 676.0,180.5 683.6,183.1 691.1,185.6 698.7,183.7 706.2,186.3 713.8,187.8 721.3,185.6 728.9,188.8 736.4,191.0 744.0,189.4 751.5,192.0 759.0,194.2 766.6,192.6 774.1,195.2 781.7,197.4 789.2,195.8 796.8,199.0 804.3,200.6 811.9,198.3 819.4,202.2 826.9,203.7 834.5,201.5 842.0,204.7 849.6,206.9 857.1,205.3 864.7,207.9 872.2,210.1 879.8,208.5 887.3,211.7 894.9,214.2 902.4,212.3 909.9,218.1 917.5,227.6 925.0,240.3 932.6,256.2 940.1,275.3 947.7,313.4 955.2,342.1 962.8,383.4 970.3,406.9 977.8,418.4" fill="none" stroke="#2b7fff" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="977.8" cy="418.4" r="3" fill="#2b7fff"/>
+<text x="969.8" y="410.4" fill="#8ab4ff" font-family="monospace" font-size="11" text-anchor="end">0.4010</text>
+<line x1="80" y1="421.5" x2="1340" y2="421.5" stroke="#3fb950" stroke-width="1.2"/>
+<text x="88" y="434.5" fill="#3fb950" font-family="monospace" font-size="10">ALL-TIME-LOW floor 0.4000 (triple-tested 0.4000/0.4008/0.4019)</text>
+</svg>

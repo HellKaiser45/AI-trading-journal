@@ -1,0 +1,33 @@
+digraph XRP_BREAK_2026_12_04 {
+  rankdir=LR;
+  node [shape=box, style=rounded, fontname="monospace", fontsize=10];
+
+  start [label="XRPUSDT 1h\nspot 0.7743\n24h -10.46%\nPos 0.06 of 0.7608-0.9867"];
+  geo [label="GEOMETRY\nHTF 192h slope -11.6%\nLTF final quarter -15.9%\nATR1h 2.08%\nVWAP12 0.8040 / VWAP24 0.8202\nVWAP48 0.8472 / VWAP72 0.8619\nall VWAPs above price"];
+  struct [label="STRUCTURE\nfloor 0.7608 = 400-day low\nprinted today 20:00Z\nNO support below (pivot scan empty)\n19:00 rejection high 0.7878\n18:00 shelf 0.8017"];
+  liq [label="WEEKEND LIQUIDITY (median 4h vol)\nXRPUSDT 92% of weekday\nBTC 92% ETH 92% ZEC 110%\nvs NVDA 1% SQQQ 5% XAU 16%\nSKHYNIX 15% CL 19%"];
+  pos [label="POSITIONING\nliq 24h $600.9M\n$462.2M long / $138.7M short\nFear&Greed 6\nOI coin XRP +12.2%/48h\nno OI washout -> no knife-long"];
+  cat [label="CATALYSTS\nNFP -6k vs +90k already printed\nSat/Sun: no US tier-1\nMon 12-07 06:00Z first event\nwindow catalyst-clean"];
+  news [label="WIRES (6h)\n2028->2027 quantum target\nETF inflows positive\nRSI 24.7 no reversal\nno regulatory action"];
+
+  start -> geo -> struct -> liq -> pos -> cat -> news;
+
+  veto1 [label="VETO: 10 LONG legs survived RR sweep\nall at fresh multi-month lows\nno coin-OI washout\n-> falling-knife rule", shape=box, style="rounded,filled", fillcolor="#ffdddd"];
+  veto2 [label="VETO: NVDA LIMIT 144.90\nneeds +5.2% bounce\nweekend vol 1%\n-> cancelled to EXPIRED", shape=box, style="rounded,filled", fillcolor="#ffdddd"];
+  veto3 [label="VETO: BTC 1.10 / ETH 1.40 / ZEC 1.30\n/HYPE 1.24 / NEAR 1.58\nhonest stop kills RR", shape=box, style="rounded,filled", fillcolor="#ffdddd"];
+  news -> veto1;
+  news -> veto2;
+  news -> veto3;
+
+  book [label="BOOK: 0 live\nASTER short -> SL hit 12-03\nXMR short -> TP hit 12-04\nNVDA -> EXPIRED\nisolated, not stacked", shape=box, style="rounded,filled", fillcolor="#ddffdd"];
+  veto3 -> book;
+
+  dec [label="JEV DECIDE (conf 0.99)\nxrp_break_short 0.99\nbtc 0.00 eth 0.00\nzec 0.00 keep_nvda 0.00\nrequirements: 2/2 supported", shape=box, style="rounded,filled", fillcolor="#ffffcc"];
+  book -> dec;
+
+  ticket [label="TICKET\nSHORT STOP_MARKET\ntrigger 0.7590\nSL 0.7880 (-3.82%)\nTP 0.7000 (+7.77%)\nRR 2.03\nplace 2026-12-04T21:00Z\nexpire 2026-12-06T21:00Z", shape=box, style="rounded,filled", fillcolor="#cce5ff"];
+  dec -> ticket;
+
+  outcome [label="STATES OF NATURE\n(a) floor breaks -> fills, ride to 0.70\n(b) floor holds -> never triggers, $0\n(c) reclaim 0.81 -> invalidated, cancel\n(d) chop 0.76-0.80 -> never triggers", shape=doublecircle];
+  ticket -> outcome;
+}

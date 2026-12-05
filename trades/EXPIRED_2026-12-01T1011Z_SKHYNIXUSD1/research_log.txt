@@ -1,0 +1,65 @@
+THESIS
+SK hynix perp (SKHYNIXUSD1) ran +33% in five sessions to a 1004.7 all-time high at 03:00Z on Dec 1, then stalled
+into a tight seven-hour distribution flag: lower highs 1004.7 -> 987.1 -> 980.4 -> 960.8 with a floor at 942.6
+touched three times on decaying volume (10673 -> 681 contracts/hour). Spot 962.5 sits BELOW the 12h VWAP 968.1
+and barely above the 24h VWAP 956.1. Pos = 0.84 of a 722.7-1004.7 seven-day range (29.4% span).
+Expectation: the exhaustion resolves down, not up. The HTF impulse is intact at +10% over the visible window,
+so this is a correction, not a reversal - hence a SHORT STOP_MARKET on the loss of the 48h VWAP 930.7 / Nov 30
+base (929.7-928.2) rather than a market short here.
+Invalidation: a reclaim of 964.0 (24h VWAP 956.1 + 0.8%, above both Dec 1 hourly highs 960.8 and 963.6).
+
+DATA CHECKED
+- news (Class 3, via Google News RSS, 2026-12-01): "SK Hynix denies report it plans to start building Ohio chip
+  plant this year" (Reuters); "Memory chip stocks Micron, SK Hynix, and Sandisk extend gains ahead of Nvidia's
+  Huang hearings" (Yahoo Finance); "[News] SK hynix Eyes Year-End Ohio DRAM Fab Start" (TrendForce). Confirmed
+  via jev_verify (4/4 claims verified, 0 contradicted). Net: news flow is constructively bullish on memory,
+  which is why this leg is a breakdown trigger and not a passive fade.
+- prices (Class 1, Aster fapi 1h/4h klines to 2026-12-01T10:00Z): 72-bar VWAP ladder 6h 957.1 / 12h 968.1 /
+  24h 956.1 / 48h 930.7 / 72h 927.0. ATR14(1h) 16.45 = 1.71%. 24h range 1004.7 - 913.5.
+  Support stack: 913.5 (Dec 1 low = 24h low), 902.4-908.7, 895.0-898.8, 868.0 (Nov 30 00:00 low),
+  862.3 (Nov 29 23:00 low, swing extreme of the final leg). Measured flag pole 1004.7-942.6 = 62.1 -> 880.5.
+- underlying cash (Class 1): SK hynix 000660.KS closed the Dec 1 KRX session at 1,260,000 KRW vs a 1,329,000
+  high (close 5.2% under the high). USDKRW 1325.64 implies 950.6 USD cash-equivalent vs a 962.5 perp, i.e. a
+  +1.25% perp premium with Korean cash shut until 00:00Z Dec 2.
+- other assets: MU closed 690.46 (+6.7% on Nov 30); SOXL 39.60 (+8.3%); memory complex bid.
+- derivatives (Class 1): open interest 12,858 contracts (~USD 12.4M notional) - a thin book with violent wick
+  risk; funding prints 0.00079988, -0.00028430, 0.00000000 (near flat, no crowding edge).
+  Sharpe.ai RWA-perps: SKHYNIX cross-venue OI USD 523.10M, Aster vs Bitget carry +3.10% vs +44.68%
+  (Aster is the LEAST crowded venue for the pair, so no venue-level squeeze fuel here).
+  Sharpe.ai market-brief: crypto market cap -0.80% 24h, OI +3.87%, Fear & Greed 12 (extreme fear),
+  average RSI 38.6.
+- macro calendar (Class 2, FinancialJuice, 2026-12-01): S.Korean trade balance 01:00Z, S.Korean Mfg PMI 52.4
+  vs 51.3 prev; EU CPI Flash 2.4% core vs 2.6% prev; US JOLTS + ISM Manufacturing at 16:00Z, and Nvidia CEO
+  Huang closed-door testimony at 16:00Z. SKHY ADR (1/10 share) opens 14:30Z, so 14:30-16:00Z is the squeeze
+  window against this short.
+- forums: Hacker News has no SK hynix story today (checked 2026-12-01); CryptoPanic has no sk-hynix timeline.
+- tokenomics: n/a (equity RWA perp, no unlock/emission).
+
+DECISION (JEV)
+jev_decide #1 (structure): short_break_940 chosen 0.97 - a SHORT STOP_MARKET breakdown leg beats a third
+correlated LONG and beats a passive counter-trend fade.
+jev_decide #2 (envelope): returned "none" - no candidate satisfied all three conjunctive requirements, so the
+ticket was rebuilt rather than accepted with a known defect.
+jev_decide #3 (trigger location): break_930 chosen 0.81, confidence 0.78 - trigger at the 48h VWAP/base instead
+of the tighter 942.6 flag floor, giving SL 964.0 / TP 881.0, RR 1.44.
+
+REJECTED ALTERNATIVES
+- SHORT 941 trigger with SL 992 (above the post-ATH lower high): structurally cleanest stop, but RR 1.12 fails
+  the 1.25 floor.
+- SHORT 941 trigger with SL 976.5: RR 1.61 on paper, but the stop sits 0.40% under the 05:00 wick 980.4 and
+  0.87% above the 12h VWAP 968.1 - exactly the ANTUSDT LOSS-1.82% failure mode (stop 14 cents above a triple
+  top), which settled at -1.82%.
+- LONG STOP_MARKET 1012 above the 1004.7 ATH: would make the book 3/3 long in one correlation group and buys
+  Pos 1.03, the geometry that historically returned 1 pos / 10 neg (-25.96%).
+- LONG near-market 962 at the 24h VWAP: violates guardrail #1 (Pos 0.84 > 0.80).
+
+LINKS
+- https://fapi.asterdex.com/fapi/v1/klines?symbol=SKHYNIXUSD1&interval=1h&limit=200
+- https://fapi.asterdex.com/fapi/v1/premiumIndex?symbol=SKHYNIXUSD1
+- https://fapi.asterdex.com/fapi/v1/openInterest?symbol=SKHYNIXUSD1
+- https://www.sharpe.ai/rwa-perps
+- https://www.sharpe.ai/market-brief
+- https://www.financialjuice.com/home
+- https://news.google.com/rss/search?q=SK+hynix+when:2d
+- https://finance.yahoo.com/quote/000660.KS/
+2026-12-01T10:28Z trade placed as SHORT STOP_MARKET 930.0 / TP 881.0 / SL 964.0, expire 2026-12-03T10:15Z.

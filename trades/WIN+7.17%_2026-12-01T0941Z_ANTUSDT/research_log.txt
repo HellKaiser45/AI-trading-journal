@@ -1,0 +1,117 @@
+THESIS
+ANTUSDT (Anthropic Nasdaq-equity perp on Aster) has turned yesterday's +5.9% weekend gap into a
+full session breakout: the Nov 30 US cash session printed 95.66 -> 109.00 and closed 106.45, and
+the perp followed to a 108.82 spike high at 20:00Z. Price has since digested that spike in a
+101.97-107.30 range and is now coiling at 103.43 with an +11% final-quarter (LTF) slope and
+sequential higher lows 91.18 -> 91.97 -> 101.97 -> 103.43. Bias is long-side or nothing: never step
+in front of an expanding LTF up-impulse with a passive counter-trend limit.
+Execution must be momentum-confirmed (LONG STOP_MARKET) because the position sits in the top
+quintile of the multi-day range (Pos 0.85 of 73.95-108.82) where passive LONG LIMITs have a 0%
+historical win rate in this journal; only a trigger through the bounce pivot is defensible.
+INVALIDATION: losing the 101.97 swing low and then the 48h/72h VWAP block at 100.16/99.97 kills the
+post-breakout structure.
+
+DATA CHECKED - prices & positioning (Class 1)
+- Aster ticker ANTUSDT 2026-12-01T09:40Z: last 103.43, 24h +8.71%, high 108.82, low 94.14,
+  quoteVolume $9.45M (6.1x the $1.55M of Nov 30 - real participation, not a thin-book print).
+- Twin book ANTUSD1 103.27 (+8.87%), high 108.67, low 94.20: -0.15% dislocation, no venue signal.
+- 1h klines: 200 bars Nov 23 02Z -> Dec 1 09Z. Window high 108.82 (Nov 30 20Z), window low 73.95
+  (Nov 25 14Z). Spot 103.43.
+- VWAP (1h, anchored at last close): 12h 104.19 | 24h 101.27 | 48h 100.16 | 72h 99.97 | 168h 86.20.
+  Spot is 0.7% BELOW the 12h VWAP and 2.1% ABOVE the 24h VWAP - a shallow, orderly retrace.
+- ATR14 (1h) 1.97 = 1.91% of spot; ATR48 1.62. 5-day range 73.95-108.82 = 33.1% of spot.
+- Funding: last -0.00005994 with prints -0.00009351 / -0.00005678 / -0.00003725 / -0.00000000.
+  Negative-to-flat: shorts are not paying premium, so there is no crowded-long to fade.
+- openInterest 15,867.81 ANT (~$1.64M) vs 15,183.45 ANT on Nov 30 (+4.5%) while price rose +7.3%:
+  OI is barely rebuilding, i.e. the rally is not leverage-crowded.
+- Volume POC ($1 buckets, 168h): 78 (89.6k), 82 (46.8k), 80 (32.9k), 84 (31.4k), 105 (22.9k). The
+  105 handle is the highest-traffic bucket of the whole advance, so 104.2-106.5 is the interior magnet
+  price has already tested; the 112 region is air above it.
+
+DATA CHECKED - structure
+- Nov 30 session path: 14:00 94.14 low -> 17:00 103.70 -> 20:00 108.82 spike -> close 105.47.
+  Dec 1: 02:00 106.43 high, 03:00 107.30 high, then a slide to 101.97 (06:00-07:00) and a rebound to
+  104.28 (09:30). So today's structure is a lower-high / higher-low coil under 107.30.
+- Breakout boundary used: 104.60 clears today's rebound high 104.28, the 12h VWAP 104.19 and the
+  105 POC shelf's lower edge - the first clean momentum trigger, not a mid-air level.
+- Structural stop envelope: 99.60 clears the 101.97 swing low (1.9% of room), the 48h VWAP 100.16,
+  the 72h VWAP 99.97 and the round 100 handle, and sits under the 101.27 24h VWAP block's whole
+  retest zone.
+- Structural outer extreme for target math: 115.31, the Nov 19 intraday wick that rejected price
+  (prior folder PENDING_2026-11-30T1019Z_ANTUSDT recorded that high and the 105.40 close-basis high).
+- Event study (Aster 1h, prior-session-high breakout closes over 72h): median +24h max +3.7%,
+  median +24h min -1.4% -> continuation, not fade, was historically the better side.
+
+DATA CHECKED - news / catalysts (Classes 2-4)
+- Yahoo Finance ANT feed at 09:55Z: "Anthropic Publishes Lattice Cryptography Research, Sees No
+  Immediate Security Threat" (MT Newswires, 10 min old - neutral), "Amazon Prepares to Sell AI Chips
+  to Outside Customers" (AMZN/NVDA/TSM/ANT - supportive for the AI complex), "Biggest Loser From
+  Anthropic's IPO: OpenAI struggles to secure $20B" (relative positive for ANT), "Most Asian stocks
+  rise as traders build on tech rebound". No adverse ANT-specific headline in the last 24h.
+- jev_screen on that excerpt: injection 0.06, substance 0.98, relevance 0.91 -> pass.
+- Scheduled catalysts inside the 48h window: US cash open 14:30Z today, Chicago PMI and ISM Dec 1
+  prints, nothing ANT-specific. Next hard macro catalyst is FOMC Dec 9, outside the window.
+- Cross-asset tape today (Aster 24hr): BTC 61,146 +3.20% | ETH 1,708 +3.45% | SOL 73.60 +3.05% |
+  BNB 566.73 +2.70% | NVDA 153.20 +2.50% | SOXL 40.88 +4.74% | SKHYNIX 954.97 +3.69% |
+  MU 699.77 +3.35% | QQQ 661.42 +0.81%. The AI/semiconductor complex is bid, which argues against
+  fading ANT and against adding another crypto short.
+- Nasdaq cash-session benchmark: Nov 30 ANT closed 106.45 (+16.0%) on 377.5M shares vs 143.7M on
+  Nov 27 - the biggest volume day of the listing. Index-level profit-taking remains the main risk.
+
+MEASUREMENT - bootstrap of execution structures
+Method: block bootstrap (block 4) of 499 demeaned 15m log-returns (Aster ANTUSDT Nov 29 -> Dec 1
+09:45Z), 35-45k paths, 192 steps = 48h, resolve_expired.py fill model, drift 0 (martingale) and a
+1.45x vol regime that matches the last 24h realised dispersion (0.649% vs 0.468% per 15m bar).
+- LONG STOP_MARKET 104.60 / SL 99.60 / TP 112.10 (RR 1.50): fill 0.79, P(TP|fill) 0.26,
+  P(SL|fill) 0.30, P(open at expiry|fill) 0.43, EV per order +0.58%; under 1.45x vol fill 0.83,
+  P(TP|fill) 0.40, P(SL|fill) 0.43, EV +0.78% -> best of the coherent set.
+- Near-market LONG LIMIT 103.40 / SL 99.30 / TP 108.60: fill 0.96, P(TP|fill) 0.35,
+  P(SL|fill) 0.51, EV -0.24% -> passive entry is adverse-selected even 3 cents from spot; rejected.
+- Passive LONG LIMIT 101.20 / SL 97.30 / TP 107.80: fill 0.71, P(TP|fill) 0.20, P(SL|fill) 0.45,
+  EV -0.11% -> rejected.
+- LONG STOP_MARKET above the whole 12h block 108.20 / SL 103.90 / TP 113.20: fill 0.45, EV +0.25%
+  -> the boundary is too far to be worth the wait; rejected.
+- SHORT STOP_MARKET 101.40 / SL 105.60 / TP 96.60 (LTF breakdown): fill 0.73, P(TP|fill) 0.36,
+  P(SL|fill) 0.37, EV +0.23% -> positive but half the EV and it fights the HTF; rejected.
+- SHORT LIMIT 108.20 / SL 111.20 / TP 102.40 at the range ceiling: fill 0.45, P(TP|fill) 0.16,
+  P(SL|fill) 0.56, EV -0.17% -> rejected.
+jev_decide over the same evidence: stop_breakout_long 0.86, reject 0.12, breakdown_short 0.02,
+near_market_long 0.00, range_ceiling_short 0.00; both requirements (positive measured EV under a
+demeaned bootstrap; no range-position / falling-knife guardrail breach) returned "supported".
+
+ACTIVE BOOK AUDIT (Stage 3B) - settled in this same run
+- WIN+6.22% HYPEUSDT LONG LIMIT 62.70: filled at placement, TP 66.60 printed 2026-11-29T18:15Z,
+  MFE +6.27%, MAE -2.87% (low 60.90 at 10:20Z the same day). The paired SHORT STOP_MARKET 62.10 in
+  the same checkmate group filled at 17:45Z and was stopped at 65.10 for LOSS-4.83% - i.e. the
+  "floor defence + floor breakdown" double was a straddle that paid on the long and gave back 78% of
+  it on the short. Net group result +1.39%.
+- LOSS-4.05% AVAXUSDT SHORT LIMIT 6.42: filled 2026-11-29T13:20Z, MAE -4.07% only at the very end
+  (SL 6.68 touched 2026-12-01T02:20Z), MFE +2.73% at 23:05Z, closed 6.65. The whole crypto complex
+  rallied with ANT: AVAX +3.4% today. A fifth correlated short would have been the same bet again.
+- After settlement the journal holds ONE active ticket: PENDING_2026-11-30T1019Z_ANTUSDT LONG
+  STOP_MARKET 97.60 (TP 103.10 / SL 90.40). Its TP 103.10 has already printed on the tape and its
+  entry sits 5.6% below spot, so it is a stale pullback bid that will expire 2026-12-02T10:45Z. The
+  pair is mutually exclusive in practice (one needs -5.6%, this one needs +1.1%), but if price first
+  breaks up and then flushes, both would fire - noted as a bounded, sub-24h correlation overlap.
+- Journal aggregates: SHORT 32 placed / 23 filled / -0.12%; LONG 16 placed / 16 filled / -12.49%
+  (dragged by 11 top-chasing LIMITs at -25.96%); trend/capitulation-aligned cohort 14 pos / 14 neg
+  +13.35%. The LONG deficit is an artefact of passive top-of-range bidding, not of long-side
+  breakout triggers - exactly the architecture used here.
+
+WHAT COULD NOT BE FOUND
+- No Aster-native openInterestHist / longShortRatio endpoint (returns the web app HTML shell), so
+  coin-denominated OI is a two-point snapshot, not a washout series.
+- Sharpe.ai /positioning-risk, /market-brief and CryptoPanic were unreachable in this run: the
+  Browser MCP extension reported "No browser is connected". Class 3/4 coverage therefore rests on
+  the Yahoo Finance ANT feed, which is delayed-but-labelled wire copy, plus Aster tickers.
+- No Polymarket / Kalshi bracket market specific to ANT. The Nasdaq cash session (Nov 30 close
+  106.45) is the only official settlement benchmark available.
+
+LINKS
+- https://fapi.asterdex.com/fapi/v1/ticker/24hr?symbol=ANTUSDT
+- https://fapi.asterdex.com/fapi/v1/premiumIndex?symbol=ANTUSDT
+- https://fapi.asterdex.com/fapi/v1/openInterest?symbol=ANTUSDT
+- https://fapi.asterdex.com/fapi/v1/fundingRate?symbol=ANTUSDT&limit=12
+- https://fapi.asterdex.com/fapi/v1/klines?symbol=ANTUSDT&interval=1h&limit=200
+- https://fapi.asterdex.com/fapi/v1/klines?symbol=ANTUSDT&interval=15m&limit=500
+- https://finance.yahoo.com/quote/ANT/

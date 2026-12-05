@@ -1,0 +1,60 @@
+digraph decision {
+  rankdir=TB;
+  // NVDAUSD1 SHORT LIMIT 144.90 -- free-form reasoning record. No script reads this file.
+
+  idea [label="IDEA NVDAUSD1\nmarket scan, 30 symbols screened"];
+
+  // ---- Stage 1: geometry
+  geo [label="1h window 11-26T12Z..12-04T18Z\nlo 136.84  hi 160.78  span 17.49%\nPos 0.112  ATR1h 1.38%  ATR4h 2.85%\nbelow VWAP 12/24/48/72/168"];
+  structure [label="4H descending highs\n160.78 -> 153.22 -> 151.36\n-> 145.62 -> 144.86 -> 140.19\nfresh 8-day low 136.84 today"];
+  idea -> geo -> structure;
+
+  // ---- Stage 2: research
+  news [label="Class 3 (today)\nHuang security clearance revoked (NYT)\nMeeks 2027 testimony subpoena\nCantwell joint panel Dec 17\ncounterweight: Trump/TSMC $265b\nPhoenix plant -> bounce fuel"];
+  macro [label="Class 2 (printed 14:30Z)\nNFP -6k vs +90k fcast\nPrivate payrolls +6k vs +89k\nUnemp 4.0% (beat)\nUMich 55.7 (beat) 16:00Z"];
+  pos [label="Class 1 positioning\nOI 14,039 NVDA = $1.96M (thin)\nfunding 0.0 x10 prints\nbasis +0.04% (no dislocation)"];
+  ctx [label="cross-asset\nSOXL -14.6% KORU -13.8% SKH -6.4%\nBTC -5.1% < 50k  ETH -2.0%\nF&G 6  RSI 35.4  liqs $480M\nlongs $332M vs shorts $148M"];
+  oi_hist [label="coin-denominated OI RISING\nBTC +4.9%  XRP +9.2%\nSOL +6.6%  ETH +2.4%\nNOT a washout -> no bottom-fishing LONG"];
+  structure -> news;
+  news -> pos;
+  macro -> ctx;
+  pos -> oi_hist;
+
+  // ---- Stage 3: learning pass
+  cohorts [label="journal empirical cohorts\ntrend-aligned 39 orders / 29 filled\n15 pos 14 neg  +18.99%\nknife/top LONGs 12 / 12 filled\n2 pos 10 neg  -18.79%"];
+  book [label="active book (live)\nASTERUSDT SHORT 0.395 (triggered)\nXMRUSDT  SHORT 342.40 (triggered, TP hit)\n=> already 2 correlated crypto shorts"];
+  ctx -> cohorts;
+  oi_hist -> book;
+
+  // ---- Stage 4: scan outcome
+  scan [label="scan: 646 pairs -> 38 over $3M\n-> 30 evaluated\nRR >= 1.50 on only 7\nall 7 rejected on coherence"];
+  rejects [label="why each was rejected\nASTER/SOL  falling knife + rising OI\nQQQ/SPCX/CL  ATR < 1.5% (stop in noise)\nSNDK  +14.7% LTF expanding against fade\nmajors  Pos 0.02-0.06, no floor left"];
+  book -> scan;
+  cohorts -> rejects;
+  scan -> rejects;
+
+  // ---- execution choice
+  dec_market [label="MARKET at 139.62?\nSL 149.90 = 6.07% risk\nTP 130.13 = 6.74% reward\nRR 1.11  -> REJECT"];
+  dec_break [label="STOP_MARKET 136.30?\n-14.9% spent, RR 0.80\n-> REJECT (reward test)"];
+  dec_pair [label="fade + flip pair?\n$1.96M book, doubles tickets\n-> REJECT"];
+  dec_limit [label="LIMIT 144.90\nrisk 3.45%  reward 9.80%\nRR 2.84  -> SELECTED"];
+  rejects -> dec_market;
+  dec_market -> dec_break -> dec_pair -> dec_limit;
+
+  // ---- JEV
+  jev1 [label="jev_decide #1: execution structure\nlimit_vwap_shelf 0.79\nno_trade 0.03  market 0.00\nconfidence 0.76", shape=box];
+  jev2 [label="jev_decide #2: exact levels\nlvl_144_90 0.92  (vs 146.80 / 142.50\n/ whisker-stop 151.60)\nconfidence 0.91", shape=box];
+  jev3 [label="jev_decide #3: one trade or more\nsingle_nvda 0.96  confidence 0.95", shape=box];
+  dec_limit -> jev1;
+  jev1 -> jev2 -> jev3;
+
+  // ---- final ticket
+  final [label="SHORT LIMIT 144.90\nTP 130.70  SL 149.90\nRR 2.84  expire 12-06T20:00Z", shape=diamond];
+  jev3 -> final;
+  final -> decide [label="finalize.py"];
+
+  // ---- falsification
+  fals [label="falsification gates\nenvelope 5.00 vs 3.59 min  PASS\nstop above 72h VWAP 147.47   PASS\nTP 0.717x interior          PASS\nt_extreme < t_fill          PASS\nno trailing stop            PASS\n48h horizon                 PASS"];
+  final -> fals;
+  fals -> decide;
+}

@@ -1,0 +1,31 @@
+digraph XMRUSDT_2026_12_04 {
+  rankdir=LR;
+  node [shape=box, style=rounded, fontname="monospace", fontsize=10];
+  edge [fontname="monospace", fontsize=9];
+
+  start [label="XMRUSDT 1h chart\n2026-12-04T06:07Z\nspot 350.66", fillcolor="#1f6feb", style="rounded,filled", fontcolor=white];
+
+  geom [label="MEASURED GEOMETRY\nmulti-day high 528.96 (Nov26)\nmulti-day low 328.26 (Dec3)\nspan 200.70 | Pos 0.112\n5d span 101.22 | 20% = 20.24pts\nATR14 1h 6.07 (1.73%)\n12h VWAP 353.16 | 24h 346.88\n48h 375.67 | 72h 377.20"];
+  trend [label="TREND READ\nHTF: -37.9% over 9 days\nlower highs + lower lows\nLTF: flush 385->328.26\nthen +11.0% bounce to 364.25\nnow rolled over to 347.61\n=> HTF bearish, LTF bearish again"];
+  struct [label="STRUCTURE\nbounce ceiling: 4 rejections\n364.25 / 363.68 / 364.08 / 363.05\npost-flush higher lows:\n333.07 334.53 337.79 346.10\n348.09 343.46 345.45 348.62\n356.09 358.22 354.57 357.09\n353.40 349.80 349.52 349.47\nPIVOT TO BREAK = 343.46"];
+  pos [label="POSITIONING (Class 1)\nfunding +0.00041609, 12 prior\nprints all positive 0.0001-0.00097\nlongs still paying into a -38% trend\nOI 919.916 contracts (coin-denom)\nvolume climax at the low:\n12-03 09:00 V=221\n12-03 14:00 V=366\n12-03 15:00 V=195\nbounce ran on V=0-17 => unsponsored"];
+  gaps [label="COULD NOT FIND\nAster /futures/data/* return\nHTTP 400 HTML on this venue\n=> no OI delta series, no retail\nlong/short skew. No claim here\ndepends on the missing series.", shape=note];
+
+  learn [label="LEARNING PASS\nTop-chasing/falling-knife LONGs:\n11 orders, 11 filled,\n1 pos / 10 neg, sum -25.96%\nWIN+5.54% XMR: trigger beats\nthe passive bid on a fragile floor\nLOSS-8.00% XMR: outer-wick TP gave\nback a +6.39% MFE\nXMR net across journal: -3.00%"];
+  book [label="ACTIVE BOOK\nANT LONG LIMIT 107.40 PENDING\nASTER SHORT STOP_MKT 0.3950 PENDING\nSKHYNIX SHORT -> EXPIRED this run\n=> add 1 crypto short = 2S/1L\nbelow the 3-4 same-dir cap\nno double-limit straddle"];
+
+  jev [label="JEV DECIDE (0.98)\nA short_breakdown_stop  SELECTED\n  3/3 requirements supported\nB short_shelf_fade  stop 1.07 ATR\n  fails 20.24pt envelope (R2 X)\nC long_flush_retest  counter-HTF,\n  Pos 0.11 > 0.05 gate, RR 1.00\n  (R1 R2 R3 all X)\nD wide 72h-VWAP stop  RR 0.83 (R1 X)\nE no_trade  0.02", fillcolor="#238636", style="rounded,filled", fontcolor=white];
+
+  ticket [label="TICKET\nXMRUSDT SHORT STOP_MARKET 342.40\nTP 312.00 (+8.88%)\nSL 366.50 (-7.04%)\nRR 1.26 | expire 2026-12-06T06:45Z", fillcolor="#bb8009", style="rounded,filled", fontcolor=white];
+
+  s_ok [label="STATE 1 — pivot 343.46 breaks\nSTOP_MARKET fills 342.40\nride the HTF leg to 312.00\n=> WIN +8.88%", fillcolor="#1a7f37", fontcolor=white];
+  s_chop [label="STATE 2 — price chops 345-362\norder never triggers\n=> EXPIRED, $0 risk", fillcolor="#57606a", fontcolor=white];
+  s_up [label="STATE 3 — bounce resumes >364.25\norder never triggers\n=> EXPIRED, $0 risk", fillcolor="#57606a", fontcolor=white];
+  s_sl [label="STATE 4 — breaks 343.46 then\nreclaims 366.50\n=> LOSS -7.04%\n(only if trigger fills first)", fillcolor="#a40e26", fontcolor=white];
+
+  start -> geom -> trend -> struct -> pos -> gaps -> learn -> book -> jev -> ticket;
+  jev -> s_ok [label="P 0.45"];
+  jev -> s_chop [label="P 0.26"];
+  jev -> s_up [label="P 0.22"];
+  jev -> s_sl [label="P 0.07"];
+}
