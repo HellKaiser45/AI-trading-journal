@@ -1,0 +1,36 @@
+digraph UNI_2026_12_05 {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fillcolor="#eef3fb", fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=9];
+
+  read [label="CHART READ (vision only, Aster UNIUSDT 1h, 78h visible)\lspot 3.738  chart high 4.930 (Dec 3 open)  chart low 3.560\lDec-3 staircase decline, Dec-4 continuation, Dec-4 23:00 capitulation candle\lDec-5 00:00 flush wick to 3.504 -> recover 3.72\lDec-5 13:00 second flush to 3.556 -> recover 3.82 -> now 3.66-3.79 base\l"];
+
+  geom [label="GEOMETRY\llHTF (120h) = -20.9%  one-way multi-day decline\lLTF (last 6h) = +2.53%  (last 30h = -10.3%)\lPos = 0.217 of the 5-day range 3.370..5.021\lRange span = 1.651 = 44.2% of spot\lspot is 5.10% below the 48h VWAP 3.9294\lATR24(1h) = 0.1478 = 3.96% of spot\l"];
+
+  classify [label="JEV CLASSIFY -> capitulation_bottom (p=0.99, margin 0.98)\lnot fragile_floor_breakdown: the final quarter already printed\lTWO HIGHER LOWS (3.504 then 3.556) instead of lower lows\l"];
+
+  research [label="CLASS 1 POSITIONING\lfunding +0.0000348 (flat, no crowded side)\lglobal long/short account ratio 1.39 (58% retail long)\lcoin-denominated OI 17.48M -> 15.99M = -8.5% washout\lOI fell THROUGH the crash hours 16.80M->15.97M = liquidation, not USD optics\lvolume climax 7x-19x the hourly median\lBTC at 0.116 and ETH at 0.154 of their 5-day ranges (whole market at floor)\l"];
+
+  test [label="EMPIRICAL STUDY (UNIUSDT 1h, 37500 bars, 2022-08..2026-12)\lstate: r120<=-18% AND Pos in [0.12,0.32] AND spot -2%..-8% vs 48h VWAP\ln = 228 signals / 25 independent episodes >=96h apart\l"];
+
+  shortside [label="SHORT SIDE REJECTED (the naive trend-follow)\lSHORT mkt SL4ATR/TP5ATR -> EV -2.55%, WR 21%\lSHORT STOP <18h floor SL4ATR/TP5ATR -> EV -2.32% on fill\lSHORT in the >8%-below-VWAP bucket -> EV -5.33%, 2W / 26L\lfragile-floor breakdown law DOES NOT PAY at this extreme\l"];
+
+  longside [label="LONG SIDE PAYS, and it pays MORE the deeper the discount\lEV by discount bucket: -2..-8% -> +2.43%; < -8% -> +2.05% (48h) / +2.45%\lwhich side of the 18h base breaks first (0.25 ATR buffer):\lup first 42, down first 11  ->  P(up first) = 79%\l"];
+
+  entrytest [label="ENTRY MECHANICS (adverse-selection test)\lMARKET            EV +1.96%  fill 100%\lLIMIT C-0.15 ATR  EV +2.03%  fill  95%\lLIMIT C-0.30 ATR  EV +2.07%  fill  90%\lLIMIT C-0.50 ATR  EV +1.95%  fill  82%\lLIMIT C-1.00 ATR  EV +1.31%  fill  66%   <- decay starts\lLIMIT C-2.00 ATR  EV +0.73%  fill  36%\lLIMIT C-3.00 ATR  EV -0.10%  fill  19%   <- negative\lCONFIRMS guardrail #2: never rest a far passive limit\l"];
+
+  tptest [label="TARGET / STOP CALIBRATION\ltargets in today's % terms land at p90+ of how targets are normally placed,\lso an at-the-VWAP target is too far here. Sweep at hz72 on full pop:\lVW48 (3.929) EV +1.52% WR 85% RR 0.68\lVW72i0.70 (4.005) EV +1.99% WR 86% RR 0.75\lVW72i0.90 (4.085) EV +2.35% WR 84% RR 0.95   <- BEST\lVW72 (4.123) EV +2.23% WR 80% RR 1.04\l+4ATR (4.320) EV +2.07% WR 67% RR 1.28\lSL sweep: 5dlo-0.0ATR EV +1.28% / -0.5ATR EV +2.01% / -2.0ATR EV +2.03%\l-> envelope -0.5 ATR is the efficient knee of the curve\l"];
+
+  final [label="FINAL TICKET (Setup A, near-market LIMIT)\lLONG LIMIT 3.708  (= spot 3.738 - 0.20 ATR, an 0.80% pullback)\lTP 4.085  (+10.17%)  = interior 0.90 of the way to the 72h VWAP 4.1235\lSL 3.296  (-11.11%) = 5d low 3.370 - 0.5 ATR, under the Dec-4 wick 3.374\lRR 0.92   expiry 72h\lSL envelope = 26.8% of the 5-day range span (manual floor >= 20%)\lbacktest: EV +2.35%, WR 84%, episode-clustered EV +3.46%, P(episode>0) 60%\l", fillcolor="#d8f0d8"];
+
+  book [label="ACTIVE BOOK AUDIT (stage 3B)\l0 LONG / 3 SHORT already pending: ASTER, XMR, XRP all SHORT STOP_MARKET\lbook is 100% one-directional short -> a 4th short stacks correlated squeeze risk\lthis LONG actually balances book delta\l"];
+
+  jev [label="JEV DECIDE -> long_nearlimit, confidence 0.92\l(probabilities: long_nearlimit 0.93 / market 0.06 / no_trade 0.01 /\l short_breakdown 0.00 / straddle 0.00)\lall 3 requirements SUPPORTED for the winner;\lshort_breakdown CONTRADICTED on all 3 requirements\l", fillcolor="#e6dcf5"];
+
+  read -> geom -> classify -> research -> test;
+  test -> shortside [label="tested and killed"];
+  test -> longside [label="tested and kept"];
+  longside -> entrytest -> tptest -> final;
+  final -> book [label="correlation check"];
+  book -> jev -> final [style=dashed, label="approved"];
+}
