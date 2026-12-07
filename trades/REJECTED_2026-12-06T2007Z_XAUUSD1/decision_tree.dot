@@ -1,0 +1,20 @@
+digraph decision {
+  rankdir=TB;
+  node [fontname="monospace", fontsize=10];
+  state [label="XAUUSD1 1h @ 2026-12-06T20:00Z\nspot 3808.89 | 240h range 3562.64-3899.73 | Pos 0.73\nHTF +6.9% | LTF coil at the 3814.07 ceiling", shape=box];
+  state -> data;
+  data [label="CLASS 1: ATR14 4.239 (0.11%)\nVWAP12h 3803.12 / 24h 3797.90 / 48h 3796.77 / 72h 3745.27\n5d high 3814.07 | 24h low 3794.37\nfunding 0.0000 | volume $74.5M (3rd on venue)", shape=box];
+  data -> decide;
+  catalyst [label="CLASS 2: Sydney ASX 23:10Z tonight,\nTokyo/Seoul 00:00Z. No tier-1 gold print\nbefore FOMC Dec 9 20:00Z; expiry Dec 9 02:00Z.", shape=box];
+  catalyst -> decide;
+  wire [label="CLASS 3: Houthi strike on Riyadh's Faisaliah\nTower; Iran says ball in Washington's court\non Hormuz. Risk-off bid lands in the Asia window.", shape=box];
+  wire -> decide;
+  precedent [label="JOURNAL: XAU long at the 48h VWAP shelf won\n+2.47% (MAE -0.27%). Lesson kept: stop envelope\n>= 15% of chart span (here 16.3%).", shape=box];
+  precedent -> decide;
+  decide [label="LONG STOP_MARKET 3816.50 (2.43 above the\n3814.07 ceiling, 0.57 ATR)\nSL 3762.00 (below 24h low + 48h/72h VWAP)\nTP 3893.00 (0.72x of 3816.50->3899.73 leg)", shape=diamond];
+  decide -> ticket [label="LONG STOP_MARKET 3816.50\nTP 3893.00 (+2.00%) / SL 3762.00 (-1.43%)\nRR 1.40 | place 02:00Z Dec 7 -> expire 02:00Z Dec 9"];
+  decide -> rej1 [label="REJECTED: passive LONG LIMIT in the coil\nno confirmed breakout, squeeze risk both ways"];
+  decide -> rej2 [label="REJECTED: XAG long stop as a second metal leg\njev_decide: same state of nature, 0.03"];
+  book [label="BOOK: metals carry the risk-off hedge against\nthe crypto legs. XAU corr to BTC is low by\nconstruction; keeps the book balanced.", shape=box];
+  book -> decide;
+}

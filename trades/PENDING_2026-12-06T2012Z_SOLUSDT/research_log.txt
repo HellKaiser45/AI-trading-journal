@@ -1,0 +1,20 @@
+# research_log.txt  (append-only)
+2026-12-06T20:12Z SOLUSDT idea opened for the Monday 2026-12-07 pre-open book. Series: Aster fapi 1h klines to 2026-12-06T20:00Z, spot 62.12. Chart window high 73.71, low 51.87, span 21.84 = 35.2% of spot. Pos = (62.12-51.87)/21.84 = 0.469. HTF (120h): -10.2% from 69.20 to 62.12, a lower-high staircase 73.71 (Dec 2) -> 70.87 (Dec 3) -> 62.95 (Dec 6 16:15Z). LTF (final 30h): +4.6% from 59.42, an ascending staircase of higher lows 53.01 (Dec 5) / 58.34 / 58.45 / 58.69 / 60.13 / 61.59.
+
+2026-12-06T20:25Z CLASS 1 POSITIONING (Aster fapi). premiumIndex lastFundingRate +0.00009411 (+0.009%/8h, longs pay), markPrice 62.11, openInterest 1,514,120.93 SOL. 24h ticker +10.89%, quote volume $59.23M. VWAP12h 61.01, VWAP24h 59.83, VWAP48h 57.18, VWAP72h 59.27; ATR14(1h) 0.991 (1.60%). Spot is 4.8% above the 72h VWAP into a lower-high ceiling: the geometry the journal calls an LTF counter-bounce against an HTF downtrend.
+
+2026-12-06T20:26Z CLASS 2 SCHEDULED CATALYSTS. Sydney ASX 2026-12-06T23:10Z; Tokyo/Seoul cash 2026-12-08T00:00Z; Japan GDP revised 2026-12-07T23:50Z (previous 0.0%, annualised -0.1%); RBA Dec 8 03:30Z; US Consumer Credit Dec 7 20:00Z; FOMC Dec 9 20:00Z. The 48h expiry at 2026-12-09T02:00Z ends before the FOMC print.
+
+2026-12-06T20:27Z CLASS 3 WIRE (CryptoPanic, real Chrome). Bitcoin supply in loss hit 12.2M BTC (61% of coins); BTC long-term holders took 30% of the Dec 5 realized loss; $9B of locked-in losses in two days per Glassnode; Ethereum Foundation warns BN254 is insecure and urges Tornado Cash users to withdraw; US asked AI labs to pause encryption work (Axios). Sharpe.ai market brief: liquidations 24h $60.36M long vs $149.14M short, Fear & Greed 8, average RSI 29.2, stablecoin supply -0.83% 7d. jev_screen on the aggregated wire: injection 0.05, substance 0.99, relevance 0.94, pass. The short liquidation dominance plus extreme fear says the bounce is a squeeze, not a trend change, which supports the breakdown trigger.
+
+2026-12-06T20:28Z CLASS 5 ON-CHAIN. DefiLlama stablecoin supply delta -0.83% 7d (via Sharpe.ai market brief): dollars are leaving, not entering, which argues against a durable alt recovery.
+
+2026-12-06T20:29Z CORRELATION. corr(SOLUSDT, BTCUSDT) = +0.85 over 72 hourly returns, the highest of the shortlist, which makes SOL the purest crypto risk-off expression and the natural hedge to the working UNIUSDT LONG LIMIT 3.685.
+
+2026-12-06T20:30Z ACTIVE BOOK AUDIT. python3 scripts/stats.py before this run: XRPUSDT SHORT STOP_MARKET 0.759 (expires 2026-12-06T21:00Z, will settle EXPIRED unfilled with XRP at 0.7712 above the trigger), UNIUSDT LONG LIMIT 3.685 (expires Dec 8 22:00Z), ZECUSDT SHORT LIMIT 816.5 (expires Dec 8 11:30Z). Adding SOL short plus SKHYNIX short, NVDA long, XAU long gives 2 crypto shorts / 1 crypto long / 1 equity short / 2 equity-metal longs: no correlation group exceeds two same-direction tickets.
+
+2026-12-06T20:31Z DECISION INPUT. jev_decide on the fourth ticket: SOL short stop 0.39 vs AAVE short stop 0.35 vs XAG long stop 0.03 vs three-new-only 0.06, with all three requirements SUPPORTED for the SOL leg. Chart state: htf_downtrend_counter_bounce.
+
+2026-12-06T20:32Z WHAT COULD NOT BE FOUND. No Deribit DVOL for SOL (BTC/ETH only). No per-coin SOL liquidation split was obtained from Sharpe.ai in this run. No prediction market quotes SOL price brackets for Monday (Class 4 gap).
+
+2026-12-06T20:33Z DECISION. SHORT STOP_MARKET 59.90, SL 63.60, TP 54.20, place 2026-12-07T02:00:00Z, expire 2026-12-09T02:00:00Z. Setup B: the trigger sits 0.23 below the 60.13 higher-low pivot (0.23 ATR, inside the one-ATR lesson from the SKHYNIX Dec 1 miss) and only fills if the ascending staircase fails; SL 63.60 is above the 62.95 lower-high ceiling and the 63.60 prior session block (6.18% envelope = 17.5% of the 35.2% chart span); TP 54.20 is the interior 0.71x of the 63.60->51.87 leg, 2.33 above the outer flush low that already rejected price on Dec 4.

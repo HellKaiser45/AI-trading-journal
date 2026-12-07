@@ -1,0 +1,15 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "ZECUSDT"
+side     = "SHORT"
+
+[entry]
+type     = "LIMIT"
+price    = 816.5
+
+[exit]
+tp       = 743.8
+sl       = 881.0
+
+[schedule]
+place_at  = 2026-12-06T12:10:00Z
+expire_at = 2026-12-08T11:30:00Z

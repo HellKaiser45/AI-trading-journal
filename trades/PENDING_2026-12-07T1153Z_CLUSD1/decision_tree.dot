@@ -1,0 +1,16 @@
+// CLUSD1 NY-open probe 2026-12-07T11:58Z — decision record
+digraph CL_NY_OPEN {
+  rankdir=TB;
+  node [shape=box, fontname=monospace, fontsize=10];
+
+  scan [label="Scan 11:52Z\nCL 83.16 | 5d 81.76-88.16 (7.8%)\nATR 0.6% | Pos 0.22 at floor\nfunding -0.028% (shorts pay longs)\n24h H 84.83 / L 82.87"];
+  hist [label="History: CL idea rejected 12-04\nBZ short EXPIRED+0.94%\nNo EIA print inside window"];
+  book [label="Active book: 4 pending\nEnergy = new asset class\nno correlated stacking"];
+  jev [label="JEV 2: cl_long_breakout 0.91\n(conf 0.90) over lit 0.01,\nxau 0.02, mu-short stacking"];
+  geom [label="Geometry: floor coil 81.76-84.83\nLONG STOP 85.00 above 24h high\nTP 87.50 interior ~72% of swing\nSL 82.40 below floor wick envelope"];
+  exec [label="CLUSD1 LONG STOP_MARKET 85.00\nTP 87.50 (+2.94%) | SL 82.40 (-3.06%)\nRR 0.96 raw, zero-fill if coil holds\nPlace 12:15Z -> Expire 12-08 21:00Z"];
+
+  scan -> jev -> geom -> exec;
+  hist -> jev;
+  book -> jev;
+}

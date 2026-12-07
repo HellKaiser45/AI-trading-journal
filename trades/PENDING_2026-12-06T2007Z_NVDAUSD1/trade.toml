@@ -1,0 +1,19 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "NVDAUSD1"
+side     = "LONG"
+
+[entry]
+type     = "STOP_MARKET"
+price    = 145.8
+
+[exit]
+tp       = 153.6
+sl       = 138.9
+
+[schedule]
+place_at  = 2026-12-07T02:00:00Z
+expire_at = 2026-12-09T02:00:00Z
+
+[checkmate]
+group    = "OPEN-20261207"
+role     = "SEMI_LONG"

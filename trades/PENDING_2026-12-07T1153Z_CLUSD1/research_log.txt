@@ -1,0 +1,22 @@
+2026-12-07T11:58Z RESEARCH — CLUSD1 NY-open probe
+
+MARKET SCAN (Aster fapi 1h, 11:52Z): CLUSD1 spot 83.16, 5d range 81.76-88.16 (7.8%),
+ATR14 0.6%, Pos 0.22 near the 5d floor, dVWAP72 -0.1%, 24h -0.1%, funding -0.028%
+(shorts pay longs), 24h high 84.83 / low 82.87. HTF range-down 5d -5.3%, LTF flat at
+the floor — a compressed coil off the range bottom rather than a free fall.
+
+CONTEXT: NY cash open 14:30Z. Prior CL idea REJECTED 12-04 19:41Z (no clean geometry).
+BZUSD1 (same complex) 91.65 Pos 0.23; prior BZ short EXPIRED+0.94%. No EIA inventory
+print confirmed in the next 24h window.
+
+ACTIVE BOOK: 4 pending (UNI long limit, ZEC short limit, NVDA long stop, SOL short
+stop). CL adds a new asset class (energy), no correlated stacking.
+
+JEV CONCLAVE 2 (12:00Z): cl_long_breakout 0.91 (confidence 0.90) selected as the
+second NY-open ticket over LIT short (0.01, 3rd crypto short), XAU long (0.02,
+R:R/envelope contradicted), MU short (semi stacking).
+
+DECISION: CLUSD1 LONG STOP_MARKET 85.00 (above 84.83 24h high), TP 87.50 (interior
+~72% of the 81.76-88.16 swing), SL 82.40 (below the 5d floor wick envelope).
+Unfilled if the floor-coil holds; fills only on confirmed breakout momentum.
+Expiry 2026-12-08T21:00:00Z.

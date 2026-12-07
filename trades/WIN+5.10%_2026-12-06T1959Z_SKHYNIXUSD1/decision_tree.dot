@@ -1,0 +1,22 @@
+digraph decision {
+  rankdir=TB;
+  node [fontname="monospace", fontsize=10];
+  state [label="SKHYNIXUSD1 1h @ 2026-12-06T20:00Z\nspot 995.10 | range 924.50-1089.30 | Pos 0.42\nHTF -2.2% lower highs | LTF +4.1% Sunday grind", shape=box];
+  state -> data;
+  data [label="CLASS 1: ATR14 8.04 (0.81%)\nVWAP12h 982.54 / 24h 974.13 / 48h 959.86 / 72h 979.28\nhigher lows 966.70 / 971.20 / 982.10\nsession high 998.90 | funding 0.0000 | OI 12,121", shape=box];
+  data -> decide;
+  classify [label="jev: htf_downtrend_counter_bounce\nLTF bounce pressing HTF ceiling -> no passive limit", shape=box];
+  classify -> decide;
+  catalyst [label="CLASS 2: KRX cash open 00:00Z Dec 8\nJapan GDP rev 23:50Z | FOMC Dec 9 20:00Z\nexpiry Dec 8 22:00Z ends BEFORE FOMC", shape=box];
+  catalyst -> decide;
+  wire [label="CLASS 3: Houthi strike on Riyadh tower, Hormuz\nposturing; DOJ clears Nvidia/Jensen.\nNothing vetoes a short on the weaker semi.", shape=box];
+  wire -> decide;
+  precedent [label="JOURNAL: SKHYNIX SHORT STOP 930 never filled\n(1.71% below floor). Lesson: trigger within\n~1 ATR of the pivot. ATR here 8.04.", shape=box];
+  precedent -> decide;
+  decide [label="jev_decide p=0.82 -> SHORT STOP_MARKET 980.00\nSL 1012.00 (above 998.90 hi + 1005/1031 block)\nTP 930.00 (0.735x of 1012->924.50 leg)", shape=diamond];
+  decide -> ticket [label="SHORT STOP_MARKET 980.00\nTP 930.00 (-5.10%) / SL 1012.00 (+3.27%)\nRR 1.56 | place 22:00Z Dec 6 -> expire 22:00Z Dec 8"];
+  decide -> rej1 [label="REJECTED: passive SHORT LIMIT at spot\nLTF counter-bounce expanding -> guardrail #3"];
+  decide -> rej2 [label="REJECTED: LONG (bounce chase)\nHTF lower-high staircase, top-of-range risk"];
+  book [label="BOOK: ZEC short + UNI long working.\nThis adds one equity short:\ncrypto 2S/1L, equity 1S, metals 2L.", shape=box];
+  book -> decide;
+}

@@ -1,0 +1,33 @@
+2026-12-07T11:58Z RESEARCH — QQQUSD1 / CLUSD1 NY-open probe
+
+MARKET SCAN (Aster fapi 1h, 32 symbols, 11:52Z):
+- Equity perps weekend-thin: NVDA 134.2 (Pos 0.14, 72h -7.0%), MU 701.6 (Pos 0.08,
+  pressing 5d floor 694.1, 6h -4.2%), SOXL Pos 0.08, SKHYNIX 946.9 (Pos 0.16, re-short
+  rejected 11:29Z after WIN+5.10%).
+- QQQUSD1 spot 653.1: tightest coil on the board — 5d range 646.1-676.1 (4.6%),
+  ATR14 0.5%, Pos 0.23, dVWAP72 -0.3%, 24h high 662.8 / low 649.0, funding 0,
+  OI 870 (thin). HTF mild range-down, LTF flat coil under the 662.8 ceiling.
+- Commodities: XAU 3769 Pos 0.68 (prior long-stop 3816.5 rejected 12-06 20:07Z),
+  XAG 45.64, CLUSD1 83.16 Pos 0.22 (5d 81.76-88.16, funding -0.028% = shorts pay
+  longs, prior idea rejected 12-04), BZ 91.65 Pos 0.23.
+- Crypto: broad LTF up-bounce vs HTF down (BTC +5.6% 24h, XMR +9.9%, XRP +6.9%);
+  ZEC 796.4 still HTF+LTF down (72h -12.9%); LIT 1.989 idiosyncratic -18% 72h.
+
+ACTIVE BOOK AUDIT (4 pending): UNI LONG LIMIT 3.685 (exp 12-08 22Z), ZEC SHORT LIMIT
+816.5 (exp 12-08 11:30Z), NVDA LONG STOP 145.8 (SL 138.9), SOL SHORT STOP 59.9
+(SL 63.6). New pair must not add a 3rd correlated crypto short or duplicate NVDA.
+
+JEV CONCLAVE 1 (11:58Z, 6 candidates): qqq_long_breakout 0.44 selected (confidence
+0.37) over mu_lit_short_pair 0.38 — MU/LIT pair contradicted the no-3rd-correlated-
+exposure requirement. XAU long (0.01) contradicted on R:R/envelope, XMR short (0.00)
+correlated stacking.
+JEV CONCLAVE 2 (12:00Z, second slot): cl_long_breakout 0.91 selected (confidence
+0.90) — different asset class from QQQ, stop-trigger confirmation, funding pays longs.
+
+DECISION: 2 tickets live before 14:30Z NY open:
+1) QQQUSD1 LONG STOP_MARKET 663.50 (above 662.8 24h-high coil ceiling), TP 672.50
+   (interior 72% of 646-676 swing), SL 654.50 (below coil mid + 6h pivot block).
+2) CLUSD1 LONG STOP_MARKET 85.00 (above 84.83 24h high), TP 87.50 (interior of
+   81.76-88.16 range), SL 82.40 (below 5d floor wick envelope 81.76-82.38).
+Both unfilled if the coil holds; only fill on confirmed NY-open momentum.
+Expiry 2026-12-08T21:00:00Z (~30h, full NY session + settle).

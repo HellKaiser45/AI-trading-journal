@@ -1,0 +1,20 @@
+digraph decision {
+  rankdir=TB;
+  node [fontname="monospace", fontsize=10];
+  state [label="SOLUSDT 1h @ 2026-12-06T20:00Z\nspot 62.12 | range 51.87-73.71 | Pos 0.47\nHTF -10.2% lower highs | LTF +4.6% staircase", shape=box];
+  state -> data;
+  data [label="CLASS 1: ATR14 0.991 (1.60%)\nVWAP12h 61.01 / 24h 59.83 / 48h 57.18 / 72h 59.27\nceiling 62.95 | higher lows 58.34/58.45/58.69/60.13\nfunding +0.009%/8h (longs pay) | OI 1,514,121", shape=box];
+  data -> decide;
+  catalyst [label="CLASS 2: Sydney 23:10Z, Tokyo 00:00Z,\nJapan GDP rev 23:50Z. Expiry Dec 9 02:00Z\nends before FOMC Dec 9 20:00Z.", shape=box];
+  catalyst -> decide;
+  wire [label="CLASS 3: $149M shorts vs $60M longs liquidated,\nF&G 8, RSI 29, 61% of BTC supply in loss,\nstablecoin supply -0.83% 7d: the bounce is a\nsqueeze, not a trend change.", shape=box];
+  wire -> decide;
+  corr [label="corr(SOL, BTC) = +0.85: purest crypto risk-off\nexpression, natural hedge to the working\nUNI LONG LIMIT 3.685.", shape=box];
+  corr -> decide;
+  decide [label="jev_decide p=0.39 -> SHORT STOP_MARKET 59.90\n(0.23 below the 60.13 higher low, 0.23 ATR)\nSL 63.60 (above 62.95 ceiling)\nTP 54.20 (0.71x of 63.60->51.87 leg)", shape=diamond];
+  decide -> ticket [label="SHORT STOP_MARKET 59.90\nTP 54.20 (-9.52%) / SL 63.60 (+6.18%)\nRR 1.54 | place 02:00Z Dec 7 -> expire 02:00Z Dec 9"];
+  decide -> rej1 [label="REJECTED: passive SHORT LIMIT at spot\nLTF counter-bounce expanding (guardrail #3)"];
+  decide -> rej2 [label="REJECTED: AAVE short stop 0.35\nlower BTC corr, less clean pivot"];
+  book [label="BOOK: crypto 2 short (ZEC working + SOL) /\n1 long (UNI). Equity 1 short / 2 long.\nNo group above two same-direction tickets.", shape=box];
+  book -> decide;
+}

@@ -1,0 +1,19 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "SOLUSDT"
+side     = "SHORT"
+
+[entry]
+type     = "STOP_MARKET"
+price    = 59.9
+
+[exit]
+tp       = 54.2
+sl       = 63.6
+
+[schedule]
+place_at  = 2026-12-07T02:00:00Z
+expire_at = 2026-12-09T02:00:00Z
+
+[checkmate]
+group    = "OPEN-20261207"
+role     = "CRYPTO_SHORT"

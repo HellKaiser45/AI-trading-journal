@@ -1,0 +1,20 @@
+# research_log.txt  (append-only)
+2026-12-06T20:07Z XAUUSD1 idea opened for the Monday 2026-12-07 pre-open book. Series: Aster fapi 1h klines to 2026-12-06T20:00Z, spot 3808.89. Chart window (240h) high 3899.73, low 3562.64, span 337.09 = 8.8% of spot. Pos = (3808.89-3562.64)/337.09 = 0.730. HTF (240h): +6.9% from 3562.64 with a Dec 4 blow-off to 3899.73 and a defended 3638.32 higher low. LTF (final 30h): +0.4% from 3795.19, pressing the 3814.07 five-day high with higher lows 3794.37 / 3799.18 / 3802.21 / 3803.71.
+
+2026-12-06T20:17Z CLASS 1 POSITIONING (Aster fapi). premiumIndex lastFundingRate 0.0000, openInterest 11,613.53 XAU. 24h ticker +0.40%, quote volume $74.53M, the third-largest book on the venue behind BTC and ETH. ATR14(1h) 4.239 (0.11%); VWAP12h 3803.12, VWAP24h 3797.90, VWAP48h 3796.77, VWAP72h 3745.27. Spot is 0.15% above the 12h VWAP and 1.7% above the 72h VWAP: compressed coil at the range ceiling.
+
+2026-12-06T20:18Z CLASS 2 SCHEDULED CATALYSTS. Sydney ASX continuous session opens 2026-12-06T23:10Z; Tokyo/Seoul cash 2026-12-08T00:00Z; RBA Cash Rate Dec 8 03:30Z; US 3-Year Note auction Dec 8 19:00Z; FOMC Dec 9 20:00Z. Gold has no tier-1 print of its own before the FOMC, and the 48h expiry at 2026-12-09T02:00Z ends before it.
+
+2026-12-06T20:19Z CLASS 3 WIRE (FinancialJuice, real Chrome). Houthis took responsibility for a strike on Riyadh's Faisaliah Tower; a second drone toward the Riyadh region was intercepted; Iran's FM says the ball is in Washington's court to reopen the Strait of Hormuz. jev_screen on the aggregated wire: injection 0.05, substance 0.99, relevance 0.94, pass. These are risk-off tailwinds for the metal, and they land exactly in the Sydney/Tokyo window the user wants pre-shot.
+
+2026-12-06T20:20Z JOURNAL PRECEDENT. WIN+2.47%_2026-11-26T1016Z_XAUUSD1: a long bought at the 48h VWAP shelf filled in 9 minutes with MAE -0.27% and banked TP in 19h. The reusable part is the shelf entry; the recorded lesson was that a 1.46% stop on a 14.4%-range instrument was under-enveloped, which is why this ticket's stop is 1.43% on a 8.8%-range instrument = 16.3% of span, above the 15% guardrail floor.
+
+2026-12-06T20:21Z CORRELATION. corr(XAUUSD1, BTCUSDT) is low by construction (the metal is the journal's standing crypto hedge); corr(XAGUSD1, XAUUSD1) is high, which is why silver was dropped rather than doubled: jev_decide rejected the XAG leg with requirement 1 (new state of nature) CONTRADICTED at 0.03.
+
+2026-12-06T20:22Z DECISION INPUT. jev_rerank of six candidates scored XAU long stop highest at 0.83 relevance; jev_decide on composition kept it in every winning set. Chart state: htf_uptrend_range_ceiling with a compressed LTF coil.
+
+2026-12-06T20:23Z WHAT COULD NOT BE FOUND. No CME gap or official cash-session settlement reference was sourced for Monday; the perp's own 3814.07 five-day high is the trigger anchor. No prediction market quotes gold price brackets (Class 4 gap). COMEX positioning (COT) was not fetched.
+
+2026-12-06T20:24Z DECISION. LONG STOP_MARKET 3816.50, SL 3762.00, TP 3893.00, place 2026-12-07T02:00:00Z, expire 2026-12-09T02:00:00Z. Setup B: the trigger sits 2.43 above the 3814.07 five-day high (0.57 ATR) so the Sydney/Tokyo breakout has to confirm before the order exists; SL 3762.00 is below the 3794.37 24h low, the 3796.77 48h VWAP and the 3745.27 72h VWAP; TP 3893.00 is the interior 0.72x of the 3816.50->3899.73 leg, 6.73 inside the outer wick that already rejected price on Dec 4.
+
+2026-12-07T12:00Z CANCELLED BEFORE FILL and folder re-labelled REJECTED (never filled, so no PENDING->EXPIRED settlement). Aster 5m tape: the 3830.94 session high printed ~01:00Z Dec 7, one hour before the 02:00Z placement; 3816.50 was crossed while no order was live. Replay from 02:00Z shows no touch of 3816.50 (high 3804). Replacement ticket opened in IDEA_2026-12-07T1129Z_XAUUSD1 with trigger 3836.00, outside the 3826-3831 overshoot block (jev_decide xau_3836 0.70 vs xau_3831 0.23).

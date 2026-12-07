@@ -1,0 +1,34 @@
+digraph decision {
+  rankdir=TB;
+  // Free-form record of the reasoning (findings, scenarios, Jev answers, rejected alternatives).
+  // No script reads this file.
+  node [fontname="monospace", fontsize=10];
+
+  state [label="ZECUSDT 1h @ 2026-12-06T11:32Z\nspot 814.32 | range 683.06-985.00 | Pos 0.45"];
+  state -> classify;
+
+  classify [label="jev_classify -> htf_downtrend_fragile_floor p=0.99\n(lower-high staircase 977->867.7->855->841\n under rejected 985 ceiling, floor 742-748 tested twice)", shape=box];
+  classify -> data;
+
+  data [label="CLASS 1: ATR14(1h) 20.64 (2.5%)\nVWAP12h 817.97 / 24h 806.44 / 48h 852.64 / 72h 864.49\n24h high 868.00 | 7d low 682.40\ncoin OI -5.0%/72h | funding +0.0001\nretail 48.7% long | taker buy/sell 1.10", shape=box];
+  data -> study;
+
+  study [label="EMPIRICAL 584 episodes since 2020 (journal fill model, 48h):\nbreak-down-first 444/584 (76%)\nnear-mkt SHORT LIMIT, SL max(24h hi,72VWAP)+1.5%, TP -4ATR:\n  EV +0.37%/fill WR 60.6% avgW +5.41% avgL -6.19%\nsame SL, TP -5ATR: EV +0.41% WR 52.1%\nSTOP below coil floor: EV +0.05% WR 74.8%\nLONG STOP above coil: EV -0.31%", shape=box];
+  study -> decide;
+
+  decide [label="jev_decide p=0.80 -> near-market SHORT LIMIT\nSL 881.0 (above 24h hi 868 + 72h VWAP 864.5)\nTP 743.8 (-4 ATR, interior above 742-748 floor)\njev_verify: study numbers verified 3/3", shape=diamond];
+
+  decide -> ticket [label="SHORT LIMIT 816.5\nTP 743.8 (-8.9%) / SL 881.0 (+7.9%)\nRR 1.13 | expiry 2026-12-08T11:30Z"];
+  decide -> rejected_stop [label="REJECTED: SHORT STOP 739 below floor\nEV +0.05%, avgL -7.47%: thin edge,\nmisses the 60% of episodes that break down from spot"];
+  decide -> rejected_long [label="REJECTED: LONG side\nEV -0.31%/fill, breaks HTF compass"];
+  decide -> rejected_far [label="REJECTED: deep passive limit\nadverse selection per journal guardrail #2"];
+
+  veto [label="CLASS 3: CryptoPanic ZEC wire screened clean (jev_screen pass).\nNo exploit/delisting/probe. Holder-vote and\nquantum-signature stories are thesis noise, not vetoes.", shape=box];
+  veto -> decide;
+
+  book [label="BOOK: XRPUSDT SHORT STOP 0.759 pending,\nUNIUSDT LONG LIMIT 3.685 pending.\nThis adds one short -> 2 SHORT + 1 LONG, balanced.", shape=box];
+  book -> decide;
+
+  catalyst [label="CLASS 2: FOMC Dec 9 20:00Z (forecast hike 4.25%).\n48h expiry Dec 8 11:30Z ends BEFORE the print.", shape=box];
+  catalyst -> ticket;
+}

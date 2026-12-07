@@ -1,0 +1,8 @@
+digraph decision {
+  rankdir=TB;
+  // Free-form record of the reasoning (findings, scenarios, Jev answers, rejected alternatives).
+  // No script reads this file.
+  idea [label=idea];
+  decide [label=trade, shape=diamond];
+  idea -> decide;
+}

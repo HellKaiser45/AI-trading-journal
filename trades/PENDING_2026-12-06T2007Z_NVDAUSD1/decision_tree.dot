@@ -1,0 +1,20 @@
+digraph decision {
+  rankdir=TB;
+  node [fontname="monospace", fontsize=10];
+  state [label="NVDAUSD1 1h @ 2026-12-06T20:00Z\nspot 143.85 | range 130.86-157.56 | Pos 0.49\nHTF flat -0.6% | LTF +7.5% impulse", shape=box];
+  state -> data;
+  data [label="CLASS 1: ATR14 1.356 (0.95%)\nVWAP12h 139.21 / 24h 138.14 / 48h 135.61 / 72h 139.32\nrejection block 144.86-145.71 (Dec 4)\nhigher lows 139.64 / 139.75 / 140.21\nbasis +2.14% over cash | Aster APR +147.5%", shape=box];
+  data -> decide;
+  catalyst [label="CLASS 2: 23/5 overnight session opens\n2026-12-07T02:00Z (9pm ET). NY cash open\n14:30Z. Expiry Dec 9 02:00Z before FOMC.", shape=box];
+  catalyst -> decide;
+  wire [label="CLASS 3: DOJ has no evidence Nvidia or\nJensen committed a crime; tokenized NVDA\n+4% pre-reopen. Veto cleared for longs.", shape=box];
+  wire -> decide;
+  geometry [label="Spot already 2.0% under the shelf: a near-market\nlimit would fill into the block. Correct form is\na STOP_MARKET above the block (Setup B).", shape=box];
+  geometry -> decide;
+  decide [label="LONG STOP_MARKET 145.80 (0.09 above 145.71)\nSL 138.90 (below 139.64/139.75 shelf + 72h VWAP)\nTP 153.60 (0.72x of 145.80->157.56 leg)", shape=diamond];
+  decide -> ticket [label="LONG STOP_MARKET 145.80\nTP 153.60 (+5.35%) / SL 138.90 (-4.73%)\nRR 1.13 | place 02:00Z Dec 7 -> expire 02:00Z Dec 9"];
+  decide -> rej1 [label="REJECTED: near-market LONG LIMIT at 143.85\nwould fill 2% under the rejection block"];
+  decide -> rej2 [label="REJECTED: SHORT fade of the block\nDOJ headline + 23/5 listing risk squeeze"];
+  book [label="BOOK: adds a US semis long, corr to BTC\nonly +0.41. Pairs with SKHYNIX short as a\nsemis dispersion pair (DOJ helps NVDA, not the\nKorean memory lower-high structure).", shape=box];
+  book -> decide;
+}

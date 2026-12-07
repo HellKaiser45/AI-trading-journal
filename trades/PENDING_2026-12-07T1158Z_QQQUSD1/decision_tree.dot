@@ -1,0 +1,16 @@
+// QQQUSD1 NY-open probe 2026-12-07T11:58Z — decision record
+digraph QQQ_NY_OPEN {
+  rankdir=TB;
+  node [shape=box, fontname=monospace, fontsize=10];
+
+  scan [label="Scan 11:52Z\nQQQ 653.1 | 5d coil 646.1-676.1 (4.6%)\nATR 0.5% | Pos 0.23 | dVWAP72 -0.3%\n24h H 662.8 / L 649.0 | funding 0"];
+  book [label="Active book: 4 pending\nUNI LONG lim | ZEC SHORT lim\nNVDA LONG stop | SOL SHORT stop\n-> no 3rd correlated crypto short"];
+  jev1 [label="JEV 1: qqq_long_breakout 0.44\nvs mu_lit_short_pair 0.38\n(xau 0.01, xmr 0.00, nothing 0.06)"];
+  jev2 [label="JEV 2: second slot\ncl_long_breakout 0.91 (conf 0.90)\n(lit short 0.01, xau 0.02)"];
+  geom [label="Geometry: coil ceiling 662.8\nLONG STOP 663.5 above it\nTP 672.5 = interior ~72% of swing\nSL 654.5 below coil mid/pivot block"];
+  exec [label="QQQUSD1 LONG STOP_MARKET 663.50\nTP 672.50 (+1.36%) | SL 654.50 (-1.36%)\nRR 1.0 raw / asymmetric on coil break\nPlace 12:15Z -> Expire 12-08 21:00Z"];
+
+  scan -> jev1 -> geom -> exec;
+  book -> jev1;
+  jev2 -> exec [style=dashed, label="pairs with CL long"];
+}

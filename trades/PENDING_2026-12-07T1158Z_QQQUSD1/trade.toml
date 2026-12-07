@@ -1,0 +1,15 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "QQQUSD1"
+side     = "LONG"
+
+[entry]
+type     = "STOP_MARKET"
+price    = 663.5
+
+[exit]
+tp       = 672.5
+sl       = 654.5
+
+[schedule]
+place_at  = 2026-12-07T12:40:00Z
+expire_at = 2026-12-08T21:00:00Z

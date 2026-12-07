@@ -1,0 +1,37 @@
+# research_log.txt  (append-only)
+THESIS
+(what you expect, why, and what would invalidate it)
+
+DATA CHECKED
+- news:
+- prices:
+- other assets:
+- forums:
+- tokenomics:
+
+LINKS
+-
+2026-12-07T10:50Z ASTERUSDT idea evaluated. Chart read by vision (Aster 1h, visible window Dec 1 18:00 -> Dec 7 01:14Z): spot 0.3850 at the chart close, chart high 0.4850 (Dec 1 18:00Z), chart low 0.3425 (Dec 5 01:00Z), wick flush to 0.3211 (Dec 4 23:00Z). Structure: HTF down staircase 0.485 -> 0.407 (Dec 3 06:00Z flush) -> 0.355 (Dec 4 23:00Z flush, wick 0.3211). LTF: recovery off the flush, +8.8% into a lower high 0.4010 (Dec 6 17:00Z) that stalled under the 0.4018-0.4055 ceiling block, now rolling over from 0.397 to 0.385. Pos = (0.390-0.3425)/(0.485-0.3425) = 0.33 of the chart range; spot sits 0.5% above the 24h low 0.3829 and 1.6% below the 12h VWAP 0.3916.
+
+2026-12-07T10:50Z CLASS 1 POSITIONING & GEOMETRY (Aster fapi 1h klines, cross-checked Binance futures). ATR14(1h) 0.0054 = 1.39% of spot. VWAP12h 0.3916, VWAP24h 0.3926, VWAP48h 0.3830, VWAP72h 0.3715. 7d high 0.4850, 7d low 0.3211, span 51.0%, Pos 0.35 of the 7d range. 24h high 0.4018 / low 0.3829. 09:40Z impulse candle 0.3886 -> 0.3844 on 1.87M volume (6x median), and the bounce has not reclaimed 0.3916 since. Mark 0.3832, funding +0.0000237 (flat). Coin-denominated OI (Binance futures openInterestHist, 1h): 136.49M at Dec 4 10:00Z -> 127.15M at Dec 7 10:00Z = -6.8% over 72h while price recovered: positions are being closed, so there is no fresh long buildup to flush and no crowded short to squeeze. Retail long/short 52.10% long, taker buy/sell 0.53 at 10:00Z (takers selling into the dip). Sources: https://fapi.asterdex.com/fapi/v1/klines?symbol=ASTERUSDT&interval=1h&limit=200 ; https://fapi.binance.com/futures/data/openInterestHist?symbol=ASTERUSDT&period=1h ; https://fapi.binance.com/futures/data/globalLongShortAccountRatio?symbol=ASTERUSDT&period=1h ; https://fapi.binance.com/futures/data/takerlongshortRatio?symbol=ASTERUSDT&period=1h
+
+2026-12-07T10:50Z CLASS 2 SCHEDULED CATALYSTS. Next tier-1 print is the FOMC rate decision on Dec 9 at 20:00Z (forecast hike to 4.25% from 4.00%, logged on the ZECUSDT research pass Dec 6). A Dec 9 11:00Z expiry would have ended before it. Monday cash opens (Tokyo 00:00Z, London 08:00Z, New York 14:30Z) are the volume windows already covered by the OPEN-20261207 group (XAUUSD1, NVDAUSD1, SKHYNIXUSD1, SOLUSDT). No ASTER-specific catalyst (unlock, listing, announcement) was found in this run.
+
+2026-12-07T10:50Z CLASS 3 WIRE. Not re-fetched in this run (CryptoPanic /aster timeline not visited); the ZECUSDT pass on Dec 6 showed no exchange or regulatory action against Aster, and nothing in the ticker or funding data suggests an unscheduled event. Recorded as a gap, not as a clean bill.
+
+2026-12-07T10:50Z ACTIVE BOOK AUDIT (stats.py). XRPUSDT SHORT STOP 0.759 settled WIN+7.77% today (fill 22:40Z Dec 4, TP 0.70 hit 22:45Z Dec 4, 5 candles). Live book after that: LONG UNIUSDT LIMIT 3.685, NVDAUSD1 STOP 145.8, XAUUSD1 STOP 3816.5; SHORT ZECUSDT LIMIT 816.5, SKHYNIXUSD1 STOP 980, SOLUSDT STOP 59.9 = 3 LONG / 3 SHORT, balanced. An ASTER short would be the 4th short, an ASTER long the 4th long.
+
+2026-12-07T10:52Z EMPIRICAL STUDY (artifacts/aster_study.py, Aster 1h klines 2025-09-18 -> 2026-12-07, 10,673 bars, journal fill model, 48h horizon). State = post-flush recovery stalled under a lower high below the 24h VWAP: 7d span >= 20%, bounce >= 10% off the 7d low, flush within the last 96h, lower 24h high, 24h coil <= 10%, close below 24h VWAP. 76 raw signals, deduped to one per 48h = 8 episodes (2025-10-18, 2025-11-01, 2025-11-07, 2025-12-04, 2025-12-20, 2026-01-20, 2026-08-25, 2026-11-18). Forward 48h: median -1.36%, mean -0.14%, P(up) 37.5%. Tickets: near-market SHORT LIMIT (SL 24h ceiling +1.5%, TP -4 ATR) EV -0.35%/fill, WR 50.0%, avgW +4.78%, avgL -5.48%; TP -5 ATR EV -0.01%, WR 42.9%; TP 0.70x to the 7d low EV -0.55%, WR 20.0%; TP 0.90x EV -0.48%. SHORT STOP below the 24h floor (SL 24h ceiling +1.5%): TP 0.70x EV -2.04%, WR 33.3%; TP -5 ATR EV -1.13%, WR 50.0%, avgW +6.38%, avgL -11.39%; TP 0.90x EV -2.05%. LONG STOP above the 24h ceiling (SL -3 ATR, TP +4 ATR) EV -2.41%/fill, WR 0.0% on 5 fills. Near-market LONG LIMIT (SL -3 ATR, TP +4 ATR) EV -1.08%/fill, WR 16.7%. Every ticket shape is negative. jev_verify on the five headline numbers: 5/5 verified, 2 auto (p 0.98-1.00), 3 flagged for review on confidence (0.43-0.58) because the sample is 8 episodes; the sign of every EV is unambiguous.
+
+2026-12-07T10:54Z JEV DECISION. jev_decide over {no_trade, near-market SHORT LIMIT 0.3845 / SL 0.4055 / TP 0.3550, SHORT STOP_MARKET 0.3800 / SL 0.4055 / TP 0.3310, LONG STOP_MARKET 0.4060 / SL 0.3825 / TP 0.4400}: no_trade 0.94, every ticket 0.00, confidence 0.93. Requirement checks: no_trade supported on non-negative EV and on the book cap; all three short tickets CONTRADICTED on non-negative EV and on the 3-same-direction cap; the long stop CONTRADICTED on non-negative EV.
+
+2026-12-07T10:56Z DECISION: REJECTED (no_trade). No ticket shape from this exact state has a positive expectation, and the live book is already balanced at 3 LONG / 3 SHORT with a crypto short (SOLUSDT) pending. Re-evaluation triggers: a 5m/15m close below 0.3829 (fragile-floor breakdown, the shape that paid the two ASTER journal wins) or a reclaim of 0.4055 with the 24h VWAP turning up.
+
+2026-12-07T10:56Z WHAT COULD NOT BE FOUND. No Deribit DVOL series exists for ASTER (BTC/ETH only), so ATR is the only volatility input. No Aster-specific coin-OI history endpoint (Aster fapi has current openInterest only), so the OI delta above is the Binance futures proxy and is labelled as such. CryptoPanic per-coin wire and Sharpe.ai liquidation split were not fetched in this run.
+
+LINKS
+- https://fapi.asterdex.com/fapi/v1/klines?symbol=ASTERUSDT&interval=1h&limit=200
+- https://fapi.asterdex.com/fapi/v1/ticker/24hr?symbol=ASTERUSDT
+- https://fapi.binance.com/futures/data/openInterestHist?symbol=ASTERUSDT&period=1h&limit=73
+- https://fapi.binance.com/futures/data/globalLongShortAccountRatio?symbol=ASTERUSDT&period=1h&limit=3
+- https://fapi.binance.com/futures/data/takerlongshortRatio?symbol=ASTERUSDT&period=1h&limit=4
