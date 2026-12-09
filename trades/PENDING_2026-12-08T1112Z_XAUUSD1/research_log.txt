@@ -51,3 +51,5 @@ LINKS
 - https://fapi.asterdex.com/fapi/v1/ticker/24hr?symbol=XAUUSD1
 - https://www.financialjuice.com/home
 - https://cryptopanic.com/
+
+2026-12-09T13:12Z POST-MERGE BOOK AUDIT (Aster fapi 1m/1h, asof 13:05:24Z; local merged origin/main ccea7b0, HEAD 3584efb). LONG STOP_MARKET 3835.0 UNFILLED: highest high since placement 3806.61 < 3835, $0 at risk (jev_verify 0.97 auto). Mark 3776.84, gold soft at the 48h VWAP 3778.2 / 24h VWAP 3774.1; trigger needs +1.54% in the 5.91h left to the 19:00Z expiry (ATR14 0.44%/h). jev_decide pre-FOMC disposition -> keep_all_four 0.88 (conf 0.86; cancel_xau_stop 0.07 contradicted the $0 asymmetry and churn requirements): KEEP ARMED; if unfilled at 19:00Z it settles EXPIRED $0 before FOMC. Source: https://fapi.asterdex.com/fapi/v1/klines?symbol=XAUUSD1&interval=1m
