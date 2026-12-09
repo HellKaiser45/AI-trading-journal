@@ -1,0 +1,53 @@
+THESIS
+XAUUSD1 (gold perp on Aster) is the uncorrelated store-of-value leg of a Setup E dispersion pair.
+HTF up: spot 3784-3788 above the 168h VWAP 3737 and the 48h/72h VWAP shelf 3781.6/3783.0; the
+3830.94 ceiling has been tested twice in the last 48h with spot 1.1% below it (a fragile ceiling in
+an uptrend). Gold held +0.2% today while BTC fell -20% on the week. The aligned expression is a
+momentum-confirmed LONG STOP_MARKET 3835 just above the ceiling (it never fills unless price breaks
+out in our favour). SL 3774 = 48h VWAP - 0.5 ATR (back inside the coil, 1.6% = 31% of the 5.09% 5d
+span); TP 3896 = trigger + 4 ATR, interior below the 3900 Nov28 outer wick. Expiry 2026-12-09T19:00Z,
+before FOMC 20:00Z. INVALIDATION: a close back under the 48h VWAP 3781.6 / 3774 kills the breakout.
+
+DATA CHECKED - prices & geometry (Class 1, Aster fapi 1h, 2026-12-08 ~11:00Z)
+- spot 3783.91 (1h close) / 3788 (ticker last), 24h +0.27%, high 3803, low 3753.82.
+- VWAP 12h 3786.2 | 24h 3780.1 | 48h 3781.6 | 72h 3783.0 | 168h 3737.0. Spot above the 168h compass.
+- ATR14(1h) 15.32 = 0.40% of spot. 5d range 3638.32-3830.94 = 5.09% of spot. Pos5 = 0.76.
+- 72h hi 3830.94 (tested 2x in 48h) lo 3753.82; 24h hi 3803 lo 3753.82; 10d outer wick 3900 (Nov28).
+- Daily closes 3578->3602->3735->3793->3818->3785: net uptrend vs 168h VWAP (NOT a claim of strict
+  sequential higher daily lows; jev_verify contradicted that over-claim, so the ticket relies only
+  on spot>168h VWAP + twice-tested ceiling, which are true).
+- Source: https://fapi.asterdex.com/fapi/v1/klines?symbol=XAUUSD1&interval=1h&limit=1500
+
+DATA CHECKED - catalysts (Classes 2-3)
+- FOMC Dec 9 20:00Z + SEP (after expiry); US CPI Dec 10 14:30Z. No tier-1 gold print inside window.
+- Risk-off crypto tape (BTC -20%/week, DeFi -$10B/3d) supports gold as a hedge; Iran/Hormuz tanker
+  headlines add a mild safe-haven bid. jev_screen pass (injection 0.09).
+- Source: FinancialJuice calendar (real Chrome), CryptoPanic wire (real Chrome).
+
+EMPIRICAL STUDY (journal fill model, 1h, dedup 24h, n=14 ceiling signals)
+- LONG STOP_MARKET above 72h ceiling (touched >=2x, spot>168h VWAP, spot<1.5% below), 32h horizon:
+  SL=48hVWAP-0.5ATR, TP=+4ATR (3896): fill9 W4/L1/E4, WR 80%, EV +0.14%/fill, avgW +1.42, avgL -1.29, medT 11h.
+  SL=72hlow-0.5ATR, TP=+4ATR: W4/L0/E5, WR 100% of decided, EV +0.11 (more flat expiries).
+  SL=48hVWAP, TP=0.72 interior (3880): W3/L2/E4, WR 60%, EV +0.08.
+- XAU shelf-LONG at 48-72h VWAP (different setup): n=8, WR 17%, EV -0.24..-0.40 -> NOT used.
+  XAG shelf-long and CRCL trend-shelf long also negative -> gold ceiling-breakout is the only
+  positive-EV metals expression tested.
+- jev_verify: ceiling study verified auto 0.96; shelf-long-negative verified auto 0.92.
+- jev_decide SL/TP conclave: sl3774_tp3896 selected p=0.94 (highest WR among positive-EV, fewer
+  flat expiries than the 72h-low stop).
+
+ACTIVE BOOK AUDIT (Stage 3B)
+- This LONG is uncorrelated with the live SOL/BNB crypto shorts and the SNDK equity short; it
+  balances the book's directional delta rather than amplifying it (Setup E). No existing gold ticket.
+- jev_decide correlation conclave: sndk_short_xau_long p=0.97; the two-equity-short alternative
+  rejected because it would stack 4 risk-off shorts with SOL+BNB.
+
+WHAT COULD NOT BE FOUND
+- No Deribit DVOL for gold; no real-yield/DXY feed pulled this run. No Polymarket gold bracket.
+- Cash-session gold settle benchmark not fetched (perp geometry used). Sharpe.ai RWA page not re-pulled.
+
+LINKS
+- https://fapi.asterdex.com/fapi/v1/klines?symbol=XAUUSD1&interval=1h&limit=1500
+- https://fapi.asterdex.com/fapi/v1/ticker/24hr?symbol=XAUUSD1
+- https://www.financialjuice.com/home
+- https://cryptopanic.com/

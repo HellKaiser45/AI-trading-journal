@@ -1,0 +1,31 @@
+digraph decision {
+  rankdir=TB;
+  // Free-form record of the reasoning (findings, scenarios, Jev answers, rejected alternatives).
+  // No script reads this file.
+  node [fontname="monospace", fontsize=10];
+
+  state [label="BNBUSDT 1h @ 2026-12-08T09:49Z\nspot 449.77 | chart 399-591 span 192 (43%) | Pos 0.264\nHTF down staircase 591->574->529->468.9\nDec3-5 cascade 565->399 (BTC 59.3k->42.2k)\nLTF: V-bounce to 468.9 STALLED, 48h descending\ncompression above twice-tested floor 444.55/444.57\nhighs 468.9->458.2->454.3->451.8, last 6h red"];
+  state -> classify;
+
+  classify [label="jev_classify -> htf_down_stalled_bounce_pressing_fragile_floor\np=1.00 margin 1.00 auto\n(active_counter_bounce 0.00, fresh_flush 0.00, neutral_coil 0.00)\njev_screen wire: injection 0.05, pass", shape=box];
+  classify -> data;
+
+  data [label="CLASS 1 (Aster+Binance fapi 10:0xZ): mark 448.55\nVWAP12h 449.69 / 24h 451.16 / 48h 455.30 / 72h 444.03 / 168h 471.47\nATR14(1h) 3.30 (0.74%) | 5d span 130.48 (529.42-398.94)\n7d POC 435 / 420 / 450\ncoin OI 595310 (Dec7 09Z) -> 569843 (Dec8 10Z) = -4.3% from bounce top\nretail 69.0% long (2.22) | top traders 73.5% long (2.77)\nfunding +0.005%/8h | taker B/S 0.70 then 1.31/1.29\nBTC -0.97% 24h, ETH -3.71%, SOL -4.39% (59.95)", shape=box];
+  data -> study;
+
+  study [label="EMPIRICAL bnb_study.py 13,523 BNB 1h bars May2025->Dec2026\nstate = HTF down + post-flush stalled bounce 0.2-3% above\ntwice-tested 36h floor, 24h band <=6% | 11 dedup episodes\nBREAKDOWN STOP floor*0.998, SL max(v48,hi72)*1.005, TP 0.72x:\n  H32 fill 6/11 W2 L0 E4 EV/fill +1.29 EV/sig +0.71\n  H36 fill 7/11 W2 L0 E5 EV/fill +1.55 EV/sig +0.99\n  H48 +0.38 | H72 +0.78 | ZERO SL fills <=48h\n  median fill 12h (p90 34h), median TP 23.5h from signal\nSHORT MARKET wide SL tp60: H36 +1.10 (7/11 expire open)\nNear LIMIT +0.3%: H36 +1.16 (passive, adverse-selection shape)\nTight 2% SL stop: H36 ~0 (swept)\nALL LONG expressions H36 NEGATIVE: -1.62 / -1.55 / -0.40\njev_verify: breakdown>market p=1.00; longs negative 0.98;\ntiming 0.83/0.82; state-match & levels verified (review conf)", shape=box];
+  study -> decide;
+
+  veto [label="CLASS 3 (CryptoPanic BNB): MSTFinance $2.6M exploit on\nBNB Chain (3rd-party protocol, mild negative, no veto);\nJenner hard fork 5% gas for payments; BNB Chain token-standard\nupgrade targeted Dec 8 (today) = two-sided vol, not directional.\nCLASS 2 (FinancialJuice): Dec 9 15:45 BoC, 16:30 EIA,\n20:00 FOMC+SEP -> expiry 19:00Z Dec 9 (1h before).\nNo Binance incident / delisting / probe.", shape=box];
+  veto -> decide;
+
+  book [label="BOOK (stats.py): ZEC LONG OPEN; UNI LONG LIMIT 3.685\n(6% below spot, likely dead); ZEC SHORT LIMIT 816.5 (dead,\nexp 11:30Z); NVDA/CL/QQQ LONG STOPs; SOL SHORT STOP 59.9\n(spot 59.95, may fill). BNB short + SOL short = 2 crypto shorts\n(cap 3-4 ok); ZEC long opposite side; no double-limit straddle.\nBook delta 5L/2S -> more balanced.", shape=box];
+  book -> decide;
+
+  lessons [label="BNB recaps: Nov21 LOSS-2.44 passive short into EXPANDING\nbounce w/ SL under 48h VWAP -> today bounce STALLED (p=1.00),\nSL ABOVE 48h VWAP & bounce high. Nov28 EXPIRED-1.70 stop 3%\naway filled 24h late into DEFENDED base + market bid -> today\ntrigger 1.1% away (median fill 12h), floor probed twice with\ndescending highs, OI -4.3%, retail/top crowded LONG, BTC flat.\nNov13/Oct30 far passive limits never filled -> no passive limit.", shape=box];
+  lessons -> decide;
+
+  decide [label="jev_decide -> breakdown_stop_short p=1.00\nreq1 momentum-confirmed HTF-direction entry: supported\nreq2 EV>=+1.0 @<=36h, median TP inside: supported\nreq3 SL above 455.3 & 468.93, >=20% of 5d span: supported\nmarket_short_wide: req1 contradicted (enters above unbroken floor)\nnear_limit_short: req1 contradicted (passive ask)\ncoil_straddle: all 3 contradicted (longs negative EV, HTF down)\njev_decide expiry -> exp_dec9_1900 p=1.00 (32.7h, H32 EV +1.29)\njev_noul: P(fill) 0.59 | P(TP|fill) 0.42 | P(SL survives|fill) 0.59", shape=diamond];
+
+  decide -> ticket [label="SHORT STOP_MARKET 443.6\nTP 411.2 (-7.31%) / SL 471.3 (+6.24%) RR 1.17\nSL 27.7 pts = 21.2% of 5d span, 8.4x ATR1h\nTP 0.72x interior, 12.6 pts above 399 wick, through POC 435/420\nplace 2026-12-08T10:20Z expire 2026-12-09T19:00Z\nfloor holds -> never fills ($0)"];
+  decide -> rejected_market [label="REJECTED: SHORT MARKET ~448.6\nEV +1.10 < +1.55; enters before confirmation;\n7/11 episodes expire open avg -0.68%"];\n  decide -> rejected_limit [label="REJECTED: SHORT LIMIT 450.0\npassive ask fills first on any bounce;\njournal adverse-selection lesson"];\n  decide -> rejected_long [label="REJECTED: any LONG / straddle long leg\nevery long expression of this state negative EV;\nHTF compass down; would stack crypto longs beside ZEC"];\n  decide -> rejected_tight [label="REJECTED: tight 2% SL stop variant\nH36 EV ~0, stops swept inside noise"];\n}

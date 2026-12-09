@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1620" height="882" viewBox="0 0 1620 882">
+<rect width="1620" height="882" fill="#131722"/>
+<text x="60" y="28" fill="#d1d4dc" font-family="monospace" font-size="15">BNBUSDT · 1h · Aster | vision replica + forecast | visible Nov 22 12:00Z – Dec 8 09:49Z | forecast to Dec 9 19:00Z</text>
+<text x="60" y="50" fill="#8a919e" font-family="monospace" font-size="13">HTF down · LTF stalled bounce pressing 444.5 floor · Pos 0.264 | SHORT STOP_MARKET 443.6 · TP 411.2 (−7.31%) · SL 471.3 (+6.24%) · RR 1.17</text>
+<g stroke="#1e2430" stroke-width="1">
+<line x1="40" y1="755.9" x2="1500" y2="755.9"/><text x="1506" y="759.9" fill="#6b7280" font-size="12" font-family="monospace">400</text>
+<line x1="40" y1="687.7" x2="1500" y2="687.7"/><text x="1506" y="691.7" fill="#6b7280" font-size="12" font-family="monospace">420</text>
+<line x1="40" y1="619.5" x2="1500" y2="619.5"/><text x="1506" y="623.5" fill="#6b7280" font-size="12" font-family="monospace">440</text>
+<line x1="40" y1="551.4" x2="1500" y2="551.4"/><text x="1506" y="555.4" fill="#6b7280" font-size="12" font-family="monospace">460</text>
+<line x1="40" y1="483.2" x2="1500" y2="483.2"/><text x="1506" y="487.2" fill="#6b7280" font-size="12" font-family="monospace">480</text>
+<line x1="40" y1="415.0" x2="1500" y2="415.0"/><text x="1506" y="419.0" fill="#6b7280" font-size="12" font-family="monospace">500</text>
+<line x1="40" y1="346.8" x2="1500" y2="346.8"/><text x="1506" y="350.8" fill="#6b7280" font-size="12" font-family="monospace">520</text>
+<line x1="40" y1="278.6" x2="1500" y2="278.6"/><text x="1506" y="282.6" fill="#6b7280" font-size="12" font-family="monospace">540</text>
+<line x1="40" y1="210.5" x2="1500" y2="210.5"/><text x="1506" y="214.5" fill="#6b7280" font-size="12" font-family="monospace">560</text>
+<line x1="40" y1="142.3" x2="1500" y2="142.3"/><text x="1506" y="146.3" fill="#6b7280" font-size="12" font-family="monospace">580</text>
+<line x1="40" y1="74.1" x2="1500" y2="74.1"/><text x="1506" y="78.1" fill="#6b7280" font-size="12" font-family="monospace">600</text>
+</g>
+<!-- support band light green: 418-436 POC shelf between trigger and TP -->
+<rect x="40" y="633.2" width="1460" height="61.4" fill="#2ecc71" opacity="0.08"/>
+<text x="1180" y="648" fill="#8a919e" font-size="12" font-family="monospace">7d POC 435 / 420</text>
+<!-- fragile floor band light green 444.5-445.5 -->
+<rect x="1330" y="600.6" width="170" height="5" fill="#2ecc71" opacity="0.35"/>
+<!-- resistance band light red 451-456 (24h/48h VWAP) -->
+<rect x="40" y="565.0" width="1460" height="17.4" fill="#e5484d" opacity="0.15"/>
+<text x="1180" y="562" fill="#8a919e" font-size="12" font-family="monospace">24h VWAP 451.2 / 48h VWAP 455.3</text>
+<!-- history close line (blue) -->
+<polyline fill="none" stroke="#4a9eff" stroke-width="2" points="
+40.0,261.6 62.3,224.1 84.7,217.3 107.0,210.5 121.9,237.7 129.4,142.3 136.8,210.5 151.7,237.7 174.1,251.4 196.4,278.6 218.8,292.3 241.1,302.5 263.4,305.9 285.8,312.7 308.1,316.1 330.5,309.3 352.8,292.3 375.2,251.4 397.5,234.3 419.8,241.1 442.2,234.3 464.5,210.5 479.4,190.0 486.9,210.5 509.2,234.3 531.6,237.7 553.9,241.1 576.3,237.7 598.6,244.5 620.9,241.1 643.3,237.7 665.6,244.5 688.0,237.7 710.3,234.3 732.7,224.1 755.0,237.7 777.4,217.3 799.7,210.5 822.0,200.2 844.4,193.4 866.7,186.6 889.1,179.8 911.4,176.4 933.8,190.0 956.1,196.8 978.4,200.2 1000.8,203.6 1015.7,244.5 1023.1,278.6 1034.3,329.8 1045.5,363.9 1056.7,380.9 1067.8,346.8 1079.0,326.4 1090.2,353.6 1101.3,380.9 1112.5,398.0 1123.7,415.0 1134.9,425.2 1146.0,449.1 1157.2,483.2 1168.4,517.3 1175.8,585.5 1179.5,670.7 1187.0,687.7 1194.4,660.5 1201.9,646.8 1213.1,670.7 1224.2,704.8 1235.4,694.5 1246.6,680.9 1257.7,660.5 1268.9,646.8 1280.1,633.2 1291.3,619.5 1302.4,609.3 1313.6,599.1 1324.8,585.5 1336.0,568.4 1347.1,554.8 1358.3,541.1 1369.5,534.3 1380.6,585.5 1388.1,590.6 1395.5,578.6 1403.0,582.0 1414.2,580.3 1425.3,595.7 1432.8,595.7 1440.2,585.5 1447.7,578.6 1455.1,582.0 1461.9,586.2
+"/>
+<line x1="129" y1="104.8" x2="129" y2="200" stroke="#4a9eff" stroke-width="1"/>
+<line x1="1179" y1="690" x2="1179" y2="759.5" stroke="#4a9eff" stroke-width="1"/>
+<line x1="1369" y1="521.0" x2="1369" y2="540" stroke="#4a9eff" stroke-width="1"/>
+<!-- now line -->
+<line x1="1461.9" y1="60" x2="1461.9" y2="800" stroke="#8a919e" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="1392" y="72" fill="#8a919e" font-size="12" font-family="monospace">now Dec8 09:49Z</text>
+<!-- forecast orange: drift to floor, break 443.6 ~Dec8 20Z, cascade through POC to 411.2 by Dec9 16Z -->
+<polyline fill="none" stroke="#ff9f1c" stroke-width="3" points="1461.9,586.2 1470.0,594.0 1484.9,602.5 1499.8,607.3 1514.7,633.2 1529.6,660.5 1544.5,687.7 1559.4,708.2 1574.3,717.7 1585.5,717.7"/>
+<!-- entry yellow: SHORT STOP_MARKET trigger 443.6 -->
+<line x1="1330" y1="607.3" x2="1600" y2="607.3" stroke="#ffd60a" stroke-width="2"/>
+<text x="1332" y="622" fill="#ffd60a" font-size="12" font-family="monospace">SHORT STOP_MARKET 443.6</text>
+<!-- TP green 411.2 -->
+<line x1="1461" y1="717.7" x2="1600" y2="717.7" stroke="#2ecc71" stroke-width="2"/>
+<text x="1500" y="732" fill="#2ecc71" font-size="12" font-family="monospace">TP 411.2 (0.72x)</text>
+<!-- SL red 471.3 -->
+<line x1="40" y1="512.8" x2="1600" y2="512.8" stroke="#e5484d" stroke-width="1.5" stroke-dasharray="6 3"/>
+<text x="1500" y="509" fill="#e5484d" font-size="12" font-family="monospace">SL 471.3</text>
+<!-- invalidation dashed grey: 468.9 bounce high -->
+<line x1="1300" y1="521.0" x2="1600" y2="521.0" stroke="#9aa4b2" stroke-width="1" stroke-dasharray="8 4"/>
+<text x="1302" y="534" fill="#9aa4b2" font-size="12" font-family="monospace">468.9 LH invalidation</text>
+<!-- outer wick extreme 399 -->
+<line x1="1100" y1="759.5" x2="1600" y2="759.5" stroke="#9aa4b2" stroke-width="1" stroke-dasharray="2 6"/>
+<text x="1500" y="772" fill="#9aa4b2" font-size="12" font-family="monospace">399 outer wick</text>
+<!-- expiry dotted -->
+<line x1="1585.5" y1="60" x2="1585.5" y2="800" stroke="#8a919e" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="1500" y="820" fill="#8a919e" font-size="11" font-family="monospace">expiry Dec9 19:00Z (FOMC 20:00Z)</text>
+<text x="60" y="860" fill="#8a919e" font-size="12" font-family="monospace">State study 11 eps: breakdown stop EV +1.29%/fill @32h, +1.55 @36h, 0 SL fills; median fill 12h, median TP 23.5h. Floor holds -> never fills ($0).</text>
+</svg>
