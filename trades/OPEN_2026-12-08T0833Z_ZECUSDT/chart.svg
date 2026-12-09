@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1568" height="882" viewBox="0 0 1568 882">
+<rect width="1568" height="882" fill="#131722"/>
+<text x="60" y="28" fill="#d1d4dc" font-family="monospace" font-size="15">ZECUSDT · 1h · Aster | vision replica of user chart | visible Nov 30 12:00Z – Dec 8 09:32Z</text>
+<text x="60" y="50" fill="#8a919e" font-family="monospace" font-size="13">O 764.80  H 766.40  L 754.00  C 754.00  −10.78 (−1.41%)</text>
+<!-- y mapping: price 660 -> y 810, price 1000 -> y 74 ; y = 810 - (p-660)*(736/340) -->
+<!-- gridlines -->
+<g stroke="#1e2430" stroke-width="1">
+<line x1="60" y1="810" x2="1500" y2="810"/><text x="1506" y="814" fill="#6b7280" font-size="12" font-family="monospace">660</text>
+<line x1="60" y1="723.4" x2="1500" y2="723.4"/><text x="1506" y="727.4" fill="#6b7280" font-size="12" font-family="monospace">700</text>
+<line x1="60" y1="636.9" x2="1500" y2="636.9"/><text x="1506" y="640.9" fill="#6b7280" font-size="12" font-family="monospace">740</text>
+<line x1="60" y1="550.3" x2="1500" y2="550.3"/><text x="1506" y="554.3" fill="#6b7280" font-size="12" font-family="monospace">780</text>
+<line x1="60" y1="463.7" x2="1500" y2="463.7"/><text x="1506" y="467.7" fill="#6b7280" font-size="12" font-family="monospace">820</text>
+<line x1="60" y1="377.1" x2="1500" y2="377.1"/><text x="1506" y="381.1" fill="#6b7280" font-size="12" font-family="monospace">860</text>
+<line x1="60" y1="290.6" x2="1500" y2="290.6"/><text x="1506" y="294.6" fill="#6b7280" font-size="12" font-family="monospace">900</text>
+<line x1="60" y1="204.0" x2="1500" y2="204.0"/><text x="1506" y="208.0" fill="#6b7280" font-size="12" font-family="monospace">940</text>
+<line x1="60" y1="117.4" x2="1500" y2="117.4"/><text x="1506" y="121.4" fill="#6b7280" font-size="12" font-family="monospace">980</text>
+</g>
+<!-- x mapping: Nov30 00:00Z = x60 ; Dec8 12:00Z = x1470 ; 1h = 8.4375px ; x = 60 + hours*8.4375 -->
+<!-- history close line (blue), 2h resolution, read by vision -->
+<polyline fill="none" stroke="#4a9eff" stroke-width="2" points="
+60,660 77,646 94,633 111,620 128,610 145,606 162,596 179,600 196,606 213,600 230,590 247,596 264,586 281,576 298,560 315,540 332,520 349,505 366,510 383,516 400,506 417,512 434,502 451,508 468,512 485,518 502,528 519,546 536,564 553,574 570,582 587,590 604,586 621,592 638,588 655,580 672,566 689,548 706,522 723,500 740,508 757,516 774,540 791,560 808,580 825,604 842,626 859,650 876,686 893,720 910,742 927,700 944,626 961,540 978,460 995,400 1012,352 1029,310 1046,286 1063,250 1080,220 1097,190 1114,160 1131,150 1148,170 1165,200 1182,232 1199,256 1216,290 1233,330 1250,370 1267,420 1284,470 1301,500 1318,520 1335,540 1352,560 1369,590 1386,576 1403,556 1420,540 1437,556 1454,576 1470,596
+"/>
+<!-- last price marker -->
+<circle cx="1470" cy="596" r="4" fill="#4a9eff"/>
+<text x="1478" y="590" fill="#4a9eff" font-size="13" font-family="monospace">754.00</text>
+<!-- key structure annotations -->
+<text x="1100" y="140" fill="#8a919e" font-size="12" font-family="monospace">985.00 Dec4 high</text>
+<text x="1195" y="284" fill="#8a919e" font-size="12" font-family="monospace">905 LH</text>
+<text x="1290" y="414" fill="#8a919e" font-size="12" font-family="monospace">868 LH</text>
+<text x="1380" y="534" fill="#8a919e" font-size="12" font-family="monospace">835 LH</text>
+<text x="885" y="766" fill="#8a919e" font-size="12" font-family="monospace">683.06 Dec3 low</text>
+<text x="1330" y="666" fill="#8a919e" font-size="12" font-family="monospace">721.70 Dec7 low</text>
+</svg>

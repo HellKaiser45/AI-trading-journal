@@ -1,0 +1,18 @@
+digraph decision {
+  rankdir=TB;
+  scan [label="Aster 24h scan + 1h geometry\n591 symbols, server 11:09Z"];
+  veto [label="Correlation cap:\nSOL+BNB risk-off shorts live\n-> no 2nd equity short (4-stack)", shape=diamond];
+  state [label="SNDK B1 breakdown-fade\nHTF down, LTF down, Pos 0.18\nspot<v24<v48<v72, 3 closes lower", shape=box];
+  emp [label="Backtest n=7 post-split:\nSL env + TP 0.72 interior\nWR 83% EV +1.43% (32h)\nLONG knife WR 48% EV -0.58", shape=box];
+  cat [label="Bernstein memory-peak downgrade\nKioxia US listing F-1 Dec4\njev_screen pass 0.09", shape=box];
+  tp [label="jev_decide TP: 89.4 (0.72 int)\np=1.00 over flush/4ATR/0.87", shape=diamond];
+  ticket [label="SHORT MARKET ~92.27\nTP 89.4 / SL 97.6\nexpire Dec9 19:00Z (pre-FOMC)", shape=box];
+  scan -> veto;
+  veto -> state [label="one equity short only"];
+  state -> emp;
+  emp -> cat;
+  cat -> tp;
+  tp -> ticket;
+  pair [label="Setup E dispersion pair\nSNDK short + XAU long\njev_decide p=0.97", shape=box];
+  ticket -> pair;
+}

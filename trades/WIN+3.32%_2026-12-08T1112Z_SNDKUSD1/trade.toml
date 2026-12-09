@@ -1,0 +1,18 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "SNDKUSD1"
+side     = "SHORT"
+
+[entry]
+type     = "MARKET"
+
+[exit]
+tp       = 89.4
+sl       = 97.6
+
+[schedule]
+place_at  = 2026-12-08T11:12:00Z
+expire_at = 2026-12-09T19:00:00Z
+
+[checkmate]
+group    = "DISPERSION-20261208"
+role     = "MEMORY_BREAKDOWN_SHORT"

@@ -1,0 +1,57 @@
+THESIS
+SNDKUSD1 (SanDisk equity perp on Aster) is in the journal's B1 breakdown-fade state: a >8% 72h
+flush (108.2 -> 88.43), spot below the 24h/48h/72h VWAP stack, a failed +6.6% bounce off the flush
+low that stalled at 94.27 and is now rolling over (last three 1h closes 93.36 > 92.58 > 91.93).
+HTF down, LTF down, Pos 0.18 (lower third, NOT a falling-knife bid and NOT top-of-range). The
+aligned side is SHORT. Entry near-market (MARKET ~92.27) because spot is already at the inflection
+shelf and aligned with the dominant downtrend; SL 97.6 above the 94.27 bounce high + 0.5 ATR and
+above the 72h VWAP 96.94 (28% of the 21.5% 5d span, outside the noise envelope); TP 89.4 = 0.72
+interior toward the 88.43 flush low (Lever #5). Expiry 2026-12-09T19:00Z, before FOMC 20:00Z.
+INVALIDATION: a reclaim of the 94.27 bounce high / 72h VWAP 96.94 kills the breakdown thesis.
+
+DATA CHECKED - prices & geometry (Class 1, Aster fapi 1h, 2026-12-08 ~11:00Z)
+- spot 91.93 (last 1h close) / 92.27 (24h ticker last), 24h -5.81%, high 99.07, low 88.43.
+- VWAP 12h 92.43 | 24h 92.20 | 48h 95.84 | 72h 96.94 | 168h 96.08. Spot below every VWAP.
+- ATR14(1h) 1.269 = 1.38% of spot. 5d range 88.43-108.2 = 21.5% of spot. Pos5 = 0.18.
+- 72h hi 108.2 lo 88.43; 24h hi 99.07 lo 88.43; 12h bounce hi 94.27 lo 89.18.
+- LTF30 -8.60%, LTF12 +1.48% (the small bounce is fading under the 24h VWAP).
+- Source: https://fapi.asterdex.com/fapi/v1/klines?symbol=SNDKUSD1&interval=1h&limit=1500
+  and https://fapi.asterdex.com/fapi/v1/ticker/24hr?symbol=SNDKUSD1
+
+DATA CHECKED - catalysts (Classes 2-3)
+- Bernstein warns memory-chip prices could peak: SanDisk -11%, Micron -7% in the cash session
+  (Google News, 12h old). Kioxia confidential US listing F-1 filed Dec 4 (competition overhang).
+  Citi calls the selloff overdone (counter-view, not a veto). jev_screen on the wire: injection
+  0.09, substance 0.99, relevance 0.80 -> pass.
+- Scheduled: FOMC Dec 9 20:00Z + SEP, presser 20:30Z; US CPI Dec 10 14:30Z. Expiry set 19:00Z Dec 9.
+  SNDK earnings 2027-02-10 (outside window). 8-for-1 split ~Nov 20/21 (>72h ago, study uses
+  post-split bars only). MU earnings Dec 17 (not this ticker).
+- Source: FinancialJuice calendar (real Chrome), yfinance SNDK calendar, Google News.
+
+EMPIRICAL STUDY (journal fill model, 1h, dedup 24h, post-split SNDK only, n=7)
+- B1 state, near-market SHORT, SL=max(12h bounce hi,72h VWAP)+0.5ATR, 32h horizon:
+  TP=0.72 interior (89.4): W5/L1/E1, WR 83%, EV +1.43%/fill, avgW +4.28, avgL -5.56, medT 11h.
+  TP=flush low 88.43: WR 75%, EV +0.81. TP=-4ATR 86.85: WR 75%, EV +2.21. TP=0.87 int: WR 75%, EV +0.46.
+- Pooled equity B1 (MU,SNDK,ANT,TSLA,OPENAI) n=63, 32h, TP=flush: WR 64%, EV +0.53.
+  Same state as a LONG (falling knife): WR 48%, EV -0.58 -> longs lose here.
+- jev_verify: B1 state verified; pooled B1 verified auto 1.0; SNDK 83% claim verified (0.73, review).
+- jev_decide TP conclave: tp_89_4 selected p=1.00 (highest WR + interior).
+
+ACTIVE BOOK AUDIT (Stage 3B)
+- Live risk-off shorts: SOL (stop 59.9 triggered, spot 59.61) + BNB (stop 443.6 pending). Adding
+  SNDK+ANT would make 4 risk-off shorts (forbidden stack). Therefore ONE equity short (SNDK, the
+  highest-WR) is paired with an uncorrelated XAU long (Setup E dispersion), not a second equity short.
+- No active equity/semiconductor short currently (SKHYNIX short settled WIN+5.10% Dec 6; MU short
+  REJECTED Dec 7 as a third correlated short). SNDK is the first equity short on the book.
+- jev_decide correlation conclave: sndk_short_xau_long selected p=0.97 over sndk_ant_shorts (p=0).
+
+WHAT COULD NOT BE FOUND
+- No Aster-native coin-OI history for the equity perp (web shell); funding/OI proxies not pulled.
+- No Deribit DVOL for SNDK. No Polymarket/Kalshi bracket on SNDK. Cash-session close benchmark not
+  fetched this run (perp geometry used). Sharpe.ai RWA-perps page not re-pulled this run.
+
+LINKS
+- https://fapi.asterdex.com/fapi/v1/klines?symbol=SNDKUSD1&interval=1h&limit=1500
+- https://fapi.asterdex.com/fapi/v1/ticker/24hr?symbol=SNDKUSD1
+- https://www.financialjuice.com/home
+- https://www.google.com/search?q=%22SanDisk%22+%22Micron%22+selloff+memory+stocks&tbm=nws

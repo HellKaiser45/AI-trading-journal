@@ -1,0 +1,16 @@
+digraph decision {
+  rankdir=TB;
+  scan [label="Metals scan: XAU/XAG\nshelf-long empirically NEGATIVE\nceiling-breakout positive", shape=box];
+  premise [label="XAU HTF up vs 168h VWAP 3737\n3830.94 ceiling touched 2x/48h\nspot 1.1% below (fragile ceiling)", shape=box];
+  verify [label="jev_verify: ceiling study auto 0.96\n'strict higher daily lows' CONTRADICTED\n-> ticket uses only true premises", shape=diamond];
+  emp [label="Backtest n=14, 32h:\nSL 48hVWAP-.5ATR TP+4ATR\nWR 80% EV +0.14% medT 11h", shape=box];
+  sltp [label="jev_decide SL/TP: 3774/3896\np=0.94 over 72h-low stop & 3880", shape=diamond];
+  ticket [label="LONG STOP_MARKET 3835\nTP 3896 / SL 3774\nexpire Dec9 19:00Z (pre-FOMC)", shape=box];
+  scan -> premise;
+  premise -> verify;
+  verify -> emp [label="true premises only"];
+  emp -> sltp;
+  sltp -> ticket;
+  pair [label="Setup E dispersion:\nuncorrelated with SOL/BNB/SNDK shorts\nbalances book delta, jev p=0.97", shape=box];
+  ticket -> pair;
+}
