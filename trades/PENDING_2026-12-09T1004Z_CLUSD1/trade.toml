@@ -1,0 +1,19 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "CLUSD1"
+side     = "LONG"
+
+[entry]
+type     = "LIMIT"
+price    = 81.8
+
+[exit]
+tp       = 84.2
+sl       = 80.4
+
+[schedule]
+place_at  = 2026-12-09T10:30:00Z
+expire_at = 2026-12-11T10:00:00Z
+
+[checkmate]
+group    = "FOMC-CPI-20261209"
+role     = "CRUDE_LONG"

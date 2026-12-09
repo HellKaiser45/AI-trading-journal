@@ -1,0 +1,16 @@
+digraph decision {
+  rankdir=TB;
+  node [fontname="monospace", fontsize=10];
+  idea [label="ETHUSDT crypto leg of FOMC-CPI-20261209\nspot 1448.88 · Pos120 0.545 · HTF120 -7.18% / HTF168 -13.79%\ndescending triangle: LH 1517.82/1466.71/1464.55\nover 4-touch floor 1401.80/1410.29/1406.65/1401.95", shape=box];
+  scan [label="jev_rerank 8 crypto charts\nETH 0.91 · SOL 0.81 · BNB 0.74 · ZEC 0.73\nDOGE 0.64 · BTC 0.53 · ASTER 0.45 · XRP 0.26\nSOL/BNB vetoed: defended flat bases\nASTER vetoed: flat-VWAP coil, 8 neg-EV episodes\nBTC vetoed: LTF +2.5% up, rho 0.888 to ETH", shape=diamond];
+  macro [label="FOMC 19:00Z hike 25bp 0.9775 priced, dots +2 hikes\nCore CPI 13:30Z tomorrow 2.9% vs 2.6%\nETH DVOL 78.92 falling from 89.88 = pre-event coil\ncoin-OI +2.69%/24h into flat tape = fresh shorts\nETF outflows 17 straight days (Class-3 confirm)", shape=note];
+  study [label="999 ETH 1h bars\nfloor-break HTF<0 n=25: medMFE 6.38% medMAE 3.17%\nP(MFE>=6%) 0.56 · P(MFE>MAE) 0.56\nupside-break n=8: P(MFE>MAE) 0.12\nshelf-short n=7: TP6/SL6 win 0.57 loss 0.14", shape=box];
+  struct [label="jev_decide structure+count\neth_breakdown_only 0.89 (conf 0.87)\nshelf_limit CONTRADICTED: LTF impulse in progress\nstraddle CONTRADICTED: SL inside noise\neth_bnb_pair CONTRADICTED: correlation stack\nfade_flip CONTRADICTED: both", shape=diamond];
+  lvl1 [label="jev_decide levels (1st)\nescaped none 0.66 — no candidate met all 3", shape=diamond];
+  lvl2 [label="jev_decide levels (corrected, no escape)\nt1398_sl1478_tp1318 0.82 (conf 0.76)\nSL1478 > 1466.71 LH & > VWAP168 1472.53\nTP1318 = 0.72x of 115.87 swing, above 1310.94 shelf\nRR 1.00 from trigger", shape=diamond];
+  verify [label="jev_verify x2\npass1: 7 verified / 2 phrasing flags\npass2: 4/4 verified (TP 1.00, envelope 1.00)\ncorrelation claim 0.72 supports = review, logged", shape=box];
+  port [label="jev_decide portfolio+timing\nkeep_trio 0.97 (conf 0.96)\nrho ETH~MU 0.470 · ETH~CL 0.158 · ETH~BTC 0.888\n2 SHORT (different classes) + 1 LONG\nonly ONE crypto ticket\ndelay_until_after_fomc CONTRADICTED", shape=diamond];
+  ticket [label="SHORT STOP_MARKET 1398\nSL 1478 · TP 1318\nRR 1.00 trig / 1.44 spot\nenvelope 5.72% = 23.1% of range = 5.49 ATR24\nplace 10:45Z · expire Dec11 10:00Z\ngroup FOMC-CPI-20261209 role CRYPTO_SHORT", shape=box, style=filled, fillcolor="#1f2937", fontcolor="#f59e0b"];
+  states [label="Hawkish hike + hot CPI: floor breaks, fill, cascade to 1318\nDovish surprise / soft CPI: ETH rips, trigger never fills $0\nChop 1402-1478: neither level, EXPIRED unfilled $0\nGroup: MU short + ETH short + CL long cover both tails", shape=note];
+  idea -> scan -> macro -> study -> struct -> lvl1 -> lvl2 -> verify -> port -> ticket -> states;
+}

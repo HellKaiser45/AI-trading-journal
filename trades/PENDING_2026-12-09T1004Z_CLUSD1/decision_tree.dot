@@ -1,0 +1,12 @@
+digraph decision {
+  rankdir=TB;
+  node [fontname="monospace", fontsize=10];
+  idea [label="CLUSD1 pre-FOMC/CPI positional (2nd leg)\nspot 81.91 · Pos 0.29 · HTF -1.2% / LTF +1.0%\ndefended floor 80.72-81.02 · funding -0.0304%/8h", shape=box];
+  macro [label="EIA crude 15:30Z fcst +1.5M vs +3.288M\nMiddle-East tanker attacks, Brent +1% near $91\nFOMC 19:00Z hike · CPI 13:30Z core 2.9%", shape=note];
+  comp [label="jev_decide group composition\nmu_cl_pair 0.84\nCL liquid $21.3M vs BZ $0.6M (thin, rejected)", shape=diamond];
+  levels [label="jev_decide CL levels\ncl_limit_8180 0.93 (conf 0.92)\nreject cl_stop_8260 (far trigger never fires in 5% range)\nreject cl_limit_wide (RR<1.5, stop below 60d low)", shape=diamond];
+  verify [label="jev_verify CL RR claim 0.98\nentry 0.13% from spot · SL 34% of range · RR 1.71", shape=box];
+  ticket [label="LONG LIMIT 81.80\nSL 80.40 · TP 84.20\nRR 1.71 · envelope 1.71% = 34% of range\nTP interior 0.74x under 84.68-84.83 block\nplace 10:30Z · expire Dec11 10:00Z\ngroup FOMC-CPI-20261209 role CRUDE_LONG", shape=box, style=filled, fillcolor="#1f2937", fontcolor="#22c55e"];
+  states [label="Supply catalyst / smaller EIA build: TP 84.20\nFloor breaks 80.72: SL 80.40 small structured loss (MU short covers risk-off)\nChop 81-82.5: neither level, EXPIRED±\nNegative funding pays the long while it holds", shape=note];
+  idea -> macro -> comp -> levels -> verify -> ticket -> states;
+}

@@ -1,0 +1,19 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "MUUSD1"
+side     = "SHORT"
+
+[entry]
+type     = "STOP_MARKET"
+price    = 649.0
+
+[exit]
+tp       = 612.0
+sl       = 682.0
+
+[schedule]
+place_at  = 2026-12-09T10:30:00Z
+expire_at = 2026-12-11T10:00:00Z
+
+[checkmate]
+group    = "FOMC-CPI-20261209"
+role     = "SEMI_SHORT"

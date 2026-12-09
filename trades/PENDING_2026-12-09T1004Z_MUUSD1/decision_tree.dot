@@ -1,0 +1,14 @@
+digraph decision {
+  rankdir=TB;
+  node [fontname="monospace", fontsize=10];
+  idea [label="MUUSD1 pre-FOMC/CPI positional\nspot 658.3 · Pos 0.07 · HTF -9.6% / LTF -4.8%\nfragile descending floor 651-657", shape=box];
+  macro [label="FOMC 19:00Z hike 25bp 97.9% priced\nCPI 13:30Z core 2.9% vs 2.6%\nRBC cuts MU target $1000 from $1500\nAI-trade unwind, Nasdaq fut -1%", shape=note];
+  plan [label="jev_decide research plan\nfull_parallel 1.00", shape=diamond];
+  comp [label="jev_decide group composition\nmu_cl_pair 0.84 (conf 0.82)\nreject bz(thin)/uni(corr)/xag(corr)/eth(corr)", shape=diamond];
+  levels1 [label="jev_decide MU levels (1st)\nescaped none — SL/VWAP mis-stated", shape=diamond];
+  levels2 [label="jev_decide MU levels (corrected)\nmu_682_612 0.92 (conf 0.90)\nSL682>VWAP48 678 & 674.3 block\nTP612 interior above 603-610 cluster", shape=diamond];
+  verify [label="jev_verify 5 macro claims + 4 math claims\nall verified 0.80-1.00", shape=box];
+  ticket [label="SHORT STOP_MARKET 649\nSL 682 · TP 612\nRR 1.12 trig / 1.95 spot\nenvelope 5.08% = 32% of range\nplace 10:30Z · expire Dec11 10:00Z\ngroup FOMC-CPI-20261209 role SEMI_SHORT", shape=box, style=filled, fillcolor="#1f2937", fontcolor="#f59e0b"];
+  states [label="Hawkish hike + hot CPI: MU breakdown fills, TP 612\nDovish surprise / soft CPI: MU rips, trigger never fills $0\nChop inside 651-682: neither level, EXPIRED±", shape=note];
+  idea -> macro -> plan -> comp -> levels1 -> levels2 -> verify -> ticket -> states;
+}
