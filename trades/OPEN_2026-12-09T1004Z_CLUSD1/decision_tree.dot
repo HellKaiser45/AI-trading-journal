@@ -9,4 +9,9 @@ digraph decision {
   ticket [label="LONG LIMIT 81.80\nSL 80.40 · TP 84.20\nRR 1.71 · envelope 1.71% = 34% of range\nTP interior 0.74x under 84.68-84.83 block\nplace 10:30Z · expire Dec11 10:00Z\ngroup FOMC-CPI-20261209 role CRUDE_LONG", shape=box, style=filled, fillcolor="#1f2937", fontcolor="#22c55e"];
   states [label="Supply catalyst / smaller EIA build: TP 84.20\nFloor breaks 80.72: SL 80.40 small structured loss (MU short covers risk-off)\nChop 81-82.5: neither level, EXPIRED±\nNegative funding pays the long while it holds", shape=note];
   idea -> macro -> comp -> levels -> verify -> ticket -> states;
+
+  postfomc [label="POST-FOMC 21:10Z: hike 4.25% as priced, dots +50bp 2027\nEIA triple build +2.36M/+4.42M/+5.89M (bearish)\nCL dipped 81.15 (20:15Z) -> 81.84 (21:00Z), MAE -0.79%\nSL 80.40 below 5d wick floor 80.72, TP +2.96% ~4.6 ATR in 37h\nCPI Dec10 13:30Z + IEA Dec11 10:00Z catalysts remain", shape=note];
+  jevpost [label="jev_decide post-FOMC disposition (5 candidates)\nkeep_cl_cancel_eth 0.97 (conf 0.97, all 3 reqs supported)\nclose_cl_* contradicted intact-structure req\nrearm_eth_lower contradicted RR (0.46)", shape=diamond];
+  keep [label="KEEP CL LONG unchanged into CPI\nTP 84.20 / SL 80.40 · expire Dec11 10:00Z\nETH stop cancelled $0 · MU LOSS-5.08 / BNB EXPIRED-3.82 / XAU EXPIRED $0 / ZEC WIN+3.53", shape=box, style=filled, fillcolor="#1f2937", fontcolor="#22c55e"];
+  states -> postfomc -> jevpost -> keep;
 }
