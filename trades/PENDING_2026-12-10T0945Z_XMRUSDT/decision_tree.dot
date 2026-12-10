@@ -1,0 +1,23 @@
+digraph decision {
+  rankdir=TB;
+  // IDEA_2026-12-10T0945Z_XMRUSDT — pre-CPI positional ticket (CPI 13:30Z today)
+  chart [label="vision: 1h V-shape 403.6->238.19->365.14\nlast 6h -5.5% to 344.9\nPos 0.645 of 165.4 span\ntriple floor 340.83/343.53/344.10\ndouble top 364.73/365.14 rejected"];
+  compass [label="HTF compass DOWN:\nBTC -6.9%/16h, -21.8%/14d, below all VWAPs\nXMR -34.3%/14d; price below 6-48h VWAPs\ncoin-OI -17.2%/72h vs price +7.6% => covering bounce\nfunding flat 0.010%/8h (no short crowding)"];
+  catalysts [label="Class2: CPI 13:30Z core 2.9% vs 2.6% prev\nClass4: Jan hike 67%, 0 cuts 99%, CPI 3.7% 46%\nClass3: French 5yr-prison bill proposal + KuCoin exit\n=> hot-print skew + access overhang CONFIRM short"];
+  learn [label="journal: WIN+8.88 Dec4 same floor-failure STOP\n(0.67x timid -> use 0.70x); LOSS-8 Nov16 outer TP;\nfalling-knife/top-chase LONG cohort -15.26%"];
+  book [label="book: CLUSD1 LONG 81.8 only live\nJEV keep_full 1.00 (double bottom 80.72/80.74 held)\nXMR short = cross-asset dispersion, hedges hot-CPI tail"];
+  mix [label="JEV research mix: parallel_api_chrome 1.00", shape=diamond];
+  structure [label="JEV structure conclave", shape=diamond];
+  a [label="SHORT LIMIT 344.6 now: 0.00\ncontradicted: shorts into defended floor"];
+  d [label="coil straddle 366.2/339.6: 0.00\ncontradicted: 7.3% range not a coil;\nlong leg fights compass/OI/bill"];
+  b283 [label="STOP 339.6 TP 283 RR 2.01: 0.19"];
+  b268 [label="STOP 339.6 TP 268.5 RR 2.52: 0.78 SELECTED\n0.70x interior of 339.6->238.19\nSL 367.8 = 4.76 ATR above double top+48h VWAP"];
+  ticket [label="SHORT STOP_MARKET 339.6\nTP 268.5 (+20.94%) SL 367.8 (-8.30%)\nplace 10:05Z expire 12-12T09:50Z (48h)\nfills only on floor failure; $0 if floor holds or CPI cool"];
+  chart -> compass -> mix;
+  catalysts -> mix;
+  learn -> structure;
+  book -> structure;
+  mix -> structure;
+  structure -> a; structure -> d; structure -> b283; structure -> b268;
+  b268 -> ticket;
+}

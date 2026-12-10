@@ -1,0 +1,19 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "XMRUSDT"
+side     = "SHORT"
+
+[entry]
+type     = "STOP_MARKET"
+price    = 339.6
+
+[exit]
+tp       = 268.5
+sl       = 367.8
+
+[schedule]
+place_at  = 2026-12-10T10:05:00Z
+expire_at = 2026-12-12T09:50:00Z
+
+[checkmate]
+group    = "FOMC-CPI-20261209"
+role     = "XMR_BREAKDOWN_SHORT"
