@@ -1,0 +1,35 @@
+digraph decision {
+  rankdir=TB;
+  node [shape=box, fontname="monospace", fontsize=10];
+  // NATGASUSDT browse run 2026-12-11T09:15Z — post-FOMC/post-CPI positional search
+  browse [label="Browse 36 Aster perps\npost-FOMC hawkish dots + in-line CPI risk-off\nmost names extended (RR<2) or top-of-range"];
+  book [label="Book: XMR SHORT open 339.6 (crypto)\nCL long settled LOSS-1.71%\nZEC REJECTED (RR<2 + 2nd crypto short veto)"];
+  hygiene [label="Hygiene: no 2nd correlated crypto short\nprefer uncorrelated dispersion long (Setup E)", shape=diamond];
+  browse -> book -> hygiene;
+
+  candidates [label="Candidates:\nNATGAS near-limit LONG | NATGAS breakout stop\nQQQ breakdown stop | XAU bounce-fail short | LTC breakout long"];
+  hygiene -> candidates;
+
+  veto_ltc [label="LTC: Pos 0.831 > 0.80 hard veto\n+ RR 1.2 -> reject", shape=octagon, color=red];
+  veto_qqq [label="QQQ: envelope SL > 48h VWAP 645 + sess hi 657.9\nRR 0.68 -> reject", shape=octagon, color=red];
+  veto_xau [label="XAU: counter-bounce, SL > 3860\nRR 0.34 -> reject", shape=octagon, color=red];
+  veto_ngstop [label="NATGAS breakout stop 3.575\nRR 1.1 < 2 -> reject", shape=octagon, color=red];
+  candidates -> veto_ltc; candidates -> veto_qqq; candidates -> veto_xau; candidates -> veto_ngstop;
+
+  natgas [label="NATGAS Setup A near-market LONG\nLIMIT 3.498 / TP 3.66 / SL 3.42\nRR 2.08 | SL 2.23% >= 20% of 8.09% range | Pos 0.770"];
+  candidates -> natgas;
+
+  compass [label="HTF compass UP: 48-72h VWAP slopes +0.245/+0.145 %/12h\nhigher lows 3.28->3.453->3.477->3.488\nspot above 24h-336h VWAPs (0.57% below 12h)\nLTF +3.98% aligned, pullback STALLED at shelf"];
+  carry [label="Funding 12 neg periods, cap 8/12, avg -0.43%/8h\nlong +1.29%/day (~+2.6%/48h)\nmark 3.509 -1.38% vs index 3.558 = squeeze/convergence"];
+  catalyst [label="No US print / EIA natgas inside 48h window\nnext EIA natgas Dec 17, PPI Dec 15 (outside)\nIEA oil report oil-specific; Fed speakers macro only"];
+  natgas -> compass; natgas -> carry; natgas -> catalyst;
+
+  audit [label="finalize audit: 1 non-blocking falling-knife warn\n(crude 5d price-return HTF -1.63%)\nOVERRIDE: VWAP-slope compass UP + volume climax at flush\n+ stalled aligned pullback = Setup A recovery long, not knife-catch", shape=note];
+  natgas -> audit;
+
+  jev [label="JEV conclave: natgas_near_limit 1.00\nR1 RR>=2 supported | R2 no guardrail breach supported | R3 HTF-aligned supported\njev_verify ticket arithmetic conf 1.00\nuncorrelated vs XMR short conf 0.96", shape=diamond];
+  compass -> jev; carry -> jev; catalyst -> jev; audit -> jev;
+
+  ticket [label="PENDING: NATGASUSDT LONG LIMIT 3.498\nTP 3.66 (+4.63%) / SL 3.42 (-2.23%)\nplace 12-11T09:30Z expire 12-13T09:30Z\ngroup FOMC-CPI-20261209 role NATGAS_DISPERSION_LONG", shape=ellipse, color=green];
+  jev -> ticket;
+}

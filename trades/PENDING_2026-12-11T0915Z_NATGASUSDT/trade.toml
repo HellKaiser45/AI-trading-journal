@@ -1,0 +1,19 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "NATGASUSDT"
+side     = "LONG"
+
+[entry]
+type     = "LIMIT"
+price    = 3.498
+
+[exit]
+tp       = 3.66
+sl       = 3.42
+
+[schedule]
+place_at  = 2026-12-11T09:30:00Z
+expire_at = 2026-12-13T09:30:00Z
+
+[checkmate]
+group    = "FOMC-CPI-20261209"
+role     = "NATGAS_DISPERSION_LONG"
