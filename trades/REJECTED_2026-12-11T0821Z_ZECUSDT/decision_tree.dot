@@ -1,0 +1,17 @@
+digraph decision {
+  rankdir=TB;
+  // ZECUSDT 2026-12-11T08:21Z — chart arrived 8h after its snapshot; the breakdown already happened.
+  chart [label="User 1h chart (Dec 10 23:56Z, 747.88)\nHTF down from 983 double top\npressing fragile 740-744 floor\nPos(chart) ~0.22, LTF rolling over"];
+  live [label="Live 08:16Z: 709.67, fresh low 706.52\n01:00Z broke 740-744, 07:00Z broke 722-731\nPos 0.021, -8.1% below 48h VWAP 772\nnext floor 683.06 only 3.2% away"];
+  chart -> live [label="8h gap; setup already triggered"];
+  news [label="Catalysts: emergency-vote governance divide (3h)\nZEC+HYPE ETF outflows $4.85M (7h)\nFrench privacy-coin jail bill (2d)\nquantum upgrade live on testnet (ignored by price)\nMacro: USD 21-mo high, hawkish Fed, BTC -3.7%"];
+  live -> news;
+  candidates [label="JEV jev_decide (escalate_on_contradiction)\nbreakdown_stop 704: RR 0.29 (req RR>=2 contradicted, chase contradicted)\nretest_limit 726: RR 1.19 (RR contradicted)\nnear_market_short 714: RR 0.63 (both contradicted)\nflush_long 707: RR 0.90, no washout/climax (both contradicted)"];
+  news -> candidates;
+  jev [label="JEV result: none 0.98\nbreakdown_stop 0.00 / retest 0.01 / near 0.00 / long 0.00"];
+  candidates -> jev;
+  hygiene [label="Book: XMR short live (keep_full 0.94)\nCL long stopped 01:06Z (LOSS-1.71%)\nZEC short = 2nd correlated crypto short -> stacking veto"];
+  jev -> hygiene;
+  reject [label="REJECTED — documented non-trade\nThe fragile-floor short was the right idea 8h ago;\nchasing it at Pos 0.02 with 683 floor 3% away is negative expectancy.\nRe-arm only on a retest of 740-750 with RR>=2, or a fresh coil.", shape=box];
+  hygiene -> reject;
+}

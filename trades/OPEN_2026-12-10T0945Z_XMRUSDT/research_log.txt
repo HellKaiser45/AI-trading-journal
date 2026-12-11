@@ -76,3 +76,5 @@ LINKS
 - https://cryptopanic.com/news/monero/
 - https://www.sharpe.ai/market-brief
 - https://polymarket.com/economy
+
+2026-12-11T08:21Z — FILL CONFIRMED (jev_verify 0.92): STOP_MARKET 339.6 triggered in the 2026-12-10T13:30Z 15m candle (low 335.73). Folder renamed PENDING->OPEN via set_status.py. Mark 343.44 (-1.13%); post-fill hi 351.56 (12-11T05:00Z, MAE -3.52%), lo 334.63 (12-10T15:30Z, MFE +1.46%); SL 367.8 / TP 268.5 untouched. JEV jev_decide keep_full 0.94 (close_now 0, tighten_sl_353 0 — 353 sits <0.5 ATR above the 351.56 wick, inside noise). Lower-high sequence 365.14->351.56->348.91 intact; spot below 12h/48h/72h VWAP; funding +0.010%/8h pays the short; macro risk-off (USD 21-mo high, BTC -3.7%). Hold full ticket to 2026-12-12T09:50Z expiry. CL long stopped 01:06Z (LOSS-1.71%); ZEC chart setup REJECTED (breakdown already paid). Book now 1 correlated crypto short.
