@@ -54,6 +54,8 @@ Separate every piece of research into five distinct classes:
 - **Initiating & Level-Anchoring (`Classes 1 & 2`)**: Entry timing, order type (`Near-Market LIMIT`, `MARKET`, or `STOP_MARKET`), and structural `TP`/`SL` placement must always be anchored in **Class 1** price/positioning geometry and **Class 2** scheduled catalyst windows.
 - **Vetoing, Confirming & Sizing (`Classes 3, 4 & 5`)**: Headlines, crowd probabilities, and long-term thesis narratives must **never** be used to chase a counter-structural trade when Class 1 positioning contradicts them; use Classes 3–5 to **veto** dangerous setups (e.g., an unexpected CEO reinstatement or regulatory probe invalidating a thesis), **confirm** breakout triggers (`STOP_MARKET`), or **widen/select** the right Checkmate structure.
 
+**The smart-money crowding layer (2C) sits outside all five classes and is veto-only.** It is never an initiating or level-anchoring source on its own; Class 1 geometry and Class 2 windows still start every trade.
+
 ### 2B. Chrome Browser Research Playbook (Use Real Chrome for JS/Cloudflare-Gated Terminals)
 Several high-value terminals (`Sharpe.ai`, `FinancialJuice`, `CryptoPanic`) block raw `curl` requests (`HTTP 403/429`) or serve empty client-rendered JS shells over raw HTTP, but render **100% free without login** inside the real Chrome browser tool. Use the Chrome browser with the following exact navigation and extraction rules alongside primary REST APIs (`fapi.asterdex.com`, `fapi.binance.com`, `api.llama.fi`, `efts.sec.gov`, `www.deribit.com/api/v2/public/get_volatility_index_data`, `api.elections.kalshi.com`):
 
@@ -111,7 +113,50 @@ Several high-value terminals (`Sharpe.ai`, `FinancialJuice`, `CryptoPanic`) bloc
      1. **Never Use Raw USD Chain TVL (`api.llama.fi/v2/historicalChainTvl/<Chain>`) as an Inflow/Outflow Signal**: Because most of Ethereum's TVL is denominated in `ETH` and most of BSC's TVL is denominated in `BNB`, a `-5%` token price drop causes USD TVL to fall `-5%` even when zero tokens left the chain (the exact same optical illusion as USD-denominated Open Interest). Always compute **Token-Denominated TVL (`TVL_USD / Native_Token_Price`)**—or use **Stablecoin Market Cap Delta**—to verify whether real tokens are entering or exiting DeFi contracts.
      2. **Do Not Use DefiLlama "Bitcoin TVL" to Trade `BTCUSDT`**: DefiLlama's Bitcoin chain TVL only tracks wrapped/staking sub-protocols (`<0.25%` of BTC market cap). For `BTCUSDT`, measure capital inflows/outflows via **Daily US Spot BTC ETF Net Inflows/Outflows (`IBIT`, `FBTC`, etc.)**, **CEX BTC Reserve Netflows**, and **Global Stablecoin Supply Deltas** (sourced via `Sharpe.ai /market-brief`, `FinancialJuice`, and `CryptoPanic`).
 
+8. **`Aster Smart-Money` (Cross-Venue Crowding, Large Profit Positions & Resting TP/SL of Profitable Wallets — see 2C)**:
+   - *Panel*: `https://www.asterdex.com/en/smart-money` (tabs: Large Profit Position, Leaderboard, Alert). Renders over raw HTTP but the rows are easier and cheaper to read through the REST endpoints listed in 2C.
+   - *Use case*: crowding veto, resting-order level sourcing, and watchlist shortlisting. Never initiation.
+
 Screen external web text with `jev_screen` and verify factual claims with `jev_verify` before logging them in `research_log.txt`.
+
+### 2C. Smart-Money Crowding Layer (`asterdex.com/en/smart-money` + Hyperliquid)
+
+A crowding **filter**, not a signal feed. It may veto a setup, cut its size, or supply a structural level. It may **never** initiate a ticket.
+
+**Sources**
+
+- Panel, three tabs (`goto <url>` + `wait 3500`): `https://www.asterdex.com/en/smart-money`
+  - **Large Profit Position** — sortable by `Last Active` (newest first); filterable by `Symbol`, `Platform` (`ASTER` / `HYPERLIQUID`), and `PnL` tier (`>1K`, `>10K`, `>100K`).
+  - **Leaderboard** — `7d` and `30d` windows only (`1d` and `all` return no rows); capped at 500 addresses (63 pages × 8).
+  - **Alert** — follow-triggered notifications (`Open` / `Close` / `Cancel`, filled vs partial, price, notional, time). Requires a connected wallet with an API key inside the session, and a follow list capped at 50.
+- REST under `https://www.asterdex.com/bapi/futures/v1/public/future/smart-money/`: `large-profit-position`, `leaderboard`, `open-orders`, `user-position`, `leaderboard-detail`, plus `campaign/smart-money/portfolio`. The `platform` filter reaches `HYPERLIQUID` rows, which are roughly 12× deeper than `ASTER` at the same PnL tier.
+- Per-wallet **order history (3 months)** lives on the trader profile page only — never on a list endpoint.
+
+**Measured disqualifiers (structural — do not re-derive them per run)**
+
+- The feed is conditioned on unrealised profit, so wallets losing on the same thesis are invisible. Every row is mechanically aligned with a move that already happened.
+- Leaderboard PnL includes realised and unrealised PnL, funding and commissions but **excludes spot and margin-asset revaluation**, so it is not comparable to our mark-to-market P&L.
+- Displayed `ROE%` and leverage are arithmetically inconsistent — short rows routinely print ROE above the maximum achievable at the stated leverage, and rows of one symbol invert to mutually exclusive marks inside a single snapshot. Treat both fields as decoration and **never back-solve a price from ROE**.
+- `Last Active` is the time since the most recent **order activity** on the position (adds, partial closes, `TP` amendments, leverage changes), **not** the position's age. A seconds-old row is normally a trim.
+- Privacy / "flexible" mode removes accounts from the feed on request, and the docs state copyable traders earn fee rebates, so visibility is self-selected toward accounts that want to be seen.
+- No history is published: `portfolio` returns 7 and 30 daily points only, and `1d` / `90d` / `1M` are empty.
+
+**The three sanctioned uses**
+
+- **A. Crowding veto (Stage 4 gate)**: query `large-profit-position` for the target symbol on both `ASTER` and `HYPERLIQUID` at the `PNL_10K` tier. Compute `one_sidedness = |L − S| / (L + S)` over every row and `fresh_share` (share of rows with `lastActionTime` under 1h). If the intended side is the crowded side and `fresh_share < 0.30`, cut size by half or stand down. The congestion this detects is usually a book entered far beyond spot and already deep in the money, which is squeeze fuel, not confirmation.
+- **B. Level sourcing**: poll `/open-orders` for the two or three largest opposing wallets. Their resting reduce-only `TP` / `SL` prices are real future supply and demand that exist nowhere else in the stack, and are valid interior `TP` magnets (`0.70×–0.75×` scaling still applies) or a reason to widen `SL` outside them. `TP` / `SL` orders emit **no notification on placement**, only on trigger, so they must be polled.
+- **C. Shortlist for scoring**: sort by `Last Active`, keep rows newer than 15 minutes, then open each profile and require (i) that the position value grew rather than shrank, and (ii) 3 months of order history showing positive expectancy before the address enters any watchlist at all. Never quote one whale as consensus.
+
+**Cross-venue block**
+
+- The same EVM key works on Aster and Hyperliquid (Aster is a Hyperliquid fork), so **aggregate by address across venues before counting anything**.
+- The primary value is subtractive: one address short on Aster and long on Hyperliquid is a single basis or hedge, and the panel counts it as **two** profitable directional positions — a systematic ~2× inflation of apparent agreement in any large directional move. Dedupe first.
+- Duplicate operators are directly visible: identical PnL to the cent plus an identical position value at two ranks is one desk, not two votes.
+- Cross-venue divergence in one-sidedness is a genuine dislocation signal: it says who is carrying inventory where.
+
+**Mandatory logging (the only path from veto to sizing)**
+
+Append to `research_log.txt` for each symbol under consideration: `one_sidedness`, wallet count, `fresh_share`, top-1 and top-4 concentration, and the clustered open-order level. **Promotion from veto-only to size-affecting requires 30 days × 40–60 symbols showing crowding beating a coin flip on forward 24h/72h cross-sectional relative return at real n.** Until that test clears, this layer vetoes and never initiates.
 
 ## 3. Learning pass & Active Book Audit
 This is a mandatory two-part step.
@@ -153,6 +198,7 @@ Based on all four sources of information:
 - chart geometry (`HTF`, `LTF`, `Pos`, `Range`) and dominant trend read
 - multi-track research & falsification checks
 - settled trade intelligence (the 5 empirical gain multipliers)
+- smart-money crowding (Stage 2C), which is veto-only and may never initiate
 - active book exposure (`PENDING` and `OPEN` trades)
 
 Refine `chart_prediction.svg` and use JEV (`jev_decide`, `jev_classify`, `jev_rerank`, `jev_verify`) to select the optimal execution structure from the **five proven Aster Pro UI setups**:

@@ -53,6 +53,19 @@ Every setup you design must integrate the empirical lessons and pre-trade geomet
      - **E. Cross-Asset / Relative-Strength Dispersion Pair** when scanning the market or balancing active directional delta.
    - **Aster Pro Web UI Rule**: On `asterdex.com/en/trade/pro/futures/<SYMBOL>`, **`Market`**, **`Limit`**, and **`Stop Market`** each provide a one-click **`☑ TP/SL`** checkbox (`Take Profit` + `Stop Loss`), whereas **`Trailing Stop`** is a separate order tab without `TP/SL`. Every ticket you output must be a clean, one-click **`LIMIT`**, **`MARKET`**, or **`STOP_MARKET`** order with explicit **`TP`** and **`SL`** levels.
 
+## Smart-Money Crowding Discipline (a filter, never an initiator)
+
+The Aster Smart-Money panel (`asterdex.com/en/smart-money`) and its Hyperliquid counterpart are a crowding layer. They are **not** one of the five empirical gain multipliers, and they may never initiate a ticket. Full procedure and endpoint map: `SKILL.md` §2C.
+
+- **Initiation ban.** This feed may veto a setup, cut its size, or supply a structural level. It may never be the sole reason to open a position; Class 1 geometry and Class 2 windows still start every trade.
+- **Never trust displayed `ROE%` or leverage, and never back-solve a price from ROE.** Verify implied `ROE = price_move_% × leverage`; when it disagrees — it usually does — discard both fields. A short row advertising more profit than a −100% move can produce at its stated leverage is a rendering artefact, not an edge.
+- **`Last Active` is the time since the last order activity on a position, not the position's age.** A seconds-old row is normally a partial close or a `TP` amendment on a position held for days. Sort-by-newest is a scheduling cue for what to inspect, never fresh conviction.
+- **Dedupe hedges before counting consensus.** One address short on Aster and long on Hyperliquid is one directional bet, not two, and the panel reports it as two profitable positions. Aggregate by address across venues first.
+- **Aggregate, never cherry-pick.** `one_sidedness = |L − S| / (L + S)` over every row for the symbol, never a single whale quoted as agreement.
+- **Veto test.** If your intended side is the crowded side and fresh share (rows active under 1h) is below `0.30`, cut size by half or stand down. Crowded profitable books sitting far beyond spot are squeeze fuel, not confirmation.
+- **Resting orders are the only forward-looking element.** Reduce-only `TP`/`SL` prices on large opposing wallets are real future supply and demand, and they emit no notification on placement — poll them, then use them as interior `TP` magnets or as a reason to widen `SL` outside them.
+- **Nothing here is provable yet.** No upstream history exists, so the layer stays veto-only until 30 days × 40–60 symbols show crowding beating a coin flip on forward 24h/72h cross-sectional relative return. Log it every run; do not believe it before the test clears.
+
 ## Output
 
 Output only the trade(s). Do not add explanations, commentary, or prose.
