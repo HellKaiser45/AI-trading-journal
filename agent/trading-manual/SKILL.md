@@ -26,7 +26,11 @@ or lines .
 - Read charts with your own vision on the image. Nothing else is an acceptable
   instrument. See "Reading a chart with your eyes". 
   No script and no OCR reads the chart. Do not sample pixels, do not calibrate the axes,
-do not trace the candles in code, and do not fit your read against exchange data.
+do not trace the candles in code, and do not let code replace your read.
+  This forbids *substituting* vision with code - it does not forbid *sanity-checking* it.
+  Once your levels are written down from the image, cross-check the last printed close and
+  the visible high/low against a kline endpoint, so a misread axis or a misidentified
+  symbol is caught before it becomes a ticket.
 - Never invent a number. Every price, percentage and level you write down is either
   read off the image or read off a source you fetched in stage 2.
 - do not use commands to crop or else to read the image , it is loaded in your context anyway.
@@ -53,6 +57,9 @@ Separate every piece of research into five distinct classes:
 **The Initiate-vs-Veto Rule**:
 - **Initiating & Level-Anchoring (`Classes 1 & 2`)**: Entry timing, order type (`Near-Market LIMIT`, `MARKET`, or `STOP_MARKET`), and structural `TP`/`SL` placement must always be anchored in **Class 1** price/positioning geometry and **Class 2** scheduled catalyst windows.
 - **Vetoing, Confirming & Sizing (`Classes 3, 4 & 5`)**: Headlines, crowd probabilities, and long-term thesis narratives must **never** be used to chase a counter-structural trade when Class 1 positioning contradicts them; use Classes 3–5 to **veto** dangerous setups (e.g., an unexpected CEO reinstatement or regulatory probe invalidating a thesis), **confirm** breakout triggers (`STOP_MARKET`), or **widen/select** the right Checkmate structure.
+
+- **Class 2 is also a hard veto, not only an anchor.** A scheduled print inside the ticket's own `place_at` -> `expire_at` window (`FOMC`, `CPI`, `NFP`, `PCE`, earnings, unlock, contract roll, cash-session open) **blocks placement by default**. Resolve it in one of three ways: close the position before the print, widen `SL` outside the print's typical range, or rest the entry so it only triggers afterwards. The archive contains a ticket whose own plan named `FOMC + CPI` and which was placed `4h30m` before the print regardless, then stopped at the cash open; and a second ticket that crossed an unflagged `NFP` print and won by luck. Measured value of the gate is small (`+0.7R` per 1,000 fills) - it is a **floor that removes account-ending tails, not an edge**.
+- **Volume confirmation is a hypothesis, not yet a rule.** A flush printing `>= 2x` the 20-day median volume marks a liquidation cascade rather than drift (the December slide printed `137.9B` against the November flush's `60.7B`). It has a strong story and it has **not** been measured in the replay, so it may inform the read but may not gate a ticket on its own.
 
 **The smart-money crowding layer (2C) sits outside all five classes and is veto-only.** It is never an initiating or level-anchoring source on its own; Class 1 geometry and Class 2 windows still start every trade.
 
@@ -144,7 +151,7 @@ A crowding **filter**, not a signal feed. It may veto a setup, cut its size, or 
 **The three sanctioned uses**
 
 - **A. Crowding veto (Stage 4 gate)**: query `large-profit-position` for the target symbol on both `ASTER` and `HYPERLIQUID` at the `PNL_10K` tier. Compute `one_sidedness = |L − S| / (L + S)` over every row and `fresh_share` (share of rows with `lastActionTime` under 1h). If the intended side is the crowded side and `fresh_share < 0.30`, cut size by half or stand down. The congestion this detects is usually a book entered far beyond spot and already deep in the money, which is squeeze fuel, not confirmation.
-- **B. Level sourcing**: poll `/open-orders` for the two or three largest opposing wallets. Their resting reduce-only `TP` / `SL` prices are real future supply and demand that exist nowhere else in the stack, and are valid interior `TP` magnets (`0.70×–0.75×` scaling still applies) or a reason to widen `SL` outside them. `TP` / `SL` orders emit **no notification on placement**, only on trigger, so they must be polled.
+- **B. Level sourcing**: poll `/open-orders` for the two or three largest opposing wallets. Their resting reduce-only `TP` / `SL` prices are real future supply and demand that exist nowhere else in the stack, and are valid interior `TP` magnets (`0.70×–0.75×` scaling still applies) or a reason to widen `SL` outside them. `TP` / `SL` orders emit **no notification on placement**, only on trigger, so they must be polled. **A resting whale order is a level, not a forecast.** Its value is local supply and demand - where a large passive exit sits, and what becomes possible once it is absorbed. Its mere existence predicts nothing; the tradable event is the fill and the absorption. Do not short a price because a big `TP` rests there, and do not read a `139%`-away-from-spot target as a short-term direction call.
 - **C. Shortlist for scoring**: sort by `Last Active`, keep rows newer than 15 minutes, then open each profile and require (i) that the position value grew rather than shrank, and (ii) 3 months of order history showing positive expectancy before the address enters any watchlist at all. Never quote one whale as consensus.
 
 **Cross-venue block**
@@ -172,25 +179,34 @@ Review settled `recap.md` files and enforce the journal's five backtest-proven g
 
 2. **Near-Market Execution on Aligned Trend Setups (`Lever #2 — Defeating Adverse Selection`)**:
    - Historical journal data proves that passive `LIMIT` orders placed far from spot (`> 0.8%–6.0%` away) miss `~44%` of winning trend moves while still filling `100%` of losing moves.
-   - When `HTF` and `LTF` are aligned (or an `LTF` pullback has already stalled at the `HTF 48h–72h VWAP` shelf), quote your **`LIMIT` entry on the immediate bid/ask edge very close to spot** (or use `MARKET`) so you achieve `~100%` fill participation without paying thin-book taker slippage.
+   - When `HTF` and `LTF` are aligned (or an `LTF` pullback has already stalled at the `HTF 48h–72h VWAP` shelf), quote your **`LIMIT` entry on the immediate bid/ask edge very close to spot** (or use `MARKET`) so you get a **high but not certain** fill rate with low adverse selection and without paying thin-book taker slippage.
+   - **A near-market limit is still a limit and can still miss.** Never describe a limit entry as guaranteeing participation. If the read is strong enough that a non-fill would be unacceptable, use `MARKET`; if it is not, a limit is honest and the non-fill is a real cost you must book (see the counterfactual requirement below).
+   - **The order type follows the event you are waiting for, never a preference.** Waiting for price to *come back to you* (fading a bounce) is a `LIMIT`. Waiting for price to *go through a level* (joining a break) is a `STOP_MARKET`. Never use a limit to catch a breakout, never use a stop to catch a pullback.
 
 3. **Multi-Timeframe Conflict Resolution via `STOP_MARKET` Re-Alignment Triggers (`Lever #3 — HTF = Compass, LTF = Trigger`)**:
    - **Higher Timeframe (`4H / 1D`, `48h–72h VWAP` slope & structure)** sets the directional bias and the true invalidation envelope (`SL`). Never chase a Lower Timeframe counter-trend impulse against the Higher Timeframe trend.
    - **When `LTF` Is Actively Expanding Against `HTF` (Counter-Bounce in Progress)**: If `HTF` is bearish but the final quarter of the chart (`LTF`) is actively ripping upward (or `HTF` is bullish and `LTF` is actively dumping), **never step in front of the accelerating `LTF` wave with a passive or near-market `LIMIT` order**. Instead, place a **`STOP_MARKET`** trigger in the `HTF` direction just beyond the `LTF` higher-low/lower-high pivot (just below spot for a short, or just above spot for a long). If the `LTF` counter-move keeps running against the `HTF` trend, your `STOP_MARKET` **never fills (`$0` loss)**; it only triggers the moment the `LTF` counter-bounce breaks down and re-aligns with the `HTF` trend.
 
 4. **Volatility-Scaled Structural Envelope Stop (`Lever #4 — Never Inside Noise`)**:
-   - Place `SL` strictly **outside** the full multi-session overshoot and wick envelope (above the `48h–72h VWAP` and prior session high block for shorts; below the defended multi-session low for longs).
-   - Size the stop distance proportionally to the instrument's measured multi-day chart range (`>= ~20%` of the visible 5-day chart range span) so normal intraday oscillations and macro prints cannot sweep it before the move develops.
-   - Even when entering via `MARKET` or a `Near-Market LIMIT` close to spot, **keep `SL` behind the real structural invalidation shelf**—never shift `SL` into mid-air noise just because entry is closer to spot. If current spot is too far from the structural `SL` for a coherent Reward-to-Risk, use a **`STOP_MARKET`** trigger or call **`NO_TRADE`**.
+   - Place `SL` strictly **outside the pivot that invalidates the setup** - the swing point whose break means the thesis is dead - but **not** outside the full multi-session wick block. Anchor it at **`1.5–2.5 × ATR14` beyond that pivot**, taking the wider end only when the pivot is thin or a scheduled print sits inside the window.
+   - **Do not size the stop off the multi-day chart range.** A stop outside "the full multi-session overshoot and wick envelope" measures `~4.6 × ATR` on average and, paired with Lever #5's interior target, forces a realised Reward-to-Risk of `~0.65` by construction - which needs a `61%` win rate just to break even. In the 1,000-trade replay the `607` setups whose stops sat `>= 4 × ATR` out produced `-33.3R`, while the `358` at `2.5–4 × ATR` and the `33` at `1.5–2.5 × ATR` were both positive. **The envelope was the leak.**
+   - Even when entering via `MARKET` or a `Near-Market LIMIT` close to spot, **keep `SL` behind the invalidating pivot** - never shift `SL` into mid-air noise just because entry is closer to spot.
+   - **Reward-to-Risk is an output check, never an input constraint.** Compute `R:R` from the coherent trio (entry at the inflection, `SL` beyond the invalidating pivot, `TP` at the interior magnet) and then read it. `R:R < 1.0` means the **entry** sits too far from its own invalidation - move the entry, or rest an anticipatory order at the level where the geometry works. Never widen `TP` past the interior magnet to manufacture a number, and never squeeze `SL` into noise to do the same. Those are the same error with opposite signs.
 
 5. **Interior Target Scaling (`0.70×–0.75×` of Outer Structure) & Full Multi-Session Horizon (`Lever #5`)**:
    - **Interior Target Scaling (`TP`)**: Never place `TP` on an outer wick extreme that has already rejected price. Scale `TP` inward to **`~70%–75%` of the distance to the outer structural extreme** (anchoring at a high-traffic interior magnet such as the `12h/24h/72h VWAP`, Volume Point of Control, or official cash-session close benchmark). Across historical journal trades, interior target scaling converts near-miss `EXPIRED+%` give-backs into full `WIN`s.
-   - **Full Structural Hold Window & No Tight Trailing Choke**: Multi-day VWAP and trend continuation swings take `24h–48h` to complete. Give setups a full multi-session (`~48h`) expiry window and **do not attach tight early trailing stops (`1%–1.5%`)**, which historical backtests prove get shaken out by normal intraday noise long before `TP` is reached.
+   - **Two clocks, not one.** Resting-order lifetime and position lifetime are different and must be set separately. `cancel_at` (pending) `12h–24h`: a trigger whose level never printed is stale information, and leaving it resting in space is the adverse-selection trap. `expire_at` (position) `96h–120h`: a fill at hour 40 of a trend wave must still have room to reach an interior target. Force-closing live positions at a shared `48h` wall cost `-29.6R` per 1,000 fills as a pure accounting artefact of one timestamp doing two jobs. Until the scripts carry a separate `cancel_at`, set `expire_at` to the **pending** horizon for resting orders and to the **position** horizon for immediate entries.
+   - **No tight early trailing choke**: do not attach tight trailing stops (`1%–1.5%`), which get shaken out by normal intraday noise long before `TP` is reached.
+   - **Place the profit ladder once, at entry - the user is not at the screen `24/7`.** Express it as resting exchange orders so nothing depends on manual management: a reduce-only `TAKE_PROFIT` for **half size at `~50%` of the `TP` distance**, plus a reduce-only `STOP_MARKET` at the entry price protecting the runner once that half has filled. Three orders, zero monitoring. In the replay this was the **single largest gain** (`+27.7R` per 1,000 fills: `21.8%` of positions scratched at breakeven instead of stopping, and the runner then banked `24.4%` on the trail).
+   - **Breakeven stops are conditional on geometry: arm them only when planned `R:R >= 1.5`.** At `R:R ~0.65` a breakeven stop at `+0.5R` sits inside the normal path to target and truncates winners (`-1.0R` in the replay); at `R:R >= 1.5` it is free insurance (`+16.4R` in-sample, confirmed out-of-sample). Unconditional breakeven is not a rule, it is a tax.
+   - **Expiry is an exit and must be modelled as one.** Do not let a position lapse into `EXPIRED±%` by default; the recap must state whether expiry captured the thesis or cut it short.
    - **Falsification & Corporate-Action Gates**: Verify sequence (`t_extreme < t_fill`), market-entry control, horizon stability (`24h/48h/72h`), and veto any ticker within `72h` of a stock split or futures contract roll.
 
 ### 3B. Active Book & Correlation Audit
 Inspect active `PENDING` and `OPEN` folders in `trades/` (and run `python3 scripts/stats.py`) before finalizing any new setup:
-- **Cap Correlated Same-Direction Exposure**: Never stack 3 or 4 same-direction trades in the same correlation group (e.g., 4 crypto shorts at once). A single macro squeeze will fill and wipe out all correlated tickets simultaneously.
+- **Same-direction concurrency limit: `2` per correlation group.** This is **not** a cap on how many trades the book may carry - it is a cap on how many express the *same* directional bet, because a single macro squeeze fills and wipes out all correlated tickets simultaneously. In the 1,000-trade replay, removing this limit cost `+13.2R`: `26.7%` of setups were blocked and the win rate was unchanged (`61.9% -> 62.0%`), i.e. the blocked trades were pure loss. Cross-asset and cross-class pairs (Setup E) do not consume this budget.
+- **Post-liquidation cooldown (regime state).** After a flush of `>= $1B` of long liquidations in `24h` with funding flipped negative, the tape is in cascade-reversal state: no **new continuation** entry in either direction for `6h`. The reclaim long is allowed; the breakdown chase is not. This one rule covers the worst cluster in the archive - four shorts placed `09:46Z–11:47Z` on 2026-11-21, after a `$2.4B` flush and inside a `$400M+` short-covering wave, all stopped within `60` minutes into a `+9.0%` reversal day. Detect the state from Class 1 (liquidation skew, funding, coin-denominated OI) and record it as `regime_state` in `research_log.txt`.
+- **Instrument clock.** Perps on equities, ETFs, metals and energy run on a cash session, not `24/7`. A trigger that fills pre-market can be reversed by the opening bell in a single minute - the archive has a short filled at `10:37Z` and stopped at `14:31Z` when the cash open gapped through it. Do not carry an equity-perp position through the open on a pre-market entry unless the setup was built on pre-market structure, and treat the open as a Class 2 scheduled catalyst.
 - **Avoid the "Double-Limit" Adverse-Selection Trap**: Never pair a passive `LONG LIMIT` below spot with a passive `SHORT LIMIT` above spot as a "hedge"—in trending markets, only the losing limit fills while the winning limit sits unfilled.
 
 ## 4. Decision & Checkmate Conclave (JEV)
@@ -247,9 +263,23 @@ if you have a skill related to jev or typesafeai - READ IT.
 EVERY single decision you make explicit or implicit must be done by JEV.
 the only decision you don't make using jev is deciding whether you use jev or not. YOU DO!
 JEV doesn't know anything so you must provide it the necessary context for it to decide.
-Presenting the option no_trade to jev against the other option will always be the highest score 
-so don't do that. 
-Or consider that the user don't want to lose a good opportunity. 
+
+**There is no `NO_TRADE` option.** Presenting a riskless do-nothing branch to a decision
+engine beside two risky branches selects the riskless branch by construction, which turns
+the conclave into a ratifier of inaction. The candidate set is always
+`{LONG ticket, SHORT ticket}` - never `{LONG, SHORT, no trade}`.
+
+**"Not yet" is still a ticket.** When neither side is coherently enterable at the current
+price, the fallback is **a resting anticipatory order at the named level where the setup
+does become coherent** - a `LIMIT` at the inflection shelf, or a `STOP_MARKET` beyond the
+pivot. It costs nothing until the level prints, and it is a complete decision rather than
+an absence of one. Every run closes on an order.
+
+**Feed JEV the counter-case.** Present the strongest opposing evidence alongside the bull
+evidence for every candidate, explicitly labelled. A conclave returning `0.95-1.00` support
+on every run is a ritual, not a check - the archive shows exactly that happening on trades
+which then stopped out at `-8%`. If both candidates score weak, the answer is the
+anticipatory order above, not a louder claim. 
 
 ## Output
 The user does not want explanations, commentary, narratives, or tables.
@@ -426,6 +456,21 @@ The model is all-or-nothing: no fees, no funding, no slippage, no partial fills.
 
 Read the metrics sceptically. A headline win rate on a handful of trades means very
 little, and the learning pass should say so rather than draw a conclusion.
+
+## Counterfactual requirement (non-negotiable)
+
+Every `EXPIRED` folder must record `counterfactual_r`: from `outcome_candles.csv`, how far
+the planned move actually travelled past the unfilled entry. An unfilled setup is **not** a
+neutral non-event - an avoided loss and a forgone win are both real, and only one of them
+costs money.
+
+Measured on the archive: `8` of `17` unfilled setups ran the **entire planned distance to
+`TP` without ever touching the entry**, and all `8` were `LIMIT` entries - `+10.50R`
+forgone. Every unfilled `STOP_MARKET` had a trigger level that never printed at all, so it
+cost nothing. The asymmetry is structural, not luck: **a limit needs a retracement into it,
+a stop needs a breakout through it**, so in a trending regime limits systematically miss
+winners while stops systematically confirm or stand aside at zero cost. Record it every
+time; "no fill" is a result, not an absence of one.
 
 
 ## Scripts
