@@ -63,8 +63,8 @@ def load_trade(path):
     info['trail'] = d.get(('exit', 'trail'))
     info['place_at'] = parse_time(d[('schedule', 'place_at')])
     info['expire_at'] = parse_time(d[('schedule', 'expire_at')])
+    info['cancel_at'] = parse_time(info['cancel_at'])
     return info
-
 
 def load_candles(path, t0, t1):
     f = os.path.join(path, 'outcome_candles.csv')
@@ -110,10 +110,13 @@ def replay(info, candles):
     def touches_sl(c):
         return sl is not None and ((c[3] <= sl) if up else (c[2] >= sl))
 
+    cancel_at = info.get('cancel_at', info['expire_at'])
     fill_i, fill_px, tp_from = 0, None, 0
     if etype == 'LIMIT':
         fill_i = None
         for i, c in enumerate(candles):
+            if c[0] >= cancel_at:
+                break
             if (c[3] <= entry) if up else (c[2] >= entry):
                 fill_i = i
                 break
@@ -123,6 +126,8 @@ def replay(info, candles):
     elif etype in ('STOP', 'STOP_MARKET'):
         fill_i = None
         for i, c in enumerate(candles):
+            if c[0] >= cancel_at:
+                break
             if (c[2] >= entry) if up else (c[3] <= entry):
                 fill_i = i
                 break
@@ -179,13 +184,17 @@ def write_review(path, final, res, candles, step, info):
     lines = ['# Review: ' + os.path.basename(path), '', 'Outcome: ' + final,
              'Window: %s to %s, %d candles, step %s (outcome_candles.csv)' % (
                  ts(info['place_at']), ts(info['expire_at']), len(candles), step)]
+    if info['cancel_at'] != info['expire_at']:
+        lines.append('Resting window: %s to %s - an unfilled %s is cancelled at cancel_at' % (
+            ts(info['place_at']), ts(info['cancel_at']), info['etype'].lower()))
     if 'fill_i' in res:
         lines.append('Fill: %s at %s (candle %s)' % (
             info['etype'], px(res['fill_px']), ts(candles[res['fill_i']][0])))
         lines.append('Exit: %s at %s (candle %s)' % (
             res['kind'], px(res['exit_px']), ts(candles[res['exit_i']][0])))
     else:
-        lines.append('Fill: the %s order was never triggered before expire_at' % info['etype'].lower())
+        _win = 'cancel_at' if info['cancel_at'] != info['expire_at'] else 'expire_at'
+        lines.append('Fill: the %s order was never triggered before %s' % (info['etype'].lower(), _win))
     lines += ['', 'Rules: LIMIT/STOP/STOP_MARKET fills at its price on touch; TP and SL fill at their level on touch;',
               'a candle touching both is a LOSS; TP in the pending fill candle is ignored;',
               'expiry price = close of the last candle before expire_at.']
@@ -215,9 +224,9 @@ def main():
             if info['expire_at'] > now:
                 continue
             found += 1
-            print('FOLDER=%s SYMBOL=%s SIDE=%s TYPE=%s ENTRY=%s TP=%s SL=%s FROM=%s TO=%s' % (
+            print('FOLDER=%s SYMBOL=%s SIDE=%s TYPE=%s ENTRY=%s TP=%s SL=%s FROM=%s CANCEL=%s TO=%s' % (
                 name, info['symbol'], info['side'], info['etype'], px(info['price']),
-                px(info['tp']), px(info['sl']), ts(info['place_at']), ts(info['expire_at'])))
+                px(info['tp']), px(info['sl']), ts(info['place_at']), ts(info['cancel_at']), ts(info['expire_at'])))
         if not found:
             print('nothing to resolve')
         return
@@ -243,8 +252,9 @@ def main():
     if m.group('status') == 'PENDING' and res['kind'] != 'EXPIRED':
         cur = set_status(root, cur, 'OPEN', '%s filled in candle %s' % (
             info['etype'].lower(), ts(candles[res['fill_i']][0])))
+    _never = 'never filled by cancel_at' if info['cancel_at'] != info['expire_at'] else 'never filled by expire_at'
     notes = {'WIN': 'tp touched', 'LOSS': 'sl touched', 'EXPIRED_PCT': 'still open at expire_at',
-             'EXPIRED': 'never filled by expire_at'}
+             'EXPIRED': _never}
     cur = set_status(root, cur, final, notes[res['kind']] + ' (resolve_expired.py)')
     write_review(os.path.join(root, cur), final, res, candles, step, info)
     print('%s -> %s' % (name, cur))

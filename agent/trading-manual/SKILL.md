@@ -195,7 +195,7 @@ Review settled `recap.md` files and enforce the journal's five backtest-proven g
 
 5. **Interior Target Scaling (`0.70×–0.75×` of Outer Structure) & Full Multi-Session Horizon (`Lever #5`)**:
    - **Interior Target Scaling (`TP`)**: Never place `TP` on an outer wick extreme that has already rejected price. Scale `TP` inward to **`~70%–75%` of the distance to the outer structural extreme** (anchoring at a high-traffic interior magnet such as the `12h/24h/72h VWAP`, Volume Point of Control, or official cash-session close benchmark). Across historical journal trades, interior target scaling converts near-miss `EXPIRED+%` give-backs into full `WIN`s.
-   - **Two clocks, not one.** Resting-order lifetime and position lifetime are different and must be set separately. `cancel_at` (pending) `12h–24h`: a trigger whose level never printed is stale information, and leaving it resting in space is the adverse-selection trap. `expire_at` (position) `96h–120h`: a fill at hour 40 of a trend wave must still have room to reach an interior target. Force-closing live positions at a shared `48h` wall cost `-29.6R` per 1,000 fills as a pure accounting artefact of one timestamp doing two jobs. Until the scripts carry a separate `cancel_at`, set `expire_at` to the **pending** horizon for resting orders and to the **position** horizon for immediate entries.
+   - **Two clocks, not one.** Resting-order lifetime and position lifetime are different and must be set separately. `cancel_at` (pending) `12h–24h`: a trigger whose level never printed is stale information, and leaving it resting in space is the adverse-selection trap. `expire_at` (position) `96h–120h`: a fill at hour 40 of a trend wave must still have room to reach an interior target. Force-closing live positions at a shared `48h` wall cost `-29.6R` per 1,000 fills as a pure accounting artefact of one timestamp doing two jobs. `finalize.py` writes both clocks to `[schedule]`: `--cancel-at` is the **resting** horizon (default `place_at + 24h`, capped at `expire_at`) and `--expire-at` is the **position** horizon. `MARKET` entries carry no `cancel_at` - they fill on placement. `resolve_expired.py` only searches for a fill before `cancel_at`, so a level first touched after it settles `EXPIRED`.
    - **No tight early trailing choke**: do not attach tight trailing stops (`1%–1.5%`), which get shaken out by normal intraday noise long before `TP` is reached.
    - **Place the profit ladder once, at entry - the user is not at the screen `24/7`.** Express it as resting exchange orders so nothing depends on manual management: a reduce-only `TAKE_PROFIT` for **half size at `~50%` of the `TP` distance**, plus a reduce-only `STOP_MARKET` at the entry price protecting the runner once that half has filled. Three orders, zero monitoring. In the replay this was the **single largest gain** (`+27.7R` per 1,000 fills: `21.8%` of positions scratched at breakeven instead of stopping, and the runner then banked `24.4%` on the trail).
    - **Breakeven stops are conditional on geometry: arm them only when planned `R:R >= 1.5`.** At `R:R ~0.65` a breakeven stop at `+0.5R` sits inside the normal path to target and truncates winners (`-1.0R` in the replay); at `R:R >= 1.5` it is free insurance (`+16.4R` in-sample, confirmed out-of-sample). Unconditional breakeven is not a rule, it is a tax.
@@ -376,7 +376,7 @@ Renaming happens only through `set_status.py`, which is what keeps the folder na
 | `OPEN` | position live (`MARKET` goes straight here) |
 | `WIN+X.XX%` | TP or profitable trailing stop hit |
 | `LOSS-X.XX%` | SL or negative trailing stop hit |
-| `EXPIRED` | pending order never filled by `expire_at`; carries no % |
+| `EXPIRED` | pending order never filled before `cancel_at` (or `expire_at` when `cancel_at` is absent); carries no % |
 | `EXPIRED+X.XX%` / `EXPIRED-X.XX%` | position still open at `expire_at`, closed at the expiry price (`+0.00%` at breakeven) |
 
 The state machine:
@@ -412,7 +412,8 @@ trail    = 1.5                   # optional legacy/post-fill TRAILING_STOP_MARKE
 
 [schedule]
 place_at  = 2026-10-19T09:00:00Z
-expire_at = 2026-10-20T21:00:00Z
+cancel_at = 2026-10-20T09:00:00Z   # resting clock: no fill may occur after this (MARKET omits it)
+expire_at = 2026-10-20T21:00:00Z   # position clock: an open position is closed at this time
 
 [checkmate]                      # optional checkmate combination metadata
 group    = "BTC-FADE-FLIP"
@@ -432,11 +433,12 @@ Settlement is deterministic. `resolve_expired.py` applies one fill model to
 `outcome_candles.csv`.
 
 - Candles cover `place_at` to `expire_at`; the candle straddling `place_at` is skipped.
+- A resting order (`LIMIT`, `STOP`, `STOP_MARKET`) may only fill **before** `cancel_at`; a level first touched at or after it settles bare `EXPIRED`. `MARKET` ignores `cancel_at` because it fills on placement.
 - `LIMIT` fills at the limit price on the first candle that touches it (`low <= price` for
   `LONG`, `high >= price` for `SHORT`).
 - `STOP` and `STOP_MARKET` trigger and fill at the stop price on the first candle that
   reaches it in the breakout direction (`high >= price` for `LONG`, `low <= price` for `SHORT`).
-- Never touched: `PENDING` becomes `EXPIRED`. `MARKET` fills at the open of the first candle.
+- Never touched before `cancel_at`: `PENDING` becomes `EXPIRED`. `MARKET` fills at the open of the first candle.
 - After the fill, `TP` and `SL` fill at their level on touch (and if `trail` is set, a
   trailing stop tracks the favorable extreme after fill and triggers on a `trail%` pullback).
   A candle touching both `SL` and `TP` is a `LOSS`. In the candle where a pending order fills,
@@ -479,18 +481,20 @@ All scripts are stdlib-only Python 3.8+. Run them from the repository root.
 
 ```
 scripts/new_trade.py [--root ROOT] SYMBOL
-scripts/finalize.py FOLDER (--reject REASON | --side S --type T [--price P] [--ref-price R] [--tp X] --sl Y [--trail R] --expire-at T [--place-at T] [--group G] [--role R])
+scripts/finalize.py FOLDER (--reject REASON | --side S --type T [--price P] [--ref-price R] [--tp X] --sl Y [--trail R] --expire-at T [--cancel-at T] [--place-at T] [--group G] [--role R])
 scripts/resolve_expired.py [--root ROOT] (--list | FOLDER [--now T] [--dry-run])
 scripts/set_status.py [--root ROOT] FOLDER NEW_STATUS [--force]
 scripts/stats.py [--check] [ROOT]
 ```
 
 - `finalize.py` takes the decision as parameters, checks the numbers are coherent (TP
-  and SL on the right sides of each other and of the entry, valid datetimes, expiry
-  after placement, Aster Pro UI order compatibility), audits pre-trade `graphpoints.csv`
-  geometry against the 5 empirical gain guardrails (printing non-blocking warnings to
-  `stderr` if a guardrail is breached), writes `trade.toml`, renames the folder, and
-  prints a clean BRIEF block to `stdout`.
+  and SL on the right sides of each other and of the entry, valid datetimes,
+  `place_at < cancel_at <= expire_at` when a resting window is given, Aster Pro UI
+  order compatibility), audits pre-trade `graphpoints.csv` geometry against the 5
+  empirical gain guardrails (printing non-blocking warnings to `stderr` if a guardrail
+  is breached, and warning when a resting window exceeds `48h` or leaves under `24h`
+  of runway before `expire_at`), writes `trade.toml`, renames the folder, and prints a
+  clean BRIEF block to `stdout`.
 - `resolve_expired.py` decides the outcome deterministically from `outcome_candles.csv`:
   it refuses candles that do not cover the whole window or have holes longer than 4
   steps; prefer 1m or 5m candles.
