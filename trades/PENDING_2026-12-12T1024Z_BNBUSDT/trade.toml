@@ -1,0 +1,15 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "BNBUSDT"
+side     = "LONG"
+
+[entry]
+type     = "LIMIT"
+price    = 450.0
+
+[exit]
+tp       = 458.0
+sl       = 434.0
+
+[schedule]
+place_at  = 2026-12-12T10:40:00Z
+expire_at = 2026-12-14T10:40:00Z

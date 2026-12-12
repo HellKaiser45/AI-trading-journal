@@ -1,0 +1,23 @@
+digraph BNB_20261212 {
+  rankdir=LR;
+  node [shape=box, fontname=Arial, fontsize=10];
+
+  state [label="State: post-flush VWAP48-reclaim\nspot 449.98 | Pos 0.46 | HTF lower-highs\nLTF +3.6%/11h pressing 449-453.8 shelf\nON VWAP72 448.8, above VWAP24/48/168"];
+
+  state -> s1 [label="short into reclaim?\n(retail 70% long, OI rebuilding,\nstablecoin inflow)"];
+  state -> s2 [label="chase breakout above shelf?"];
+  state -> s6 [label="ride the reclaim drift\n(near-market long)"];
+  state -> fade [label="fade the shelf with limit?"];
+
+  s1 [label="SHORT STOP 445.8 / SL 455.6 / TP 437.4\nS1 study n=1-2 uninformative;\nrepeats Dec-8 defended-base loss pattern\njev: req1 unknown, req2/3 contradicted"];
+  s2 [label="LONG STOP 454.2 / SL 445.8 / TP 463.2\nS2 study EV/fill -0.48 (n=14),\nnegative at ALL horizons\njev: all 3 reqs contradicted"];
+  fade [label="SHORT LIMIT 452.8 + flip\nrepeats Nov-21 -2.44% pattern\n(passive short limit into expanding\nLTF bounce); jev req2/3 contradicted"];
+  s6 [label="LONG near-market LIMIT 450.0\nSL 434.0 (outside 434.2 wick floor)\nTP 458.0 (interior 0.72x of 434.2->467.3\nswing; Dec-9 launch base magnet)\nS6: 9 fills, 0 SL hits <48h,\nEV/fill +1.18/+0.46/+0.18 (24/36/48h)\njev: all 3 reqs supported (conf 0.80)"];
+
+  s1 -> no [label="rejected"];
+  s2 -> no [label="rejected"];
+  fade -> no [label="rejected"];
+  s6 -> yes [label="SELECTED"];
+  yes [label="finalize: LIMIT 450.0, TP 458.0,\nSL 434.0, place 12-12T10:40Z,\nexpire 12-14T10:40Z (48h);\nclaims jev_verify: 3/3 verified (0.88/1.00/0.97)"];
+  no [label="REJECTED alternatives\n(documented in research_log)"];
+}
