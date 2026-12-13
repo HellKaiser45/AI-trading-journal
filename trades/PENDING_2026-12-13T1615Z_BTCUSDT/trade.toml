@@ -1,0 +1,16 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "BTCUSDT"
+side     = "SHORT"
+
+[entry]
+type     = "STOP_MARKET"
+price    = 47330.0
+
+[exit]
+tp       = 46100.0
+sl       = 48780.0
+
+[schedule]
+place_at  = 2026-12-13T16:20:00Z
+cancel_at = 2026-12-14T12:00:00Z
+expire_at = 2026-12-15T13:00:00Z

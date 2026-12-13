@@ -1,0 +1,22 @@
+digraph decision {
+  rankdir=TB;
+  // Free-form record of the reasoning (findings, scenarios, Jev answers, rejected alternatives).
+  // No script reads this file.
+
+  scan [label="Market scan: 23 liquid Aster perps (30d down across majors, 7d mixed, F&G 7)\nJev rerank shortlist: BTC 0.89, ZEC 0.87, SOL 0.83"];
+  plan [label="Jev decide research plan: parallel_wide 0.90"];
+  regime [label="Regime normal: liqs 24h $72.5M (32.5 long / 40.0 short), no cooldown\nClass 2: US PPI Tue 14:30Z -> horizon must end before it"];
+  geom [label="BTC: 30d downtrend, 7d range 45,539-51,057 (Pos 0.41)\n42h coil 47,381-48,715 with rising lows, flat ceiling\nATR1h 340, spot 47,835 (lower third of coil)"];
+  study [label="Replay (journal fill model): coil after a >7% 30d decline\nshort STOP below floor: BTC +8.8R/+7.4R, ETH +7.6R/+5.0R, SOL +0.5R/-1.8R\nlong LIMIT at floor: BTC +2.3R/+6.6R, ETH -14.6R/-7.5R, SOL -3.1R\nlong STOP breakout: BTC -1.2R/+1.5R, ETH -1.0R/-4.9R\nshort LIMIT fade: BTC unstable (-9.4R..+9.9R), all 48h variants negative\nflip long: BTC -4.3R/-7.1R"];
+  sm [label="Smart money (veto-only): BTC 1 long / 13 short, one_sidedness 0.86 short,\nfresh 0.29 < 0.30 -> short is the crowded stale side: size halved\nopen orders of largest wallets not visible"];
+  book [label="Active book: BNB long 450 (filled), ASTER short limit 0.4055 pending\nBTC short = first crypto-major ticket, opposite to the BNB long"];
+  conclave1 [label="Jev decide #1 (with an RR>=1.0 requirement): escaped to none 0.48,\nshort stop 0.45 - RR 0.85 contradicted that requirement;\nrule: RR is an output, never a reason to reject on its own -> requirement reframed"];
+  conclave2 [label="Jev decide #2 (no escape hatch; requirements: positive on BTC and ETH,\nstructural stop/target, window closes before PPI):\nshort_stop_below_coil_floor 1.00 | long_limit_floor 0 | short_limit_fade 0 | long_stop_breakout 0"];
+
+  scan -> plan -> regime -> geom -> study -> sm -> book -> conclave1 -> conclave2;
+
+  chosen [label="PLACED: SHORT STOP_MARKET 47,330 | SL 48,780 | TP 46,100\nhalf TP 46,715 (72h POC), no breakeven stop (RR 0.85 < 1.5)\nrests to 12-14T12:00Z, expires 12-15T13:00Z (before PPI)\nRR 0.85, breakeven hit 54%, measured 61-71%"];
+  rejected [label="REJECTED on evidence: long limit at floor (ETH/SOL negative, journal long cohort 9W/13L),\nshort limit fade (unstable, negative at 48h), long breakout stop (negative ETH/SOL),\nZEC (illiquid, mid-triangle), SOL (own replay flat/negative), ETH (trigger 4.8% away), XAU (Globex open 23:00Z)"];
+  conclave2 -> chosen;
+  conclave2 -> rejected [style=dashed];
+}
