@@ -1,0 +1,23 @@
+digraph ASTER_20261213 {
+  rankdir=LR;
+  node [shape=box, fontname=Arial, fontsize=10];
+
+  state [label="State: 8d HTF uptrend compressed 72h into flat-top range\n0.3871-0.4083 with rising lows (ascending triangle)\nspot 0.4026 | Pos 0.73 (72h) / 0.90 (chart) | HTF up, LTF up\nabove VWAP12/24/48/72 (0.4009/0.3974/0.3947/0.3960)\nceiling band 0.4045-0.4083 rejected 5x in 4 days\nATR14 0.0033 | regime normal (liq $74M/24h, no flush)\nBNB long open (same ecosystem group); smart money 177S/5L, fresh 0.31"];
+
+  state -> s1 [label="retest of the ceiling band?"];
+  state -> s2 [label="break of the range high?"];
+  state -> s3 [label="dip to the rising-lows shelf?"];
+  state -> s4 [label="deeper pullback to VWAP48/72?"];
+
+  s1 [label="SHORT LIMIT 0.4055 / SL 0.4135 / TP 0.3935\nRR 1.50; SL = range high + 1.58 ATR; TP = 70% interior\nstudy ASTER n=16: 9 wins, +9.1% (sl+1.5ATR)\njev_decide: 0.92 selected (3 reqs supported)\nlevel conclave: a1 0.58 selected\nCOUNTER: counter-trend fade, triangle resolves up,\nlegacy shorts = squeeze fuel; fresh_share 0.31 at the veto edge"];
+  s2 [label="LONG STOP_MARKET 0.4085 / SL 0.3990 / TP 0.4200\nstudy ASTER n=18: 5 wins, -16.8% (HYPE control -10.2%)\nPos 0.90 top-of-range chase cohort (3W/10L in journal)\njev_decide: 0.00 (req 0 and 1 contradicted)"];
+  s3 [label="LONG LIMIT ~0.4005 at the 12h VWAP shelf\nTP blocked by the band at +1.2% -> RR < 1; top-chasing\nstudy LONG_PULLBACK n=323: 165 wins, sum -134%\nnot presented as coherent (RR < 1)"];
+  s4 [label="LONG LIMIT 0.3955 / SL 0.3885 / TP 0.4050 RR 1.33\nfar passive limit = adverse selection if trend breaks\njev_decide: 0.01"];
+
+  s1 -> yes [label="SELECTED"];
+  s2 -> no [label="rejected"];
+  s3 -> no [label="rejected (geometry)"];
+  s4 -> no [label="rejected"];
+  yes [label="finalize: LIMIT 0.4055, TP 0.3935, SL 0.4135\nplace 12-13T11:15Z, cancel 12-14T11:15Z (24h)\nexpire 12-15T11:15Z (48h, before US PPI 14:30Z)\njev_verify: 6/6 claims verified (1 flagged review: calendar absence)\nladder: RR 1.50 -> half off at 0.3995, BE stop 0.4055"];
+  no [label="REJECTED alternatives (research_log)"];
+}

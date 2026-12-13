@@ -1,0 +1,16 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "ASTERUSDT"
+side     = "SHORT"
+
+[entry]
+type     = "LIMIT"
+price    = 0.4055
+
+[exit]
+tp       = 0.3935
+sl       = 0.4135
+
+[schedule]
+place_at  = 2026-12-13T11:15:00Z
+cancel_at = 2026-12-14T11:15:00Z
+expire_at = 2026-12-15T11:15:00Z
