@@ -1,0 +1,29 @@
+digraph decision_tree {
+  rankdir=TB; node [shape=box, fontname="monospace", fontsize=10];
+
+  chart [label="CHART (vision)\nATOMUSDT 4h Aster\nHTF: downtrend 1.40->0.976 (-30%)\nLTF: lower highs 0.972-1.043, -5.8%\nPos=0.21, Range=0.505\n4x-tested shelf 0.970-0.985\nflush low 0.872 (vol climax)\nATR14=0.0169"];
+
+  c1 [label="CLASS 1\nfunding -0.0093% (no flip)\nOI +5.8%/48h (no washout)\nBTC +0.48%/24h mid-range\nno >=$1B flush 24h\nregime_state=NORMAL"];
+
+  c2 [label="CLASS 2 (FinancialJuice)\nno FOMC/CPI/NFP/PCE in window\nDec17 13:00 BoE + 14:15 ECB\n=> expire_at 12-17T12:30Z\n(resolution a: close before print)"];
+
+  sm [label="SMART-MONEY (veto-only)\none_sidedness=1.00 (10/10 SHORT)\nfresh_share=0.20 < 0.30\nentries 1.27-10.17 deep-ITM\n=> VETO FIRES on SHORT side\n=> size cut to HALF (sanctioned)"];
+
+  book [label="BOOK AUDIT\nPENDING BTC SHORT stp 47330 (cx 12-14T12Z)\nPENDING ASTER SHORT lim 0.4055 (cx 12-14T11:15Z)\nPENDING BNB LONG lim 450 (exp 12-14T10:40Z)\nall die ~13h before ATOM trigger horizon\n=> crypto-short concurrency <=2 at fill"];
+
+  learn [label="LEARNING PASS\nETH 11-27: interior 0.72x TP => WIN\nETH 11-21: Lever#3 stops>limits\nBNB 12-08: gate on BTC compass\n(jeV research plan: mixed_rest_first 0.89)"];
+
+  cand_s [label="CANDIDATE SHORT (Setup B)\nSHORT STOP_MARKET 0.9680\nTP 0.8980 = 0.72x of 0.093 toward 0.872\nSL 1.0340 = 1.009 pivot + 1.5xATR\nR:R = 0.070/0.066 = 1.06\n$0 if shelf holds a 5th time"];
+
+  cand_l [label="CANDIDATE LONG (Setup B counter)\nLONG STOP_MARKET 1.0180\nTP 1.0790 (0.72x toward 1.103)\nSL 0.9460 (0.971 low - 1.5xATR)\nR:R = 0.061/0.072 = 0.85 < 1.0\ncounter-HTF, buying at Pos 0.21"];
+
+  jev1 [label="JEV conclave v1\nshort 0.44 / long 0.02 / escaped 0.51\nshort: req0+req1 supported, req2 contradicted\n(veto not yet encoded in candidate)"];
+
+  jev2 [label="JEV conclave v2 (veto encoded as half-size)\nshort_stop_half_size 0.97\nall 3 requirements supported\nlong: req0+req1 contradicted"];
+
+  order [label="FINAL TICKET (PENDING)\nATOMUSDT SHORT STOP_MARKET 0.9680\nTP 0.8980 / SL 1.0340\nHALF SIZE per crowding veto\nplace 12-13T23:00Z cancel 12-14T23:00Z\nexpire 12-17T12:30Z\nno breakeven arm (R:R 1.06 < 1.5)\nladder at entry: 1/2 TP @ 0.9330 + BE stop\nonce half filled (R:R>=1.5 gate NOT met:\nladder half-TP retained, BE armed only\nif journal policy allows at 1.06 -> half only)"];
+
+  chart -> cand_s; chart -> cand_l;
+  c1 -> cand_s; c2 -> order; sm -> cand_s; book -> order; learn -> cand_s;
+  cand_s -> jev1; cand_l -> jev1; jev1 -> jev2; jev2 -> order;
+}
