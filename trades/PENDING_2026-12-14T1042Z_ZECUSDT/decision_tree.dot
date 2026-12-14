@@ -1,0 +1,17 @@
+digraph decision {
+  rankdir=TB;
+  node [shape=box, fontname="Helvetica"];
+  geo [label="GEOMETRY\nHTF downtrend -27%/12d\nLTF stalled, lower-high chain 749.6>738.5>730.9\nPos 0.105 (bottom decile)\nfloor 706-710 tested x3, double-bottom 683/689 far below\nATR14 ~10pts"];
+  knife [label="Falling-knife rule:\npassive LONG limit banned\n(Pos>0.05, no flush climax, funding not negative)"];
+  nearmid [label="Spot 715 is mid-air between\n706 floor and 731 ceiling\n-> no coherent near-market entry either side"];
+  geomS [label="SHORT geometry that works:\nfade the descending supply shelf\nSHORT LIMIT 729.0 (728-733 cluster)\nSL 752.0 = 733.8 pivot + ~1.8 ATR\nTP 700.0 = interior 72% toward 683/689\nRR = 29/23 = 1.26"];
+  geomL [label="LONG geometry:\nnear-market 715, SL 692.5 (below 706 pivot)\nTP 728.9 (supply underside)\nRR = 13.9/22.5 = 0.62 -> entry too far from invalidation"];
+  altS [label="SHORT STOP_MARKET <706 breakdown:\nentry 703, SL 752 -> RR 0.60 to 700 magnet\ngeometry fails from there; kept as counter-case only"];
+  book [label="BOOK: 1L vs 3S crypto skew\n+ZEC short = deeper short skew (concurrency watch)\n+ZEC long = hedges skew but counter-HTF"];
+  cat2 [label="CLASS 2: PPI Dec15 14:30Z + RetailSales Dec16 14:30Z inside window\nresolution: SL 752 widened beyond typical print range"];
+  jev [label="JEV conclave: SHORT LIMIT 729 vs LONG ticket"];
+  geo -> geomS; geo -> geomL; geo -> altS;
+  knife -> geomL [style=dashed, label="weakens LONG"];
+  nearmid -> geomS [label="pullback entry at shelf"];
+  geomS -> jev; geomL -> jev; altS -> jev; book -> jev; cat2 -> jev;
+}

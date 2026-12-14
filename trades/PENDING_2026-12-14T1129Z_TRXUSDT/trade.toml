@@ -1,0 +1,16 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "TRXUSDT"
+side     = "LONG"
+
+[entry]
+type     = "STOP_MARKET"
+price    = 0.2795
+
+[exit]
+tp       = 0.288
+sl       = 0.263
+
+[schedule]
+place_at  = 2026-12-14T11:45:00Z
+cancel_at = 2026-12-15T11:45:00Z
+expire_at = 2026-12-18T12:00:00Z

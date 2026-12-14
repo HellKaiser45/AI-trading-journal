@@ -1,0 +1,15 @@
+digraph decision_tree {
+  rankdir=LR; node [shape=box, fontname="monospace", fontsize=10];
+  scan [label="Class-1 scan 22 syms\nTRX: Pos 0.98, all TFs UP\n+8.9%/10d, green on red tape"];
+  tape [label="Tape: F&G 6, mcap -6.57%/24h\nliq $65M < $1B -> no cooldown\nstables +0.96%/7d"];
+  book [label="Book audit: 4 PENDING all SHORT\ncap 2/group exceeded\n-> new ticket must be LONG"];
+  cand_long [label="CANDIDATE LONG\nTRX STOP_MARKET 0.2795\nTP 0.2880 SL 0.2630 R:R 0.51\nHL whales 9/10 short = squeeze fuel"];
+  cand_short [label="CANDIDATE SHORT\nXMR STOP_MARKET 333.5\nTP 302 SL 375 R:R 0.76\nrejection x4 @360-365, fund -, OI+"];
+  rej1 [label="HYPE long: R:R 0.36,\nSM venue-divergent, OI -1.9% -> out", style=dashed];
+  rej2 [label="NEAR long: knife, no washout -> out", style=dashed];
+  jev [label="JEV conclave\ntrx_long_breakout p=0.99\nxmr_short: contradicted (5th short)", shape=doublecircle];
+  ticket [label="TICKET TRX LONG STOP_MARKET\n0.2795 / TP 0.2880 / SL 0.2630\ncancel 12-15T11:45Z expire 12-18T12:00Z\nladder: TP half @0.2838 + BE stop post-fill"];
+  scan -> cand_long; tape -> cand_long; tape -> cand_short; book -> cand_long;
+  rej1 -> jev [style=dotted]; rej2 -> jev [style=dotted];
+  cand_long -> jev; cand_short -> jev; jev -> ticket;
+}
