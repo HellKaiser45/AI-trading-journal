@@ -1,0 +1,24 @@
+digraph decision {
+  rankdir=TB;
+  // Free-form record of the reasoning (findings, scenarios, Jev answers, rejected alternatives).
+  // No script reads this file.
+  chart [label="CHART (vision)\nHTF down: LH 0.8338/0.8184/0.7932\nfloor 0.7315 tested 3x in 12h\nPos 0.106, ATR14(1h) 0.00666\nVWAP 24h/48h/72h all above, down-sloping\nshelf 0.7527-0.7560, last LH 0.7502"];
+  class1 [label="CLASS 1\nfunding mildly neg (-0.0001 Dec15)\nOI 26.7M XRP, history 404 = washout unverified\nliqs 24h $269M (L224M/S46M) < $1B => no cooldown\nBTC -4.32% = compass FALLING (no squeeze headwind)"];
+  class2 [label="CLASS 2\nwindow Dec15 12:00Z -> Dec19 12:00Z:\nPPI 14:30Z Dec15, RS 14:30Z Dec16,\nECB 14:15Z Dec17, BoJ 05:00Z Dec18\nhard-veto core set ABSENT; SL covers print ranges"];
+  class3 [label="CLASS 3\nETF outflows $31.7M/wk (3rd highest)\nwhale $41.8M wallet move; 'close to 0.70' framing\nno shock, no bull catalyst"];
+  smart [label="2C SMART-MONEY (veto-only)\none_sidedness 0.987 SHORT, 154 rows/14 addrs\nfresh_share 0.201 < 0.30 => HALF SIZE\nstale deep-ITM shorts at 1.48/1.32 = no squeeze fuel"];
+  book [label="3B BOOK\n2 live crypto shorts (ASTER 11:15Z, ZEC 12:00Z)\n= at <=2 concurrency cap\nTRX long live; BTC/ATOM stops dead"];
+  recips [label="LEARNING PASS\nDec4 XRP: trigger+interior TP won 25min\nDec11 NATGAS: no passive bids while LTF down\nDec8 BNB: gate breakdown on BTC compass (now falling)"];
+
+  jev1 [label="JEV conclave #1\nshort_breakdown_flip 0.53 vs long_reclaim 0.02\n(none 0.41) - split; concurrency contradicted"];
+  jev2 [label="JEV conclave #2 (contradiction)\ndelay_window_to_1200z 0.88 conf 0.86\nrejects transient 3rd short (0.07) and switch-to-long (0.00)"];
+
+  ticket [label="TICKET\nXRPUSDT SHORT STOP_MARKET 0.7295\nSL 0.7448 (2.0x ATR beyond 0.7315 pivot)\nTP 0.7085 (interior 0.72x toward 0.70)\nRR 1.37 output; no breakeven (RR<1.5)\nHALF size (crowding veto)\nladder: RO TP half @0.7190 + RO stop @0.7295\nplace 12:00Z Dec15 / cancel 12:00Z Dec16 / expire 12:00Z Dec19"];
+
+  long_alt [label="REJECTED: LONG stop 0.7505 TP 0.7750 SL 0.7267\nRR 1.03; fights HTF at Pos 0.106; invalidation 3.2% away"];
+
+  chart -> jev1; class1 -> jev1; class2 -> jev1; class3 -> jev1;
+  smart -> jev1; book -> jev1; recips -> jev1;
+  jev1 -> jev2; jev2 -> ticket;
+  long_alt -> jev2 [style=dashed];
+}

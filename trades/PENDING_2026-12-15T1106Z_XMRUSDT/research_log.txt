@@ -1,0 +1,26 @@
+2026-12-15T11:10Z Market scan run (user asked for best trade today). Sources browsed: sharpe.ai/market-brief, /open-interest, /positioning-risk, /rwa-perps; financialjuice.com calendar; cryptopanic.com/news/monero; fapi.asterdex.com premiumIndex/openInterest; asterdex.com smart-money large-profit-position (POST); yfinance klines XMR-USD 1h/1d, BTC/INJ/MON.
+
+Class 1 geometry (XMRUSDT, Aster mark 352.18, cross-checks yfinance 352.50 - consistent):
+- HTF (1mo): 527.66 high Nov 26 -> 240.37 low Dec 5 -> 10-day uptrend, higher lows 263/290/310/322/336/342.42, higher high 364.68 Dec 14 19:00Z. Compass = UP.
+- LTF (final quarter): pullback from 364.68 to 342.42 (Dec 15 01:00Z), reclaimed 350+, now 352.5 mid-range. Pos in 1mo range = (352.5-240.37)/(527.66-240.37) = 0.39.
+- ATR14(1h) computed from completed bars Dec14 20:00Z-Dec15 09:00Z = 6.38 (5.70 ex-crash bar).
+- Funding -0.0093%/8h (mildly negative). Aster XMRUSDT OI ~1431 XMR (~$0.5M, thin venue).
+- Market tape: BTC 45.3K -3% day; mcap -5.53% 24h; F&G 5 Extreme Fear; 24h liq $280.75M ($222.96M longs / $57.79M shorts) - long flush but < $1B, cooldown rule NOT armed; OI -2.28% 24h (deleveraging).
+
+Class 2 catalysts inside window (place 2026-12-15T11:10Z -> expire 2026-12-19T11:10Z):
+- US PPI 14:30Z today (fc 5.9% vs 6.5% prior; disinflation expected), NY Fed Mfr 14:30Z, ADP wkly 14:15Z, Fed speakers 13:00/16:00/19:15Z. PPI not on the manual's hard-veto list (FOMC/CPI/NFP/PCE); a 1-2% whip is absorbable by the 5.3% SL envelope. Logged, accepted.
+- No XMR-specific unlock/roll/split. XMR trades 24/7 (no cash-session open issue).
+
+Class 3/4/5 (veto-only): XMR +38% 7d, tripled BTC (cryptodaily, 2d). EU weighing privacy-coin ban; French bill 5y prison for Monero use (6d old, absorbed by the rally). Nestle hack ransom demand in BTC/XMR (benign visibility). No veto.
+
+Smart-money crowding (veto layer, logged per protocol):
+- large-profit-position XMRUSDT: total 106 rows; page 1 (10 rows): 6 SHORT all opened 495.9-608.4 (far above spot 352, deep ITM, lastAction 1-2 weeks old = stale, squeeze fuel not fresh conviction); 4 LONG opened 255.6/279.4/295.7/324.8; one LONG 324.83 lastAction 2 minutes prior (fresh, +8% in profit).
+- one_sidedness (page 1) = |6-4|/10 = 0.20 SHORT-leaning; fresh_share = 0.1. Intended side LONG is NOT the crowded side -> no forced size cut; stale shorts 495-608 above spot are upside squeeze fuel. Dedupe note: all rows Hyperliquid platform; no Aster-side XMR rows on page 1.
+
+Book audit (Stage 3B): 6 PENDING = 5 SHORT (ASTER, BTC, ATOM, ZEC, XRP) + 1 LONG (TRX). XMR long adds no same-direction concurrency to the short group; balances book. No XMR overlap in book.
+
+Alternatives scanned and set aside: MON (+8.5% today, top gainer, mid-air with no shelf under it - far-limit adverse-selection trap), INJ (+4.3% bounce vs HTF down, bounce still expanding - counter-LTF passive bid), BTC/XRP/ZEC shorts (already covered by book).
+
+Decision (JEV conclave, jev_decide): candidates {xmr_long near-market LIMIT 351.5 TP 380.0 SL 332.8 RR 1.52, xmr_short STOP_MARKET 341.5 TP 325.2 SL 352.0 RR 1.55}. Selected xmr_long, p=0.97; requirements HTF-aligned / RR>=1.5 / no 6th short all supported; short contradicted on HTF alignment and book balance.
+
+Ticket: XMRUSDT LONG LIMIT 351.5 (bid edge, ~0.3% below mark), TP 380.0 (interior Nov30-Dec2 high-traffic shelf 379-394, 0.72x scaling), SL 332.8 (1.5x ATR14 beyond invalidating pivot 342.42, outside 336.7 shelf). Risk 18.7 (5.3%), reward 28.5 (8.1%), RR 1.52. Ladder at entry: reduce-only TAKE_PROFIT half @ 365.7 (~50% of TP distance) + reduce-only STOP_MARKET @ 351.5 protecting runner; breakeven arm sanctioned (RR >= 1.5). Clocks: place 11:10Z, cancel 2026-12-16T11:10Z, expire 2026-12-19T11:10Z.

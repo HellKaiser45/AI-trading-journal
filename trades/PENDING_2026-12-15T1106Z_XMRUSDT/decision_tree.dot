@@ -1,0 +1,25 @@
+digraph decision_tree {
+  rankdir=TB;
+  node [shape=box, fontname="Helvetica"];
+
+  scan [label="Market scan 2026-12-15T11:00Z\nExtreme Fear 5, BTC -3%, mcap -5.5%/24h\nlong-flush tape $223M liq (< $1B, no cooldown)"];
+  book [label="Book audit: 5 SHORT + 1 LONG pending\nXMR long balances; no XMR overlap"];
+  candidates [label="Symbols with coherent geometry?\nXMR: 10d uptrend, pullback stalled at 342.4\nMON: mid-air +8.5% day (set aside)\nINJ: counter-LTF bounce (set aside)"];
+  jev [label="JEV conclave {xmr_long, xmr_short}\nxmr_long p=0.97, all requirements supported\nxmr_short contradicted: HTF alignment + 6th short"];
+
+  entry [label="ENTRY near-market LIMIT 351.5\nLTF pullback stalled at 342.42 pivot,\nprice reclaimed 350+, aligned with HTF up"];
+  sl [label="SL 332.8 = pivot 342.42 - 1.5x ATR14(6.38)\noutside 336.7 shelf; absorbs PPI whip"];
+  tp [label="TP 380.0 interior Nov30-Dec2 shelf\n(0.72x scaling; never the 364.7 rejected wick)"];
+  rr [label="RR output = 28.5/18.7 = 1.52 (>= 1.5)\nbreakeven arm sanctioned; ladder half @ 365.7"];
+  clocks [label="place 12-15T11:10Z / cancel 12-16T11:10Z\nexpire 12-19T11:10Z; PPI 14:30Z logged, absorbed"];
+
+  scan -> candidates;
+  book -> candidates;
+  candidates -> jev;
+  jev -> entry;
+  entry -> sl;
+  entry -> tp;
+  sl -> rr;
+  tp -> rr;
+  rr -> clocks;
+}
