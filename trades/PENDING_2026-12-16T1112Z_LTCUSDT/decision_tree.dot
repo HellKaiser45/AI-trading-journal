@@ -1,0 +1,21 @@
+digraph decision_tree {
+  rankdir=TB; node [fontname="monospace" fontsize=10];
+  scan [label="USER REQUEST: best trade today (2026-12-16)\nJEV scan strategy -> breadth_then_deep_dive (p=0.73)"];
+  regime [label="Class 1 regime: BTC 43.7k, -32%/30d, at 10d-range floor (Pos 0.04)\nFunding all positive, liqs $156.7M < $1B -> NO cooldown state\nFear&Greed 6 (Extreme Fear)"];
+  breadth [label="Breadth: relative-strength leaders vs BTC tape\nLTC +5.5%/24h +16%/7d | HYPE +6.5%/24h | TAO +3.5%\nLosers: BTC, SUI, ENA"];
+  ltc [label="LTC: HTF up (+16%/7d), LTF dip stalling at 41.1-41.3\nPos(7d)=0.78 (<0.80 filter), shelf 38.5-40.5, ATR14(1h)=0.81\nSmart money: 9S/1L one_sided=0.80 fresh=0.10 -> LONG is uncrowded side, veto not binding"];
+  btc_cand [label="BTC SHORT stop 43,300 below fragile floor\nR:R ~0.9 (entry far from invalidation), 10/10 wallets short (crowded)\n-> JEV: contradicted on geometry + crowding"];
+  hype_cand [label="HYPE LONG 64.1 TP 66 SL 60.7\nR:R ~0.56, Pos 0.70 near ceiling, whale longs deep ITM at 38-40\n-> JEV: contradicted"];
+  ltc_nm [label="LTC LONG near-market 41.10 TP 42.55 SL 39.75\nR:R ~1.08, high fill but weak geometry\n-> JEV: supported but dominated"];
+  ltc_shelf [label="LTC LONG LIMIT 40.45 shelf TP 42.30 SL 38.75\nR:R 1.09 output, envelope 1.55x ATR beyond 40.00 pivot\n-> JEV SELECTED p=0.96"];
+  class2 [label="Class 2: Retail Sales 14:30Z inside window -> RESOLVED\nentry placed AFTER print (place_at 14:35Z);\nresting window ends 12-17T12:00Z before BoE/ECB cluster"];
+  book [label="Book: 6 PENDING (4S/2L), ZEC at cap, LTC fresh symbol\nlong relieves short skew; JEV reviewed correlation flag"];
+  ticket [label="TICKET: LTCUSDT LONG LIMIT 40.45 / TP 42.30 / SL 38.75\nladder: half-size reduce-only TP 41.38; no breakeven arm (R:R<1.5)\nplace 14:35Z, cancel 12-17T12:00Z, expire 12-20T14:35Z"];
+  scan -> regime -> breadth;
+  breadth -> ltc; breadth -> btc_cand; breadth -> hype_cand;
+  ltc -> ltc_nm; ltc -> ltc_shelf;
+  btc_cand -> ltc_shelf [style=dashed label="rejected"];
+  hype_cand -> ltc_shelf [style=dashed label="rejected"];
+  ltc_nm -> ltc_shelf [style=dashed label="dominated"];
+  class2 -> ticket; book -> ticket; ltc_shelf -> ticket;
+}

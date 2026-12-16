@@ -1,0 +1,27 @@
+digraph decision {
+  rankdir=TB;
+  // ZECUSDT 2026-12-16T0951Z run - free-form reasoning record.
+
+  chart [label="Chart read (vision + kline anchors)\nHTF: 10d downtrend 858.93 -> 595 (-30.7%)\nLTF: bounce 595->638.09 stalled at 48h VWAP 637.96,\nlower highs 633.8/633.0/629.7, 612.36 shelf breaking\nPos=0.02-0.05 (range bottom) | ATR14 1h=10.98\nVWAP stack all above spot: 12h 623 / 24h 620 / 48h 638 / 72h 651"];
+
+  class1 [label="Class 1 positioning\nfunding +0.01% pinned (neutral, not negative)\nBinance coin OI: 485k->466k->487k->474k = NO washout\n(rise during waterfall = fresh shorts)\nliquidations $157.75M/24h << $1B -> regime NORMAL\nvolume climax printed (1623 / 1299 ZEC)"];
+
+  class2 [label="Class 2 catalysts\nno FOMC/CPI/NFP/PCE in 96-120h window\nUS Retail Sales 12-16 14:30Z (soft, not hard veto)\nBoE/ECB 12-17, BoJ 12-18, OPEX 12-18 22:00Z"];
+
+  class3 [label="Class 3 news\nquantum upgrade headwind already priced (-12%)\nETF outflows persistent; no veto item, no bull catalyst"];
+
+  crowding [label="Smart-money (veto-only)\n18 deduped rows: 17S/1L, one_sidedness 0.889\nfresh_share 0.056 < 0.30 -> intended side crowded\n=> cut size HALF (size note only; layer never initiates)\nwhale shorts all deep ITM (715-1326 opens)"];
+
+  book [label="Active book\nlive: XRP short (cancel 12:00Z), XMR long (cancel 11:10Z)\n5 stale pending shorts past cancel_at\nshort budget free; ZEC short 729 dead ticket"];
+
+  journal [label="Learning pass\nTrend/Capitulation cohort +70.60% vs\nfalling-knife longs -17.49%\nZEC shorts 5W/1L +17.68%\nSettled this run: ASTER EXPIRED (limit missed\nwinner, cf +1.5R), BTC WIN+2.60% (stop\nbreakdown trigger worked as designed)"];
+
+  conclave [label="JEV conclave (no NO_TRADE)\nA short_breakdown_stop STP 592/TP558/SL623 RR1.10\nB short_near_market LIM 606/TP566/SL660 RR0.74\nC long_capitulation_limit LIM 601/TP636/SL573 RR1.25\nD long_breakout_stop STP 640/TP688/SL585 RR0.87\n-> selected A at confidence 1.00\nB: entry too close to floor vs invalidation\nC: knife - OI washout absent, funding not negative\nD: RR 0.87, needs 48h-VWAP reclaim first", shape=diamond];
+
+  chart -> conclave; class1 -> conclave; class2 -> conclave;
+  class3 -> conclave; crowding -> conclave; book -> conclave; journal -> conclave;
+
+  ticket [label="TICKET PENDING\nZECUSDT SHORT STOP_MARKET 592.0\nTP 558.0 / SL 623.0 (595+2.5xATR, above 12h VWAP)\nplace 12-16T10:15Z | cancel 12-17T10:15Z | expire 12-20T10:15Z\nRR 1.10 output; BE runner NOT armed (RR<1.5)\nhalf-size TP ladder noted at ~575 post-fill"];
+
+  conclave -> ticket;
+}
