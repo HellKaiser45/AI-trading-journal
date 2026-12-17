@@ -42,6 +42,21 @@ def interval_from_toml(path, override=None):
     return '1h'
 
 
+def interval_ms(interval):
+    units = {'s': 1000, 'm': 60 * 1000, 'h': 60 * 60 * 1000,
+             'd': 24 * 60 * 60 * 1000, 'w': 7 * 24 * 60 * 60 * 1000}
+    s = interval.strip()
+    unit = s[-1:]
+    if unit in units:
+        try:
+            n = int(s[:-1])
+        except ValueError:
+            n = 0
+        if n > 0:
+            return n * units[unit]
+    die('cannot parse interval %r (expected e.g. 1m, 15m, 1h, 4h, 1d)' % interval, PREFIX)
+
+
 def fetch_page(symbol, interval, start_ms, end_ms):
     params = {
         'symbol': symbol,
@@ -147,7 +162,11 @@ def main():
     if info['place_at'] >= now:
         die('%s place_at %s is not before now %s' % (name, ts(info['place_at']), ts(now)), PREFIX)
 
-    start_ms = int(info['place_at'].timestamp() * 1000)
+    step_ms = interval_ms(interval)
+    place_ms = int(info['place_at'].timestamp() * 1000)
+    # Floor to the interval boundary containing place_at so the candle that
+    # overlaps placement is included (Aster aligns klines to interval boundaries).
+    start_ms = place_ms - (place_ms % step_ms)
     end_ms = int(now.timestamp() * 1000)
     rows = fetch_klines(info['symbol'], interval, start_ms, end_ms)
     final = write_candles(path, rows)

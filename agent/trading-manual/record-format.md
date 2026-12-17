@@ -9,6 +9,7 @@ One folder per trade, named by the grammar below. A folder's files depend on its
 
 | File | What it is | Present at |
 | --- | --- | --- |
+| `chart_source.png` | Optional, strongly recommended: the user's original screenshot, preserved byte-for-byte; when present it is the ground truth the reconstruction was drawn from. | IDEA onward |
 | `chart.svg` | SVG replica of each chart image, original series in blue. | IDEA onward |
 | `graphpoints.csv` | `timestamp,close_price`, UTC. Rows up to the folder time are read from the chart image; rows after it are the forecast path. | IDEA onward |
 | `research_log.txt` | Dated findings that bear on the forecast, with links and classes; what could not be found. Append-only. | IDEA onward |
@@ -21,7 +22,13 @@ One folder per trade, named by the grammar below. A folder's files depend on its
 
 Every folder starts from `trades/_template/`; `chart.svg` has numbered variants for extra
 images supplied: `chart2.svg`, `graphpoints2.csv`, `chart_prediction2.svg`. Do not add any
-other file. `research_log.txt` is append-only: never rewrite an earlier line, add a new one
+other file. `chart_source.png` is the one optional extra: not in the template, copied
+unchanged from the user's attachment, and optional in the contract below - it is neither
+required nor an error.
+
+The folder also records, inside the existing stage files: the **data source and timeframe**
+the chart shows (in `research_log.txt`, with the class and link of anything fetched) and the
+**model / prompt identity** of the run that produced the reading (in `decision_tree.dot`). `research_log.txt` is append-only: never rewrite an earlier line, add a new one
 with a timestamp. `research-logs/` run folders from research tools are git-ignored and must
 not be relied on.
 
@@ -30,7 +37,7 @@ not be relied on.
 `python3 scripts/casebook.py --check` verifies the contract and sorts each folder:
 
 - `IDEA`: the four files `trades/_template/` holds - `chart.svg`, `graphpoints.csv`,
-  `research_log.txt`, `decision_tree.dot`.
+  `research_log.txt`, `decision_tree.dot` (`chart_source.png` is allowed, never required).
 - `PENDING` / `OPEN`: those four plus `chart_prediction.svg`, `trade.toml`,
   `outcome_candles.csv` (7 files).
 - terminal `WIN` / `LOSS` / `EXPIRED` (including legacy `EXPIRED±%`): the seven above plus
@@ -91,13 +98,13 @@ PENDING -> EXPIRED         (agent-closed at stage 0)
 ## trade.toml
 
 Written only by `finalize.py`, never by hand. Its fields are exactly `symbol`, `side`, an
-`[entry]` table with `type` (plus `price` unless `MARKET`), an `[exit]` table with `tp` and
-`sl`, and a `[schedule]` table with `place_at`:
+`[entry]` table with `type` (plus `price` for a resting order, `ref_price` for `MARKET`), an
+`[exit]` table with `tp` and `sl`, and a `[schedule]` table with `place_at`:
 
 ```
 symbol     "BTCUSDT"
 side       LONG | SHORT
-[entry]    type = MARKET | LIMIT | STOP | STOP_MARKET ; price required for LIMIT / STOP / STOP_MARKET, absent for MARKET
+[entry]    type = MARKET | LIMIT | STOP | STOP_MARKET ; price required for LIMIT / STOP / STOP_MARKET and absent for MARKET; ref_price required for MARKET, absent otherwise
 [exit]     tp, sl - both required, one-click TP/SL bracket on the user's venue
 [schedule] place_at = 2026-10-19T09:00:00Z - the moment the ticket was given, the only schedule field
 ```
@@ -105,7 +112,9 @@ side       LONG | SHORT
 The ticket format has no size field: one ticket is one full position, never a half or fractional size.
 
 `--price` is required for `LIMIT`, `STOP` and `STOP_MARKET` and is not passed for `MARKET`;
-`--tp` and `--sl` are both required. Datetimes look like `2026-10-19T09:00:00Z`. Pre-trade
+`--ref-price` is required for `MARKET` - it is the market price the levels are checked
+against and it is persisted as `entry.ref_price`, so a MARKET fill has a reference for its R
+multiple - and is not passed otherwise; `--tp` and `--sl` are both required. Datetimes look like `2026-10-19T09:00:00Z`. Pre-trade
 geometry is read from `graphpoints.csv` (`journal.read_pretrade_geometry`), never from
 `trade.toml`. Legacy folders may still carry `expire_at`, `cancel_at` or `trail` keys or a
 `[checkmate]` table and `EXPIRED±x.xx%` statuses; they parse, are ignored, and still count

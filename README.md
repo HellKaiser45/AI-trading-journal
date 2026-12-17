@@ -55,7 +55,8 @@ Forecast where the price is likely to go. The conclave always produces a LONG ti
 ## How the grading works
 
 - The AI makes the decisions. The scripts only do the measuring.
-- The outcome is worked out from real market prices by a fixed rule that the AI cannot bend, so the AI never grades its own homework.
+- Grading is deterministic and independently reproducible: the same candles and the same ticket always give the same outcome, and anyone can re-run it.
+- It is not tamper-proof against an agent with shell or filesystem access. The scripts reject manual WIN/LOSS from `set_status.py`, but `resolve_expired.py` bypasses that guard, and an agent that can run commands can edit files.
 - A win does not prove the thinking was good, and a loss does not prove it was bad. Luck is real, especially on a single trade.
 - Results are the price move on one unit, with no leverage, added up across trades. No compounding, no clever accounting.
 - A limit order counts as filled at its level when the price touches it. A market order counts as filled at the worse of the first candle's open and close. A stop order fills at the worse of its stop price and the candle's open — a gap through the stop fills at the gap.
@@ -83,7 +84,7 @@ No. The scripts are plain Python 3.8 or newer with nothing extra to install, and
 
 ### Which charts can I use?
 
-Any chart you can screenshot: crypto, stocks, forex, any market and any timeframe. Just tell the AI what you are showing it.
+Any chart you can screenshot: crypto, stocks, forex, any market and any timeframe. Just tell the AI what you are showing it. Note that machine settlement is supported only for instruments listed on Aster Futures: `fetch_candles.py` pulls candles from the Aster public klines API and nothing else. A ticket on a stock, forex pair or another exchange can be recorded and reviewed, but the engine cannot grade it automatically.
 
 ### How do I know the AI is not cheating or making the numbers up?
 
@@ -120,7 +121,7 @@ The scripts, all plain Python 3.8+ with no dependencies:
 | `book_review.py` | Looks at every live folder at the start of a run and prints one verdict per folder: keep, filled, settle, close, or broken |
 | `casebook.py` | Prints the archive digest — counts by side, entry type and chart geometry, plus filtered rows; `--check` verifies each folder's files |
 
-A trade folder holds nine files: `chart.svg`, `graphpoints.csv`, `chart_prediction.svg`, `research_log.txt`, `decision_tree.dot`, `trade.toml`, `outcome_candles.csv`, `review.md` and `recap.md`. Older folders that predate a change may be missing a file or two; those are frozen historical records and the check reports them without failing.
+A trade folder holds nine files: `chart.svg`, `graphpoints.csv`, `chart_prediction.svg`, `research_log.txt`, `decision_tree.dot`, `trade.toml`, `outcome_candles.csv`, `review.md` and `recap.md`. It may also carry the optional `chart_source.png`, the user's original screenshot preserved byte-for-byte. MARKET tickets now require and persist `--ref-price` as `entry.ref_price`. Older folders that predate a change may be missing a file or two; those are frozen historical records and the check reports them without failing.
 
 - `agent/trading-manual/SKILL.md` is the operating manual. It is the spine; the reference files it names are read at the stage that names them.
 - `agent/system_prompt.md` sets out the analyst's stance. It is optional, and only shapes tone and scepticism.

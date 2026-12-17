@@ -2,7 +2,7 @@
 '''casebook.py: neutral, read-only evidence digest of the trade archive (stdlib only, Python >= 3.8).
 
   casebook.py [--root ROOT] [--symbol SYM] [--side LONG|SHORT] [--type MARKET|LIMIT|STOP|STOP_MARKET]
-              [--limit N] [--check]
+              [--limit N] [--fee-bps BPS] [--check]
 
 Counts and lists past folders: totals, per side, per entry type, per range position,
 per HTF/LTF sign, and one symbol slice. --symbol/--side/--type are plain filters: when
@@ -19,17 +19,20 @@ trail, or a [checkmate] table).
 '''
 import argparse
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from journal import (ENTRY_TYPES, FOLDER_RE, REPO_ROOT, REQUIRED_IDEA,  # noqa: E402
                      REQUIRED_LIVE, REQUIRED_TERMINAL, TERMINAL, TomlError, fmt_pct,
-                     is_legacy_toml, iter_trades, parse_status, read_pretrade_geometry,
-                     read_trade_toml, trades_root, validate_trade)
+                     is_legacy_toml, iter_trades, parse_iso, parse_status,
+                     read_pretrade_geometry, read_trade_toml, trades_root, validate_trade)
 
 SETTLED = ('WIN', 'LOSS', 'EXPIRED_PCT', 'EXPIRED')
 POS_BUCKETS = ('0.00-0.25', '0.25-0.50', '0.50-0.75', '0.75-1.00')
+# 'Exit: LOSS at 96.0 (candle 2026-01-01T11:00:00Z)' as written by resolve_expired.py.
+EXIT_LINE_RE = re.compile(r'^[ \t]*Exit:[ \t]*\S.*?\(candle[ \t]+([^)\s]+)[ \t]*\)', re.MULTILINE)
 
 
 def agg(rows):
@@ -63,6 +66,56 @@ def pos_bucket(p):
     if i > 3:
         i = 3
     return POS_BUCKETS[i]
+
+
+def settlement_time(path, place_dt):
+    """Settlement time = the exit candle in review.md, else the folder datetime.
+
+    review.md (written by resolve_expired.py) carries the line
+    'Exit: LOSS at 96.0 (candle 2026-01-01T11:00:00Z)'.
+    The last outcome_candles.csv timestamp is the time the candle file was refreshed,
+    not the moment the trade settled, so it is never used here.
+    Returns (datetime or None, 'review' | 'folder' | 'none').
+    """
+    try:
+        with open(os.path.join(path, 'review.md'), encoding='utf-8') as fh:
+            m = EXIT_LINE_RE.search(fh.read())
+        if m:
+            try:
+                return parse_iso(m.group(1)), 'review'
+            except Exception:
+                pass
+    except (OSError, UnicodeDecodeError):
+        pass
+    if place_dt is not None:
+        return place_dt, 'folder'
+    return None, 'none'
+
+
+def is_ambiguous(path):
+    """True when review.md carries the AMBIGUOUS data-quality marker (absent = not ambiguous)."""
+    try:
+        with open(os.path.join(path, 'review.md'), encoding='utf-8') as fh:
+            return re.search(r'\bAMBIGUOUS\b', fh.read()) is not None
+    except (OSError, UnicodeDecodeError):
+        return False
+
+
+def max_drawdown_r(points):
+    """Max peak-to-trough drop of the cumulative R curve ordered by settlement time.
+
+    points = (settlement_time, folder, r). None when fewer than two points.
+    """
+    if len(points) < 2:
+        return None
+    cum = peak = dd = 0.0
+    for _, _, rv in sorted(points, key=lambda p: (p[0] is None, p[0], p[1])):
+        cum += rv
+        if cum > peak:
+            peak = cum
+        if peak - cum > dd:
+            dd = peak - cum
+    return dd
 
 
 def run_check(root):
@@ -116,6 +169,8 @@ def main():
     ap.add_argument('--side', type=str.upper, choices=['LONG', 'SHORT'], help='filter: one side')
     ap.add_argument('--type', dest='etype', type=str.upper, choices=list(ENTRY_TYPES), help='filter: one entry type')
     ap.add_argument('--limit', type=int, default=20, help='ROWS cap (default 20)')
+    ap.add_argument('--fee-bps', type=int, default=10,
+                    help='fee assumption in basis points of round trip per graded trade (default 10 = 0.10%%)')
     ap.add_argument('--check', action='store_true',
                     help='verify the per-stage file contract; exit 1 on real breakage')
     args = ap.parse_args()
@@ -134,6 +189,12 @@ def main():
                 print('warning: skip %s: %s' % (name, e), file=sys.stderr)
                 continue
         place_at = info.get('place_at') if info else None
+        dt_tok = m.group('dt')
+        try:
+            place_dt = parse_iso('%s:%s:00Z' % (dt_tok[:13], dt_tok[13:15]))
+        except Exception:
+            place_dt = None
+        settle_dt, settle_src = settlement_time(path, place_dt)
         rows.append({
             'folder': name,
             'symbol': m.group('symbol'),
@@ -146,6 +207,9 @@ def main():
             'kind': kind,
             'pct': pct,
             'geom': read_pretrade_geometry(path, place_at),
+            'settle': settle_dt,
+            'settle_src': settle_src,
+            'ambig': is_ambiguous(path),
         })
 
     if not rows:
@@ -180,7 +244,7 @@ def main():
         r_vals.append((r, risk, r['pct'] / risk))
     sum_r = sum(v[2] for v in r_vals) if r_vals else None
     mean_r = (sum_r / len(r_vals)) if r_vals else None
-    fee = 0.10
+    fee = args.fee_bps / 100.0
     net_sum = (total_sum - fee * len(graded)) if graded else None
     net_r_vals = [(r['pct'] - fee) / risk for r, risk, _ in r_vals]
     net_sum_r = sum(net_r_vals) if net_r_vals else None
@@ -193,13 +257,39 @@ def main():
 
     print('R MULTIPLE  graded=%d  with risk=%d  sum R %s  mean R %s  (no entry price: %d)' % (
         len(graded), len(r_vals), _r(sum_r), _r(mean_r), len(graded) - len(r_vals)))
-    print('FEES  assumed 0.10%% round trip per graded trade (n=%d) -> net %% %s  net R %s (n=%d)' % (
-        len(graded), fmt_pct(net_sum), _r(net_sum_r), len(net_r_vals)))
+    print('FEES  assumed %.2f%% round trip per graded trade (--fee-bps %d, n=%d) -> net %% %s  net R %s (n=%d)' % (
+        fee, args.fee_bps, len(graded), fmt_pct(net_sum), _r(net_sum_r), len(net_r_vals)))
     print('CONCENTRATION  top %d of %d graded = %s pts of %s pts (%s of total)' % (
         len(top5), len(graded),
         '-' if top5_sum is None else '%+.2f' % top5_sum,
         '-' if total_sum is None else '%+.2f' % total_sum,
         '-' if top5_share is None else '%.1f%%' % top5_share))
+
+    rvs = [v[2] for v in r_vals]
+    gross_win = sum(rv for rv in rvs if rv > 0)
+    gross_loss = -sum(rv for rv in rvs if rv < 0)
+    pf = (gross_win / gross_loss) if gross_loss > 0 else None
+    dd_points = [p for p in ((r['settle'], r['folder'], rv) for r, _, rv in r_vals)
+                 if p[0] is not None]
+    dd = max_drawdown_r(dd_points)
+    dd_excluded = len(rvs) - len(dd_points)
+    amb = [r for r in graded if r['ambig']]
+    print('EXPECTANCY  mean R %s per graded trade (n=%d)' % (_r(mean_r), len(rvs)))
+    print('PROFIT FACTOR  %s  (gross win R %.2f / gross loss R %.2f, n=%d)' % (
+        'n/a' if pf is None else '%.2f' % pf, gross_win, gross_loss, len(rvs)))
+    print('MAX DRAWDOWN  %s R peak-to-trough on the cumulative R curve by settlement time (n=%d)' % (
+        'n/a' if dd is None else '%.2f' % dd, len(dd_points)))
+    if dd_excluded:
+        print('  (%d of %d graded trades have no resolvable settlement time and are left out '
+              'of the curve)' % (dd_excluded, len(rvs)))
+    print('AMBIGUITY  graded outcomes marked AMBIGUOUS in review.md: %d of %d (n=%d)' % (
+        len(amb), len(graded), len(graded)))
+    print('SAMPLE  n=%d graded trades; %s' % (
+        len(graded),
+        'n is too small for statistical confidence (<30)' if len(graded) < 30
+        else 'at or above the 30-trade floor for weak confidence'))
+    print('CAVEAT  FUNDING and SLIPPAGE are NOT modelled; there is no position-size field '
+          '(one ticket = one full position).')
 
     print()
     print('BY SIDE')

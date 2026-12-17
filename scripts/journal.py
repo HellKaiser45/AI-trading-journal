@@ -186,6 +186,21 @@ def validate_trade(data):
     sl = get("exit", "sl")
     if not isinstance(sl, float):
         raise TomlError("exit.sl must be a number")
+    # entry.ref_price is the reference price a MARKET ticket's levels are checked
+    # against; legacy MARKET tickets predate it, so it stays optional.
+    ref_price = get("entry", "ref_price", required=False)
+    if ref_price is not None and not isinstance(ref_price, float):
+        raise TomlError("entry.ref_price must be a number")
+    # Levels must bracket the entry: an impossible ticket cannot be graded, so it is
+    # rejected here rather than in any one consumer (same rule as finalize.py).
+    if (sl >= tp) if side == "LONG" else (tp >= sl):
+        raise TomlError("exit.tp and exit.sl are on the wrong sides of each other for a %s" % side)
+    check_px = ref_price if etype == "MARKET" else price
+    if check_px is not None:  # legacy MARKET tickets have no ref_price: ordering unjudgeable
+        if (sl >= check_px) if side == "LONG" else (check_px >= sl):
+            raise TomlError("exit.sl is on the wrong side of the entry price for a %s" % side)
+        if not ((sl < check_px < tp) if side == "LONG" else (tp < check_px < sl)):
+            raise TomlError("entry price must sit between exit.sl and exit.tp")
     # schedule = place_at only: a ticket has no clock. Legacy folders may still carry
     # schedule.expire_at, schedule.cancel_at and exit.trail keys; they are ignored.
     place_at = get("schedule", "place_at")
@@ -197,7 +212,7 @@ def validate_trade(data):
     role = get("checkmate", "role", required=False)
     return {
         "symbol": symbol, "side": side, "etype": etype, "price": price,
-        "tp": tp, "sl": sl, "place_at": place_at,
+        "ref_price": ref_price, "tp": tp, "sl": sl, "place_at": place_at,
         "group": group, "role": role,
     }
 

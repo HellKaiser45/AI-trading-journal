@@ -21,6 +21,11 @@ Fill model (all-or-nothing: no fees, no funding, no partial fills), pessimistic 
 The fill candle counts only the SL; TP inside the fill candle is ignored for every entry type.
 After the fill candle a stop that gaps is filled at the worse of the stop and the candle open.
 An untouched LIMIT whose own TP prints before any fill returns kind CLOSE (stale order).
+
+Intrabar sequence inside the overlapping candle cannot be established from OHLC bars, so
+the SL-first assumption applies: a candle touching both SL and TP is graded as a LOSS.
+If the first candle opens after place_at, the gap after placement is unobserved and the
+outcome is recorded as AMBIGUOUS in review.md (the outcome is still written).
 '''
 import argparse
 import csv
@@ -176,7 +181,7 @@ def set_status(root, name, status, note, force=False):
     return r.stdout.strip().split(' -> ')[-1]
 
 
-def write_review(path, final, res, candles, step, info):
+def write_review(path, final, res, candles, step, info, first_gap=None):
     lines = ['# Review: ' + os.path.basename(path), '', 'Outcome: ' + final,
              'Window: %s to %s, %d candles, step %s (outcome_candles.csv)' % (
                  ts(info['place_at']), ts(candles[-1][0]), len(candles), step),
@@ -186,6 +191,10 @@ def write_review(path, final, res, candles, step, info):
                  res['kind'], num(res['exit_px']), ts(candles[res['exit_i']][0]))]
     if res.get('label_note'):
         lines.append('Label: ' + res['label_note'])
+    if first_gap and first_gap.total_seconds() > 0:
+        mins = int(round(first_gap.total_seconds() / 60.0))
+        lines.append('Data quality: the first %d minutes after placement are unobserved; '
+                     'the outcome is AMBIGUOUS' % mins)
     lines += ['',
               'Rules: MARKET fills at the worse of the first candle open and close;',
               'STOP/STOP_MARKET fills at the worse of the stop and the trigger open (a gap fills at the gap);',
@@ -247,6 +256,12 @@ def main():
     if info['place_at'] > now:
         die('%s is placed in the future (%s)' % (name, ts(info['place_at'])), PREFIX)
     candles, step = load_candles(path, info['place_at'], now)
+    first_gap = candles[0][0] - info['place_at']
+    if first_gap.total_seconds() > 0:
+        mins = int(round(first_gap.total_seconds() / 60.0))
+        print('warning: %s: first candle starts %s after place_at; the first %d minutes '
+              'are unobserved and the outcome is AMBIGUOUS' % (
+                  name, _dur(first_gap), mins), file=sys.stderr)
     res = replay(info, candles)
     kind = res['kind']
     if kind == 'UNFILLED':
@@ -273,7 +288,7 @@ def main():
     notes = {'WIN': 'tp touched', 'LOSS': 'sl touched'}
     note = res.get('label_note') or notes[kind]
     cur = set_status(root, cur, final, note + ' (resolve_expired.py)', a.force)
-    write_review(os.path.join(root, cur), final, res, candles, step, info)
+    write_review(os.path.join(root, cur), final, res, candles, step, info, first_gap)
     print('%s -> %s' % (name, cur))
 
 

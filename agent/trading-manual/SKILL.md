@@ -42,7 +42,7 @@ cp -r trades/_template "trades/IDEA_$(date -u +%Y-%m-%dT%H%MZ)_SYMBOL"
 
 Replace `SYMBOL` with the uppercase symbol; the template holds the four IDEA files and there is no placeholder to substitute. Side, type, price and `place_at` are decided later and written by `finalize.py`.
 
-The user provided a chart as an image. ①extract the points into `graphpoints.csv` as precisely as you can, ②remake the exact graph provided by the user - candles or lines.
+The user provided a chart as an image. ①save the attachment as `chart_source.png`, byte-for-byte unchanged, when the user supplied one, ②extract the points into `graphpoints.csv` as precisely as you can, ③remake the exact graph provided by the user - candles or lines. Note the data source and timeframe the chart shows (in `research_log.txt`) and the model / prompt identity of this run (in `decision_tree.dot`).
 
 - Read charts with your own vision on the image. Nothing else is an acceptable instrument: no script and no OCR reads the chart, so do not sample pixels, do not calibrate the axes, do not trace the candles in code, do not crop or pre-process the image (it is already in your context), and do not let code replace your read. This forbids substituting vision with code - it does not forbid sanity-checking it. Once your levels are written down from the image, cross-check the last printed close and the visible high/low against a kline endpoint, so a misread axis or a misidentified symbol is caught before it becomes a ticket.
 - Never invent a number. Every price, percentage and level you write down is either read off the image or read off a source you fetched in stage 2.
@@ -103,7 +103,7 @@ There are no rules for this decision - no preferred side, level, distance, order
 
 ### 5. Finalize
 
-Write the trade with `python3 scripts/finalize.py FOLDER --side S --type T [--price P] --tp X --sl Y`, where `FOLDER` is the IDEA folder started in stage 1. `finalize.py` checks **only** the shape of the record - that `TP` and `SL` sit on the correct sides of each other and of the entry, that the entry sits between them, that the order is one the user's venue can take (verify what your venue supports) - stamps `place_at` with the current UTC time, writes `trade.toml`, renames the folder to `PENDING` or `OPEN`, and prints the clean BRIEF block on `stdout`. It has no opinion about the numbers and emits no warning about them.
+Write the trade with `python3 scripts/finalize.py FOLDER --side S --type T [--price P] --tp X --sl Y`, where `FOLDER` is the IDEA folder started in stage 1. `--price` is required for `LIMIT` / `STOP` / `STOP_MARKET` and absent for `MARKET`; `--ref-price` is required for `MARKET` and is written to `trade.toml` as `ref_price`. `finalize.py` checks **only** the shape of the record - that `TP` and `SL` sit on the correct sides of each other and of the entry, that the entry sits between them, that the order is one the user's venue can take (verify what your venue supports) - stamps `place_at` with the current UTC time, writes `trade.toml`, renames the folder to `PENDING` or `OPEN`, and prints the clean BRIEF block on `stdout`. It has no opinion about the numbers and emits no warning about them.
 
 ### 6. Settle
 
@@ -124,7 +124,7 @@ All scripts are stdlib-only Python 3.8+. Run them from the repository root; `--r
 
 ```
 python3 scripts/book_review.py     [--root ROOT] [--now T]
-python3 scripts/finalize.py        [--root ROOT] FOLDER --side LONG|SHORT --type MARKET|LIMIT|STOP|STOP_MARKET [--price P] [--ref-price R] --tp X --sl Y
+python3 scripts/finalize.py        [--root ROOT] FOLDER --side LONG|SHORT --type MARKET|LIMIT|STOP|STOP_MARKET [--price P] [--ref-price R] --tp X --sl Y  # --price for LIMIT/STOP/STOP_MARKET, --ref-price for MARKET
 python3 scripts/fetch_candles.py   [--root ROOT] FOLDER [--now T] [--interval I]
 python3 scripts/set_status.py      [--root ROOT] FOLDER NEW_STATUS [--note TEXT] [--force]
 python3 scripts/resolve_expired.py [--root ROOT] [FOLDER] [--list] [--now T] [--dry-run] [--force]

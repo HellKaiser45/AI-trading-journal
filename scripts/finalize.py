@@ -3,6 +3,9 @@
 
   finalize.py [--root ROOT] FOLDER --side LONG|SHORT --type MARKET|LIMIT|STOP|STOP_MARKET [--price P] [--ref-price R] --tp X --sl Y
 
+--price is required for LIMIT / STOP / STOP_MARKET; --ref-price is required for MARKET and is
+persisted to trade.toml as entry.ref_price so an R multiple can be computed for a MARKET fill.
+
 Takes the decision as parameters, checks the ticket is well formed (levels on the correct sides,
 valid datetime shape, no incompatible flags), writes trade.toml, then calls set_status.py so the
 folder becomes PENDING (LIMIT/STOP/STOP_MARKET) or OPEN (MARKET). Prints the BRIEF block on
@@ -50,7 +53,8 @@ def main():
     ap.add_argument('--type', dest='etype', type=str.upper, choices=list(ENTRY_TYPES), required=True)
     ap.add_argument('--price', type=float)
     ap.add_argument('--ref-price', dest='ref_price', type=float,
-                    help='optional current market reference price for MARKET orders (validates SL & prints %%)')
+                    help='current market reference price; required for MARKET (validates levels, ' +
+                         'is persisted as entry.ref_price, prints %%)')
     ap.add_argument('--tp', type=float, required=True, help='take-profit level')
     ap.add_argument('--sl', type=float, required=True, help='stop-loss level')
     a = ap.parse_args()
@@ -61,7 +65,9 @@ def main():
     if a.etype != 'MARKET' and a.price is None:
         die('%s needs --price' % a.etype, PREFIX)
     if a.etype == 'MARKET' and a.price is not None:
-        die('MARKET must not have --price (use --ref-price if you want percentage display)', PREFIX)
+        die('MARKET must not have --price (use --ref-price)', PREFIX)
+    if a.etype == 'MARKET' and a.ref_price is None:
+        die('MARKET needs --ref-price (the current market price the levels are checked against)', PREFIX)
     now = datetime.datetime.now(datetime.timezone.utc)
     place_at = now.strftime('%Y-%m-%dT%H:%M:%SZ')
     # schedule = place_at only: a ticket has no clock at all.
@@ -69,7 +75,7 @@ def main():
     if (a.sl >= a.tp) if up else (a.tp >= a.sl):
         die('tp and sl are on the wrong sides of each other for a ' + a.side, PREFIX)
     check_px = a.price if a.price is not None else a.ref_price
-    if check_px is not None:
+    if check_px is not None:  # always set: --price for resting orders, --ref-price for MARKET
         if (a.sl >= check_px) if up else (check_px >= a.sl):
             die('sl is on the wrong side of entry price for a ' + a.side, PREFIX)
         if not ((a.sl < check_px < a.tp) if up else (a.tp < check_px < a.sl)):
@@ -80,6 +86,8 @@ def main():
              '[entry]', 'type     = ' + q(a.etype)]
     if a.price is not None:
         lines.append('price    = ' + num(a.price))
+    if a.ref_price is not None:
+        lines.append('ref_price = ' + num(a.ref_price))
     lines += ['', '[exit]', 'tp       = ' + num(a.tp), 'sl       = ' + num(a.sl)]
     lines += ['', '[schedule]', 'place_at  = ' + place_at]
     lines.append('')
