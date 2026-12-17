@@ -60,6 +60,10 @@ def review_one(path, now, status):
         return dict(verdict='SETTLE', info=info, status=status, age_h=age_h,
                     text='%s printed -> resolve_expired.py -> %s' % (
                         'TP' if kind == 'WIN' else 'SL', status_of(res)))
+    if kind == 'CLOSE':
+        return dict(verdict='CLOSE', info=info, status=status, age_h=age_h,
+                    text='TP printed at %s without a fill; order is stale -> set_status.py EXPIRED'
+                         % ts(candles[res['tp_i']][0]))
     if kind == 'OPEN':
         if status == 'PENDING':
             return dict(verdict='FILLED', info=info, status=status, age_h=age_h,
@@ -76,12 +80,6 @@ def review_one(path, now, status):
         return dict(verdict='BROKEN', info=info, status=status, age_h=age_h,
                     text='journal says OPEN but the candles never reach the entry price %s'
                          % num(info['price']))
-    if info['etype'] == 'LIMIT':
-        tp_i = next((i for i, c in enumerate(candles) if tp_crossed(c, side, info['tp'])), None)
-        if tp_i is not None:
-            return dict(verdict='CLOSE', info=info, status=status, age_h=age_h,
-                        text='TP printed at %s without a fill; order is stale -> set_status.py EXPIRED'
-                             % ts(candles[tp_i][0]))
     if info['etype'] == 'MARKET':
         entry = 'market'
     else:

@@ -19,6 +19,8 @@ Fill model (all-or-nothing: no fees, no funding, no partial fills), pessimistic 
                 (a gap through the stop fills at the gap, never better than the stop)
   LIMIT         fills at its limit price on touch (never worse; no favourable gap granted)
 The fill candle counts only the SL; TP inside the fill candle is ignored for every entry type.
+After the fill candle a stop that gaps is filled at the worse of the stop and the candle open.
+An untouched LIMIT whose own TP prints before any fill returns kind CLOSE (stale order).
 '''
 import argparse
 import csv
@@ -107,6 +109,8 @@ def replay(info, candles):
             if (c[3] <= entry) if up else (c[2] >= entry):
                 fill_i = i
                 break
+            if tp_crossed(c, info['side'], tp):
+                return {'kind': 'CLOSE', 'pct': None, 'tp_i': i}
         if fill_i is None:
             return {'kind': 'UNFILLED', 'pct': None}
         fill_px, tp_from = entry, fill_i + 1   # TP in the fill candle: order unknown, ignored
@@ -146,7 +150,12 @@ def replay(info, candles):
     for i in range(fill_i, len(candles)):
         c = candles[i]
         if sl_crossed(c, info['side'], sl):     # SL first: a candle touching both is a LOSS
-            return done('LOSS', sl, i)
+            if i > fill_i:
+                # A gap through the stop after the fill exits at the worse of stop and open.
+                exit_px = min(sl, c[1]) if up else max(sl, c[1])
+            else:
+                exit_px = sl
+            return done('LOSS', exit_px, i)
         if i >= tp_from and tp_crossed(c, info['side'], tp):
             return done('WIN', tp, i)
     # filled, bracket unresolved: mark to the last candle close
@@ -158,7 +167,10 @@ def set_status(root, name, status, note, force=False):
            name, status, '--note', note]
     if force:
         cmd.append('--force')
-    r = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
+    env = dict(os.environ)
+    env['_JOURNAL_GRADING'] = '1'
+    r = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                       universal_newlines=True, env=env)
     if r.returncode != 0:
         die('set_status.py refused %s -> %s: %s' % (name, status, r.stderr.strip()), PREFIX)
     return r.stdout.strip().split(' -> ')[-1]
@@ -245,6 +257,10 @@ def main():
     if kind == 'OPEN':
         print('%s: filled and still open (marked %+.2f%%) - the bracket has not decided, leave it alone'
               % (name, res['pct']))
+        return
+    if kind == 'CLOSE':
+        print('%s: TP printed without a fill - the resting order is stale; mark it EXPIRED via set_status.py'
+              % name)
         return
     final = status_of(res)
     if a.dry_run:

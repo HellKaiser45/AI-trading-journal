@@ -10,7 +10,7 @@ Two pillars. Nothing else.
 1. **The record.** Every ticket is a folder: the chart as it was read, the forecast, the reasoning, the numbers, and the outcome real candles produced. It is the only source of trading knowledge here, it is read every run, and what it says can change.
 2. **The reading and the conclave.** You look at the chart with your own eyes - comparing today's chart to past charts and to your own past predictions - you research outside the record, and JEV decides. The record is evidence you feed in, never a verdict you inherit.
 
-There are **no trading rules** in this journal: nothing here prescribes entry, target, stop, order type, size, timing, concurrency or how many trades to carry, and no earlier version of this file binds you. The only restriction is the **shape of the record** - folder grammar, the files each stage holds, `trade.toml`, the scripts that write them, the two-block reply. A ticket is legal when it is executable in one click on the Aster Pro UI and correctly written down; its levels are the conclave's business.
+There are **no trading rules** in this journal: nothing here prescribes entry, target, stop, order type, size, timing, concurrency or how many trades to carry, and no earlier version of this file binds you. The only restriction is the **shape of the record** - folder grammar, the files each stage holds, `trade.toml`, the scripts that write them, the two-block reply. A ticket is legal when it is executable on whatever venue the user uses and correctly written down; the journal does not assume or name an execution venue, and its levels are the conclave's business.
 
 ## Pipeline order
 
@@ -18,13 +18,13 @@ One fixed order. Do not reorder it, and do not skip a stage because it looks unn
 
 ### 0. Book review - first thing every run, before the user's chart is read
 
-Refresh `outcome_candles.csv` for every `PENDING` / `OPEN` folder (`place_at` -> `now`), run `python3 scripts/book_review.py`, then act on each verdict it prints:
+Refresh `outcome_candles.csv` for every `PENDING` / `OPEN` folder (`place_at` -> `now`; `python3 scripts/fetch_candles.py FOLDER` fetches it from the public klines API), run `python3 scripts/book_review.py`, then act on each verdict it prints:
 
 | Verdict | Action |
 | --- | --- |
 | `FILLED` | `python3 scripts/set_status.py FOLDER OPEN` (the entry is printed) |
 | `SETTLE` | `python3 scripts/resolve_expired.py FOLDER` (bracket resolved; writes WIN/LOSS) |
-| `CLOSE` | `LIMIT` only: tell the user to cancel the resting order on the exchange, then `python3 scripts/set_status.py FOLDER EXPIRED --note "<reason>"`. The note IS persisted to `review.md`. |
+| `CLOSE` | `LIMIT` only: tell the user to cancel the resting order on their venue, then `python3 scripts/set_status.py FOLDER EXPIRED --note "<reason>"`. The note IS persisted to `review.md`. |
 | `KEEP` | nothing to do; report the line |
 | `BROKEN` | report it; do not guess |
 
@@ -94,16 +94,16 @@ There are no rules for this decision - no preferred side, level, distance, order
 
 **Feed JEV the counter-case.** Present the strongest opposing evidence alongside the bull evidence for every candidate, explicitly labelled, together with the archive numbers from stage 3 and their sample size. A conclave returning `0.95-1.00` support on every run is a ritual, not a check.
 
-**What the exchange can execute (mechanics, not advice).** The user executes manually on the Aster Pro Web UI order panel (`asterdex.com/en/trade/pro/futures/<SYMBOL>`):
+**What your venue can execute (mechanics, not advice).** The journal does not assume or name an execution venue: the user places the order manually on whatever venue they use. Verify what your venue supports; as examples, some order panels offer:
 
-- **`Market`**, **`Limit`** and **`Stop Market`** each have a one-click **`☑ TP/SL`** checkbox (`Take Profit` + `Stop Loss`).
-- The separate stop tab (`Callback rate` + `Activation price` + `Reduce-Only`) has no `TP/SL` checkbox and cannot be combined into a single order click.
-- Consequently **every `LIMIT`, `MARKET`, `STOP` or `STOP_MARKET` ticket carries explicit `--tp` and `--sl`**; both are required.
-- Aster publishes `timeInForce = GTC, IOC, GTX, HIDDEN` and no `GTD`: no order expires by the exchange, which is why the journal keeps no clock.
+- `Market`, `Limit` and `Stop Market` orders with a one-click `TP/SL` checkbox (`Take Profit` + `Stop Loss`).
+- A separate stop tab (`Callback rate` + `Activation price` + `Reduce-Only`) with no `TP/SL` checkbox, which cannot be combined into a single order click.
+- Exchange-specific time-in-force sets; for example Aster publishes `timeInForce = GTC, IOC, GTX, HIDDEN` and no `GTD` (no order expires by the exchange), which is why the journal keeps no clock.
+- Whatever the venue, **every `LIMIT`, `MARKET`, `STOP` or `STOP_MARKET` ticket carries explicit `--tp` and `--sl`**; both are required.
 
 ### 5. Finalize
 
-Write the trade with `python3 scripts/finalize.py FOLDER --side S --type T [--price P] --tp X --sl Y [--place-at T]`, where `FOLDER` is the IDEA folder started in stage 1. `finalize.py` checks **only** the shape of the record - that `TP` and `SL` sit on the correct sides of each other and of the entry, that the entry sits between them, that the datetime is well formed, that the order is one the Aster UI can take - writes `trade.toml`, renames the folder to `PENDING` or `OPEN`, and prints the clean BRIEF block on `stdout`. It has no opinion about the numbers and emits no warning about them.
+Write the trade with `python3 scripts/finalize.py FOLDER --side S --type T [--price P] --tp X --sl Y`, where `FOLDER` is the IDEA folder started in stage 1. `finalize.py` checks **only** the shape of the record - that `TP` and `SL` sit on the correct sides of each other and of the entry, that the entry sits between them, that the order is one the user's venue can take (verify what your venue supports) - stamps `place_at` with the current UTC time, writes `trade.toml`, renames the folder to `PENDING` or `OPEN`, and prints the clean BRIEF block on `stdout`. It has no opinion about the numbers and emits no warning about them.
 
 ### 6. Settle
 
@@ -124,7 +124,8 @@ All scripts are stdlib-only Python 3.8+. Run them from the repository root; `--r
 
 ```
 python3 scripts/book_review.py     [--root ROOT] [--now T]
-python3 scripts/finalize.py        [--root ROOT] FOLDER --side LONG|SHORT --type MARKET|LIMIT|STOP|STOP_MARKET [--price P] [--ref-price R] --tp X --sl Y [--place-at T]
+python3 scripts/finalize.py        [--root ROOT] FOLDER --side LONG|SHORT --type MARKET|LIMIT|STOP|STOP_MARKET [--price P] [--ref-price R] --tp X --sl Y
+python3 scripts/fetch_candles.py   [--root ROOT] FOLDER [--now T] [--interval I]
 python3 scripts/set_status.py      [--root ROOT] FOLDER NEW_STATUS [--note TEXT] [--force]
 python3 scripts/resolve_expired.py [--root ROOT] [FOLDER] [--list] [--now T] [--dry-run] [--force]
 python3 scripts/casebook.py        [--root ROOT] [--symbol SYM] [--side LONG|SHORT] [--type TYPE] [--limit N] [--check]

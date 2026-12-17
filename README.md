@@ -1,8 +1,8 @@
 # AI trading journal
 
-A mock trading journal where an AI reads your chart screenshot, predicts where the price might go, and writes down the trade the conclave chose, so you can see later whether it was right.
+A trading journal where an AI reads your chart screenshot, predicts where the price might go, and writes down the ticket the conclave chose, so you can see later whether it was right.
 
-This is a practice journal only. No money and no exchange are involved, and nothing here is financial advice.
+The tickets are intended to be placed manually by the user on whatever venue they use. The journal itself never sends an order or connects to an account: it records each ticket in a folder and grades it on paper against real market candles. Nothing here is financial advice, and the recorded percentages are a paper record, not a proven track record.
 
 ![How it works](docs/assets/hero-flow.svg)
 
@@ -61,13 +61,13 @@ Forecast where the price is likely to go. The conclave always produces a LONG ti
 - A limit order counts as filled at its level when the price touches it. A market order counts as filled at the worse of the first candle's open and close. A stop order fills at the worse of its stop price and the candle's open — a gap through the stop fills at the gap.
 - Take-profit and stop-loss count as filled when the price touches them. If one candle touches both, it counts as a loss. The candle a trade fills in counts only the stop-loss, for every entry type, including a market order.
 - A take-profit that closes at zero or worse is booked as a loss, never a negative win.
-- No fees, no funding, no partial fills: the outcome is all-or-nothing.
+- The graded outcome is gross of fees: no fees, no funding, no partial fills in the outcome itself. The archive digest prints a separate hypothetical fee-adjusted line; the recorded percentages are a paper record, not a proven track record.
 
 ## FAQ
 
 ### Is this real money?
 
-No. Nothing is ever sent to an exchange. Trades are written into folders on your computer and graded on paper.
+The journal itself does not touch real money: it never sends an order to any exchange or venue. The tickets are intended to be placed manually by you on whatever venue you use if you choose to; the journal only writes them into folders on your computer and grades them on paper. It is not financial advice, and the recorded percentages are a paper record, not a proven track record.
 
 ### Do I need to know how to code?
 
@@ -116,6 +116,7 @@ The scripts, all plain Python 3.8+ with no dependencies:
 | `set_status.py` | Moves a folder from one status to another, and records a close reason with `--note` |
 | `finalize.py` | Turns a finished decision into a recorded trade: it writes the trade record, renames the folder to PENDING or OPEN, and refuses a ticket that is not well formed |
 | `resolve_expired.py` | Grades settled trades against real candles and writes the review |
+| `fetch_candles.py` | Refreshes a folder's `outcome_candles.csv` from the Aster public klines API |
 | `book_review.py` | Looks at every live folder at the start of a run and prints one verdict per folder: keep, filled, settle, close, or broken |
 | `casebook.py` | Prints the archive digest — counts by side, entry type and chart geometry, plus filtered rows; `--check` verifies each folder's files |
 

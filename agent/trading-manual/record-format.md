@@ -98,9 +98,11 @@ Written only by `finalize.py`, never by hand. Its fields are exactly `symbol`, `
 symbol     "BTCUSDT"
 side       LONG | SHORT
 [entry]    type = MARKET | LIMIT | STOP | STOP_MARKET ; price required for LIMIT / STOP / STOP_MARKET, absent for MARKET
-[exit]     tp, sl - both required, one-click Aster Pro UI order
+[exit]     tp, sl - both required, one-click TP/SL bracket on the user's venue
 [schedule] place_at = 2026-10-19T09:00:00Z - the moment the ticket was given, the only schedule field
 ```
+
+The ticket format has no size field: one ticket is one full position, never a half or fractional size.
 
 `--price` is required for `LIMIT`, `STOP` and `STOP_MARKET` and is not passed for `MARKET`;
 `--tp` and `--sl` are both required. Datetimes look like `2026-10-19T09:00:00Z`. Pre-trade

@@ -139,6 +139,8 @@ def main():
             'symbol': m.group('symbol'),
             'side': info['side'] if info else '-',
             'etype': info['etype'] if info else '-',
+            'entry': info['price'] if info else None,
+            'sl': info['sl'] if info else None,
             'place_at': place_at,
             'status': m.group('status'),
             'kind': kind,
@@ -165,6 +167,39 @@ def main():
         sum(1 for r in settled if r['kind'] == 'EXPIRED'),
         'EXPIRED+-%', sum(1 for r in settled if r['kind'] == 'EXPIRED_PCT'),
         fmt_pct(total_sum), fmt_pct(total_mean)))
+
+    graded = [r for r in settled if r['pct'] is not None]
+    r_vals = []
+    for r in graded:
+        entry, sl = r['entry'], r['sl']
+        if entry is None or entry == 0:
+            continue
+        risk = abs(entry - sl) / entry * 100.0
+        if risk <= 0:
+            continue
+        r_vals.append((r, risk, r['pct'] / risk))
+    sum_r = sum(v[2] for v in r_vals) if r_vals else None
+    mean_r = (sum_r / len(r_vals)) if r_vals else None
+    fee = 0.10
+    net_sum = (total_sum - fee * len(graded)) if graded else None
+    net_r_vals = [(r['pct'] - fee) / risk for r, risk, _ in r_vals]
+    net_sum_r = sum(net_r_vals) if net_r_vals else None
+    top5 = sorted((r['pct'] for r in graded), reverse=True)[:5]
+    top5_sum = sum(top5) if top5 else None
+    top5_share = (top5_sum / total_sum * 100.0) if (total_sum and top5_sum is not None) else None
+
+    def _r(v):
+        return '-' if v is None else '%+.2f' % v
+
+    print('R MULTIPLE  graded=%d  with risk=%d  sum R %s  mean R %s  (no entry price: %d)' % (
+        len(graded), len(r_vals), _r(sum_r), _r(mean_r), len(graded) - len(r_vals)))
+    print('FEES  assumed 0.10%% round trip per graded trade (n=%d) -> net %% %s  net R %s (n=%d)' % (
+        len(graded), fmt_pct(net_sum), _r(net_sum_r), len(net_r_vals)))
+    print('CONCENTRATION  top %d of %d graded = %s pts of %s pts (%s of total)' % (
+        len(top5), len(graded),
+        '-' if top5_sum is None else '%+.2f' % top5_sum,
+        '-' if total_sum is None else '%+.2f' % total_sum,
+        '-' if top5_share is None else '%.1f%%' % top5_share))
 
     print()
     print('BY SIDE')
@@ -199,6 +234,14 @@ def main():
     for label, pred in (('<0', lambda g: g['ltf_ret'] < 0), ('>=0', lambda g: g['ltf_ret'] >= 0)):
         sub = [r for r in geo_rows if pred(r['geom'])]
         print(bucket_line(label, agg(sub)))
+
+    print()
+    print('R MULTIPLE PER SETTLED TRADE (R = result% / risk%)')
+    for r, risk, rv in sorted(r_vals, key=lambda x: x[0]['folder']):
+        print('  %-48s %s  R %s  (risk %.2f%%, result %s)' % (
+            r['folder'], r['side'], _r(rv), risk, fmt_pct(r['pct'])))
+    if graded and len(graded) > len(r_vals):
+        print('  (%d graded trades without a recorded entry price have no R)' % (len(graded) - len(r_vals)))
 
     sym = args.symbol.upper() if args.symbol else None
     if sym:

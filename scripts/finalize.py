@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 '''finalize.py: the only legal way to end an agent run on an IDEA folder.
 
-  finalize.py [--root ROOT] FOLDER --side LONG|SHORT --type MARKET|LIMIT|STOP|STOP_MARKET [--price P] [--ref-price R] --tp X --sl Y [--place-at T]
+  finalize.py [--root ROOT] FOLDER --side LONG|SHORT --type MARKET|LIMIT|STOP|STOP_MARKET [--price P] [--ref-price R] --tp X --sl Y
 
 Takes the decision as parameters, checks the ticket is well formed (levels on the correct sides,
 valid datetime shape, no incompatible flags), writes trade.toml, then calls set_status.py so the
@@ -53,7 +53,6 @@ def main():
                     help='optional current market reference price for MARKET orders (validates SL & prints %%)')
     ap.add_argument('--tp', type=float, required=True, help='take-profit level')
     ap.add_argument('--sl', type=float, required=True, help='stop-loss level')
-    ap.add_argument('--place-at', dest='place_at')
     a = ap.parse_args()
     path, name, symbol = resolve(str(trades_root(a.root)), a.folder)
     root = os.path.dirname(os.path.abspath(path))
@@ -64,9 +63,7 @@ def main():
     if a.etype == 'MARKET' and a.price is not None:
         die('MARKET must not have --price (use --ref-price if you want percentage display)', PREFIX)
     now = datetime.datetime.now(datetime.timezone.utc)
-    place_at = a.place_at or now.strftime('%Y-%m-%dT%H:%M:%SZ')
-    if not DATETIME.match(place_at):
-        die('datetimes must look like 2026-10-19T09:00:00Z, got ' + place_at, PREFIX)
+    place_at = now.strftime('%Y-%m-%dT%H:%M:%SZ')
     # schedule = place_at only: a ticket has no clock at all.
     up = a.side == 'LONG'
     if (a.sl >= a.tp) if up else (a.tp >= a.sl):
