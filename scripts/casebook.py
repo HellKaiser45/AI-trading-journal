@@ -92,6 +92,20 @@ def settlement_time(path, place_dt):
     return None, 'none'
 
 
+def risk_anchor(row):
+    """Entry price used as the R risk anchor, with its source.
+
+    Returns (price, source) where source is 'price' for a recorded limit/stop entry
+    or 'ref_price' for a MARKET ticket graded from entry.ref_price, or None when the
+    folder records neither (legacy MARKET folders stay excluded from R).
+    """
+    if row.get('entry') is not None and row.get('entry') != 0:
+        return row['entry'], 'price'
+    if row.get('ref_price') is not None and row.get('ref_price') != 0:
+        return row['ref_price'], 'ref_price'
+    return None
+
+
 def is_ambiguous(path):
     """True when review.md carries the AMBIGUOUS data-quality marker (absent = not ambiguous)."""
     try:
@@ -201,6 +215,8 @@ def main():
             'side': info['side'] if info else '-',
             'etype': info['etype'] if info else '-',
             'entry': info['price'] if info else None,
+            'ref_price': info['ref_price'] if info else None,
+            'interval': info.get('interval') if info else None,
             'sl': info['sl'] if info else None,
             'place_at': place_at,
             'status': m.group('status'),
@@ -219,74 +235,101 @@ def main():
         print('error: no trade folders found in %s' % root, file=sys.stderr)
         return 1
 
-    settled = [r for r in rows if r['kind'] in SETTLED]
-    settled_pct = [r['pct'] for r in settled if r['pct'] is not None]
-    total_sum = sum(settled_pct) if settled_pct else None
-    total_mean = (sum(settled_pct) / len(settled_pct)) if settled_pct else None
-
-    print('ARCHIVE  %d folders | %d settled | WIN %d  LOSS %d  EXPIRED %d (%s %d) | sum %% %s | mean %% %s' % (
-        len(rows), len(settled),
-        sum(1 for r in settled if r['kind'] == 'WIN'),
-        sum(1 for r in settled if r['kind'] == 'LOSS'),
-        sum(1 for r in settled if r['kind'] == 'EXPIRED'),
-        'EXPIRED+-%', sum(1 for r in settled if r['kind'] == 'EXPIRED_PCT'),
-        fmt_pct(total_sum), fmt_pct(total_mean)))
-
-    graded = [r for r in settled if r['pct'] is not None]
-    r_vals = []
-    for r in graded:
-        entry, sl = r['entry'], r['sl']
-        if entry is None or entry == 0:
-            continue
-        risk = abs(entry - sl) / entry * 100.0
-        if risk <= 0:
-            continue
-        r_vals.append((r, risk, r['pct'] / risk))
-    sum_r = sum(v[2] for v in r_vals) if r_vals else None
-    mean_r = (sum_r / len(r_vals)) if r_vals else None
-    fee = args.fee_bps / 100.0
-    net_sum = (total_sum - fee * len(graded)) if graded else None
-    net_r_vals = [(r['pct'] - fee) / risk for r, risk, _ in r_vals]
-    net_sum_r = sum(net_r_vals) if net_r_vals else None
-    top5 = sorted((r['pct'] for r in graded), reverse=True)[:5]
-    top5_sum = sum(top5) if top5 else None
-    top5_share = (top5_sum / total_sum * 100.0) if (total_sum and top5_sum is not None) else None
+    def r_rows(graded):
+        out = []
+        for r in graded:
+            anchor = risk_anchor(r)
+            if anchor is None:
+                continue
+            entry, src = anchor
+            sl = r['sl']
+            if sl is None:
+                continue
+            risk = abs(entry - sl) / entry * 100.0
+            if risk <= 0:
+                continue
+            out.append((r, risk, r['pct'] / risk, src))
+        return out
 
     def _r(v):
         return '-' if v is None else '%+.2f' % v
 
-    print('R MULTIPLE  graded=%d  with risk=%d  sum R %s  mean R %s  (no entry price: %d)' % (
-        len(graded), len(r_vals), _r(sum_r), _r(mean_r), len(graded) - len(r_vals)))
-    print('FEES  assumed %.2f%% round trip per graded trade (--fee-bps %d, n=%d) -> net %% %s  net R %s (n=%d)' % (
-        fee, args.fee_bps, len(graded), fmt_pct(net_sum), _r(net_sum_r), len(net_r_vals)))
-    print('CONCENTRATION  top %d of %d graded = %s pts of %s pts (%s of total)' % (
-        len(top5), len(graded),
-        '-' if top5_sum is None else '%+.2f' % top5_sum,
-        '-' if total_sum is None else '%+.2f' % total_sum,
-        '-' if top5_share is None else '%.1f%%' % top5_share))
+    fee = args.fee_bps / 100.0
 
-    rvs = [v[2] for v in r_vals]
-    gross_win = sum(rv for rv in rvs if rv > 0)
-    gross_loss = -sum(rv for rv in rvs if rv < 0)
-    pf = (gross_win / gross_loss) if gross_loss > 0 else None
-    dd_points = [p for p in ((r['settle'], r['folder'], rv) for r, _, rv in r_vals)
-                 if p[0] is not None]
-    dd = max_drawdown_r(dd_points)
-    dd_excluded = len(rvs) - len(dd_points)
-    amb = [r for r in graded if r['ambig']]
-    print('EXPECTANCY  mean R %s per graded trade (n=%d)' % (_r(mean_r), len(rvs)))
-    print('PROFIT FACTOR  %s  (gross win R %.2f / gross loss R %.2f, n=%d)' % (
-        'n/a' if pf is None else '%.2f' % pf, gross_win, gross_loss, len(rvs)))
-    print('MAX DRAWDOWN  %s R peak-to-trough on the cumulative R curve by settlement time (n=%d)' % (
-        'n/a' if dd is None else '%.2f' % dd, len(dd_points)))
-    if dd_excluded:
-        print('  (%d of %d graded trades have no resolvable settlement time and are left out '
-              'of the curve)' % (dd_excluded, len(rvs)))
-    print('AMBIGUITY  graded outcomes marked AMBIGUOUS in review.md: %d of %d (n=%d)' % (
-        len(amb), len(graded), len(graded)))
-    print('SAMPLE  n=%d graded trades; %s' % (
-        len(graded),
-        'n is too small for statistical confidence (<30)' if len(graded) < 30
+    def headline_lines(group):
+        settled = [r for r in group if r['kind'] in SETTLED]
+        pcts = [r['pct'] for r in settled if r['pct'] is not None]
+        total_sum = sum(pcts) if pcts else None
+        total_mean = (sum(pcts) / len(pcts)) if pcts else None
+        graded = [r for r in settled if r['pct'] is not None]
+        r_vals = r_rows(graded)
+        sum_r = sum(v[2] for v in r_vals) if r_vals else None
+        mean_r = (sum_r / len(r_vals)) if r_vals else None
+        net_sum = (total_sum - fee * len(graded)) if graded else None
+        net_r_vals = [(r['pct'] - fee) / risk for r, risk, _, _ in r_vals]
+        net_sum_r = sum(net_r_vals) if net_r_vals else None
+        top5 = sorted((r['pct'] for r in graded), reverse=True)[:5]
+        top5_sum = sum(top5) if top5 else None
+        top5_share = (top5_sum / total_sum * 100.0) if (total_sum and top5_sum is not None) else None
+        rvs = [v[2] for v in r_vals]
+        ref_count = sum(1 for v in r_vals if v[3] == 'ref_price')
+        gross_win = sum(rv for rv in rvs if rv > 0)
+        gross_loss = -sum(rv for rv in rvs if rv < 0)
+        pf = (gross_win / gross_loss) if gross_loss > 0 else None
+        dd_points = [p for p in ((r['settle'], r['folder'], rv) for r, _, rv, _ in r_vals)
+                     if p[0] is not None]
+        dd = max_drawdown_r(dd_points)
+        dd_excluded = len(rvs) - len(dd_points)
+        lines = []
+        lines.append('ARCHIVE  %d folders | %d settled | WIN %d  LOSS %d  EXPIRED %d (%s %d) | sum %% %s | mean %% %s' % (
+            len(group), len(settled),
+            sum(1 for r in settled if r['kind'] == 'WIN'),
+            sum(1 for r in settled if r['kind'] == 'LOSS'),
+            sum(1 for r in settled if r['kind'] == 'EXPIRED'),
+            'EXPIRED+-%', sum(1 for r in settled if r['kind'] == 'EXPIRED_PCT'),
+            fmt_pct(total_sum), fmt_pct(total_mean)))
+        lines.append('R MULTIPLE  graded=%d  with risk=%d  sum R %s  mean R %s  (no entry price: %d)  (ref_price risk: %d)' % (
+            len(graded), len(r_vals), _r(sum_r), _r(mean_r),
+            len(graded) - len(r_vals), ref_count))
+        lines.append('FEES  assumed %.2f%% round trip per graded trade (--fee-bps %d, n=%d) -> net %% %s  net R %s (n=%d)' % (
+            fee, args.fee_bps, len(graded), fmt_pct(net_sum), _r(net_sum_r), len(net_r_vals)))
+        lines.append('CONCENTRATION  top %d of %d graded = %s pts of %s pts (%s of total)' % (
+            len(top5), len(graded),
+            '-' if top5_sum is None else '%+.2f' % top5_sum,
+            '-' if total_sum is None else '%+.2f' % total_sum,
+            '-' if top5_share is None else '%.1f%%' % top5_share))
+        lines.append('EXPECTANCY  mean R %s per graded trade (n=%d)' % (_r(mean_r), len(rvs)))
+        lines.append('PROFIT FACTOR  %s  (gross win R %.2f / gross loss R %.2f, n=%d)' % (
+            'n/a' if pf is None else '%.2f' % pf, gross_win, gross_loss, len(rvs)))
+        lines.append('MAX DRAWDOWN  %s R peak-to-trough on the cumulative R curve by settlement time (n=%d)' % (
+            'n/a' if dd is None else '%.2f' % dd, len(dd_points)))
+        if dd_excluded:
+            lines.append('  (%d of %d graded trades have no resolvable settlement time and are left out '
+                         'of the curve)' % (dd_excluded, len(rvs)))
+        return lines
+
+    graded_all = [r for r in rows if r['kind'] in SETTLED and r['pct'] is not None]
+    amb_graded = [r for r in graded_all if r['ambig']]
+    clean_graded = [r for r in graded_all if not r['ambig']]
+    n_amb = len(amb_graded)
+    clean_group = [r for r in rows if not r['ambig']]
+
+    print('CLEAN RESULTS  (excludes %d ambiguous graded trade%s)' % (
+        n_amb, '' if n_amb == 1 else 's'))
+    for line in headline_lines(clean_group):
+        print(line)
+    print()
+    print('ALL RESULTS (includes %d ambiguous)' % n_amb)
+    if n_amb == 0:
+        print('  (no ambiguous graded outcomes in the archive; this block equals the CLEAN headline block)')
+    for line in headline_lines(rows):
+        print(line)
+
+    r_vals = r_rows(graded_all)
+    amb = amb_graded
+    print('SAMPLE  n=%d clean graded trades; %s' % (
+        len(clean_graded),
+        'n is too small for statistical confidence (<30)' if len(clean_graded) < 30
         else 'at or above the 30-trade floor for weak confidence'))
     print('CAVEAT  FUNDING and SLIPPAGE are NOT modelled; there is no position-size field '
           '(one ticket = one full position).')
@@ -294,24 +337,24 @@ def main():
     print()
     print('BY SIDE')
     for label in ('LONG', 'SHORT'):
-        sub = [r for r in settled if r['side'] == label]
+        sub = [r for r in rows if r['kind'] in SETTLED and r['side'] == label]
         if sub:
             print(full_line(label, agg(sub)))
 
     print()
     print('BY ENTRY TYPE')
     for label in ENTRY_TYPES:
-        sub = [r for r in settled if r['etype'] == label]
+        sub = [r for r in rows if r['kind'] in SETTLED and r['etype'] == label]
         if sub:
             print(full_line(label, agg(sub)))
 
-    geo_rows = [r for r in settled if r['geom']]
+    geo_rows = [r for r in rows if r['kind'] in SETTLED and r['geom']]
     print()
     print('BY RANGE POSITION (settled)')
     for bk in POS_BUCKETS:
         sub = [r for r in geo_rows if pos_bucket(r['geom']['pos']) == bk]
         print(bucket_line(bk, agg(sub)))
-    print('  (no geometry) n=%d' % (len(settled) - len(geo_rows)))
+    print('  (no geometry) n=%d' % (len([r for r in rows if r['kind'] in SETTLED]) - len(geo_rows)))
 
     print()
     print('BY HTF SIGN')
@@ -327,11 +370,17 @@ def main():
 
     print()
     print('R MULTIPLE PER SETTLED TRADE (R = result% / risk%)')
-    for r, risk, rv in sorted(r_vals, key=lambda x: x[0]['folder']):
-        print('  %-48s %s  R %s  (risk %.2f%%, result %s)' % (
-            r['folder'], r['side'], _r(rv), risk, fmt_pct(r['pct'])))
-    if graded and len(graded) > len(r_vals):
-        print('  (%d graded trades without a recorded entry price have no R)' % (len(graded) - len(r_vals)))
+    for r, risk, rv, src in sorted(r_vals, key=lambda x: x[0]['folder']):
+        note = '  [risk from entry.ref_price]' if src == 'ref_price' else ''
+        print('  %-48s %s  R %s  (risk %.2f%%, result %s)%s' % (
+            r['folder'], r['side'], _r(rv), risk, fmt_pct(r['pct']), note))
+    if graded_all and len(graded_all) > len(r_vals):
+        print('  (%d graded trades without an entry price or ref_price have no R)' % (
+            len(graded_all) - len(r_vals)))
+    print('AMBIGUITY  graded outcomes marked AMBIGUOUS in review.md: %d of %d (n=%d)' % (
+        len(amb), len(graded_all), len(graded_all)))
+
+    settled = [r for r in rows if r['kind'] in SETTLED]
 
     sym = args.symbol.upper() if args.symbol else None
     if sym:

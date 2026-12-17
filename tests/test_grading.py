@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Tests for the grading engine (scripts/resolve_expired.py) and ticket validation."""
+import contextlib
 import datetime
+import io
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -9,8 +12,12 @@ import unittest
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO_ROOT, "scripts"))
 
+from casebook import risk_anchor  # noqa: E402
+from fetch_candles import interval_from_toml  # noqa: E402
 from journal import TomlError, validate_trade  # noqa: E402
-from resolve_expired import replay, write_review  # noqa: E402
+from resolve_expired import load_candles, replay, write_review  # noqa: E402
+
+SCRIPTS = os.path.join(REPO_ROOT, "scripts")
 
 T0 = datetime.datetime(2026, 1, 1, 0, 0, tzinfo=datetime.timezone.utc)
 
@@ -116,6 +123,182 @@ class ValidatorTests(unittest.TestCase):
 
     def test_long_with_sl_below_entry_is_accepted(self):
         self.assertEqual(validate_trade(self._base())["side"], "LONG")
+
+    def test_legacy_ticket_without_interval_parses(self):
+        self.assertIsNone(validate_trade(self._base())["interval"])
+
+    def test_bad_interval_is_rejected(self):
+        data = self._base()
+        data[("entry", "interval")] = "7q"
+        with self.assertRaises(TomlError):
+            validate_trade(data)
+
+
+def toml_text(side="LONG", etype="LIMIT", price=100.0, ref_price=None,
+              interval="1h", tp=110.0, sl=95.0, place_at="2026-01-01T00:00:00Z",
+              symbol="BTCUSDT"):
+    lines = [
+        'symbol   = "%s"' % symbol,
+        'side     = "%s"' % side,
+        '', '[entry]', 'type     = "%s"' % etype,
+    ]
+    if interval is not None:
+        lines.append('interval = "%s"' % interval)
+    if price is not None:
+        lines.append('price    = %s' % price)
+    if ref_price is not None:
+        lines.append('ref_price = %s' % ref_price)
+    lines += ['', '[exit]', 'tp       = %s' % tp, 'sl       = %s' % sl,
+              '', '[schedule]', 'place_at  = ' + place_at, '']
+    return "\n".join(lines)
+
+
+def make_folder(trades_root, name, toml, review=None, candles=None):
+    d = os.path.join(trades_root, name)
+    os.makedirs(d)
+    with open(os.path.join(d, "trade.toml"), "w", encoding="utf-8") as fh:
+        fh.write(toml)
+    if review is not None:
+        with open(os.path.join(d, "review.md"), "w", encoding="utf-8") as fh:
+            fh.write(review)
+    if candles is not None:
+        with open(os.path.join(d, "outcome_candles.csv"), "w", encoding="utf-8") as fh:
+            fh.write(candles)
+    return d
+
+
+class MarketRTests(unittest.TestCase):
+    def test_risk_anchor_prefers_price_then_ref_price(self):
+        self.assertEqual(risk_anchor({"entry": 100.0, "ref_price": 99.0}), (100.0, "price"))
+        self.assertEqual(risk_anchor({"entry": None, "ref_price": 99.0}), (99.0, "ref_price"))
+        self.assertIsNone(risk_anchor({"entry": None, "ref_price": None}))
+
+    def test_casebook_computes_market_r_from_ref_price(self):
+        with tempfile.TemporaryDirectory() as d:
+            trades = os.path.join(d, "trades")
+            os.makedirs(trades)
+            make_folder(trades, "WIN+10.00%_2026-01-01T0000Z_BTCUSDT",
+                        toml_text(etype="MARKET", price=None, ref_price=100.0, tp=110.0, sl=95.0),
+                        review="# Review\nOutcome: WIN\n")
+            make_folder(trades, "WIN+4.00%_2026-01-01T0000Z_ETHUSDT",
+                        toml_text(etype="MARKET", price=None, ref_price=None, tp=110.0, sl=95.0),
+                        review="# Review\nOutcome: WIN\n")
+            out = subprocess.run(
+                [sys.executable, os.path.join(SCRIPTS, "casebook.py"), "--root", d],
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True).stdout
+            self.assertIn("with risk=1", out)
+            self.assertIn("(no entry price: 1)", out)
+            self.assertIn("ref_price risk: 1", out)
+            self.assertIn("[risk from entry.ref_price]", out)
+
+
+class CandleValidationTests(unittest.TestCase):
+    def _load(self, rows):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "outcome_candles.csv"), "w", encoding="utf-8") as fh:
+                fh.write("time,open,high,low,close\n")
+                for r in rows:
+                    fh.write(",".join(str(x) for x in r) + "\n")
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                try:
+                    load_candles(d, T0, T0 + datetime.timedelta(hours=2))
+                except SystemExit as e:
+                    return e, err.getvalue()
+            return None, err.getvalue()
+
+    def _reject(self, bad_row, needle):
+        good = ("2026-01-01T00:00:00Z", 100, 102, 99, 101)
+        exc, err = self._load([good, bad_row])
+        self.assertIsNotNone(exc, "expected rejection, stderr=%r" % err)
+        self.assertIn(needle, err)
+        self.assertIn("2026-01-01T01:00:00Z", err)
+
+    def test_valid_candles_load(self):
+        exc, err = self._load([
+            ("2026-01-01T00:00:00Z", 100, 102, 99, 101),
+            ("2026-01-01T01:00:00Z", 101, 103, 100, 102),
+        ])
+        self.assertIsNone(exc, err)
+
+    def test_nan_price_rejected(self):
+        self._reject(("2026-01-01T01:00:00Z", "nan", 102, 99, 101), "non-finite")
+
+    def test_inf_price_rejected(self):
+        self._reject(("2026-01-01T01:00:00Z", 100, "inf", 99, 101), "non-finite")
+
+    def test_zero_price_rejected(self):
+        self._reject(("2026-01-01T01:00:00Z", 0, 102, 99, 101), "zero or negative")
+
+    def test_negative_price_rejected(self):
+        self._reject(("2026-01-01T01:00:00Z", 100, 102, -99, 101), "zero or negative")
+
+    def test_high_below_low_rejected(self):
+        self._reject(("2026-01-01T01:00:00Z", 100, 98, 99, 100), "high < low")
+
+    def test_open_outside_range_rejected(self):
+        self._reject(("2026-01-01T01:00:00Z", 105, 102, 99, 101), "open outside")
+
+    def test_close_outside_range_rejected(self):
+        self._reject(("2026-01-01T01:00:00Z", 100, 102, 99, 98), "close outside")
+
+
+class RepeatedSettlementTests(unittest.TestCase):
+    def test_already_settled_folder_is_not_regraded(self):
+        with tempfile.TemporaryDirectory() as d:
+            trades = os.path.join(d, "trades")
+            os.makedirs(trades)
+            name = "WIN+10.00%_2026-01-01T0000Z_BTCUSDT"
+            review = "# Review\nOutcome: WIN+10.00%\nExit: WIN at 110.0 (candle 2026-01-01T01:00:00Z)\n"
+            folder = make_folder(trades, name, toml_text(), review=review,
+                                 candles="time,open,high,low,close\n2026-01-01T00:00:00Z,100,102,99,101\n") 
+            r = subprocess.run(
+                [sys.executable, os.path.join(SCRIPTS, "resolve_expired.py"), "--root", d, name],
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertTrue(os.path.isdir(folder))
+            with open(os.path.join(folder, "review.md"), encoding="utf-8") as fh:
+                self.assertEqual(fh.read(), review)
+
+
+class CleanAmbiguousPartitionTests(unittest.TestCase):
+    def test_casebook_separates_clean_and_ambiguous(self):
+        with tempfile.TemporaryDirectory() as d:
+            trades = os.path.join(d, "trades")
+            os.makedirs(trades)
+            make_folder(trades, "WIN+10.00%_2026-01-01T0000Z_BTCUSDT",
+                        toml_text(), review="# Review\nOutcome: WIN+10.00%\n")
+            make_folder(trades, "LOSS-5.00%_2026-01-01T0000Z_ETHUSDT",
+                        toml_text(tp=110.0, sl=95.0),
+                        review="# Review\nOutcome: LOSS-5.00%\nData quality: the first 30 minutes "
+                               "after placement are unobserved; the outcome is AMBIGUOUS\n")
+            out = subprocess.run(
+                [sys.executable, os.path.join(SCRIPTS, "casebook.py"), "--root", d],
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True).stdout
+            self.assertIn("CLEAN RESULTS  (excludes 1 ambiguous graded trade)", out)
+            self.assertIn("ALL RESULTS (includes 1 ambiguous)", out)
+            self.assertIn("AMBIGUITY  graded outcomes marked AMBIGUOUS in review.md: 1 of 2", out)
+            clean_part, all_part = out.split("ALL RESULTS (includes 1 ambiguous)", 1)
+            self.assertIn("sum % +10.00%", clean_part)
+            self.assertIn("sum % +5.00%", all_part)
+
+
+class IntervalTests(unittest.TestCase):
+    def test_fetch_reads_entry_interval(self):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "trade.toml"), "w", encoding="utf-8") as fh:
+                fh.write(toml_text(interval="5m"))
+            self.assertEqual(interval_from_toml(d), "5m")
+
+    def test_fetch_fails_without_interval(self):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "trade.toml"), "w", encoding="utf-8") as fh:
+                fh.write(toml_text(interval=None))
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                with self.assertRaises(SystemExit):
+                    interval_from_toml(d)
+            self.assertIn("entry.interval", err.getvalue())
 
 
 if __name__ == "__main__":

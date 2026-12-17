@@ -98,19 +98,20 @@ PENDING -> EXPIRED         (agent-closed at stage 0)
 ## trade.toml
 
 Written only by `finalize.py`, never by hand. Its fields are exactly `symbol`, `side`, an
-`[entry]` table with `type` (plus `price` for a resting order, `ref_price` for `MARKET`), an
+`[entry]` table with `type` and `interval` (plus `price` for a resting order, `ref_price` for `MARKET`), an
 `[exit]` table with `tp` and `sl`, and a `[schedule]` table with `place_at`:
 
 ```
 symbol     "BTCUSDT"
 side       LONG | SHORT
-[entry]    type = MARKET | LIMIT | STOP | STOP_MARKET ; price required for LIMIT / STOP / STOP_MARKET and absent for MARKET; ref_price required for MARKET, absent otherwise
+[entry]    type = MARKET | LIMIT | STOP | STOP_MARKET ; interval = candle interval used for settlement (e.g. 1m, 5m, 15m, 1h, 4h, 1d); price required for LIMIT / STOP / STOP_MARKET and absent for MARKET; ref_price required for MARKET, absent otherwise
 [exit]     tp, sl - both required, one-click TP/SL bracket on the user's venue
 [schedule] place_at = 2026-10-19T09:00:00Z - the moment the ticket was given, the only schedule field
 ```
 
 The ticket format has no size field: one ticket is one full position, never a half or fractional size.
 
+`--interval` is required and must be one of the Aster kline intervals the fetcher supports (`1m`, `3m`, `5m`, `15m`, `30m`, `1h`, `2h`, `4h`, `6h`, `8h`, `12h`, `1d`, `3d`, `1w`); it is persisted as `entry.interval` and `fetch_candles.py` reads it (legacy folders without `entry.interval` must pass `--interval` explicitly, and settlement falls back to `1h` with an explicit note).
 `--price` is required for `LIMIT`, `STOP` and `STOP_MARKET` and is not passed for `MARKET`;
 `--ref-price` is required for `MARKET` - it is the market price the levels are checked
 against and it is persisted as `entry.ref_price`, so a MARKET fill has a reference for its R

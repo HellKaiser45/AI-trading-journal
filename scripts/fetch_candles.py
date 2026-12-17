@@ -3,12 +3,13 @@
 
   fetch_candles.py [--root ROOT] FOLDER [--now T] [--interval I]
 
-Reads the symbol, schedule.place_at and timeframe from FOLDER/trade.toml, fetches
+Reads the symbol, schedule.place_at and entry.interval from FOLDER/trade.toml, fetches
 klines from https://fapi.asterdex.com/fapi/v1/klines for place_at -> now (UTC), and
 atomically writes FOLDER/outcome_candles.csv with the header time,open,high,low,close.
-The timeframe is read from trade.toml when present (top-level or [data] timeframe);
---interval overrides it, and the fallback is 1h. A bad symbol, an API error or a
-network failure exits with a clear error message, never a traceback.
+The interval is read from entry.interval in trade.toml; --interval overrides it (a
+legacy folder without entry.interval must pass --interval explicitly, otherwise the
+script fails). A bad symbol, an API error or a network failure exits with a clear
+error message, never a traceback.
 '''
 import argparse
 import csv
@@ -35,11 +36,11 @@ def interval_from_toml(path, override=None):
     if override:
         return override
     raw = read_trade_toml(os.path.join(path, 'trade.toml'))
-    for key in (('', 'timeframe'), ('data', 'timeframe'), ('schedule', 'timeframe')):
-        val = raw.get(key)
-        if isinstance(val, str) and val:
-            return val
-    return '1h'
+    val = raw.get(('entry', 'interval'))
+    if isinstance(val, str) and val:
+        return val
+    die('trade.toml has no entry.interval; pass --interval explicitly '
+        '(legacy folders have no recorded interval)', PREFIX)
 
 
 def interval_ms(interval):
@@ -143,7 +144,7 @@ def main():
                     help='repository root or trades directory (default: repo root inferred from scripts/)')
     ap.add_argument('folder', help='folder name (or path) of the trade')
     ap.add_argument('--now', help='end cap (default: utcnow)')
-    ap.add_argument('--interval', help='timeframe override (default: trade.toml timeframe, else 1h)')
+    ap.add_argument('--interval', help='timeframe override (default: entry.interval from trade.toml)')
     a = ap.parse_args()
 
     root = str(trades_root(a.root))

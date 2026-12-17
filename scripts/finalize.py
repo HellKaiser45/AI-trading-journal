@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 '''finalize.py: the only legal way to end an agent run on an IDEA folder.
 
-  finalize.py [--root ROOT] FOLDER --side LONG|SHORT --type MARKET|LIMIT|STOP|STOP_MARKET [--price P] [--ref-price R] --tp X --sl Y
+  finalize.py [--root ROOT] FOLDER --side LONG|SHORT --type MARKET|LIMIT|STOP|STOP_MARKET [--price P] [--ref-price R] --interval I --tp X --sl Y
 
 --price is required for LIMIT / STOP / STOP_MARKET; --ref-price is required for MARKET and is
 persisted to trade.toml as entry.ref_price so an R multiple can be computed for a MARKET fill.
@@ -19,8 +19,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from journal import (DATETIME, ENTRY_TYPES, FOLDER_RE, NL, REPO_ROOT, TomlError,  # noqa: E402
-                     die, num, read_trade_toml, trades_root, validate_trade)
+from journal import (ASTER_INTERVALS, DATETIME, ENTRY_TYPES, FOLDER_RE, NL,  # noqa: E402
+                     REPO_ROOT, TomlError, die, num, read_trade_toml, trades_root,
+                     validate_trade)
 
 PREFIX = 'FINALIZE FAILED: '
 
@@ -55,9 +56,13 @@ def main():
     ap.add_argument('--ref-price', dest='ref_price', type=float,
                     help='current market reference price; required for MARKET (validates levels, ' +
                          'is persisted as entry.ref_price, prints %%)')
+    ap.add_argument('--interval', required=True,
+                    help='candle interval for settlement, one of: ' + ', '.join(ASTER_INTERVALS))
     ap.add_argument('--tp', type=float, required=True, help='take-profit level')
     ap.add_argument('--sl', type=float, required=True, help='stop-loss level')
     a = ap.parse_args()
+    if a.interval not in ASTER_INTERVALS:
+        die('--interval must be one of %s (got %r)' % (', '.join(ASTER_INTERVALS), a.interval), PREFIX)
     path, name, symbol = resolve(str(trades_root(a.root)), a.folder)
     root = os.path.dirname(os.path.abspath(path))
     toml_path = os.path.join(path, 'trade.toml')
@@ -83,7 +88,8 @@ def main():
 
     lines = ['# trade.toml: written by finalize.py, do not edit by hand',
              'symbol   = ' + q(symbol), 'side     = ' + q(a.side), '',
-             '[entry]', 'type     = ' + q(a.etype)]
+             '[entry]', 'type     = ' + q(a.etype),
+             'interval = ' + q(a.interval)]
     if a.price is not None:
         lines.append('price    = ' + num(a.price))
     if a.ref_price is not None:

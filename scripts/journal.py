@@ -33,6 +33,8 @@ TOML_KEY = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.+)$")
 NUMBER = re.compile(r"^[+-]?\d+(\.\d+)?$")
 DATETIME = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 ENTRY_TYPES = ("MARKET", "LIMIT", "STOP", "STOP_MARKET")
+# Candle intervals the Aster klines fetcher supports (entry.interval grammar).
+ASTER_INTERVALS = ("1m", "3m", "5m", "15m", "30m", "1h", "2h", "4h", "6h", "8h", "12h", "1d", "3d", "1w")
 # Per-stage file contract: IDEA has the four template files, a live folder adds the
 # prediction, ticket and candles, and a terminal folder also has its review and recap.
 REQUIRED_IDEA = ("chart.svg", "decision_tree.dot", "graphpoints.csv", "research_log.txt")
@@ -191,6 +193,11 @@ def validate_trade(data):
     ref_price = get("entry", "ref_price", required=False)
     if ref_price is not None and not isinstance(ref_price, float):
         raise TomlError("entry.ref_price must be a number")
+    # entry.interval records the candle size the ticket was written on. Legacy
+    # folders predate it, so it stays optional and parses as None.
+    interval = get("entry", "interval", required=False)
+    if interval is not None and interval not in ASTER_INTERVALS:
+        raise TomlError("entry.interval must be one of %s" % ", ".join(ASTER_INTERVALS))
     # Levels must bracket the entry: an impossible ticket cannot be graded, so it is
     # rejected here rather than in any one consumer (same rule as finalize.py).
     if (sl >= tp) if side == "LONG" else (tp >= sl):
@@ -212,8 +219,8 @@ def validate_trade(data):
     role = get("checkmate", "role", required=False)
     return {
         "symbol": symbol, "side": side, "etype": etype, "price": price,
-        "ref_price": ref_price, "tp": tp, "sl": sl, "place_at": place_at,
-        "group": group, "role": role,
+        "ref_price": ref_price, "interval": interval, "tp": tp, "sl": sl,
+        "place_at": place_at, "group": group, "role": role,
     }
 
 

@@ -30,6 +30,7 @@ outcome is recorded as AMBIGUOUS in review.md (the outcome is still written).
 import argparse
 import csv
 import datetime
+import math
 import os
 import subprocess
 import sys
@@ -79,6 +80,17 @@ def load_candles(path, t0, t1):
                 die('unreadable row in outcome_candles.csv: %r' % (r,), PREFIX)
             if t in rows:
                 die('duplicate timestamp in outcome_candles.csv: %s' % ts(t), PREFIX)
+            o, h, l, c = ohlc
+            if not all(math.isfinite(x) for x in ohlc):
+                die('non-finite price in outcome_candles.csv at %s: %r' % (ts(t), ohlc), PREFIX)
+            if any(x <= 0 for x in ohlc):
+                die('zero or negative price in outcome_candles.csv at %s: %r' % (ts(t), ohlc), PREFIX)
+            if h < l:
+                die('high < low in outcome_candles.csv at %s: high=%s low=%s' % (ts(t), h, l), PREFIX)
+            if not (l <= o <= h):
+                die('open outside [low, high] in outcome_candles.csv at %s: open=%s low=%s high=%s' % (ts(t), o, l, h), PREFIX)
+            if not (l <= c <= h):
+                die('close outside [low, high] in outcome_candles.csv at %s: close=%s low=%s high=%s' % (ts(t), c, l, h), PREFIX)
             rows[t] = ohlc
     times = sorted(t for t in rows if t0 <= t < t1)
     if len(times) < 2:
@@ -181,10 +193,15 @@ def set_status(root, name, status, note, force=False):
     return r.stdout.strip().split(' -> ')[-1]
 
 
-def write_review(path, final, res, candles, step, info, first_gap=None):
+def write_review(path, final, res, candles, step, info, first_gap=None,
+                 interval=None, legacy_interval=False):
     lines = ['# Review: ' + os.path.basename(path), '', 'Outcome: ' + final,
              'Window: %s to %s, %d candles, step %s (outcome_candles.csv)' % (
                  ts(info['place_at']), ts(candles[-1][0]), len(candles), step),
+             'Interval: %s%s' % (
+                 interval or 'unknown',
+                 ' (legacy folder without entry.interval; assumed %s)' % interval
+                 if legacy_interval else ''),
              'Fill: %s at %s (candle %s)' % (
                  info['etype'], num(res['fill_px']), ts(candles[res['fill_i']][0])),
              'Exit: %s at %s (candle %s)' % (
@@ -281,6 +298,10 @@ def main():
     if a.dry_run:
         print('%s would become %s' % (name, final))
         return
+    interval = info.get('interval')
+    legacy_interval = interval is None
+    if legacy_interval:
+        interval = '1h'
     cur = name
     if m.group('status') == 'PENDING':
         cur = set_status(root, cur, 'OPEN', '%s filled in candle %s' % (
@@ -288,7 +309,8 @@ def main():
     notes = {'WIN': 'tp touched', 'LOSS': 'sl touched'}
     note = res.get('label_note') or notes[kind]
     cur = set_status(root, cur, final, note + ' (resolve_expired.py)', a.force)
-    write_review(os.path.join(root, cur), final, res, candles, step, info, first_gap)
+    write_review(os.path.join(root, cur), final, res, candles, step, info, first_gap,
+                 interval=interval, legacy_interval=legacy_interval)
     print('%s -> %s' % (name, cur))
 
 
