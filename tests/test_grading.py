@@ -195,7 +195,7 @@ class ValidatorTests(unittest.TestCase):
 
 def toml_text(side="LONG", etype="LIMIT", price=100.0, ref_price=None,
               interval="1h", tp=110.0, sl=95.0, place_at="2026-01-01T00:00:00Z",
-              symbol="BTCUSDT"):
+              symbol="BTCUSDT", fill_price=None):
     lines = [
         'symbol   = "%s"' % symbol,
         'side     = "%s"' % side,
@@ -207,6 +207,8 @@ def toml_text(side="LONG", etype="LIMIT", price=100.0, ref_price=None,
         lines.append('price    = %s' % price)
     if ref_price is not None:
         lines.append('ref_price = %s' % ref_price)
+    if fill_price is not None:
+        lines.append('fill_price = %s' % fill_price)
     lines += ['', '[exit]', 'tp       = %s' % tp, 'sl       = %s' % sl,
               '', '[schedule]', 'place_at  = ' + place_at, '']
     return "\n".join(lines)
@@ -358,6 +360,207 @@ class IntervalTests(unittest.TestCase):
                 with self.assertRaises(SystemExit):
                     interval_from_toml(d)
             self.assertIn("entry.interval", err.getvalue())
+
+
+CANDLES_WIN = ("time,open,high,low,close\n"
+               "2026-01-01T00:00:00Z,100,101,99,100\n"
+               "2026-01-01T01:00:00Z,100,111,99,110\n")
+CANDLES_LOSS = ("time,open,high,low,close\n"
+                "2026-01-01T00:00:00Z,100,101,99,100\n"
+                "2026-01-01T01:00:00Z,100,101,94,95\n")
+
+
+def run_script(script, args):
+    return subprocess.run(
+        [sys.executable, os.path.join(SCRIPTS, script)] + args,
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
+
+
+class FillPriceTests(unittest.TestCase):
+    def _settle(self, d, name, now="2026-01-01T02:00:00Z"):
+        return run_script("resolve_expired.py", ["--root", d, name, "--now", now])
+
+    def _toml(self, folder):
+        with open(os.path.join(folder, "trade.toml"), encoding="utf-8") as fh:
+            return fh.read()
+
+    def test_win_writes_fill_price_to_trade_toml(self):
+        with tempfile.TemporaryDirectory() as d:
+            trades = os.path.join(d, "trades")
+            os.makedirs(trades)
+            name = "PENDING_2026-01-01T0000Z_BTCUSDT"
+            make_folder(trades, name, toml_text(tp=110.0, sl=95.0), candles=CANDLES_WIN)
+            r = self._settle(d, name)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            done = os.path.join(trades, "WIN+10.00%_2026-01-01T0000Z_BTCUSDT")
+            self.assertTrue(os.path.isdir(done), r.stdout + r.stderr)
+            self.assertIn("fill_price = 100.0", self._toml(done))
+
+    def test_loss_writes_fill_price_to_trade_toml(self):
+        with tempfile.TemporaryDirectory() as d:
+            trades = os.path.join(d, "trades")
+            os.makedirs(trades)
+            name = "PENDING_2026-01-01T0000Z_BTCUSDT"
+            make_folder(trades, name, toml_text(tp=110.0, sl=95.0), candles=CANDLES_LOSS)
+            r = self._settle(d, name)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            done = os.path.join(trades, "LOSS-5.00%_2026-01-01T0000Z_BTCUSDT")
+            self.assertTrue(os.path.isdir(done), r.stdout + r.stderr)
+            self.assertIn("fill_price = 100.0", self._toml(done))
+
+    def test_unfilled_and_close_do_not_write_fill_price(self):
+        cases = (
+            ("UNFILLED", "time,open,high,low,close\n"
+                         "2026-01-01T00:00:00Z,105,107,101,104\n"
+                         "2026-01-01T01:00:00Z,104,108,102,106\n"),
+            ("CLOSE", "time,open,high,low,close\n"
+                      "2026-01-01T00:00:00Z,105,111,104,110\n"
+                      "2026-01-01T01:00:00Z,110,111,109,110\n"),
+        )
+        for label, csv_text in cases:
+            with self.subTest(outcome=label), tempfile.TemporaryDirectory() as d:
+                trades = os.path.join(d, "trades")
+                os.makedirs(trades)
+                name = "PENDING_2026-01-01T0000Z_BTCUSDT"
+                folder = make_folder(trades, name, toml_text(tp=110.0, sl=95.0),
+                                     candles=csv_text)
+                r = self._settle(d, name)
+                self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+                self.assertTrue(os.path.isdir(folder), "folder was renamed: " + r.stdout)
+                self.assertNotIn("fill_price", self._toml(folder))
+
+    def test_rerun_on_terminal_folder_is_refused_and_fill_price_not_duplicated(self):
+        with tempfile.TemporaryDirectory() as d:
+            trades = os.path.join(d, "trades")
+            os.makedirs(trades)
+            name = "PENDING_2026-01-01T0000Z_BTCUSDT"
+            make_folder(trades, name, toml_text(tp=110.0, sl=95.0), candles=CANDLES_WIN)
+            r = self._settle(d, name)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            done_name = "WIN+10.00%_2026-01-01T0000Z_BTCUSDT"
+            done = os.path.join(trades, done_name)
+            before = self._toml(done)
+            self.assertEqual(before.count("fill_price"), 1)
+            r2 = self._settle(d, done_name)
+            self.assertNotEqual(r2.returncode, 0)
+            self.assertEqual(self._toml(done), before)
+            self.assertEqual(self._toml(done).count("fill_price"), 1)
+
+
+class DataQualityTests(unittest.TestCase):
+    def _settle(self, d, name, now):
+        return run_script("resolve_expired.py", ["--root", d, name, "--now", now])
+
+    def _settled_review(self, d, now):
+        trades = os.path.join(d, "trades")
+        os.makedirs(trades)
+        name = "PENDING_2026-01-01T0000Z_BTCUSDT"
+        make_folder(trades, name, toml_text(tp=110.0, sl=95.0), candles=self.csv)
+        r = self._settle(d, name, now)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        done = os.path.join(trades, "WIN+10.00%_2026-01-01T0000Z_BTCUSDT")
+        self.assertTrue(os.path.isdir(done), r.stdout + r.stderr)
+        with open(os.path.join(done, "review.md"), encoding="utf-8") as fh:
+            return fh.read()
+
+    csv = ("time,open,high,low,close\n"
+           "2026-01-01T00:00:00Z,100,101,99,100\n"
+           "2026-01-01T01:00:00Z,100,101,99,100\n"
+           "2026-01-01T03:00:00Z,100,111,99,110\n"
+           "2026-01-01T04:00:00Z,110,111,109,110\n")
+
+    def test_missing_candle_inside_window_settles_but_is_flagged_ambiguous(self):
+        with tempfile.TemporaryDirectory() as d:
+            text = self._settled_review(d, "2026-01-01T05:00:00Z")
+            self.assertIn("Data quality:", text)
+            self.assertIn("missing candles between 2026-01-01T01:00:00Z and "
+                          "2026-01-01T03:00:00Z", text)
+            self.assertIn("AMBIGUOUS", text)
+            out = run_script("casebook.py", ["--root", d]).stdout
+            self.assertIn("CLEAN RESULTS  (excludes 1 ambiguous graded trade)", out)
+            self.assertIn("AMBIGUITY  graded outcomes marked AMBIGUOUS in review.md: 1 of 1", out)
+
+    def test_complete_series_has_no_data_quality_line(self):
+        with tempfile.TemporaryDirectory() as d:
+            trades = os.path.join(d, "trades")
+            os.makedirs(trades)
+            name = "PENDING_2026-01-01T0000Z_BTCUSDT"
+            make_folder(trades, name, toml_text(tp=110.0, sl=95.0), candles=CANDLES_WIN)
+            r = self._settle(d, name, "2026-01-01T02:00:00Z")
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            done = os.path.join(trades, "WIN+10.00%_2026-01-01T0000Z_BTCUSDT")
+            with open(os.path.join(done, "review.md"), encoding="utf-8") as fh:
+                text = fh.read()
+            self.assertNotIn("Data quality:", text)
+            self.assertNotIn("AMBIGUOUS", text)
+
+    def test_csv_spacing_finer_than_interval_is_a_spacing_mismatch(self):
+        with tempfile.TemporaryDirectory() as d:
+            trades = os.path.join(d, "trades")
+            os.makedirs(trades)
+            name = "PENDING_2026-01-01T0000Z_BTCUSDT"
+            make_folder(trades, name, toml_text(interval="1h", tp=110.0, sl=95.0),
+                        candles=("time,open,high,low,close\n"
+                                 "2026-01-01T00:00:00Z,100,101,99,100\n"
+                                 "2026-01-01T00:15:00Z,100,105,99,104\n"
+                                 "2026-01-01T00:30:00Z,100,111,99,110\n"))
+            r = self._settle(d, name, "2026-01-01T02:00:00Z")
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            done = os.path.join(trades, "WIN+10.00%_2026-01-01T0000Z_BTCUSDT")
+            self.assertTrue(os.path.isdir(done), r.stdout + r.stderr)
+            with open(os.path.join(done, "review.md"), encoding="utf-8") as fh:
+                text = fh.read()
+            self.assertIn("candle spacing 15m differs from configured interval step 1.0h", text)
+            self.assertIn("AMBIGUOUS", text)
+            self.assertNotIn("missing candles", text)
+            self.assertIn("step 1:00:00", text)
+
+
+class FillPriceRiskTests(unittest.TestCase):
+    def test_casebook_r_uses_fill_price_when_present(self):
+        with tempfile.TemporaryDirectory() as d:
+            trades = os.path.join(d, "trades")
+            os.makedirs(trades)
+            make_folder(trades, "WIN+10.00%_2026-01-01T0000Z_BTCUSDT",
+                        toml_text(price=100.0, fill_price=101.0, tp=110.0, sl=95.0),
+                        review="# Review\nOutcome: WIN+10.00%\n")
+            out = run_script("casebook.py", ["--root", d]).stdout
+            self.assertIn("[risk from fill_price]", out)
+            self.assertIn("(fill_price risk: 1)", out)
+            self.assertIn("R +1.68", out)
+            self.assertIn("(risk 5.94%, result +10.00%)", out)
+
+
+class ChartIntervalTests(unittest.TestCase):
+    def _finalize(self, d, extra):
+        return run_script("finalize.py", [
+            "--root", d, "IDEA_2026-01-01T0000Z_BTCUSDT", "--side", "LONG",
+            "--type", "LIMIT", "--price", "100", "--interval", "1h",
+            "--tp", "110", "--sl", "95"] + extra)
+
+    def test_missing_chart_interval_errors(self):
+        with tempfile.TemporaryDirectory() as d:
+            trades = os.path.join(d, "trades")
+            os.makedirs(trades)
+            folder = make_folder(trades, "IDEA_2026-01-01T0000Z_BTCUSDT", "")
+            r = self._finalize(d, [])
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("--chart-interval", r.stderr)
+            self.assertTrue(os.path.isdir(folder))
+
+    def test_chart_interval_and_interval_both_written(self):
+        with tempfile.TemporaryDirectory() as d:
+            trades = os.path.join(d, "trades")
+            os.makedirs(trades)
+            make_folder(trades, "IDEA_2026-01-01T0000Z_BTCUSDT", "")
+            r = self._finalize(d, ["--chart-interval", "15m"])
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            done = os.path.join(trades, "PENDING_2026-01-01T0000Z_BTCUSDT")
+            self.assertTrue(os.path.isdir(done), r.stdout + r.stderr)
+            with open(os.path.join(done, "trade.toml"), encoding="utf-8") as fh:
+                text = fh.read()
+            self.assertIn('interval = "1h"', text)
+            self.assertIn('chart_interval = "15m"', text)
 
 
 if __name__ == "__main__":

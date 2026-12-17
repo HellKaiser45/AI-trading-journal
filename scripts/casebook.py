@@ -95,10 +95,13 @@ def settlement_time(path, place_dt):
 def risk_anchor(row):
     """Entry price used as the R risk anchor, with its source.
 
-    Returns (price, source) where source is 'price' for a recorded limit/stop entry
-    or 'ref_price' for a MARKET ticket graded from entry.ref_price, or None when the
-    folder records neither (legacy MARKET folders stay excluded from R).
+    Priority: the simulated fill (entry.fill_price, written by the settlement
+    engine) over the recorded resting-order price (entry.price) over the MARKET
+    reference price (entry.ref_price). Returns (price, source) with source one of
+    'fill_price', 'price', 'ref_price', or None when the folder records none.
     """
+    if row.get('fill_price') is not None and row.get('fill_price') != 0:
+        return row['fill_price'], 'fill_price'
     if row.get('entry') is not None and row.get('entry') != 0:
         return row['entry'], 'price'
     if row.get('ref_price') is not None and row.get('ref_price') != 0:
@@ -195,13 +198,18 @@ def main():
     for name, path, m in iter_trades(root):
         kind, pct = parse_status(m.group('status'))
         info = None
+        fill_price = None
         toml_path = os.path.join(path, 'trade.toml')
         if os.path.exists(toml_path):
             try:
-                info = validate_trade(read_trade_toml(toml_path))
+                raw = read_trade_toml(toml_path)
+                info = validate_trade(raw)
             except (TomlError, OSError, UnicodeDecodeError) as e:
                 print('warning: skip %s: %s' % (name, e), file=sys.stderr)
                 continue
+            fp = raw.get(('entry', 'fill_price'))
+            if isinstance(fp, float):
+                fill_price = fp
         place_at = info.get('place_at') if info else None
         dt_tok = m.group('dt')
         try:
@@ -216,6 +224,7 @@ def main():
             'etype': info['etype'] if info else '-',
             'entry': info['price'] if info else None,
             'ref_price': info['ref_price'] if info else None,
+            'fill_price': fill_price,
             'interval': info.get('interval') if info else None,
             'sl': info['sl'] if info else None,
             'place_at': place_at,
@@ -272,6 +281,8 @@ def main():
         top5_sum = sum(top5) if top5 else None
         top5_share = (top5_sum / total_sum * 100.0) if (total_sum and top5_sum is not None) else None
         rvs = [v[2] for v in r_vals]
+        fill_count = sum(1 for v in r_vals if v[3] == 'fill_price')
+        price_count = sum(1 for v in r_vals if v[3] == 'price')
         ref_count = sum(1 for v in r_vals if v[3] == 'ref_price')
         gross_win = sum(rv for rv in rvs if rv > 0)
         gross_loss = -sum(rv for rv in rvs if rv < 0)
@@ -288,9 +299,9 @@ def main():
             sum(1 for r in settled if r['kind'] == 'EXPIRED'),
             'EXPIRED+-%', sum(1 for r in settled if r['kind'] == 'EXPIRED_PCT'),
             fmt_pct(total_sum), fmt_pct(total_mean)))
-        lines.append('R MULTIPLE  graded=%d  with risk=%d  sum R %s  mean R %s  (no entry price: %d)  (ref_price risk: %d)' % (
+        lines.append('R MULTIPLE  graded=%d  with risk=%d  sum R %s  mean R %s  (no entry price: %d)  (fill_price risk: %d)  (price risk: %d)  (ref_price risk: %d)' % (
             len(graded), len(r_vals), _r(sum_r), _r(mean_r),
-            len(graded) - len(r_vals), ref_count))
+            len(graded) - len(r_vals), fill_count, price_count, ref_count))
         lines.append('FEES  assumed %.2f%% round trip per graded trade (--fee-bps %d, n=%d) -> net %% %s  net R %s (n=%d)' % (
             fee, args.fee_bps, len(graded), fmt_pct(net_sum), _r(net_sum_r), len(net_r_vals)))
         lines.append('CONCENTRATION  top %d of %d graded = %s pts of %s pts (%s of total)' % (
@@ -371,11 +382,16 @@ def main():
     print()
     print('R MULTIPLE PER SETTLED TRADE (R = result% / risk%)')
     for r, risk, rv, src in sorted(r_vals, key=lambda x: x[0]['folder']):
-        note = '  [risk from entry.ref_price]' if src == 'ref_price' else ''
+        if src == 'fill_price':
+            note = '  [risk from fill_price]'
+        elif src == 'ref_price':
+            note = '  [risk from entry.ref_price]'
+        else:
+            note = ''
         print('  %-48s %s  R %s  (risk %.2f%%, result %s)%s' % (
             r['folder'], r['side'], _r(rv), risk, fmt_pct(r['pct']), note))
     if graded_all and len(graded_all) > len(r_vals):
-        print('  (%d graded trades without an entry price or ref_price have no R)' % (
+        print('  (%d graded trades without a fill_price, entry price or ref_price have no R)' % (
             len(graded_all) - len(r_vals)))
     print('AMBIGUITY  graded outcomes marked AMBIGUOUS in review.md: %d of %d (n=%d)' % (
         len(amb), len(graded_all), len(graded_all)))

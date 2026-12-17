@@ -103,7 +103,7 @@ There are no rules for this decision - no preferred side, level, distance, order
 
 ### 5. Finalize
 
-Write the trade with `python3 scripts/finalize.py FOLDER --side S --type T [--price P] --interval I --tp X --sl Y`, where `--interval` is required (one of the Aster kline intervals the fetcher supports, persisted as `entry.interval`); `FOLDER` is the IDEA folder started in stage 1. `--price` is required for `LIMIT` / `STOP` / `STOP_MARKET` and absent for `MARKET`; `--ref-price` is required for `MARKET` and is written to `trade.toml` as `ref_price`. `finalize.py` checks **only** the shape of the record - that `TP` and `SL` sit on the correct sides of each other and of the entry, that the entry sits between them, that the order is one the user's venue can take (verify what your venue supports) - stamps `place_at` with the current UTC time, writes `trade.toml`, renames the folder to `PENDING` or `OPEN`, and prints the clean BRIEF block on `stdout`. It has no opinion about the numbers and emits no warning about them.
+Write the trade with `python3 scripts/finalize.py FOLDER --side S --type T [--price P] --interval I --chart-interval CI --tp X --sl Y`, where `--interval` is required (one of the Aster kline intervals the fetcher supports, persisted as `entry.interval`) and `--chart-interval` is required too (the timeframe of the chart the user showed, persisted as `entry.chart_interval`; `--interval` is the settlement timeframe the grader fetches); `FOLDER` is the IDEA folder started in stage 1. `--price` is required for `LIMIT` / `STOP` / `STOP_MARKET` and absent for `MARKET`; `--ref-price` is required for `MARKET` and is written to `trade.toml` as `ref_price`. `finalize.py` checks **only** the shape of the record - that `TP` and `SL` sit on the correct sides of each other and of the entry, that the entry sits between them, that the order is one the user's venue can take (verify what your venue supports) - stamps `place_at` with the current UTC time, writes `trade.toml`, renames the folder to `PENDING` or `OPEN`, and prints the clean BRIEF block on `stdout`. It has no opinion about the numbers and emits no warning about them.
 
 ### 6. Settle
 
@@ -124,7 +124,7 @@ All scripts are stdlib-only Python 3.8+. Run them from the repository root; `--r
 
 ```
 python3 scripts/book_review.py     [--root ROOT] [--now T]
-python3 scripts/finalize.py        [--root ROOT] FOLDER --side LONG|SHORT --type MARKET|LIMIT|STOP|STOP_MARKET [--price P] [--ref-price R] --interval I --tp X --sl Y  # --price for LIMIT/STOP/STOP_MARKET, --ref-price for MARKET, --interval required
+python3 scripts/finalize.py        [--root ROOT] FOLDER --side LONG|SHORT --type MARKET|LIMIT|STOP|STOP_MARKET [--price P] [--ref-price R] --interval I --chart-interval CI --tp X --sl Y  # --price for LIMIT/STOP/STOP_MARKET, --ref-price for MARKET, --interval and --chart-interval required
 python3 scripts/fetch_candles.py   [--root ROOT] FOLDER [--now T] [--interval I]  # interval read from entry.interval; --interval required for legacy folders
 python3 scripts/set_status.py      [--root ROOT] FOLDER NEW_STATUS [--note TEXT] [--force]
 python3 scripts/resolve_expired.py [--root ROOT] [FOLDER] [--list] [--now T] [--dry-run] [--force]

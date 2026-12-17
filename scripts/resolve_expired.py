@@ -40,9 +40,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from journal import (CANDLE_FILENAMES, FOLDER_RE, NL, REPO_ROOT, TomlError,  # noqa: E402
-                     die, iter_trades, load_trade, num, parse_iso, sl_crossed,
-                     status_of, tp_crossed, trades_root, ts)
+from journal import (CANDLE_FILENAMES, FOLDER_RE, NL, REPO_ROOT, TOML_HEADER,  # noqa: E402
+                     TOML_KEY, TomlError, die, iter_trades, load_trade, num,
+                     parse_iso, sl_crossed, status_of, tp_crossed, trades_root, ts)
 
 TIME_COLS = ('time', 'timestamp', 'open_time', 'datetime', 'date')
 PREFIX = 'RESOLVE FAILED: '
@@ -55,7 +55,95 @@ def _dur(td):
     return '%.0fm' % (s / 60.0)
 
 
-def load_candles(path, t0, t1):
+def interval_ms(interval):
+    units = {'s': 1000, 'm': 60 * 1000, 'h': 60 * 60 * 1000,
+             'd': 24 * 60 * 60 * 1000, 'w': 7 * 24 * 60 * 60 * 1000}
+    s = str(interval).strip()
+    unit = s[-1:]
+    if unit in units:
+        try:
+            n = int(s[:-1])
+        except ValueError:
+            n = 0
+        if n > 0:
+            return n * units[unit]
+    die('cannot parse entry.interval %r (expected e.g. 1m, 15m, 1h, 4h, 1d)' % interval, PREFIX)
+
+
+def _gap_issues(candles, step, had_interval):
+    """Return (holes, spacing_mismatch) for an already-selected candle window.
+
+    holes: list of (prev_time, next_time, gap) where gap > step (incomplete data).
+    spacing_mismatch: actual min spacing when it is finer than the configured step,
+    i.e. the CSV spacing does not match entry.interval; otherwise None.
+    """
+    holes = []
+    for a, b in zip(candles, candles[1:]):
+        g = b[0] - a[0]
+        if g > step:
+            holes.append((a[0], b[0], g))
+    spacing_mismatch = None
+    if had_interval and len(candles) >= 2:
+        min_gap = min(b[0] - a[0] for a, b in zip(candles, candles[1:]))
+        if min_gap < step:
+            spacing_mismatch = min_gap
+    return holes, spacing_mismatch
+
+
+def write_fill_price(path, fill_px):
+    """Persist [entry] fill_price into trade.toml atomically, preserving all else."""
+    toml_path = os.path.join(path, 'trade.toml')
+    with open(toml_path, encoding='utf-8', newline='') as fh:
+        text = fh.read()
+    lines = text.splitlines(keepends=True)
+    entry_start = None
+    entry_end = len(lines)
+    for i, raw in enumerate(lines):
+        m = TOML_HEADER.match(raw.strip())
+        if not m:
+            continue
+        if m.group(1) == 'entry' and entry_start is None:
+            entry_start = i
+        elif entry_start is not None and entry_end == len(lines):
+            entry_end = i
+    new_line = 'fill_price = ' + num(fill_px) + NL
+    if entry_start is None:
+        body = text if (not text or text.endswith(NL)) else text + NL
+        out_text = body + NL + '[entry]' + NL + new_line
+    else:
+        replace_idx = None
+        last_key_idx = entry_start
+        for i in range(entry_start + 1, entry_end):
+            stripped = lines[i].strip()
+            if not stripped:
+                continue
+            m = TOML_KEY.match(stripped)
+            if m:
+                last_key_idx = i
+                if m.group(1) == 'fill_price':
+                    replace_idx = i
+        if replace_idx is not None:
+            lines[replace_idx] = new_line
+        else:
+            if not lines[last_key_idx].endswith(('\n', '\r')):
+                lines[last_key_idx] = lines[last_key_idx] + NL
+            lines.insert(last_key_idx + 1, new_line)
+        out_text = ''.join(lines)
+    tmp = os.path.join(path, '.trade.toml.tmp')
+    try:
+        with open(tmp, 'w', encoding='utf-8', newline='') as fh:
+            fh.write(out_text)
+        os.replace(tmp, toml_path)
+    except OSError as e:
+        try:
+            if os.path.exists(tmp):
+                os.remove(tmp)
+        except OSError:
+            pass
+        die('cannot write fill_price to %s: %s' % (toml_path, e), PREFIX)
+
+
+def load_candles(path, t0, t1, interval=None):
     f = None
     for fname in CANDLE_FILENAMES:
         cand = os.path.join(path, fname)
@@ -101,7 +189,10 @@ def load_candles(path, t0, t1):
     if len(all_times) < 2:
         die('fewer than 2 candles between place_at and now', PREFIX)
     all_gaps = [b - a for a, b in zip(all_times, all_times[1:])]
-    step = min(all_gaps)
+    if interval is not None:
+        step = datetime.timedelta(milliseconds=interval_ms(interval))
+    else:
+        step = min(all_gaps)
     times = [t for t in all_times if t < t1 and t + step > t0]
     if len(times) < 2:
         die('fewer than 2 candles between place_at and now', PREFIX)
@@ -224,6 +315,14 @@ def write_review(path, final, res, candles, step, info, first_gap=None,
     elif first_gap is not None:
         lines.append('Placement falls inside the first candle; intrabar sequence unknown, '
                      'graded with the conservative fill model.')
+    had_interval = not legacy_interval
+    holes, spacing_mismatch = _gap_issues(candles, step, had_interval)
+    for a_t, b_t, g in holes:
+        lines.append('Data quality: missing candles between %s and %s (%s gap > step %s); '
+                     'the outcome is AMBIGUOUS' % (ts(a_t), ts(b_t), _dur(g), _dur(step)))
+    if spacing_mismatch is not None:
+        lines.append('Data quality: candle spacing %s differs from configured interval step %s; '
+                     'the outcome is AMBIGUOUS' % (_dur(spacing_mismatch), _dur(step)))
     lines += ['',
               'Rules: MARKET fills at the worse of the first candle open and close;',
               'STOP/STOP_MARKET fills at the worse of the stop and the trigger open (a gap fills at the gap);',
@@ -284,13 +383,23 @@ def main():
         die('bad trade.toml in %s: %s' % (path, e), PREFIX)
     if info['place_at'] > now:
         die('%s is placed in the future (%s)' % (name, ts(info['place_at'])), PREFIX)
-    candles, step = load_candles(path, info['place_at'], now)
+    interval_cfg = info.get('interval')
+    candles, step = load_candles(path, info['place_at'], now, interval=interval_cfg)
     first_gap = candles[0][0] - info['place_at']
+    holes, spacing_mismatch = _gap_issues(candles, step, interval_cfg is not None)
     if first_gap.total_seconds() > 0:
         mins = int(round(first_gap.total_seconds() / 60.0))
         print('warning: %s: first candle starts %s after place_at; the first %d minutes '
               'are unobserved and the outcome is AMBIGUOUS' % (
                   name, _dur(first_gap), mins), file=sys.stderr)
+    for a_t, b_t, g in holes:
+        print('warning: %s: missing candles between %s and %s (%s gap > step %s); '
+              'the outcome is AMBIGUOUS' % (
+                  name, ts(a_t), ts(b_t), _dur(g), _dur(step)), file=sys.stderr)
+    if spacing_mismatch is not None:
+        print('warning: %s: candle spacing %s differs from configured interval step %s; '
+              'the outcome is AMBIGUOUS' % (
+                  name, _dur(spacing_mismatch), _dur(step)), file=sys.stderr)
     res = replay(info, candles)
     kind = res['kind']
     if kind == 'UNFILLED':
@@ -323,6 +432,7 @@ def main():
     cur = set_status(root, cur, final, note + ' (resolve_expired.py)', a.force)
     write_review(os.path.join(root, cur), final, res, candles, step, info, first_gap,
                  interval=interval, legacy_interval=legacy_interval)
+    write_fill_price(os.path.join(root, cur), res['fill_px'])
     print('%s -> %s' % (name, cur))
 
 

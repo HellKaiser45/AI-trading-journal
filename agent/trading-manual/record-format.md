@@ -98,24 +98,36 @@ PENDING -> EXPIRED         (agent-closed at stage 0)
 ## trade.toml
 
 Written only by `finalize.py`, never by hand. Its fields are exactly `symbol`, `side`, an
-`[entry]` table with `type` and `interval` (plus `price` for a resting order, `ref_price` for `MARKET`), an
+`[entry]` table with `type`, `interval` and `chart_interval` (plus `price` for a resting order, `ref_price` for `MARKET`), an
 `[exit]` table with `tp` and `sl`, and a `[schedule]` table with `place_at`:
 
 ```
 symbol     "BTCUSDT"
 side       LONG | SHORT
-[entry]    type = MARKET | LIMIT | STOP | STOP_MARKET ; interval = candle interval used for settlement (e.g. 1m, 5m, 15m, 1h, 4h, 1d); price required for LIMIT / STOP / STOP_MARKET and absent for MARKET; ref_price required for MARKET, absent otherwise
+[entry]    type = MARKET | LIMIT | STOP | STOP_MARKET ; interval = candle interval used for settlement (e.g. 1m, 5m, 15m, 1h, 4h, 1d) ; chart_interval = candle interval of the chart the user showed ; price required for LIMIT / STOP / STOP_MARKET and absent for MARKET; ref_price required for MARKET, absent otherwise
 [exit]     tp, sl - both required, one-click TP/SL bracket on the user's venue
 [schedule] place_at = 2026-10-19T09:00:00Z - the moment the ticket was given, the only schedule field
 ```
 
+`interval` and `chart_interval` are two different things: `interval` is the candle size the
+settlement engine walks when grading the trade, `chart_interval` is the timeframe of the
+chart the user showed and read. Both are required at `finalize.py` time.
+
+One outcome key is written later, never by `finalize.py`: `entry.fill_price` is the
+simulated execution price the settlement engine records in `trade.toml` after a `WIN` /
+`LOSS` settlement (the actual fill, which for a `MARKET` can differ from `entry.ref_price`).
+R multiples in `casebook.py` anchor on `entry.fill_price` first, then `entry.price`, then
+`entry.ref_price`; legacy tickets without `fill_price` still parse.
+
 The ticket format has no size field: one ticket is one full position, never a half or fractional size.
 
 `--interval` is required and must be one of the Aster kline intervals the fetcher supports (`1m`, `3m`, `5m`, `15m`, `30m`, `1h`, `2h`, `4h`, `6h`, `8h`, `12h`, `1d`, `3d`, `1w`); it is persisted as `entry.interval` and `fetch_candles.py` reads it (legacy folders without `entry.interval` must pass `--interval` explicitly, and settlement falls back to `1h` with an explicit note).
+`--chart-interval` is separately required, validated against the same interval grammar, and
+persisted as `entry.chart_interval`; it records the timeframe of the chart the user showed.
 `--price` is required for `LIMIT`, `STOP` and `STOP_MARKET` and is not passed for `MARKET`;
 `--ref-price` is required for `MARKET` - it is the market price the levels are checked
-against and it is persisted as `entry.ref_price`, so a MARKET fill has a reference for its R
-multiple - and is not passed otherwise; `--tp` and `--sl` are both required. Datetimes look like `2026-10-19T09:00:00Z`. Pre-trade
+against and it is persisted as `entry.ref_price`, a fallback reference when no simulated fill
+(`entry.fill_price`) has been recorded - and is not passed otherwise; `--tp` and `--sl` are both required. Datetimes look like `2026-10-19T09:00:00Z`. Pre-trade
 geometry is read from `graphpoints.csv` (`journal.read_pretrade_geometry`), never from
 `trade.toml`. Legacy folders may still carry `expire_at`, `cancel_at` or `trail` keys or a
 `[checkmate]` table and `EXPIRED±x.xx%` statuses; they parse, are ignored, and still count

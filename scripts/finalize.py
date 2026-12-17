@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 '''finalize.py: the only legal way to end an agent run on an IDEA folder.
 
-  finalize.py [--root ROOT] FOLDER --side LONG|SHORT --type MARKET|LIMIT|STOP|STOP_MARKET [--price P] [--ref-price R] --interval I --tp X --sl Y
+  finalize.py [--root ROOT] FOLDER --side LONG|SHORT --type MARKET|LIMIT|STOP|STOP_MARKET [--price P] [--ref-price R] --interval I --chart-interval CI --tp X --sl Y
 
 --price is required for LIMIT / STOP / STOP_MARKET; --ref-price is required for MARKET and is
 persisted to trade.toml as entry.ref_price so an R multiple can be computed for a MARKET fill.
@@ -58,11 +58,17 @@ def main():
                          'is persisted as entry.ref_price, prints %%)')
     ap.add_argument('--interval', required=True,
                     help='candle interval for settlement, one of: ' + ', '.join(ASTER_INTERVALS))
+    ap.add_argument('--chart-interval', dest='chart_interval', required=True,
+                    help='candle interval of the chart the user showed, one of: ' +
+                         ', '.join(ASTER_INTERVALS))
     ap.add_argument('--tp', type=float, required=True, help='take-profit level')
     ap.add_argument('--sl', type=float, required=True, help='stop-loss level')
     a = ap.parse_args()
     if a.interval not in ASTER_INTERVALS:
         die('--interval must be one of %s (got %r)' % (', '.join(ASTER_INTERVALS), a.interval), PREFIX)
+    if a.chart_interval not in ASTER_INTERVALS:
+        die('--chart-interval must be one of %s (got %r)' % (
+            ', '.join(ASTER_INTERVALS), a.chart_interval), PREFIX)
     path, name, symbol = resolve(str(trades_root(a.root)), a.folder)
     root = os.path.dirname(os.path.abspath(path))
     toml_path = os.path.join(path, 'trade.toml')
@@ -89,7 +95,8 @@ def main():
     lines = ['# trade.toml: written by finalize.py, do not edit by hand',
              'symbol   = ' + q(symbol), 'side     = ' + q(a.side), '',
              '[entry]', 'type     = ' + q(a.etype),
-             'interval = ' + q(a.interval)]
+             'interval = ' + q(a.interval),
+             'chart_interval = ' + q(a.chart_interval)]
     if a.price is not None:
         lines.append('price    = ' + num(a.price))
     if a.ref_price is not None:
