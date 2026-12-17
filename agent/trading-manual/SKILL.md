@@ -11,7 +11,8 @@ it looks unnecessary.
 0. **Book review (before anything else - before the user's chart is even read).**
    Refresh `outcome_candles.csv` for every `PENDING` / `OPEN` folder (fetch `place_at` ->
    `now`), run `python3 scripts/book_review.py`, and act on its one-word verdicts:
-   `SETTLE` -> `resolve_expired.py FOLDER` then `recap.md`; `CANCEL` -> the ticket's own
+   `SETTLE` -> `resolve_expired.py FOLDER` then `recap.md`; `FILLED` -> the entry printed and
+   the folder still says `PENDING`: `set_status.py FOLDER OPEN`; `CANCEL` -> the ticket's own
    `SL` level printed while the order was untouched, so the setup is void:
    `set_status.py FOLDER EXPIRED` plus a one-click cancel on the UI; `KEEP` -> nothing.
    There is no clock in the journal - this review is the only thing that ever looks at a

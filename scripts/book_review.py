@@ -8,6 +8,8 @@ refresh that file from place_at to now) and prints one line per folder carrying 
 action:
 
   SETTLE   the bracket has resolved (tp or sl printed)   -> resolve_expired.py FOLDER
+  FILLED   the order is in the money and the folder still says PENDING
+                                                         -> set_status.py FOLDER OPEN
   CANCEL   the entry never filled and the ticket's own SL has already printed: the
            setup is void                                   -> cancel the order on the UI
   KEEP     nothing to do
@@ -71,7 +73,10 @@ def review_one(path, now):
         return dict(action='SETTLE', text='SL printed -> resolve_expired.py -> %s' % ('LOSS-%.2f%%' % abs(res['pct'])),
                     info=info, age_h=age_h)
     if res['kind'] == 'EXPIRED_PCT':
-        return dict(action='KEEP', text='filled, open, marked %+.2f%% (spot %s)' % (res['pct'], fmt(spot)),
+        act = 'FILLED' if os.path.basename(path).startswith('PENDING') else 'KEEP'
+        tail = (' -> set_status.py OPEN' if act == 'FILLED' else '')
+        return dict(action=act,
+                    text='filled, open, marked %+.2f%% (spot %s)%s' % (res['pct'], fmt(spot), tail),
                     info=info, age_h=age_h)
     # untouched
     if sl_printed(candles, info, place):
