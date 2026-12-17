@@ -1,0 +1,16 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "ETHUSDT"
+side     = "SHORT"
+
+[entry]
+type     = "LIMIT"
+price    = 1414.0
+
+[exit]
+tp       = 1336.0
+sl       = 1453.0
+
+[schedule]
+place_at  = 2026-12-17T10:00:00Z
+cancel_at = 2026-12-18T10:00:00Z
+expire_at = 2026-12-21T10:00:00Z

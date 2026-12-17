@@ -1,0 +1,26 @@
+digraph decision {
+  rankdir=TB;
+  // Free-form record of the reasoning (findings, scenarios, Jev answers, rejected alternatives).
+  // No script reads this file.
+  chart [label="CHART (vision, 9-17 Dec, 200 x 1h)\nHTF DOWN 8 days: LH 0.8338/0.8184/0.7932/0.7618\nLL 0.7620/0.7315/0.7299/0.7148\nLTF UP: +5.8% off 0.7148 in 16h, rising lows\n08:00Z rejected 0.7590 on 2.72M (3.0x median)\nPos 0.35, span 15.7%, ATR14(1h) 0.00532\n168h VWAP 0.7608 inside the 0.7590-0.7618 shelf"];
+  class1 [label="CLASS 1\nVWAP 6h/12h/24h/48h/72h all BELOW spot, 168h ABOVE\nfunding ~0 (-0.0001 -> +0.00009)\ncoin-OI 25.76M vs 26.74M on 15 Dec = covering bounce\nliqs 24h $173.9M (L89.5/S84.4) << $1B => NO cooldown\nBTC 44.9k +2.6% but -27% off 61.7k, 4h lower high => compass DOWN"];
+  class2 [label="CLASS 2\nhard-veto core ABSENT (no FOMC/CPI/NFP/PCE/unlock/roll)\nBoE 13:00Z + ECB 14:15Z today, BoJ 05:00Z 18 Dec\ntriple-witch OPEX 22:00Z 18 Dec; SL 2.1% away covers prints"];
+  class3 [label="CLASS 3\nCryptoPanic: '$0.70 liquidation trap?', whale withdrawals\n6-year low, RSI 28.4 'bearish trend in control'\nno shock, no same-day bull catalyst"];
+  smart [label="2C SMART-MONEY (veto-only)\n142 rows / 12 addrs after dedupe, 12 SHORT / 0 LONG\none_sidedness 1.000 SHORT, fresh_share 0.083 < 0.30\ntop1 0.374 / top4 0.747; entries 0.797-1.494 (all far above spot)\n=> HALF SIZE. Layer did not initiate."];
+  book [label="3B BOOK\n5 pending past cancel_at (dead), live: ZEC short (cancel 10:15Z),\nLTC long limit 40.45 (cancel 12:00Z) => inside concurrency cap\n15 Dec XRP short 0.7295 EXPIRED unfilled: low printed 0.7299\n(0.0004 short) and the flush came 2h after cancel_at"];
+  recips [label="LEARNING PASS\n4 Dec XRP +7.77%: trigger + interior 0.72x TP, reversion in 36h\n20 Nov XRP -1.26%: counter-trend LIMIT at a floor = knife\n19 Oct XRP -1.30%: squeezed 3.06% through a 1.30% stop\n11 Dec NATGAS: no passive bids while LTF declines"];
+
+  jev1 [label="JEV conclave #1 (5 candidates, hatches off)\nshort_limit_shelf 0.99 | market_now 0.01 | stop_breakdown 0.00\nlong_breakout_stop 0.00 | long_market_now 0.00\nno contradicted requirements\n=> treated as a possible ritual, re-tested by calibration"];
+  cal [label="JEV calibration (7 nouls)\nP(reach 0.7585 in 24h) 0.64\nP(TP before SL) 0.43\nP(shelf rejects retest) 0.61\nP(0.7720 stop survives 48h bounce) 0.46  <- binding\nP(downtrend resumes to 0.7148 first) 0.52\nP(bounce breaks 0.7720 in 48h) 0.27\nP(stale 100% short = squeeze fuel) 0.56"];
+  jev2 [label="JEV conclave #2 (levels refined, 6 candidates)\nshort_limit_7590_sl7750 0.96 | 7608_sl7750 0.04\n7585_sl7720 0.00 (contradicted: 0.46 stop survival)\nshort_stop_breakdown_7525 0.00 (RR 1.02)\nlong_breakout_stop_7625 0.00 (contradicted)\nlong_limit_7480 0.00 (contradicted: counter-trend bid)"];
+
+  ticket [label="TICKET\nXRPUSDT SHORT LIMIT 0.7590\nSL 0.7750 (2.5x ATR above the 0.7618 pivot)\nTP 0.7295 (interior 0.70x toward 0.7148, 16 Dec shelf)\nRR 1.84 read as output; HALF size (crowding veto)\nladder: RO TP half @0.7443 + RO stop @0.7590 (RR>=1.5 => arm)\nplace 17 Dec 09:35Z / cancel 18 Dec 09:35Z / expire 21 Dec 09:35Z"];
+
+  altA [label="REJECTED: LONG MARKET 0.7564 SL 0.7400 TP 0.7846\nRR 1.72 but buys straight into the shelf against the HTF"];
+  altB [label="REJECTED: LONG LIMIT 0.7480 SL 0.7350 TP 0.7846\nbest raw RR 2.82 but counter-trend bid = the 20 Nov failure mode"];
+  altC [label="REJECTED: SHORT STOP_MARKET 0.7525 SL 0.7750\nRR 1.02; entry 2.9% from its own invalidation"];
+
+  chart -> jev1; class1 -> jev1; class2 -> jev1; class3 -> jev1; smart -> jev1; book -> jev1; recips -> jev1;
+  jev1 -> cal; cal -> jev2; jev2 -> ticket;
+  altA -> jev2 [style=dashed]; altB -> jev2 [style=dashed]; altC -> jev2 [style=dashed];
+}

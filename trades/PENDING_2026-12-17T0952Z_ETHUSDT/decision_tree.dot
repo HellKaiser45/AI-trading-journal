@@ -1,0 +1,25 @@
+digraph decision_tree {
+  rankdir=TB; node [fontname="monospace" fontsize=10];
+  scan [label="USER REQUEST: best trade for today (2026-12-17)\nno second chart supplied -> market breadth scan on the Aster volume table\nthe 09:27Z XRP SHORT LIMIT 0.7590 already covers XRP (2-ticket cap)"];
+  regime [label="Class 1 regime: relief bounce inside an 8-day HTF downtrend\nBTC 44,989 -25.2%/20d | ETH 1,408 -15.7%/20d | SOL 56.5 -21.7%/20d\nliqs $177.7M << $1B -> NO cooldown | F&G 8 | avg RSI 37.8\nfunding ETH/SOL at +0.0100% cap, OI +3.34%/24h"];
+  shelves [label="168h VWAP vs spot: BTC 45,723 (+1.6%) | ETH 1,414.46 (+0.5%)\nSOL 56.493 (exactly at it) | HYPE 61.90 (-5.9%, only major above)\nETH 09:00Z candle poked 1,416.75 and closed 1,408.92 BELOW the VWAP"];
+  sol [label="SOL SHORT LIMIT 56.60 / SL 57.95 / TP 54.00, RR 1.93\nweakest 20d but LTF has rejected nothing, closes each hour at its high\n-> JEV 0.01, contradicted on order type + stop"];
+  btc [label="BTC SHORT LIMIT 45,720 (far limit +1.6%) / SL 47,020 / TP 43,510\nRR 1.70, guardrail #2 far-passive-limit, 12/12 wallets short\n-> JEV 0.00"];
+  hype [label="HYPE LONG LIMIT 64.80 / SL 62.09 / TP 70.10, RR 1.96\nonly genuine HTF uptrend (+11.8%/8d) but Pos 0.84 = top quintile,\nBoJ 1.5% + ECB 2.75% hawkish prints ahead -> JEV 0.01"];
+  eth [label="ETH: the only major that actually REJECTED its own 168h VWAP\n8-day highs 1540.91 -> 1489.69 -> 1422.36 -> 1414.27 -> 1416.75\nbounce 1302.34 -> 1416.75 = +8.8%, 50% retrace 1421.6\nATR14(1h) 12.06 | Pos 0.452 | HTF -0.36% | LTF +2.52%\ncrowding 15/15 SHORT fresh_share 0.20 -> half size (veto-only)"];
+  eth_mkt [label="ETH SHORT MARKET 1410 / SL 1446 / TP 1336, RR 2.05\n-> JEV 0.03, contradicted: order type must match the event"];
+  eth_stop [label="ETH SHORT STOP_MARKET 1399 below the 08:00 higher low\nSL 1441 / TP 1336, RR 1.50 -> JEV 0.00, stop must clear 1416.75"];
+  levels [label="JEV conclave #2 over level triples:\n1414/1453/1336 0.94 | 1414/1446/1336 0.06 | 1418/1453/1336 0.00\n1414/1453/1345 0.00 | market 0.00\nstop widened to 2.5 x ATR because the BoE/ECB/claims/Micron/BoJ\nprints sit inside the window (calibration P(SL survives) 0.34 /\nP(new high > 1446 in 48h) 0.21 - the single price event wins)"];
+  class2 [label="Class 2: BoE 13:00Z, ECB 14:15Z+14:45Z, claims 14:30Z, Micron 22:00Z,\nBoJ 05:00Z + presser, UK retail 08:00Z, UMich 16:00Z, OPEX 22:00Z\n-> NO hard-veto print (no FOMC/CPI/NFP/PCE); resolved by widening SL\nand a 24h resting clock that dies before UMich and the OPEX"];
+  book [label="Book: XRP SHORT resting (slot 1), LTC LONG filled (long slot 1),\nZEC SHORT stop expiring unfilled 10:15Z -> ETH takes crypto short slot 2\nhalf size = cumulative XRP + ETH both at 50%"];
+  ticket [label="TICKET: ETHUSDT SHORT LIMIT 1414 / SL 1453 / TP 1336\nRR 2.00 output | HALF SIZE | place 10:00Z, cancel 12-18T10:00Z,\nexpire 12-21T10:00Z | ladder: reduce-only TP half 1375 +\nreduce-only STOP_MARKET 1414 on the runner (armed, RR >= 1.5)"];
+  scan -> regime -> shelves;
+  shelves -> sol; shelves -> btc; shelves -> hype; shelves -> eth;
+  eth -> eth_mkt; eth -> eth_stop;
+  sol -> levels [style=dashed label="rejected 0.01"];
+  btc -> levels [style=dashed label="rejected 0.00"];
+  hype -> levels [style=dashed label="rejected 0.01"];
+  eth_mkt -> levels [style=dashed label="rejected 0.03"];
+  eth_stop -> levels [style=dashed label="rejected 0.00"];
+  levels -> class2; class2 -> ticket; book -> ticket; levels -> ticket;
+}
