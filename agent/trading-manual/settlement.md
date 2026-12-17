@@ -1,0 +1,77 @@
+# Settlement reference (stage 0 and stage 6)
+
+Stage 0 and stage 6 reference. Read it to interpret a stage-0 verdict and to settle a
+stage-6 folder and write its recap. It states the fill model and the metrics, never a
+trading rule.
+
+## Fill model
+
+Settlement is deterministic. `resolve_expired.py` replays one fill model over
+`outcome_candles.csv`; `book_review.py` reuses the same replay.
+
+- The candle series covers `place_at` to `now` (the run refreshes it). Candles at or after
+  `place_at` and before `now` are scanned (the candle at `place_at` is included). At least
+  two candles are needed; the first must start within 2 steps of `place_at`, the last must
+  end within 2 steps of `now`, and no gap may exceed 4 steps. Anything else is refused.
+- A resting order (`LIMIT`, `STOP`, `STOP_MARKET`) may fill at any time: nothing pulls it
+  on a schedule, so the fill scan runs to the last candle. `MARKET` fills on placement.
+- `LIMIT` fills at its limit price on the first candle that touches it (`low <= price` for
+  `LONG`, `high >= price` for `SHORT`).
+- `STOP` / `STOP_MARKET` trigger on the first candle that reaches the stop in the breakout
+  direction (`high >= price` for `LONG`, `low <= price` for `SHORT`), and fill at the worse
+  of the stop price and that candle's open: `max(stop, open)` for `LONG`, `min(stop, open)`
+  for `SHORT`. A gap through the stop fills at the gap, never better than the stop.
+- `MARKET` fills at the worse of the first candle's open and close: `max(open, close)` for
+  `LONG`, `min(open, close)` for `SHORT`.
+- From the fill candle on, the scan runs to the last candle. On each candle the `SL` is
+  checked first (`low <= sl` for `LONG`, `high >= sl` for `SHORT`); a candle touching both
+  `SL` and `TP` is a `LOSS`. The `TP` is checked from the candle after the fill: the fill
+  candle counts only the `SL`, for every entry type.
+- Neither `TP` nor `SL` printed: the folder stays `OPEN` and `resolve_expired.py` marks it
+  to the last close, leaving it alone. The order never touched: `UNFILLED`, nothing to
+  settle.
+- A filled `PENDING` folder is renamed twice (`PENDING` to `OPEN`, then to `WIN` or `LOSS`).
+- A `TP`-resolved trade whose realised % is `<= 0` is booked as `LOSS`, never a negative
+  `WIN`; a `SL`-resolved trade whose realised % is `>= 0` is booked as `WIN`.
+- The model is all-or-nothing: no fees, no funding, no partial fills.
+
+## Metrics
+
+- Per-trade %: LONG `(exit - entry) / entry * 100`; SHORT `(entry - exit) / entry * 100`.
+- Aggregate: arithmetic sum of all terminal %, no compounding.
+- Win rate = WIN / (WIN + LOSS).
+- `casebook.py --check` also verifies the required files per folder and exits 1 on real
+  breakage.
+
+Read the metrics sceptically. A headline win rate on a handful of trades means very little,
+and the learning pass should say so rather than draw a conclusion.
+
+## recap.md convention
+
+Budget: at most 2,200 characters, aim 1,500 (~330 words). Line 2 is always `**TL;DR**`
+(<= 180 characters): the status plus the single reusable verdict. No tables. The fixed
+sections, exactly these headings in this order:
+
+```markdown
+# Recap — <folder name>
+**TL;DR** <status> · <one reusable verdict>
+
+`SYMBOL timeframe · SIDE TYPE entry · TP x (+a%) / SL y (−b%) · RR r · placed→settled · P(fill) f · P(TP|fill) c`
+
+## Plan / predicted    the ticket, and the forecast path it assumed
+## Why (chart input)   the measured structure that motivated it, one or two sentences
+## What happened       measured from outcome_candles.csv: fill context, MFE, MAE, when each level printed
+## Right / wrong       which part of the reasoning the path confirmed or refuted
+## Right trade         the trade the same candles would have paid, from `outcome_candles.csv`
+## Lesson              max two numbered, falsifiable observations with the numbers that support or refute them
+Evidence: `review.md` `trade.toml` `decision_tree.dot` `outcome_candles.csv`
+```
+
+It is written by the agent, never by a script, and never in a PENDING/OPEN/IDEA folder.
+Write it in the same run that settles the trade, immediately after `resolve_expired.py`
+renames the folder. Ground every number in the folder's own files. Separate decision
+quality from outcome; any "would have" statement is labelled as a hypothetical and is never
+a trade result. The `## Lesson` line is the only place where the journal accumulates
+knowledge: written as something the next run could check and falsify, quoted back into the
+next conclave through `casebook.py` and through your reading of recent recaps. A finding
+about one trade, not a standing rule.

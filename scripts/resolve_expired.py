@@ -2,14 +2,23 @@
 '''resolve_expired.py: settle a PENDING / OPEN folder whose bracket has resolved.
 
   resolve_expired.py --list [--now T]
-  resolve_expired.py FOLDER [--now T] [--dry-run]
+  resolve_expired.py FOLDER [--now T] [--dry-run] [--force]
 
 --list prints one line per live PENDING/OPEN folder: what market data to fetch.
 FOLDER needs FOLDER/outcome_candles.csv (header time,open,high,low,close; UTC; any timeframe,
-the finer the better) covering place_at to now. The script replays the fill model with NO
+the finer the better) covering place_at up to now. The script replays the fill model with NO
 clock at all (a resting order rests, a position runs until TP or SL prints), renames the
 folder through set_status.py (PENDING -> OPEN -> result when a pending order filled) and
-writes review.md. A folder whose bracket has not decided yet is left untouched.
+writes review.md. Outcomes are WIN, LOSS, OPEN (filled, bracket unresolved) and UNFILLED
+(the order was never touched): only WIN or LOSS settles a folder. --now is only the end cap
+of the candle scan.
+
+Fill model (all-or-nothing: no fees, no funding, no partial fills), pessimistic about drift:
+  MARKET        fills at max(open, close) for LONG / min(open, close) for SHORT on the first candle
+  STOP/STOP_MARKET  fills at max(stop, open) for LONG / min(stop, open) for SHORT on the trigger candle
+                (a gap through the stop fills at the gap, never better than the stop)
+  LIMIT         fills at its limit price on touch (never worse; no favourable gap granted)
+The fill candle counts only the SL; TP inside the fill candle is ignored for every entry type.
 '''
 import argparse
 import csv
@@ -19,62 +28,31 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'trades'))
 sys.path.insert(0, HERE)
-from set_status import FOLDER_RE  # noqa: E402
-from stats import REVIEW_DAYS, TomlError, read_trade_toml, validate_trade  # noqa: E402
+from journal import (CANDLE_FILENAMES, FOLDER_RE, NL, REPO_ROOT, TomlError,  # noqa: E402
+                     die, iter_trades, load_trade, num, parse_iso, sl_crossed,
+                     status_of, tp_crossed, trades_root, ts)
 
-UTC = datetime.timezone.utc
-NL = chr(10)
 TIME_COLS = ('time', 'timestamp', 'open_time', 'datetime', 'date')
+PREFIX = 'RESOLVE FAILED: '
 
 
-def die(msg):
-    print('RESOLVE FAILED: ' + msg, file=sys.stderr)
-    sys.exit(1)
+def _dur(td):
+    s = td.total_seconds()
+    if abs(s) >= 3600:
+        return '%.1fh' % (s / 3600.0)
+    return '%.0fm' % (s / 60.0)
 
-
-def parse_time(s):
-    s = s.strip()
-    if s.isdigit():
-        v = int(s)
-        if v > 10 ** 11:
-            v //= 1000
-        return datetime.datetime.fromtimestamp(v, UTC)
-    d = datetime.datetime.fromisoformat(s.replace(' ', 'T').replace('Z', '+00:00'))
-    return d.replace(tzinfo=UTC) if d.tzinfo is None else d.astimezone(UTC)
-
-
-def ts(d):
-    return d.strftime('%Y-%m-%dT%H:%M:%SZ')
-
-
-def px(x):
-    return '-' if x is None else ('%.10f' % x).rstrip('0').rstrip('.')
-
-
-def load_trade(path):
-    try:
-        d = read_trade_toml(os.path.join(path, 'trade.toml'))
-        info = validate_trade(d)
-    except (TomlError, OSError) as e:
-        die('bad trade.toml in %s: %s' % (path, e))
-    info['tp'] = d.get(('exit', 'tp'))
-    info['sl'] = d.get(('exit', 'sl'))
-    info['trail'] = d.get(('exit', 'trail'))
-    info['place_at'] = parse_time(d[('schedule', 'place_at')])
-    # no-hands (2026-12-17): a ticket has no horizon. Legacy folders still carry
-    # expire_at; when it is absent the review horizon is place_at + REVIEW_DAYS and it
-    # is only the point where an untouched order is called stale, never an exit.
-    exp = d.get(('schedule', 'expire_at'))
-    info['expire_at'] = parse_time(exp) if exp else info['place_at'] + datetime.timedelta(days=REVIEW_DAYS)
-    info['cancel_at'] = info['expire_at']
-    return info
 
 def load_candles(path, t0, t1):
-    f = os.path.join(path, 'outcome_candles.csv')
-    if not os.path.isfile(f):
-        die('outcome_candles.csv is missing in ' + path)
+    f = None
+    for fname in CANDLE_FILENAMES:
+        cand = os.path.join(path, fname)
+        if os.path.isfile(cand):
+            f = cand
+            break
+    if f is None:
+        die('%s is missing in %s' % (CANDLE_FILENAMES[0], path), PREFIX)
     rows = {}
     with open(f, newline='', encoding='utf-8') as fh:
         rd = csv.DictReader(fh)
@@ -85,154 +63,161 @@ def load_candles(path, t0, t1):
                 tcol = c
                 break
         if tcol is None or any(c not in rd.fieldnames for c in ('open', 'high', 'low', 'close')):
-            die('outcome_candles.csv needs a header with time,open,high,low,close')
+            die('outcome_candles.csv needs a header with time,open,high,low,close', PREFIX)
         for r in rd:
             try:
-                rows[parse_time(r[tcol])] = tuple(float(r[k]) for k in ('open', 'high', 'low', 'close'))
+                t = parse_iso(r[tcol])
+                ohlc = tuple(float(r[k]) for k in ('open', 'high', 'low', 'close'))
             except (ValueError, KeyError, TypeError):
-                die('unreadable row in outcome_candles.csv: %r' % (r,))
+                die('unreadable row in outcome_candles.csv: %r' % (r,), PREFIX)
+            if t in rows:
+                die('duplicate timestamp in outcome_candles.csv: %s' % ts(t), PREFIX)
+            rows[t] = ohlc
     times = sorted(t for t in rows if t0 <= t < t1)
     if len(times) < 2:
-        die('fewer than 2 candles between place_at and expire_at')
+        die('fewer than 2 candles between place_at and now', PREFIX)
     gaps = [b - a for a, b in zip(times, times[1:])]
     step = min(gaps)
-    if times[0] - t0 > 2 * step or t1 - times[-1] > 2 * step:
-        die('candles do not cover place_at to expire_at (step %s): fetch the full window' % step)
+    start_late = times[0] - t0
+    end_early = t1 - times[-1]
+    if start_late > 2 * step or end_early > 2 * step:
+        parts = []
+        if start_late > 2 * step:
+            parts.append('first candle %s starts %s after place_at' % (ts(times[0]), _dur(start_late)))
+        if end_early > 2 * step:
+            parts.append('last candle %s is %s before now' % (ts(times[-1]), _dur(end_early)))
+        die('candles do not cover place_at to now (step %s): %s' % (step, '; '.join(parts)), PREFIX)
     if max(gaps) > 4 * step:
-        die('candle series has holes longer than 4 steps: fetch it again')
+        die('candle series has holes longer than 4 steps (max gap %s, step %s): fetch it again'
+            % (_dur(max(gaps)), step), PREFIX)
     return [(t,) + rows[t] for t in times], step
 
 
 def replay(info, candles):
     # candle = (time, open, high, low, close)
     up = info['side'] == 'LONG'
-    tp, sl, trail, entry = info['tp'], info['sl'], info.get('trail'), info['price']
+    tp, sl, entry = info['tp'], info['sl'], info['price']
     etype = info['etype']
 
-    def touches_tp(c):
-        return tp is not None and ((c[2] >= tp) if up else (c[3] <= tp))
-
-    def touches_sl(c):
-        return sl is not None and ((c[3] <= sl) if up else (c[2] >= sl))
-
-    # no-hands: nothing cancels a resting order, so the fill window is the whole
-    # window. cancel_at is only a legacy field and is deliberately ignored;
-    # expire_at is the review horizon, not an exit.
-    cancel_at = info['expire_at']
+    # no-hands: nothing cancels a resting order, so the fill scan runs to the last candle.
     fill_i, fill_px, tp_from = 0, None, 0
     if etype == 'LIMIT':
         fill_i = None
         for i, c in enumerate(candles):
-            if c[0] >= cancel_at:
-                break
             if (c[3] <= entry) if up else (c[2] >= entry):
                 fill_i = i
                 break
         if fill_i is None:
-            return {'kind': 'EXPIRED', 'pct': 0.0}
+            return {'kind': 'UNFILLED', 'pct': None}
         fill_px, tp_from = entry, fill_i + 1   # TP in the fill candle: order unknown, ignored
     elif etype in ('STOP', 'STOP_MARKET'):
         fill_i = None
         for i, c in enumerate(candles):
-            if c[0] >= cancel_at:
-                break
             if (c[2] >= entry) if up else (c[3] <= entry):
                 fill_i = i
                 break
         if fill_i is None:
-            return {'kind': 'EXPIRED', 'pct': 0.0}
-        fill_px, tp_from = entry, fill_i + 1
+            return {'kind': 'UNFILLED', 'pct': None}
+        # A gap through the stop fills at the gap, never better than the stop price.
+        open_px = candles[fill_i][1]
+        fill_px = max(entry, open_px) if up else min(entry, open_px)
+        tp_from = fill_i + 1
     else:
-        fill_px = candles[0][1]
+        # MARKET: fill at the worse of the first candle's open and close (adverse drift).
+        c = candles[0]
+        fill_px = max(c[1], c[4]) if up else min(c[1], c[4])
+        fill_i = 0
+        tp_from = 1   # fill candle counts only the SL, never the TP
 
     def done(kind, exit_px, i):
         p = (exit_px - fill_px) / fill_px * 100.0
         signed = p if up else -p
-        if kind == 'TRAIL':
-            kind = 'WIN' if signed > 0 else 'LOSS'
-        return {'kind': kind, 'pct': signed, 'fill_i': fill_i, 'fill_px': fill_px,
-                'exit_i': i, 'exit_px': exit_px}
+        label = kind
+        label_note = None
+        if kind == 'WIN' and signed <= 0:
+            label = 'LOSS'
+            label_note = 'TP level resolved but realised %% is %+.2f%% (<= 0); booked as LOSS' % signed
+        elif kind == 'LOSS' and signed >= 0:
+            label = 'WIN'
+            label_note = 'SL level resolved but realised %% is %+.2f%% (>= 0); booked as WIN' % signed
+        return {'kind': label, 'pct': signed, 'fill_i': fill_i, 'fill_px': fill_px,
+                'exit_i': i, 'exit_px': exit_px, 'label_note': label_note}
 
-    best_px = fill_px
     for i in range(fill_i, len(candles)):
         c = candles[i]
-        if touches_sl(c):                       # SL first: a candle touching both is a LOSS
+        if sl_crossed(c, info['side'], sl):     # SL first: a candle touching both is a LOSS
             return done('LOSS', sl, i)
-        if trail is not None and i >= tp_from:
-            trail_stop = best_px * (1.0 - trail / 100.0) if up else best_px * (1.0 + trail / 100.0)
-            if (c[3] <= trail_stop) if up else (c[2] >= trail_stop):
-                return done('TRAIL', trail_stop, i)
-            best_px = max(best_px, c[2]) if up else min(best_px, c[3])
-        if i >= tp_from and touches_tp(c):
+        if i >= tp_from and tp_crossed(c, info['side'], tp):
             return done('WIN', tp, i)
-    return done('EXPIRED_PCT', candles[-1][4], len(candles) - 1)
+    # filled, bracket unresolved: mark to the last candle close
+    return done('OPEN', candles[-1][4], len(candles) - 1)
 
 
-def status_of(res):
-    k, p = res['kind'], res['pct']
-    if k == 'WIN':
-        return 'WIN+%.2f%%' % abs(p)
-    if k == 'LOSS':
-        return 'LOSS-%.2f%%' % abs(p)
-    if k == 'EXPIRED_PCT':
-        return 'EXPIRED%s%.2f%%' % ('-' if p <= -0.005 else '+', abs(p))
-    return 'EXPIRED'
-
-
-def set_status(root, name, status, note):
-    r = subprocess.run([sys.executable, os.path.join(HERE, 'set_status.py'), '--root', root,
-                        name, status, '--note', note],
-                       stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
+def set_status(root, name, status, note, force=False):
+    cmd = [sys.executable, os.path.join(HERE, 'set_status.py'), '--root', str(root),
+           name, status, '--note', note]
+    if force:
+        cmd.append('--force')
+    r = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
     if r.returncode != 0:
-        die('set_status.py refused %s -> %s: %s' % (name, status, r.stderr.strip()))
+        die('set_status.py refused %s -> %s: %s' % (name, status, r.stderr.strip()), PREFIX)
     return r.stdout.strip().split(' -> ')[-1]
 
 
 def write_review(path, final, res, candles, step, info):
     lines = ['# Review: ' + os.path.basename(path), '', 'Outcome: ' + final,
              'Window: %s to %s, %d candles, step %s (outcome_candles.csv)' % (
-                 ts(info['place_at']), ts(info['expire_at']), len(candles), step)]
-    if info['cancel_at'] != info['expire_at']:
-        lines.append('Resting window: %s to %s - no-hands: cancel_at is ignored and an unfilled %s rests until expire_at' % (
-            ts(info['place_at']), ts(info['cancel_at']), info['etype'].lower()))
-    if 'fill_i' in res:
-        lines.append('Fill: %s at %s (candle %s)' % (
-            info['etype'], px(res['fill_px']), ts(candles[res['fill_i']][0])))
-        lines.append('Exit: %s at %s (candle %s)' % (
-            res['kind'], px(res['exit_px']), ts(candles[res['exit_i']][0])))
-    else:
-        _win = 'expire_at'
-        lines.append('Fill: the %s order was never triggered before %s' % (info['etype'].lower(), _win))
-    lines += ['', 'Rules: LIMIT/STOP/STOP_MARKET fills at its price on touch; TP and SL fill at their level on touch;',
-              'a candle touching both is a LOSS; TP in the pending fill candle is ignored;',
-              'expiry price = close of the last candle before expire_at.']
-    with open(os.path.join(path, 'review.md'), 'w', encoding='utf-8') as fh:
+                 ts(info['place_at']), ts(candles[-1][0]), len(candles), step),
+             'Fill: %s at %s (candle %s)' % (
+                 info['etype'], num(res['fill_px']), ts(candles[res['fill_i']][0])),
+             'Exit: %s at %s (candle %s)' % (
+                 res['kind'], num(res['exit_px']), ts(candles[res['exit_i']][0]))]
+    if res.get('label_note'):
+        lines.append('Label: ' + res['label_note'])
+    lines += ['',
+              'Rules: MARKET fills at the worse of the first candle open and close;',
+              'STOP/STOP_MARKET fills at the worse of the stop and the trigger open (a gap fills at the gap);',
+              'LIMIT fills at its limit price on touch; TP and SL fill at their level on touch;',
+              'a candle touching both is a LOSS; TP in the fill candle is ignored for every type;',
+              'the scan runs from place_at to the last available candle.']
+    review = os.path.join(path, 'review.md')
+    existing = ''
+    if os.path.isfile(review):
+        with open(review, encoding='utf-8') as fh:
+            existing = fh.read().rstrip(NL)
+    if existing:
+        lines += ['', existing]
+    with open(review, 'w', encoding='utf-8') as fh:
         fh.write(NL.join(lines) + NL)
 
 
 def main():
     ap = argparse.ArgumentParser(description='Settle a PENDING/OPEN folder whose bracket has resolved (no clock).')
-    ap.add_argument('--root', default=ROOT)
+    ap.add_argument('--root', default=REPO_ROOT,
+                    help='repository root or trades directory (default: repo root inferred from scripts/)')
     ap.add_argument('folder', nargs='?')
     ap.add_argument('--list', action='store_true')
-    ap.add_argument('--now')
+    ap.add_argument('--now', help='scan end cap (default: utcnow)')
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--force', action='store_true', help='pass --force to set_status.py')
     a = ap.parse_args()
-    now = parse_time(a.now) if a.now else datetime.datetime.now(UTC)
-    root = os.path.abspath(a.root)
+    now = parse_iso(a.now) if a.now else datetime.datetime.now(datetime.timezone.utc)
+    root = str(trades_root(a.root))
 
     if a.list or not a.folder:
         found = 0
-        for name in sorted(os.listdir(root)):
-            m = FOLDER_RE.match(name)
-            path = os.path.join(root, name)
-            if not m or m.group('status') not in ('PENDING', 'OPEN') or not os.path.isdir(path):
+        for name, path, m in iter_trades(root):
+            if m.group('status') not in ('PENDING', 'OPEN'):
                 continue
-            info = load_trade(path)
+            try:
+                info = load_trade(path)
+            except (TomlError, OSError, UnicodeDecodeError) as e:
+                print('warning: skip %s: %s' % (name, e), file=sys.stderr)
+                continue
             found += 1
             print('FOLDER=%s SYMBOL=%s SIDE=%s TYPE=%s ENTRY=%s TP=%s SL=%s FROM=%s TO=%s' % (
-                name, info['symbol'], info['side'], info['etype'], px(info['price']),
-                px(info['tp']), px(info['sl']), ts(info['place_at']), ts(now)))
+                name, info['symbol'], info['side'], info['etype'], num(info['price']),
+                num(info['tp']), num(info['sl']), ts(info['place_at']), ts(now)))
         if not found:
             print('no live PENDING/OPEN folder')
         return
@@ -242,31 +227,36 @@ def main():
     root = os.path.dirname(path)
     m = FOLDER_RE.match(name)
     if not os.path.isdir(path) or not m or m.group('status') not in ('PENDING', 'OPEN'):
-        die('%s is not a PENDING or OPEN folder' % name)
-    info = load_trade(path)
+        die('%s is not a PENDING or OPEN folder' % name, PREFIX)
+    try:
+        info = load_trade(path)
+    except (TomlError, OSError, UnicodeDecodeError) as e:
+        die('bad trade.toml in %s: %s' % (path, e), PREFIX)
     if info['place_at'] > now:
-        die('%s is placed in the future (%s)' % (name, ts(info['place_at'])))
-    horizon = min(info['expire_at'], now)
-    candles, step = load_candles(path, info['place_at'], horizon)
+        die('%s is placed in the future (%s)' % (name, ts(info['place_at'])), PREFIX)
+    candles, step = load_candles(path, info['place_at'], now)
     res = replay(info, candles)
-    final = status_of(res)
-    if res['kind'] in ('EXPIRED', 'EXPIRED_PCT') and info['expire_at'] > now:
-        print('%s: nothing has printed yet (%s) - the bracket is still live, leave it alone'
-              % (name, res['kind']))
+    kind = res['kind']
+    if kind == 'UNFILLED':
+        if m.group('status') == 'OPEN':
+            die('journal says OPEN but the candles never reach the order price: check by hand', PREFIX)
+        print('%s: the %s order was never touched - nothing to settle' % (name, info['etype'].lower()))
         return
-    if m.group('status') == 'OPEN' and res['kind'] == 'EXPIRED':
-        die('journal says OPEN but the candles never reach the order price: check by hand')
+    if kind == 'OPEN':
+        print('%s: filled and still open (marked %+.2f%%) - the bracket has not decided, leave it alone'
+              % (name, res['pct']))
+        return
+    final = status_of(res)
     if a.dry_run:
         print('%s would become %s' % (name, final))
         return
     cur = name
-    if m.group('status') == 'PENDING' and res['kind'] != 'EXPIRED':
+    if m.group('status') == 'PENDING':
         cur = set_status(root, cur, 'OPEN', '%s filled in candle %s' % (
-            info['etype'].lower(), ts(candles[res['fill_i']][0])))
-    _never = 'never filled by the review horizon'
-    notes = {'WIN': 'tp touched', 'LOSS': 'sl touched', 'EXPIRED_PCT': 'still open at the review horizon',
-             'EXPIRED': _never}
-    cur = set_status(root, cur, final, notes[res['kind']] + ' (resolve_expired.py)')
+            info['etype'].lower(), ts(candles[res['fill_i']][0])), a.force)
+    notes = {'WIN': 'tp touched', 'LOSS': 'sl touched'}
+    note = res.get('label_note') or notes[kind]
+    cur = set_status(root, cur, final, note + ' (resolve_expired.py)', a.force)
     write_review(os.path.join(root, cur), final, res, candles, step, info)
     print('%s -> %s' % (name, cur))
 

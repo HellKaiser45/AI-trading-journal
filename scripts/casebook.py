@@ -2,37 +2,34 @@
 '''casebook.py: neutral, read-only evidence digest of the trade archive (stdlib only, Python >= 3.8).
 
   casebook.py [--root ROOT] [--symbol SYM] [--side LONG|SHORT] [--type MARKET|LIMIT|STOP|STOP_MARKET]
-              [--entry P] [--spot S] [--tp X] [--sl Y] [--pos F] [--htf F] [--ltf F] [--limit N]
+              [--limit N] [--check]
 
 Counts and lists past folders: totals, per side, per entry type, per range position,
-per HTF/LTF sign, one symbol slice, and the archive rows nearest to a candidate feature
-vector. Writes nothing; no judgement is attached to any line.
+per HTF/LTF sign, and one symbol slice. --symbol/--side/--type are plain filters: when
+any of them is given, a ROWS block after the digest lists the matching folders newest
+first, capped by --limit (default 20). Writes nothing; no judgement is attached to any line.
+
+--check verifies the per-stage file contract and exits 1 on real breakage:
+  BROKEN <folder>: <reason>   unparseable trade.toml or a folder name that breaks the grammar (fails)
+  MISSING <folder>: <files>   a non-legacy folder missing required files (fails)
+  LEGACY  <folder>: <files>   a frozen pre-cutover folder missing files (reported, does not fail)
+  IDEA    <folder>: still IDEA  a leftover IDEA folder (fails)
+A folder is LEGACY when its trade.toml carries any pre-cutover key (expire_at, cancel_at,
+trail, or a [checkmate] table).
 '''
 import argparse
 import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'trades'))
 sys.path.insert(0, HERE)
-from set_status import FOLDER_RE  # noqa: E402
-from stats import ENTRY_TYPES, TomlError, parse_status, read_pretrade_geometry, read_trade_toml, validate_trade  # noqa: E402
+from journal import (ENTRY_TYPES, FOLDER_RE, REPO_ROOT, REQUIRED_IDEA,  # noqa: E402
+                     REQUIRED_LIVE, REQUIRED_TERMINAL, TERMINAL, TomlError, fmt_pct,
+                     is_legacy_toml, iter_trades, parse_status, read_pretrade_geometry,
+                     read_trade_toml, trades_root, validate_trade)
 
 SETTLED = ('WIN', 'LOSS', 'EXPIRED_PCT', 'EXPIRED')
 POS_BUCKETS = ('0.00-0.25', '0.25-0.50', '0.50-0.75', '0.75-1.00')
-
-
-def warn(msg):
-    print('warning: ' + msg, file=sys.stderr)
-
-
-def num(x):
-    s = ('%.10f' % x).rstrip('0')
-    return s + '0' if s.endswith('.') else s
-
-
-def fmt_pct(v):
-    return '-' if v is None else '%+.2f%%' % v
 
 
 def agg(rows):
@@ -42,19 +39,21 @@ def agg(rows):
         'win': sum(1 for r in rows if r['kind'] == 'WIN'),
         'loss': sum(1 for r in rows if r['kind'] == 'LOSS'),
         'unfilled': sum(1 for r in rows if r['kind'] == 'EXPIRED'),
+        'expired_pct': sum(1 for r in rows if r['kind'] == 'EXPIRED_PCT'),
         'sum': sum(filled) if filled else None,
         'mean': (sum(filled) / len(filled)) if filled else None,
     }
 
 
 def full_line(label, a):
-    return '  %-6s n=%d  win=%d  loss=%d  unfilled=%d  sum %% %s  mean %% %s' % (
-        label, a['n'], a['win'], a['loss'], a['unfilled'], fmt_pct(a['sum']), fmt_pct(a['mean']))
+    return ('  %-6s n=%d  win=%d  loss=%d  unfilled=%d  expired_pct=%d  sum %% %s  mean %% %s' % (
+        label, a['n'], a['win'], a['loss'], a['unfilled'], a['expired_pct'],
+        fmt_pct(a['sum']), fmt_pct(a['mean'])))
 
 
 def bucket_line(label, a):
-    return '  %-9s n=%d  win=%d  loss=%d  sum %% %s' % (
-        label, a['n'], a['win'], a['loss'], fmt_pct(a['sum']))
+    return '  %-9s n=%d  win=%d  loss=%d  unfilled=%d  expired_pct=%d  sum %% %s' % (
+        label, a['n'], a['win'], a['loss'], a['unfilled'], a['expired_pct'], fmt_pct(a['sum']))
 
 
 def pos_bucket(p):
@@ -66,36 +65,65 @@ def pos_bucket(p):
     return POS_BUCKETS[i]
 
 
-def main():
-    ap = argparse.ArgumentParser(description='Neutral evidence digest of the trade archive.')
-    ap.add_argument('--root', default=ROOT, help='journal root (default: trades/ next to scripts/)')
-    ap.add_argument('--symbol')
-    ap.add_argument('--side', type=str.upper, choices=['LONG', 'SHORT'])
-    ap.add_argument('--type', dest='etype', type=str.upper, choices=list(ENTRY_TYPES))
-    ap.add_argument('--entry', type=float)
-    ap.add_argument('--spot', type=float)
-    ap.add_argument('--tp', type=float)
-    ap.add_argument('--sl', type=float)
-    ap.add_argument('--pos', type=float)
-    ap.add_argument('--htf', type=float)
-    ap.add_argument('--ltf', type=float)
-    ap.add_argument('--limit', type=int, default=8)
-    args = ap.parse_args()
-
-    root = args.root
-    if not os.path.isdir(root):
-        print('error: ROOT not found: %s' % root, file=sys.stderr)
-        return 1
-
-    rows = []
+def run_check(root):
+    problems = 0
     for name in sorted(os.listdir(root)):
         path = os.path.join(root, name)
         if name.startswith('.') or name.startswith('_') or not os.path.isdir(path):
             continue
         m = FOLDER_RE.match(name)
         if not m:
-            warn('skip %s: malformed folder name' % name)
+            print('BROKEN %s: malformed folder name' % name)
+            problems += 1
             continue
+        raw = None
+        toml_path = os.path.join(path, 'trade.toml')
+        if os.path.exists(toml_path):
+            try:
+                raw = read_trade_toml(toml_path)
+                validate_trade(raw)
+            except (TomlError, OSError, UnicodeDecodeError) as e:
+                print('BROKEN %s: %s' % (name, e))
+                problems += 1
+                continue
+        legacy = raw is not None and is_legacy_toml(raw)
+        kind = parse_status(m.group('status'))[0]
+        if kind == 'IDEA':
+            print('IDEA %s: still IDEA' % name)
+            problems += 1
+            continue
+        if kind in TERMINAL:
+            need = REQUIRED_TERMINAL
+        elif kind in ('PENDING', 'OPEN'):
+            need = REQUIRED_LIVE
+        else:
+            need = REQUIRED_IDEA
+        missing = [f for f in need if not os.path.exists(os.path.join(path, f))]
+        if missing:
+            if legacy:
+                print('LEGACY %s: %s' % (name, ', '.join(missing)))
+            else:
+                print('MISSING %s: %s' % (name, ', '.join(missing)))
+                problems += 1
+    return 1 if problems else 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description='Neutral evidence digest of the trade archive.')
+    ap.add_argument('--root', default=REPO_ROOT,
+                    help='repository root or trades directory (default: repo root inferred from scripts/)')
+    ap.add_argument('--symbol', help='filter: one symbol')
+    ap.add_argument('--side', type=str.upper, choices=['LONG', 'SHORT'], help='filter: one side')
+    ap.add_argument('--type', dest='etype', type=str.upper, choices=list(ENTRY_TYPES), help='filter: one entry type')
+    ap.add_argument('--limit', type=int, default=20, help='ROWS cap (default 20)')
+    ap.add_argument('--check', action='store_true',
+                    help='verify the per-stage file contract; exit 1 on real breakage')
+    args = ap.parse_args()
+
+    root = str(trades_root(args.root))
+
+    rows = []
+    for name, path, m in iter_trades(root):
         kind, pct = parse_status(m.group('status'))
         info = None
         toml_path = os.path.join(path, 'trade.toml')
@@ -103,7 +131,7 @@ def main():
             try:
                 info = validate_trade(read_trade_toml(toml_path))
             except (TomlError, OSError, UnicodeDecodeError) as e:
-                warn('skip %s: %s' % (name, e))
+                print('warning: skip %s: %s' % (name, e), file=sys.stderr)
                 continue
         place_at = info.get('place_at') if info else None
         rows.append({
@@ -111,9 +139,6 @@ def main():
             'symbol': m.group('symbol'),
             'side': info['side'] if info else '-',
             'etype': info['etype'] if info else '-',
-            'price': info.get('price') if info else None,
-            'tp': info.get('tp') if info else None,
-            'sl': info.get('sl') if info else None,
             'place_at': place_at,
             'status': m.group('status'),
             'kind': kind,
@@ -122,6 +147,9 @@ def main():
         })
 
     if not rows:
+        if args.check:
+            print('CHECK')
+            return run_check(root)
         print('error: no trade folders found in %s' % root, file=sys.stderr)
         return 1
 
@@ -172,62 +200,37 @@ def main():
         sub = [r for r in geo_rows if pred(r['geom'])]
         print(bucket_line(label, agg(sub)))
 
-    if args.symbol:
-        sym = args.symbol.upper()
+    sym = args.symbol.upper() if args.symbol else None
+    if sym:
         sub = [r for r in settled if r['symbol'] == sym]
         a = agg(sub)
         print()
-        print('SYMBOL %s  n=%d  win=%d  loss=%d  unfilled=%d  sum %% %s' % (
-            sym, a['n'], a['win'], a['loss'], a['unfilled'], fmt_pct(a['sum'])))
+        print('SYMBOL %s  n=%d  win=%d  loss=%d  unfilled=%d  expired_pct=%d  sum %% %s' % (
+            sym, a['n'], a['win'], a['loss'], a['unfilled'], a['expired_pct'], fmt_pct(a['sum'])))
 
-    if args.side or args.etype or args.entry is not None or args.pos is not None \
-            or args.htf is not None or args.ltf is not None:
-        cand_dist = None
-        if args.entry is not None:
-            if args.spot is not None and args.spot > 0:
-                cand_dist = abs(args.entry - args.spot) / args.spot * 100.0
-            else:
-                warn('--entry given without --spot: using candidate distance 0.0')
-                cand_dist = 0.0
-        scored = []
-        for r in geo_rows:
-            g = r['geom']
-            d = 0.0
-            if args.side and args.side != r['side']:
-                d += 3.0
-            if args.etype and args.etype != r['etype']:
-                d += 1.0
-            if args.entry is not None:
-                row_dist = 0.0
-                if r['etype'] != 'MARKET' and r['price'] is not None and g['spot'] > 0:
-                    row_dist = abs(r['price'] - g['spot']) / g['spot'] * 100.0
-                d += abs(cand_dist - row_dist)
-            if args.pos is not None:
-                d += abs(args.pos - g['pos']) / 0.25
-            if args.htf is not None:
-                d += abs(args.htf - g['htf_ret']) / 3.0
-            if args.ltf is not None:
-                d += abs(args.ltf - g['ltf_ret']) / 1.5
-            scored.append((d, r))
-        scored.sort(key=lambda x: x[0])
+    if sym or args.side or args.etype:
+        filt = []
+        if sym:
+            filt.append('symbol=' + sym)
+        if args.side:
+            filt.append('side=' + args.side)
+        if args.etype:
+            filt.append('type=' + args.etype)
+        sub = [r for r in rows
+               if (sym is None or r['symbol'] == sym)
+               and (args.side is None or r['side'] == args.side)
+               and (args.etype is None or r['etype'] == args.etype)]
+        sub.sort(key=lambda r: r['folder'], reverse=True)
         print()
-        print('NEAREST')
+        print('ROWS (filters: %s)' % '  '.join(filt))
         keep = args.limit if args.limit > 0 else 0
-        for d, r in scored[:keep]:
-            g = r['geom']
-            if r['etype'] == 'MARKET':
-                entry = 'MKT'
-            elif r['price'] is not None:
-                entry = num(r['price'])
-            else:
-                entry = '-'
-            print('  d=%.2f  %s  %s %s entry %s  TP %s SL %s  Pos %.2f  HTF %s  LTF %s  ->  %s' % (
-                d, r['folder'], r['side'], r['etype'], entry,
-                '-' if r['tp'] is None else num(r['tp']),
-                '-' if r['sl'] is None else num(r['sl']),
-                g['pos'], fmt_pct(g['htf_ret']), fmt_pct(g['ltf_ret']), r['status']))
-        print('  of %d settled rows with geometry; nearest-first; no judgement attached' % len(scored))
+        for r in sub[:keep]:
+            print('%s  %s  %s' % (r['folder'], r['status'], fmt_pct(r['pct'])))
 
+    if args.check:
+        print()
+        print('CHECK')
+        return run_check(root)
     return 0
 
 
