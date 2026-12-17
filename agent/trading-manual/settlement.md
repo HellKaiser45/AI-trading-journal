@@ -9,10 +9,15 @@ trading rule.
 Settlement is deterministic. `resolve_expired.py` replays one fill model over
 `outcome_candles.csv`; `book_review.py` reuses the same replay.
 
-- The candle series covers `place_at` to `now` (the run refreshes it). Candles at or after
-  `place_at` and before `now` are scanned (the candle at `place_at` is included). At least
-  two candles are needed; the first must start within 2 steps of `place_at`, the last must
-  end within 2 steps of `now`, and no gap may exceed 4 steps. Anything else is refused.
+- The candle series covers `place_at` to `now` (the run refreshes it). Every candle whose
+  interval intersects `[place_at, now)` is scanned, so the candle overlapping `place_at`
+  is included and used for the fill and for TP/SL detection; a placement falling inside a
+  candle is not a data gap and only gets a plain note in `review.md`. At least two candles
+  are needed; the first available candle must start within 2 steps of `place_at`, the last
+  must end within 2 steps of `now`, and no gap may exceed 4 steps. Anything else is
+  refused. A genuine gap - the first available candle starts after the candle that should
+  contain `place_at` - records `Data quality: ... AMBIGUOUS` in `review.md` (and a stderr
+  warning) and the outcome is excluded from the clean statistics.
 - A resting order (`LIMIT`, `STOP`, `STOP_MARKET`) may fill at any time: nothing pulls it
   on a schedule, so the fill scan runs to the last candle. `MARKET` fills on placement.
 - `LIMIT` fills at its limit price on the first candle that touches it (`low <= price` for

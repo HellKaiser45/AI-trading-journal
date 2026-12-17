@@ -24,8 +24,11 @@ An untouched LIMIT whose own TP prints before any fill returns kind CLOSE (stale
 
 Intrabar sequence inside the overlapping candle cannot be established from OHLC bars, so
 the SL-first assumption applies: a candle touching both SL and TP is graded as a LOSS.
-If the first candle opens after place_at, the gap after placement is unobserved and the
-outcome is recorded as AMBIGUOUS in review.md (the outcome is still written).
+The candle whose interval overlaps place_at is included in the scan and used for the
+fill and for TP/SL detection. If that candle is missing (the first available candle
+starts after place_at), the gap after placement is unobserved and the outcome is
+recorded as AMBIGUOUS in review.md (the outcome is still written); a placement inside
+an available candle gets only a plain note.
 '''
 import argparse
 import csv
@@ -92,11 +95,17 @@ def load_candles(path, t0, t1):
             if not (l <= c <= h):
                 die('close outside [low, high] in outcome_candles.csv at %s: close=%s low=%s high=%s' % (ts(t), c, l, h), PREFIX)
             rows[t] = ohlc
-    times = sorted(t for t in rows if t0 <= t < t1)
+    # Select every candle whose interval [t, t+step) intersects [place_at, now),
+    # so the candle overlapping placement is included for the fill and TP/SL scan.
+    all_times = sorted(rows)
+    if len(all_times) < 2:
+        die('fewer than 2 candles between place_at and now', PREFIX)
+    all_gaps = [b - a for a, b in zip(all_times, all_times[1:])]
+    step = min(all_gaps)
+    times = [t for t in all_times if t < t1 and t + step > t0]
     if len(times) < 2:
         die('fewer than 2 candles between place_at and now', PREFIX)
     gaps = [b - a for a, b in zip(times, times[1:])]
-    step = min(gaps)
     start_late = times[0] - t0
     end_early = t1 - times[-1]
     if start_late > 2 * step or end_early > 2 * step:
@@ -212,12 +221,15 @@ def write_review(path, final, res, candles, step, info, first_gap=None,
         mins = int(round(first_gap.total_seconds() / 60.0))
         lines.append('Data quality: the first %d minutes after placement are unobserved; '
                      'the outcome is AMBIGUOUS' % mins)
+    elif first_gap is not None:
+        lines.append('Placement falls inside the first candle; intrabar sequence unknown, '
+                     'graded with the conservative fill model.')
     lines += ['',
               'Rules: MARKET fills at the worse of the first candle open and close;',
               'STOP/STOP_MARKET fills at the worse of the stop and the trigger open (a gap fills at the gap);',
               'LIMIT fills at its limit price on touch; TP and SL fill at their level on touch;',
               'a candle touching both is a LOSS; TP in the fill candle is ignored for every type;',
-              'the scan runs from place_at to the last available candle.']
+              'the scan runs from the candle overlapping place_at to the last available candle.']
     review = os.path.join(path, 'review.md')
     existing = ''
     if os.path.isfile(review):

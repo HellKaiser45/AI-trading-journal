@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.join(REPO_ROOT, "scripts"))
 
 from casebook import risk_anchor  # noqa: E402
 from fetch_candles import interval_from_toml  # noqa: E402
-from journal import TomlError, validate_trade  # noqa: E402
+from journal import TomlError, parse_iso, ts, validate_trade  # noqa: E402
 from resolve_expired import load_candles, replay, write_review  # noqa: E402
 
 SCRIPTS = os.path.join(REPO_ROOT, "scripts")
@@ -101,6 +101,65 @@ class AmbiguousPathTests(unittest.TestCase):
             with open(os.path.join(d, "review.md"), encoding="utf-8") as fh:
                 text = fh.read()
             self.assertIn("AMBIGUOUS", text)
+
+
+class OverlapCandleTests(unittest.TestCase):
+    def test_placement_mid_candle_uses_overlapping_candle_without_ambiguous(self):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "outcome_candles.csv"), "w", encoding="utf-8") as fh:
+                fh.write("time,open,high,low,close\n")
+                fh.write("2026-01-01T12:00:00Z,100,100.5,99.5,100\n")
+                fh.write("2026-01-01T13:00:00Z,100,111,99,110\n")
+                fh.write("2026-01-01T14:00:00Z,110,111,109,110\n")
+            place = parse_iso("2026-01-01T12:30:00Z")
+            now = parse_iso("2026-01-01T15:00:00Z")
+            candles, step = load_candles(d, place, now)
+            self.assertEqual(ts(candles[0][0]), "2026-01-01T12:00:00Z")
+            info = {"place_at": place, "side": "LONG", "etype": "MARKET",
+                    "price": None, "tp": 110.0, "sl": 95.0, "interval": "1h"}
+            res = replay(info, candles)
+            self.assertEqual(res["kind"], "WIN")
+            self.assertAlmostEqual(res["pct"], 10.0)
+            write_review(d, "WIN+10.00%_2026-01-01T1230Z_BTCUSDT", res, candles,
+                         step, info, first_gap=candles[0][0] - place)
+            with open(os.path.join(d, "review.md"), encoding="utf-8") as fh:
+                text = fh.read()
+            self.assertNotIn("AMBIGUOUS", text)
+            self.assertIn("Placement falls inside the first candle", text)
+
+
+class MissingFirstCandleTests(unittest.TestCase):
+    def test_missing_first_candle_is_ambiguous_and_excluded_from_clean_set(self):
+        with tempfile.TemporaryDirectory() as d:
+            trades = os.path.join(d, "trades")
+            os.makedirs(trades)
+            name = "LOSS-5.00%_2026-01-01T1230Z_BTCUSDT"
+            folder = make_folder(
+                trades, name,
+                toml_text(tp=110.0, sl=95.0, place_at="2026-01-01T12:30:00Z"),
+                candles=("time,open,high,low,close\n"
+                         "2026-01-01T13:00:00Z,100,101,99,100\n"
+                         "2026-01-01T14:00:00Z,100,101,94,95\n"
+                         "2026-01-01T15:00:00Z,95,96,94,95\n"))
+            place = parse_iso("2026-01-01T12:30:00Z")
+            now = parse_iso("2026-01-01T16:00:00Z")
+            candles, step = load_candles(folder, place, now)
+            self.assertEqual(ts(candles[0][0]), "2026-01-01T13:00:00Z")
+            info = {"place_at": place, "etype": "LIMIT"}
+            res = {"kind": "LOSS", "pct": -5.0, "fill_px": 100.0, "fill_i": 0,
+                   "exit_px": 95.0, "exit_i": 1, "label_note": None}
+            write_review(folder, name, res, candles, step, info,
+                         first_gap=candles[0][0] - place)
+            with open(os.path.join(folder, "review.md"), encoding="utf-8") as fh:
+                text = fh.read()
+            self.assertIn("AMBIGUOUS", text)
+            make_folder(trades, "WIN+10.00%_2026-01-01T1230Z_ETHUSDT",
+                        toml_text(), review="# Review\nOutcome: WIN+10.00%\n")
+            out = subprocess.run(
+                [sys.executable, os.path.join(SCRIPTS, "casebook.py"), "--root", d],
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True).stdout
+            self.assertIn("CLEAN RESULTS  (excludes 1 ambiguous graded trade)", out)
+            self.assertIn("ALL RESULTS (includes 1 ambiguous)", out)
 
 
 class ValidatorTests(unittest.TestCase):
