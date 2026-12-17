@@ -315,7 +315,7 @@ One folder per trade, named by the grammar below. Each folder holds these files:
 | File | What it is |
 | --- | --- |
 | `chart.svg` | SVG replica of each chart image, original series in blue. |
-| `graphpoints.csv` | `timestamp,close_price`, UTC. Rows up to the folder time are extracted from the chart image; rows after it are the forecast, up to `expire_at`. |
+| `graphpoints.csv` | `timestamp,close_price`, UTC. Rows up to the folder time are extracted from the chart image; rows after it are the forecast, up to the folder's review horizon. |
 | `chart_prediction.svg` | The chart completed with the forecast: history blue, prediction orange/magenta from a "now" line, entry yellow, TP green, SL red, support bands light green, resistance bands light red, invalidation dashed grey, expiry dotted. |
 | `research_log.txt` | Dated findings that bear on the forecast, with links; what could not be found. |
 | `decision_tree.dot` | Free-form reasoning record (Graphviz); no script reads it. |
