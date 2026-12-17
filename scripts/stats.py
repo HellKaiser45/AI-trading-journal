@@ -21,6 +21,9 @@ ENTRY_TYPES = ("MARKET", "LIMIT", "STOP", "STOP_MARKET")
 COUNT_ORDER = ["IDEA", "REJECTED", "PENDING", "OPEN", "WIN", "LOSS", "EXPIRED_PCT", "EXPIRED"]
 COUNT_LABELS = {"EXPIRED_PCT": "EXPIRED+/-% (in sum)", "EXPIRED": "EXPIRED (bare, never filled)"}
 UTC = datetime.timezone.utc
+# The journal has no schedule clock. A folder is reviewed on every run; the horizon
+# below is only the point where an untouched order is called stale by that review.
+REVIEW_DAYS = 14
 
 
 class TomlError(Exception):
@@ -110,23 +113,22 @@ def validate_trade(data):
         raise TomlError("exit.trail must be positive")
     if etype in ("STOP", "STOP_MARKET") and trail is not None:
         raise TomlError("%s entry cannot be combined with exit.trail in a single Aster Pro UI order" % etype)
+    # schedule = place_at only. The ticket has no clock: no cancel_at, no expire_at.
+    # Both are legacy fields from pre-2026-12-17 folders and stay readable.
     place_at = get("schedule", "place_at")
-    expire_at = get("schedule", "expire_at")
-    for key, v in (("place_at", place_at), ("expire_at", expire_at)):
-        if not isinstance(v, str) or not DATETIME.match(v):
-            raise TomlError("schedule.%s must be an unquoted UTC datetime" % key)
-    # cancel_at: the resting-order clock. Optional; defaults to expire_at so that
-    # every pre-existing folder keeps its single-clock behaviour.
+    if not isinstance(place_at, str) or not DATETIME.match(place_at):
+        raise TomlError("schedule.place_at must be an unquoted UTC datetime")
+    expire_at = get("schedule", "expire_at", required=False)
+    if expire_at is not None and (not isinstance(expire_at, str) or not DATETIME.match(expire_at)):
+        raise TomlError("schedule.expire_at must be an unquoted UTC datetime")
     cancel_at = get("schedule", "cancel_at", required=False)
-    if cancel_at is None:
-        cancel_at = expire_at
-    else:
+    if cancel_at is not None:
         if not isinstance(cancel_at, str) or not DATETIME.match(cancel_at):
             raise TomlError("schedule.cancel_at must be an unquoted UTC datetime")
         if etype == "MARKET":
             raise TomlError("MARKET entries have no resting window and must not set schedule.cancel_at")
         # ISO-8601 Z strings sort chronologically, so plain comparison is valid.
-        if not place_at < cancel_at <= expire_at:
+        if expire_at is not None and not place_at < cancel_at <= expire_at:
             raise TomlError("schedule.cancel_at must satisfy place_at < cancel_at <= expire_at")
     group = get("checkmate", "group", required=False)
     role = get("checkmate", "role", required=False)

@@ -8,12 +8,20 @@ description:trading manual guidelines to follow whenever the user gives a chart 
 The journal runs in one fixed order. Do not reorder it, and do not skip a stage because
 it looks unnecessary.
 
+0. **Book review (before anything else - before the user's chart is even read).**
+   Refresh `outcome_candles.csv` for every `PENDING` / `OPEN` folder (fetch `place_at` ->
+   `now`), run `python3 scripts/book_review.py`, and act on its one-word verdicts:
+   `SETTLE` -> `resolve_expired.py FOLDER` then `recap.md`; `CANCEL` -> the ticket's own
+   `SL` level printed while the order was untouched, so the setup is void:
+   `set_status.py FOLDER EXPIRED` plus a one-click cancel on the UI; `KEEP` -> nothing.
+   There is no clock in the journal - this review is the only thing that ever looks at a
+   resting order again, and it acts on a price event, never on a time event.
 1. Chart analysis, vision only, as described below.
 2. Searches: news, on-chain/protocol data, derivatives positioning, macro catalysts, and recent prices.
 3. Learning pass over settled recaps, pre-trade chart geometry (`HTF`, `LTF`, `Pos`, `Range`), and active book exposure.
-4. Decision: JEV conclave over trend alignment, execution mode (Near-Market `LIMIT`, `MARKET`, or `STOP_MARKET`), volatility-scaled structural `SL` and interior-scaled `TP`, Checkmate structure, expiry, and go or reject.
+4. Decision: JEV conclave over trend alignment, execution mode (Near-Market `LIMIT`, `MARKET`, or `STOP_MARKET`), volatility-scaled structural `SL` and interior-scaled `TP`, Checkmate structure, and go or reject. There is **no expiry to choose any more**; the ticket is `side, type, entry, TP, SL`.
 5. Finalize: record the trade(s) with `finalize.py`.
-6. Settle expired trades and write recaps with `resolve_expired.py`.
+6. Settle whatever stage 0 called `SETTLE` and write its `recap.md`.
 
 ## Before pipeline
 Before starting the pipeline start a new trade folder with `new_trade.py`
@@ -58,7 +66,7 @@ Separate every piece of research into five distinct classes:
 - **Initiating & Level-Anchoring (`Classes 1 & 2`)**: Entry timing, order type (`Near-Market LIMIT`, `MARKET`, or `STOP_MARKET`), and structural `TP`/`SL` placement must always be anchored in **Class 1** price/positioning geometry and **Class 2** scheduled catalyst windows.
 - **Vetoing, Confirming & Sizing (`Classes 3, 4 & 5`)**: Headlines, crowd probabilities, and long-term thesis narratives must **never** be used to chase a counter-structural trade when Class 1 positioning contradicts them; use Classes 3–5 to **veto** dangerous setups (e.g., an unexpected CEO reinstatement or regulatory probe invalidating a thesis), **confirm** breakout triggers (`STOP_MARKET`), or **widen/select** the right Checkmate structure.
 
-- **Class 2 is also a hard veto, not only an anchor.** A scheduled print inside the ticket's own `place_at` -> `expire_at` window (`FOMC`, `CPI`, `NFP`, `PCE`, earnings, unlock, contract roll, cash-session open) **blocks placement by default**. Resolve it in one of three ways: close the position before the print, widen `SL` outside the print's typical range, or rest the entry so it only triggers afterwards. The archive contains a ticket whose own plan named `FOMC + CPI` and which was placed `4h30m` before the print regardless, then stopped at the cash open; and a second ticket that crossed an unflagged `NFP` print and won by luck. Measured value of the gate is small (`+0.7R` per 1,000 fills) - it is a **floor that removes account-ending tails, not an edge**.
+- **Class 2 is also a hard veto, not only an anchor.** A scheduled print inside the ticket's own life - from its `place_at` until its bracket resolves; there is no expiry to bound it any more, so assume the position can live for days - (`FOMC`, `CPI`, `NFP`, `PCE`, earnings, unlock, contract roll, cash-session open) **blocks placement by default**. Resolve it in one of three ways: close the position before the print, widen `SL` outside the print's typical range, or rest the entry so it only triggers afterwards. The archive contains a ticket whose own plan named `FOMC + CPI` and which was placed `4h30m` before the print regardless, then stopped at the cash open; and a second ticket that crossed an unflagged `NFP` print and won by luck. Measured value of the gate is small (`+0.7R` per 1,000 fills) - it is a **floor that removes account-ending tails, not an edge**.
 - **Volume confirmation is a hypothesis, not yet a rule.** A flush printing `>= 2x` the 20-day median volume marks a liquidation cascade rather than drift (the December slide printed `137.9B` against the November flush's `60.7B`). It has a strong story and it has **not** been measured in the replay, so it may inform the read but may not gate a ticket on its own.
 
 **The smart-money crowding layer (2C) sits outside all five classes and is veto-only.** It is never an initiating or level-anchoring source on its own; Class 1 geometry and Class 2 windows still start every trade.
@@ -182,28 +190,32 @@ Review settled `recap.md` files and enforce the journal's five backtest-proven g
    - When `HTF` and `LTF` are aligned (or an `LTF` pullback has already stalled at the `HTF 48h–72h VWAP` shelf), quote your **`LIMIT` entry on the immediate bid/ask edge very close to spot** (or use `MARKET`) so you get a **high but not certain** fill rate with low adverse selection and without paying thin-book taker slippage.
    - **A near-market limit is still a limit and can still miss.** Never describe a limit entry as guaranteeing participation. If the read is strong enough that a non-fill would be unacceptable, use `MARKET`; if it is not, a limit is honest and the non-fill is a real cost you must book (see the counterfactual requirement below).
    - **The order type follows the event you are waiting for, never a preference.** Waiting for price to *come back to you* (fading a bounce) is a `LIMIT`. Waiting for price to *go through a level* (joining a break) is a `STOP_MARKET`. Never use a limit to catch a breakout, never use a stop to catch a pullback.
+   - **Nothing will cancel a resting order, so only place orders that are harmless when they rest (`no-hands`).** A `STOP_MARKET` that never triggers costs `$0` forever. A `LIMIT` that never fills waits, and fills later *because the level failed*. Quantified on the 37 `LIMIT` fills of this archive: `-12.02R` against `+13.63R` for the 17 `STOP_MARKET` fills, with the loss concentrated between `0.5%` and `1.5%` from spot (`-8.08R`) - so **`STOP_MARKET` is the default, `MARKET` is allowed at a shelf, and a passive `LIMIT` is allowed only within `0.30 × ATR14(1h)` of spot**. The `0.3%` of price that used to stand here was an accident of the sample: one `ATR14(1h)` is `0.69%` at p25, `1.16%` at the median and `1.66%` at p75 on this archive, so the ATR rule is `0.21%–0.50%` - looser on the alts, tighter on BTC. The break is at **distance**, not at whether the level is a real shelf: on the 37 `LIMIT` fills, the `12` inside `0.30 × ATR` returned `+0.43R`, the `15` at `0.30–1.0 × ATR` returned `-10.09R`, the `6` at `1.0–1.5 × ATR` `+1.64R` and the `4` beyond `1.5 × ATR` `-4.00R`; and the `22` far fills sitting on a 3+-touch prior-72h shelf returned `-12.17R` at `18%` win. **A shelf does not rescue a distant limit.** A setup that is only coherent at a far shelf is not a `LIMIT` ticket - it is a `STOP_MARKET` beyond the pivot, or the other side of the conclave.
 
 3. **Multi-Timeframe Conflict Resolution via `STOP_MARKET` Re-Alignment Triggers (`Lever #3 — HTF = Compass, LTF = Trigger`)**:
    - **Higher Timeframe (`4H / 1D`, `48h–72h VWAP` slope & structure)** sets the directional bias and the true invalidation envelope (`SL`). Never chase a Lower Timeframe counter-trend impulse against the Higher Timeframe trend.
    - **When `LTF` Is Actively Expanding Against `HTF` (Counter-Bounce in Progress)**: If `HTF` is bearish but the final quarter of the chart (`LTF`) is actively ripping upward (or `HTF` is bullish and `LTF` is actively dumping), **never step in front of the accelerating `LTF` wave with a passive or near-market `LIMIT` order**. Instead, place a **`STOP_MARKET`** trigger in the `HTF` direction just beyond the `LTF` higher-low/lower-high pivot (just below spot for a short, or just above spot for a long). If the `LTF` counter-move keeps running against the `HTF` trend, your `STOP_MARKET` **never fills (`$0` loss)**; it only triggers the moment the `LTF` counter-bounce breaks down and re-aligns with the `HTF` trend.
 
 4. **Volatility-Scaled Structural Envelope Stop (`Lever #4 — Never Inside Noise`)**:
-   - Place `SL` strictly **outside the pivot that invalidates the setup** - the swing point whose break means the thesis is dead - but **not** outside the full multi-session wick block. Anchor it at **`1.5–2.5 × ATR14` beyond that pivot**, taking the wider end only when the pivot is thin or a scheduled print sits inside the window.
+   - Place `SL` strictly **outside the pivot that invalidates the setup** - the swing point whose break means the thesis is dead. **The pivot sets the stop; `ATR14` is a sanity band read after the fact.** On the 56 archive fills: stops under `1.5 × ATR` returned `-3.55R` (`9` fills), `1.5–2.5 × ATR` `+2.13R` (`20`), `2.5–4 × ATR` `+5.32R` (`13`), `>= 4 × ATR` `-1.45R` (`14`). The band is therefore **`1.5–4 × ATR`**, not `1.5–2.5 × ATR`, and the binding constraint is the pivot, not the multiple. **"The ATR is already used up" - i.e. the invalidating pivot sits beyond `4 × ATR` - does not mean squeeze the stop and does not mean skip the level: it means this entry is at the wrong price. Move the entry (a `STOP_MARKET` closer to the pivot) or take the other side of the conclave. `ATR` is a ruler, not a magnet.**
+   - **The multi-day range extreme is not a stop anchor either.** On the same 56 fills the `19` stops placed beyond the prior-72h high/low returned `-1.66R` at `38.9%` win against `+4.11R` at `48.6%` for the `37` stops held inside that range. If the entry is already at or under the multi-day low there is no floor to hide behind: the invalidation pivot is the last lower-high, and the stop belongs just past that.
    - **Do not size the stop off the multi-day chart range.** A stop outside "the full multi-session overshoot and wick envelope" measures `~4.6 × ATR` on average and, paired with Lever #5's interior target, forces a realised Reward-to-Risk of `~0.65` by construction - which needs a `61%` win rate just to break even. In the 1,000-trade replay the `607` setups whose stops sat `>= 4 × ATR` out produced `-33.3R`, while the `358` at `2.5–4 × ATR` and the `33` at `1.5–2.5 × ATR` were both positive. **The envelope was the leak.**
    - Even when entering via `MARKET` or a `Near-Market LIMIT` close to spot, **keep `SL` behind the invalidating pivot** - never shift `SL` into mid-air noise just because entry is closer to spot.
    - **Reward-to-Risk is an output check, never an input constraint.** Compute `R:R` from the coherent trio (entry at the inflection, `SL` beyond the invalidating pivot, `TP` at the interior magnet) and then read it. `R:R < 1.0` means the **entry** sits too far from its own invalidation - move the entry, or rest an anticipatory order at the level where the geometry works. Never widen `TP` past the interior magnet to manufacture a number, and never squeeze `SL` into noise to do the same. Those are the same error with opposite signs.
 
 5. **Interior Target Scaling (`0.70×–0.75×` of Outer Structure) & Full Multi-Session Horizon (`Lever #5`)**:
    - **Interior Target Scaling (`TP`)**: Never place `TP` on an outer wick extreme that has already rejected price. Scale `TP` inward to **`~70%–75%` of the distance to the outer structural extreme** (anchoring at a high-traffic interior magnet such as the `12h/24h/72h VWAP`, Volume Point of Control, or official cash-session close benchmark). Across historical journal trades, interior target scaling converts near-miss `EXPIRED+%` give-backs into full `WIN`s.
-   - **Two clocks, not one.** Resting-order lifetime and position lifetime are different and must be set separately. `cancel_at` (pending) `12h–24h`: a trigger whose level never printed is stale information, and leaving it resting in space is the adverse-selection trap. `expire_at` (position) `96h–120h`: a fill at hour 40 of a trend wave must still have room to reach an interior target. Force-closing live positions at a shared `48h` wall cost `-29.6R` per 1,000 fills as a pure accounting artefact of one timestamp doing two jobs. `finalize.py` writes both clocks to `[schedule]`: `--cancel-at` is the **resting** horizon (default `place_at + 24h`, capped at `expire_at`) and `--expire-at` is the **position** horizon. `MARKET` entries carry no `cancel_at` - they fill on placement. `resolve_expired.py` only searches for a fill before `cancel_at`, so a level first touched after it settles `EXPIRED`.
+   - **No clocks: the bracket is the exit (`no-hands` rules, measured on the 75 terminal orders of Oct–Dec 2026).** `cancel_at` is deleted and `expire_at` is deleted with it: a new `trade.toml` carries `place_at` only (legacy folders still parse). What replaces the clock is the **per-run book review** (stage 0) - every run, `book_review.py` reads the live folders and calls `SETTLE` / `CANCEL` / `KEEP`. `CANCEL` is the one action with a trigger, and it is a **price event, never a time event**: an untouched order is void the moment the ticket's own `SL` level prints. On the archive `8` such orders filled later and lost `6` of `8` (`-5.77R`), while the `4` untouched orders whose `SL` never printed filled later and won `3` of `4` (`+4.68R`), and the remaining `7` never filled at all (`$0`). Settlement is the first touch of `TP` or `SL`, however long it takes; `EXPIRED±%` survives only for a position still unresolved at the horizon, marked at market. Measured: `46` of `56` fills resolved on their own inside the journal's own window and the clock only ever touched the `10` that had not - turning `4` wins / `5` losses / `1` open into ten rows of ±% that overstated the book by `+10.7pp` (one `+4.01%` booking was a `-16.03%` stop in reality). Aster publishes `timeInForce = GTC, IOC, GTX, HIDDEN` and **no `GTD`**, so a resting clock cannot be delegated to the exchange: it is a manual action, and manual actions do not happen. `MARKET` entries carry no `cancel_at` - they fill on placement.
    - **No tight early trailing choke**: do not attach tight trailing stops (`1%–1.5%`), which get shaken out by normal intraday noise long before `TP` is reached.
-   - **Place the profit ladder once, at entry - the user is not at the screen `24/7`.** Express it as resting exchange orders so nothing depends on manual management: a reduce-only `TAKE_PROFIT` for **half size at `~50%` of the `TP` distance**, plus a reduce-only `STOP_MARKET` at the entry price protecting the runner once that half has filled. Three orders, zero monitoring. In the replay this was the **single largest gain** (`+27.7R` per 1,000 fills: `21.8%` of positions scratched at breakeven instead of stopping, and the runner then banked `24.4%` on the trail).
-   - **Breakeven stops are conditional on geometry: arm them only when planned `R:R >= 1.5`.** At `R:R ~0.65` a breakeven stop at `+0.5R` sits inside the normal path to target and truncates winners (`-1.0R` in the replay); at `R:R >= 1.5` it is free insurance (`+16.4R` in-sample, confirmed out-of-sample). Unconditional breakeven is not a rule, it is a tax.
-   - **Expiry is an exit and must be modelled as one.** Do not let a position lapse into `EXPIRED±%` by default; the recap must state whether expiry captured the thesis or cut it short.
+   - **No ladder, no breakeven stop, no trailing stop, no "close now".** The ticket carries only what one Aster Pro bracket takes: side, order type, entry, `TP`, `SL`. `resolve_expired.py` already replays a pure two-level bracket, so the ladder was never in the recorded P&L - it was advice nobody executed. Measured on the same `56` fills: half-size take-profit at `50%` of the `TP` distance plus the runner's stop at entry *raised* the win rate to `58.2%` and returned `-0.82R` against `+2.48R` for the plain bracket, truncating `8` winners (`XRP +7.77% -> +1.94%`, `ETH +6.89% -> +1.72%`, `ASTER +15.70% -> +11.77%`, `UNI +5.01% -> +1.25%`). Deleting it is `+3.3R`, not a concession to an absent operator.
+   - **The order type must be self-expiring, because nothing will be cancelled: `STOP_MARKET` is the default.** `MARKET` is allowed at a shelf; a passive `LIMIT` only within `0.3%` of spot (a bid/ask-edge proxy). An unfilled stop costs `$0` forever and needs no clock; an unfilled limit eventually fills *because the level failed*. Measured: `LIMIT` `37` fills returned `-12.02R` (`LONG` `-7.72R` at `26%` win, `SHORT` `-4.30R` at `33%`; `0.5%–1.5%` from spot `-8.08R`, `>1.5%` `-3.64R`, `<0.5%` `-0.31R`), while `STOP_MARKET` `17` fills returned `+13.63R` at `69%` win and `MARKET` `+0.90R`; `19` orders left resting live instead of cancelled cost `-0.055R` each (`-1.04R` total), which is the price of deleting the cancel clock.
+   - **Target = `0.70–0.75 ×` the interior magnet, and never stretch it back out.** Anchor the interior magnet as above, then scale it in to `0.70–0.75 ×` its own distance from entry so the bracket resolves on its own. Measured on the 56 fills with the target at `k ×` the planned distance (bracket to resolution, no clock, no ladder): `k=0.60 +2.18R`, `0.65 +4.28R`, `0.70 +6.38R`, `0.75 +8.48R`, `0.80 +2.29R`, `0.90 +3.40R`, `1.00 +2.45R`, `1.10 +2.85R`. That is a **plateau from `0.60` to `0.75`, not a magic constant**, and it is exactly the same rule as a **`1.5–1.75 × R`** target (`+5.30R` / `+5.80R`), which needs no reference to the planned `TP` at all. Leave-one-out over the 56 fills re-picks `k=0.75` every single time and never once picks `1.00` (`+8.48R` vs `+2.45R`); inside the window the median MFE is `0.80 ×` the planned `TP`, only `45%` of fills reach `1.0 × TP`. `ATR`-denominated targets are the one family that does **not** work (`0.75–1.5 × ATR` all negative, `+2.78R` only from `2.5 × ATR` up). `STOP_MARKET` + `MARKET` entries under the `0.70` rule: `19` fills, `15` win, `+9.54R`, `+51.38%`.
+   - **The stop carries the whole risk.** Nothing closes the position early any more, so the `SL` distance *is* the worst case. The pivot sets the stop inside the `1.5–4 × ATR` band, never widened "to give it room": stops under `2%` from entry returned `-8.85R` over `23` orders, the `>= 6%` bucket owns the archive's single worst trade (`-16.03%`), and widening the archive's own stops from `1.0x` to `1.5x` fades the R sum from `+2.51R` to `-1.39R`.
+   - **Expiry is a review, not an exit.** The recap reports the resolution moment and the resolution latency, and states what the old clock would have booked as a labelled counterfactual.
    - **Falsification & Corporate-Action Gates**: Verify sequence (`t_extreme < t_fill`), market-entry control, horizon stability (`24h/48h/72h`), and veto any ticker within `72h` of a stock split or futures contract roll.
 
 ### 3B. Active Book & Correlation Audit
-Inspect active `PENDING` and `OPEN` folders in `trades/` (and run `python3 scripts/stats.py`) before finalizing any new setup:
+Stage 0 has already refreshed this book this run (`book_review.py` printed one line per folder). Read those lines before finalizing anything new:
 - **Same-direction concurrency limit: `2` per correlation group.** This is **not** a cap on how many trades the book may carry - it is a cap on how many express the *same* directional bet, because a single macro squeeze fills and wipes out all correlated tickets simultaneously. In the 1,000-trade replay, removing this limit cost `+13.2R`: `26.7%` of setups were blocked and the win rate was unchanged (`61.9% -> 62.0%`), i.e. the blocked trades were pure loss. Cross-asset and cross-class pairs (Setup E) do not consume this budget.
 - **Post-liquidation cooldown (regime state).** After a flush of `>= $1B` of long liquidations in `24h` with funding flipped negative, the tape is in cascade-reversal state: no **new continuation** entry in either direction for `6h`. The reclaim long is allowed; the breakdown chase is not. This one rule covers the worst cluster in the archive - four shorts placed `09:46Z–11:47Z` on 2026-11-21, after a `$2.4B` flush and inside a `$400M+` short-covering wave, all stopped within `60` minutes into a `+9.0%` reversal day. Detect the state from Class 1 (liquidation skew, funding, coin-denominated OI) and record it as `regime_state` in `research_log.txt`.
 - **Instrument clock.** Perps on equities, ETFs, metals and energy run on a cash session, not `24/7`. A trigger that fills pre-market can be reversed by the opening bell in a single minute - the archive has a short filled at `10:37Z` and stopped at `14:31Z` when the cash open gapped through it. Do not carry an equity-perp position through the open on a pre-market entry unless the setup was built on pre-market structure, and treat the open as a Class 2 scheduled catalyst.
@@ -253,10 +265,21 @@ Write the trade(s) with `finalize.py` (creating a separate folder via `new_trade
 `finalize.py` automatically inspects `graphpoints.csv` against the journal's 5 empirical gain guardrails (emitting diagnostic warnings on `stderr` if a setup exhibits top-of-range long chasing, falling-knife passive bidding, counter-LTF passive limit stepping, far-from-spot limit chase, or an under-sized stop envelope) while printing only the clean BRIEF block on `stdout`.
 
 ## 6. Settle
-Check among the open trades if some are over (expiry). 
-If it is the case you must research the klines for that period (between entry and expiry)
-Then you must resolve the trade by also finding out what happened and why and make a recap.md.
-then you can use `resolve_expired.py` to finish this process. 
+Stage 0 already did this. `resolve_expired.py FOLDER` settles a folder the book review called
+`SETTLE` (the bracket resolved), then you read `review.md` and write `recap.md`. Nothing is
+settled because a clock says so: a folder is settled the run after its own `TP` or `SL`
+printed, and a folder the review called `CANCEL` is closed as `EXPIRED` with the reason in
+the note.
+
+## Output
+The message is exactly two blocks, in this order:
+
+0. the **BOOK** block printed by `scripts/book_review.py` (one line per live `PENDING` /
+   `OPEN` folder, each carrying `SETTLE` / `CANCEL` / `KEEP` / `CANDLES`) - the user reads it
+   and clicks what the lines ask for;
+1. the **trade block**(s) from `finalize.py` for the chart the user just gave.
+
+No explanations, no commentary, no narratives, no tables beyond those two blocks.
 
 ## Decision rules - JEV
 if you have a skill related to jev or typesafeai - READ IT.
@@ -271,8 +294,9 @@ the conclave into a ratifier of inaction. The candidate set is always
 
 **"Not yet" is still a ticket.** When neither side is coherently enterable at the current
 price, the fallback is **a resting anticipatory order at the named level where the setup
-does become coherent** - a `LIMIT` at the inflection shelf, or a `STOP_MARKET` beyond the
-pivot. It costs nothing until the level prints, and it is a complete decision rather than
+does become coherent** - a `STOP_MARKET` beyond the pivot, never a far `LIMIT` (outside
+`0.30 × ATR14` a limit is the one order type that fills only when the level has already
+failed). It costs nothing until the level prints, and it is a complete decision rather than
 an absence of one. Every run closes on an order.
 
 **Feed JEV the counter-case.** Present the strongest opposing evidence alongside the bull
@@ -280,10 +304,6 @@ evidence for every candidate, explicitly labelled. A conclave returning `0.95-1.
 on every run is a ritual, not a check - the archive shows exactly that happening on trades
 which then stopped out at `-8%`. If both candidates score weak, the answer is the
 anticipatory order above, not a louder claim. 
-
-## Output
-The user does not want explanations, commentary, narratives, or tables.
-Output ONLY the clean trade block(s) — nothing else.
 
 ## IMPORTANT
 - Do not create files that are not specified by the framework into the repo.
@@ -376,8 +396,8 @@ Renaming happens only through `set_status.py`, which is what keeps the folder na
 | `OPEN` | position live (`MARKET` goes straight here) |
 | `WIN+X.XX%` | TP or profitable trailing stop hit |
 | `LOSS-X.XX%` | SL or negative trailing stop hit |
-| `EXPIRED` | pending order never filled before `cancel_at` (or `expire_at` when `cancel_at` is absent); carries no % |
-| `EXPIRED+X.XX%` / `EXPIRED-X.XX%` | position still open at `expire_at`, closed at the expiry price (`+0.00%` at breakeven) |
+| `EXPIRED` | pending order never filled: either the review called `CANCEL` (the ticket's own `SL` printed while the order was untouched) or the review horizon (`place_at + 14d`) passed untouched; carries no % |
+| `EXPIRED+X.XX%` / `EXPIRED-X.XX%` | legacy only: a position still unresolved at the old `expire_at`, marked at market |
 
 The state machine:
 
@@ -411,9 +431,11 @@ sl       = 58500.0               # required
 trail    = 1.5                   # optional legacy/post-fill TRAILING_STOP_MARKET callback rate in %
 
 [schedule]
-place_at  = 2026-10-19T09:00:00Z
-cancel_at = 2026-10-20T09:00:00Z   # resting clock: no fill may occur after this (MARKET omits it)
-expire_at = 2026-10-20T21:00:00Z   # position clock: an open position is closed at this time
+place_at  = 2026-10-19T09:00:00Z   # the moment the ticket was given - the only schedule field
+
+# `cancel_at` and `expire_at` are DELETED. No new ticket carries either: a folder is
+# closed by the per-run book review or by its own bracket, never by a clock. Legacy
+# folders (pre-2026-12-17) still parse.
 
 [checkmate]                      # optional checkmate combination metadata
 group    = "BTC-FADE-FLIP"
@@ -432,18 +454,19 @@ entry with a Trailing Stop in a single order). Datetimes look like `2026-10-19T0
 Settlement is deterministic. `resolve_expired.py` applies one fill model to
 `outcome_candles.csv`.
 
-- Candles cover `place_at` to `expire_at`; the candle straddling `place_at` is skipped.
-- A resting order (`LIMIT`, `STOP`, `STOP_MARKET`) may only fill **before** `cancel_at`; a level first touched at or after it settles bare `EXPIRED`. `MARKET` ignores `cancel_at` because it fills on placement.
+- Candles cover `place_at` to `now` (the run refreshes them); the candle straddling `place_at` is skipped.
+- A resting order (`LIMIT`, `STOP`, `STOP_MARKET`) may fill **at any time**: nothing cancels it, so a level first touched late still fills. `MARKET` fills on placement.
+- A folder is settled the run its bracket resolves, however early; an untouched order is called stale only at `place_at + 14d` (the review horizon, `REVIEW_DAYS` in `stats.py`), and a legacy folder keeps its own `expire_at`.
 - `LIMIT` fills at the limit price on the first candle that touches it (`low <= price` for
   `LONG`, `high >= price` for `SHORT`).
 - `STOP` and `STOP_MARKET` trigger and fill at the stop price on the first candle that
   reaches it in the breakout direction (`high >= price` for `LONG`, `low <= price` for `SHORT`).
-- Never touched before `cancel_at`: `PENDING` becomes `EXPIRED`. `MARKET` fills at the open of the first candle.
+- Never touched by the horizon: `PENDING` becomes `EXPIRED` (also the status of an order the review called `CANCEL`). `MARKET` fills at the open of the first candle.
 - After the fill, `TP` and `SL` fill at their level on touch (and if `trail` is set, a
   trailing stop tracks the favorable extreme after fill and triggers on a `trail%` pullback).
   A candle touching both `SL` and `TP` is a `LOSS`. In the candle where a pending order fills,
   only `SL` counts.
-- Neither touched: `EXPIRED±x.xx%` at the close of the last candle before `expire_at`.
+- Neither touched: `EXPIRED±x.xx%` at the close of the last candle before the horizon (an unresolved position at the review horizon, not a managed exit).
 - A filled `PENDING` folder is renamed twice (`PENDING` to `OPEN`, then to the result).
 
 The model is all-or-nothing: no fees, no funding, no slippage, no partial fills.
@@ -481,19 +504,18 @@ All scripts are stdlib-only Python 3.8+. Run them from the repository root.
 
 ```
 scripts/new_trade.py [--root ROOT] SYMBOL
-scripts/finalize.py FOLDER (--reject REASON | --side S --type T [--price P] [--ref-price R] [--tp X] --sl Y [--trail R] --expire-at T [--cancel-at T] [--place-at T] [--group G] [--role R])
+scripts/finalize.py FOLDER (--reject REASON | --side S --type T [--price P] [--ref-price R] [--tp X] --sl Y [--trail R] [--place-at T] [--group G] [--role R])
+scripts/book_review.py [--root ROOT] [--now T]
 scripts/resolve_expired.py [--root ROOT] (--list | FOLDER [--now T] [--dry-run])
 scripts/set_status.py [--root ROOT] FOLDER NEW_STATUS [--force]
 scripts/stats.py [--check] [ROOT]
 ```
 
 - `finalize.py` takes the decision as parameters, checks the numbers are coherent (TP
-  and SL on the right sides of each other and of the entry, valid datetimes,
-  `place_at < cancel_at <= expire_at` when a resting window is given, Aster Pro UI
+  and SL on the right sides of each other and of the entry, valid datetimes, Aster Pro UI
   order compatibility), audits pre-trade `graphpoints.csv` geometry against the 5
   empirical gain guardrails (printing non-blocking warnings to `stderr` if a guardrail
-  is breached, and warning when a resting window exceeds `48h` or leaves under `24h`
-  of runway before `expire_at`), writes `trade.toml`, renames the folder, and prints a
+  is breached), writes `trade.toml`, renames the folder, and prints a
   clean BRIEF block to `stdout`.
 - `resolve_expired.py` decides the outcome deterministically from `outcome_candles.csv`:
   it refuses candles that do not cover the whole window or have holes longer than 4

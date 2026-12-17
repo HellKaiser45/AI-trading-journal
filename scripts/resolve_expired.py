@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-'''resolve_expired.py: settle PENDING / OPEN folders whose expire_at has passed.
+'''resolve_expired.py: settle a PENDING / OPEN folder whose bracket has resolved.
 
   resolve_expired.py --list [--now T]
   resolve_expired.py FOLDER [--now T] [--dry-run]
 
---list prints one line per expired PENDING/OPEN folder: what market data to fetch.
+--list prints one line per live PENDING/OPEN folder: what market data to fetch.
 FOLDER needs FOLDER/outcome_candles.csv (header time,open,high,low,close; UTC; any timeframe,
-the finer the better) covering place_at to expire_at. The script replays the fill model,
-renames the folder through set_status.py (PENDING -> OPEN -> result when a pending order filled)
-and writes review.md.
+the finer the better) covering place_at to now. The script replays the fill model with NO
+clock at all (a resting order rests, a position runs until TP or SL prints), renames the
+folder through set_status.py (PENDING -> OPEN -> result when a pending order filled) and
+writes review.md. A folder whose bracket has not decided yet is left untouched.
 '''
 import argparse
 import csv
@@ -21,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'trades'))
 sys.path.insert(0, HERE)
 from set_status import FOLDER_RE  # noqa: E402
-from stats import TomlError, read_trade_toml, validate_trade  # noqa: E402
+from stats import REVIEW_DAYS, TomlError, read_trade_toml, validate_trade  # noqa: E402
 
 UTC = datetime.timezone.utc
 NL = chr(10)
@@ -62,8 +63,12 @@ def load_trade(path):
     info['sl'] = d.get(('exit', 'sl'))
     info['trail'] = d.get(('exit', 'trail'))
     info['place_at'] = parse_time(d[('schedule', 'place_at')])
-    info['expire_at'] = parse_time(d[('schedule', 'expire_at')])
-    info['cancel_at'] = parse_time(info['cancel_at'])
+    # no-hands (2026-12-17): a ticket has no horizon. Legacy folders still carry
+    # expire_at; when it is absent the review horizon is place_at + REVIEW_DAYS and it
+    # is only the point where an untouched order is called stale, never an exit.
+    exp = d.get(('schedule', 'expire_at'))
+    info['expire_at'] = parse_time(exp) if exp else info['place_at'] + datetime.timedelta(days=REVIEW_DAYS)
+    info['cancel_at'] = info['expire_at']
     return info
 
 def load_candles(path, t0, t1):
@@ -110,7 +115,10 @@ def replay(info, candles):
     def touches_sl(c):
         return sl is not None and ((c[3] <= sl) if up else (c[2] >= sl))
 
-    cancel_at = info.get('cancel_at', info['expire_at'])
+    # no-hands: nothing cancels a resting order, so the fill window is the whole
+    # window. cancel_at is only a legacy field and is deliberately ignored;
+    # expire_at is the review horizon, not an exit.
+    cancel_at = info['expire_at']
     fill_i, fill_px, tp_from = 0, None, 0
     if etype == 'LIMIT':
         fill_i = None
@@ -185,7 +193,7 @@ def write_review(path, final, res, candles, step, info):
              'Window: %s to %s, %d candles, step %s (outcome_candles.csv)' % (
                  ts(info['place_at']), ts(info['expire_at']), len(candles), step)]
     if info['cancel_at'] != info['expire_at']:
-        lines.append('Resting window: %s to %s - an unfilled %s is cancelled at cancel_at' % (
+        lines.append('Resting window: %s to %s - no-hands: cancel_at is ignored and an unfilled %s rests until expire_at' % (
             ts(info['place_at']), ts(info['cancel_at']), info['etype'].lower()))
     if 'fill_i' in res:
         lines.append('Fill: %s at %s (candle %s)' % (
@@ -193,7 +201,7 @@ def write_review(path, final, res, candles, step, info):
         lines.append('Exit: %s at %s (candle %s)' % (
             res['kind'], px(res['exit_px']), ts(candles[res['exit_i']][0])))
     else:
-        _win = 'cancel_at' if info['cancel_at'] != info['expire_at'] else 'expire_at'
+        _win = 'expire_at'
         lines.append('Fill: the %s order was never triggered before %s' % (info['etype'].lower(), _win))
     lines += ['', 'Rules: LIMIT/STOP/STOP_MARKET fills at its price on touch; TP and SL fill at their level on touch;',
               'a candle touching both is a LOSS; TP in the pending fill candle is ignored;',
@@ -203,7 +211,7 @@ def write_review(path, final, res, candles, step, info):
 
 
 def main():
-    ap = argparse.ArgumentParser(description='Settle expired PENDING/OPEN folders.')
+    ap = argparse.ArgumentParser(description='Settle a PENDING/OPEN folder whose bracket has resolved (no clock).')
     ap.add_argument('--root', default=ROOT)
     ap.add_argument('folder', nargs='?')
     ap.add_argument('--list', action='store_true')
@@ -221,14 +229,12 @@ def main():
             if not m or m.group('status') not in ('PENDING', 'OPEN') or not os.path.isdir(path):
                 continue
             info = load_trade(path)
-            if info['expire_at'] > now:
-                continue
             found += 1
-            print('FOLDER=%s SYMBOL=%s SIDE=%s TYPE=%s ENTRY=%s TP=%s SL=%s FROM=%s CANCEL=%s TO=%s' % (
+            print('FOLDER=%s SYMBOL=%s SIDE=%s TYPE=%s ENTRY=%s TP=%s SL=%s FROM=%s TO=%s' % (
                 name, info['symbol'], info['side'], info['etype'], px(info['price']),
-                px(info['tp']), px(info['sl']), ts(info['place_at']), ts(info['cancel_at']), ts(info['expire_at'])))
+                px(info['tp']), px(info['sl']), ts(info['place_at']), ts(now)))
         if not found:
-            print('nothing to resolve')
+            print('no live PENDING/OPEN folder')
         return
 
     path = os.path.abspath(a.folder if os.path.isdir(a.folder) else os.path.join(root, a.folder))
@@ -238,11 +244,16 @@ def main():
     if not os.path.isdir(path) or not m or m.group('status') not in ('PENDING', 'OPEN'):
         die('%s is not a PENDING or OPEN folder' % name)
     info = load_trade(path)
-    if info['expire_at'] > now:
-        die('%s has not expired yet (expire_at %s)' % (name, ts(info['expire_at'])))
-    candles, step = load_candles(path, info['place_at'], info['expire_at'])
+    if info['place_at'] > now:
+        die('%s is placed in the future (%s)' % (name, ts(info['place_at'])))
+    horizon = min(info['expire_at'], now)
+    candles, step = load_candles(path, info['place_at'], horizon)
     res = replay(info, candles)
     final = status_of(res)
+    if res['kind'] in ('EXPIRED', 'EXPIRED_PCT') and info['expire_at'] > now:
+        print('%s: nothing has printed yet (%s) - the bracket is still live, leave it alone'
+              % (name, res['kind']))
+        return
     if m.group('status') == 'OPEN' and res['kind'] == 'EXPIRED':
         die('journal says OPEN but the candles never reach the order price: check by hand')
     if a.dry_run:
@@ -252,8 +263,8 @@ def main():
     if m.group('status') == 'PENDING' and res['kind'] != 'EXPIRED':
         cur = set_status(root, cur, 'OPEN', '%s filled in candle %s' % (
             info['etype'].lower(), ts(candles[res['fill_i']][0])))
-    _never = 'never filled by cancel_at' if info['cancel_at'] != info['expire_at'] else 'never filled by expire_at'
-    notes = {'WIN': 'tp touched', 'LOSS': 'sl touched', 'EXPIRED_PCT': 'still open at expire_at',
+    _never = 'never filled by the review horizon'
+    notes = {'WIN': 'tp touched', 'LOSS': 'sl touched', 'EXPIRED_PCT': 'still open at the review horizon',
              'EXPIRED': _never}
     cur = set_status(root, cur, final, notes[res['kind']] + ' (resolve_expired.py)')
     write_review(os.path.join(root, cur), final, res, candles, step, info)

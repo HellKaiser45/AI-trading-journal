@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 '''finalize.py: the only legal way to end an agent run on an IDEA folder.
 
-  finalize.py FOLDER --side LONG|SHORT --type MARKET|LIMIT|STOP|STOP_MARKET [--price P] [--ref-price R] [--tp X] --sl Y [--trail R] --expire-at T [--cancel-at T] [--place-at T] [--group G] [--role R]
+  finalize.py FOLDER --side LONG|SHORT --type MARKET|LIMIT|STOP|STOP_MARKET [--price P] [--ref-price R] [--tp X] --sl Y [--trail R] [--place-at T] [--group G] [--role R]
   finalize.py FOLDER --reject 'reason'
 
 Takes the decision as parameters, checks the numbers are coherent, audits pre-trade graphpoints.csv
@@ -120,9 +120,9 @@ def main():
     ap.add_argument('--trail', type=float, help='TRAILING_STOP_MARKET callback rate in percent')
     ap.add_argument('--place-at', dest='place_at')
     ap.add_argument('--cancel-at', dest='cancel_at',
-                    help='resting-order clock: no fill may occur after this time (default place_at + 24h)')
+                    help='DELETED (2026-12-17): a ticket has no resting clock; passing it is an error')
     ap.add_argument('--expire-at', dest='expire_at',
-                    help='position clock: an open position is closed at this time')
+                    help='obsolete (2026-12-17): a ticket has no horizon; accepted and ignored')
     ap.add_argument('--group', help='optional checkmate group identifier')
     ap.add_argument('--role', help='optional checkmate leg role')
     a = ap.parse_args()
@@ -135,7 +135,7 @@ def main():
             os.remove(toml_path)
         status, note = 'REJECTED', a.reject
     else:
-        for k in ('side', 'etype', 'sl', 'expire_at'):
+        for k in ('side', 'etype', 'sl'):
             if getattr(a, k) is None:
                 die('missing --' + k.replace('_', '-'))
         if a.tp is None and a.trail is None:
@@ -150,37 +150,17 @@ def main():
             die('MARKET must not have --price (use --ref-price if you want percentage display)')
         now = datetime.datetime.now(datetime.timezone.utc)
         place_at = a.place_at or now.strftime('%Y-%m-%dT%H:%M:%SZ')
-        for v in (place_at, a.expire_at):
-            if not DT_RE.match(v):
-                die('datetimes must look like 2026-10-19T09:00:00Z, got ' + v)
-        if a.expire_at <= place_at:
-            die('expire-at must be after place-at')
-        # --- two clocks: cancel_at (resting order) vs expire_at (open position) ---
-        if a.etype == 'MARKET':
-            if a.cancel_at is not None:
-                die('MARKET fills immediately and has no resting window: drop --cancel-at')
-            cancel_at = None
-        else:
-            if a.cancel_at is None:
-                cancel_at = min(parse_dt(place_at) + datetime.timedelta(hours=24), parse_dt(a.expire_at))
-                cancel_at = cancel_at.strftime('%Y-%m-%dT%H:%M:%SZ')
-                warn('cancel_at defaulted to %s (place_at + 24h) — pass --cancel-at to set the resting horizon' % cancel_at)
-            else:
-                cancel_at = a.cancel_at
-                if not DT_RE.match(cancel_at):
-                    die('--cancel-at must look like 2026-10-19T09:00:00Z')
-                if cancel_at <= place_at:
-                    die('--cancel-at must be after place-at')
-                if cancel_at > a.expire_at:
-                    die('--cancel-at must not be after expire-at')
-            pending_h = (parse_dt(cancel_at) - parse_dt(place_at)).total_seconds() / 3600.0
-            runway_h = (parse_dt(a.expire_at) - parse_dt(cancel_at)).total_seconds() / 3600.0
-            if pending_h > 48.0:
-                warn('resting window is %.0fh (>48h): a trigger that stale is the adverse-selection trap — prefer a 12h-24h cancel_at' % pending_h)
-            elif pending_h < 2.0:
-                warn('resting window is only %.1fh: the level may not get time to print' % pending_h)
-            if runway_h < 24.0:
-                warn('a fill just before cancel_at would have only %.0fh of runway before expire_at (recommended >= 96h)' % runway_h)
+        if not DT_RE.match(place_at):
+            die('datetimes must look like 2026-10-19T09:00:00Z, got ' + place_at)
+        # --- no-hands (2026-12-17): the ticket carries NO clock at all ---
+        # schedule = place_at only. cancel_at is deleted; expire_at is obsolete. The only
+        # thing that ever looks at a resting order again is the per-run book review, which
+        # acts on the ticket's own SL level, not on time.
+        if a.cancel_at is not None:
+            die('--cancel-at was deleted: a ticket has no resting clock (the per-run book review replaces it)')
+        if a.expire_at is not None:
+            warn('--expire-at is obsolete: a ticket has no horizon any more (the book review runs every run). Ignored.')
+        cancel_at = None
         up = a.side == 'LONG'
         if a.tp is not None:
             if (a.sl >= a.tp) if up else (a.tp >= a.sl):
@@ -206,9 +186,6 @@ def main():
         if a.trail is not None:
             lines.append('trail    = ' + num(a.trail))
         lines += ['', '[schedule]', 'place_at  = ' + place_at]
-        if cancel_at is not None:
-            lines.append('cancel_at = ' + cancel_at)
-        lines.append('expire_at = ' + a.expire_at)
         if a.group or a.role:
             lines += ['', '[checkmate]']
             if a.group:
@@ -255,10 +232,7 @@ def main():
         if a.trail is not None:
             parts.append('TRAIL %s%%' % num(a.trail))
         out.append('   '.join(parts))
-        if cancel_at is not None:
-            out.append('Place %s   Cancel %s   Expire %s' % (place_at, cancel_at, a.expire_at))
-        else:
-            out.append('Place %s   Expire %s' % (place_at, a.expire_at))
+        out.append('Place %s' % place_at)
         out.append('Status: %s   Folder: %s' % (status, newname))
     print(NL.join(out))
 
