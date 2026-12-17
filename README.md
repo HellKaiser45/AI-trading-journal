@@ -12,6 +12,8 @@ You take a screenshot, the AI reads it and makes a call, the trade is written in
 
 This is a journal, not a trading bot. You give an AI a picture of a chart, and it reads the prices and levels with its own eyes, sketches where it thinks the price will go, and says whether a trade is justified. If it says yes, it records the trade in a folder with everything it thought along the way. Days later, the real price is fetched and the trade is graded against what actually happened. It is a way to test how well you (and the AI) read charts and make decisions. It is not a money printer, and a good result here is a sign of clear thinking, nothing more.
 
+The journal keeps no house rules about where to put an order — no preferred entry distance, no target multiple, no stop band, no default order type. Its only advantage is the record it builds: every ticket is written down with its forecast, graded against real prices, and read back before the next decision. What is fixed is the format, not the strategy.
+
 ## See it
 
 ![A prediction](docs/assets/chart-prediction.svg)
@@ -103,17 +105,19 @@ The AI works through the same steps every time:
 4. Write a research log and a decision tree.
 5. Write a forecast price path and draw it on a second chart.
 6. Decide whether a trade is justified, and record the trade if so.
-7. Wait for the trade to expire.
+7. Wait for the trade's take-profit or stop-loss to print.
 8. Resolve it against real candles and write the review.
 
-The five scripts, all plain Python 3.8+ with no dependencies:
+The scripts, all plain Python 3.8+ with no dependencies:
 
 | Script | What it does |
 | --- | --- |
 | `new_trade.py` | Creates a trade folder and its starter files |
 | `set_status.py` | Moves a folder from one status to another |
-| `finalize.py` | Turns a finished decision into a recorded trade: it writes the trade record, renames the folder to PENDING or OPEN, and refuses numbers that do not add up |
-| `resolve_expired.py` | Grades expired trades against real candles and writes the review |
+| `finalize.py` | Turns a finished decision into a recorded trade: it writes the trade record, renames the folder to PENDING or OPEN, and refuses a ticket that is not well formed |
+| `resolve_expired.py` | Grades settled trades against real candles and writes the review |
+| `book_review.py` | Looks at every live folder at the start of a run and says settle, cancel, keep, or fetch candles |
+| `casebook.py` | Prints what the record shows — counts by side, order type and chart geometry, plus the nearest past trades to a candidate |
 | `stats.py` | Adds up the results across all trades |
 
 A trade folder holds nine files: `chart.svg`, `graphpoints.csv`, `chart_prediction.svg`, `research_log.txt`, `decision_tree.dot`, `trade.toml`, `outcome_candles.csv`, `review.md` and `recap.md`.

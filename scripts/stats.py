@@ -335,32 +335,6 @@ def main(argv=None):
             print("  %-6s placed: %2d | filled: %2d (%d pos / %d neg, sum %s) | unfilled: %2d" % (
                 s_label, len(s_rows), len(s_filled), s_pos, len(s_filled) - s_pos,
                 fmt_pct(s_sum), len(s_unfilled)))
-        # Pre-trade geometry cohort intelligence
-        aligned = []
-        knife_or_top = []
-        for r in placed_settled:
-            g = r["geom"]
-            if not g:
-                continue
-            if r["side"] == "LONG" and (g["pos"] > 0.80 or g["ltf_ret"] < 0.0 or g["htf_ret"] < -1.5):
-                if g["pos"] > 0.05:
-                    knife_or_top.append(r)
-                    continue
-            aligned.append(r)
-        if aligned or knife_or_top:
-            al_filled = [r for r in aligned if r["pct"] is not None]
-            kt_filled = [r for r in knife_or_top if r["pct"] is not None]
-            print("  Pre-trade geometry cohorts:")
-            if al_filled:
-                al_pos = sum(1 for r in al_filled if r["pct"] > 0)
-                print("    Trend/Capitulation-Aligned (%2d orders, %2d filled): %d pos / %d neg, sum %s" % (
-                    len(aligned), len(al_filled), al_pos, len(al_filled) - al_pos,
-                    fmt_pct(sum(r["pct"] for r in al_filled))))
-            if kt_filled:
-                kt_pos = sum(1 for r in kt_filled if r["pct"] > 0)
-                print("    Top-Chasing/Falling-Knife LONGs (%2d orders, %2d filled): %d pos / %d neg, sum %s" % (
-                    len(knife_or_top), len(kt_filled), kt_pos, len(kt_filled) - kt_pos,
-                    fmt_pct(sum(r["pct"] for r in kt_filled))))
         print()
 
     # Per-symbol subtotals
@@ -386,21 +360,6 @@ def main(argv=None):
                 extra = " [%s]" % "/".join(x for x in (r["group"], r["role"]) if x)
             print("  %-12s %-5s %-11s %-12s (%s)%s" % (
                 r["symbol"], r["side"], r["etype"], r["entry"], r["status"], extra))
-        if len(active) >= 2 and (len(longs) == 0 or len(shorts) == 0):
-            warn("active book is 100%% one-directional (%d LONG, %d SHORT) — avoid correlated one-way squeeze risk" % (
-                len(longs), len(shorts)))
-        elif abs(len(longs) - len(shorts)) >= 2:
-            warn("active book has directional skew (%d LONG vs %d SHORT) — check correlated exposure before adding same-side tickets" % (
-                len(longs), len(shorts)))
-        # Detect naive passive double-limit straddles on the same symbol
-        by_sym = {}
-        for r in active:
-            by_sym.setdefault(r["symbol"], []).append(r)
-        for sym, srows in sorted(by_sym.items()):
-            lim_long = any(x["etype"] == "LIMIT" and x["side"] == "LONG" for x in srows)
-            lim_short = any(x["etype"] == "LIMIT" and x["side"] == "SHORT" for x in srows)
-            if lim_long and lim_short:
-                warn("%s has both LONG LIMIT and SHORT LIMIT active (double-limit adverse-selection trap: trending moves fill only the loser)" % sym)
 
     if args.check:
         problems = []
