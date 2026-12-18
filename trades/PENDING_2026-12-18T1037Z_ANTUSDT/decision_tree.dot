@@ -1,0 +1,23 @@
+digraph decision_tree {
+  rankdir=TB; node [fontname="monospace" fontsize=10];
+  id [label="RUN IDENTITY: journal agent run 2026-12-18 (Claude, Anthropic) · pipeline agent/trading-manual/SKILL.md\nUSER REQUEST: browse the market and find 2 good trades to place today\nBreadth scan: 70 Aster USDT perps, 750 1h klines each (tools/scan.py)"];
+  regime [label="Class 1 regime: BTC 44,279 (-2.85%), below ALL six VWAP horizons, Pos7 0.29\ncrypto cap -3.34%, OI -1.10%, liqs $193.4M (short-heavy $121.1M), Fear&Greed 10\nEQUITY MIRROR: SOXL +7.77%, NVDA +4.98%, AMD +5.45%, QQQ +1.97% · memory SNDK -5.47%"];
+  breadth [label="Breadth: crypto offered, AI/semis bid\nANT +3.34% at ATH (Pos 1.00) | ZEC -4.57% at Pos 0.28 | WLD +7.6% (thin) | NEAR -3.7% (thin)\nSOXL/NVDA extended +50%/+7% in 2 days"];
+  ant_geometry [label="ANT = Anthropic Nasdaq equity perp (IPO 20 Nov @ $83)\nHTF UP 73.95 -> 140.75, higher lows 84.7/112.0/114.5/125.66/130.08\nLTF UP vertical 3 HH in 36h, closes on the high · Pos 1.00 · ATR1h 0.77%\nspot above ALL VWAPs (6h 139.2 / 168h 128.1)"];
+  ant_flow [label="Class 1 flow: Aster funding -0.0438%/8h (APR -52.6%) = SHORTS PAY while price rises\nSharpe RWA: ANT OI $1.57B, 24h vol $1.90B, basis +1.56%\nClass 2 DATED: Nasdaq-100 ADD effective Mon 21 Dec -> index funds buy TODAY's close (22:00Z triple witching)\nClass 3: no shock, narrative positive (Amodei press, 'worth more than all but 7 of S&P500')\nClass 4 Polymarket: long-dated only, P(2027 rev >$100B) 85.5c\nSmart money: 3 rows, 3 LONG / 0 SHORT (anecdote, n=3)"];
+  archive [label="Archive n=60 (weak confidence): LONG +5.79% / SHORT +43.39%\nLIMIT -18.77% (12/51 unfilled) · STOP_MARKET +61.10% (11/30 unfilled)\nANT itself n=4: 3 LONG-limit wins +15.09%, 1 SHORT loss -1.82%\nBook: LTC LONG open, SOL SHORT 55.6 pending -> ANT would be the only equity/AI position"];
+  c1 [label="ant_long_retest LONG LIMIT 137.2 / TP 152 / SL 129.6\n-> JEV SELECTED p=0.50 (breakout 0.27, short legs 0.10)\nrequirement 3 (dated-flow horizon) CONTRADICTED"];
+  c2 [label="ant_long_breakout LONG STOP_MARKET 142.0 / TP 152 / SL 135.5\np=0.27 - entry on the same side as the last extreme, stop inside 4h ATR"];
+  c3 [label="ant_short_exhaustion SHORT LIMIT 143.0 / TP 132 / SL 147.5\np=0.03 - fade the index print: entry level contradicted, stop inside noise"];
+  c4 [label="ant_short_breakdown SHORT STOP_MARKET 131.0 / TP 122 / SL 136.5\np=0.07 - fights a dated mechanical bid with shorts already paying"];
+  tp [label="Second JEV call (TP/horizon after the flag): tp_147_today p=0.59\n(150 Monday 0.16, 152 Monday 0.00, 145 0.05)\n147.0 = entry + 0.75x(measured move 149.9 - entry) interior scaling,\nthe convention the 2 Dec ANT recap said was the right trade\nrequirement 'not a round number' flagged -> resolved: above the ATH there is no\noverhead structure, so the interior scaling of the 122.7-131.8 base move is the level"];
+  ticket [label="TICKET 1: ANTUSDT LONG LIMIT 137.2 / TP 147.0 / SL 129.6\nrisk -5.54% (2.1x ATR4h, below the 17 Dec higher low 130.08), reward +7.14%, RR 1.29\nfills only on a 2.5% dip; TP lands inside today's 21:00-22:00Z reconstitution flow"];
+  id -> regime -> breadth;
+  breadth -> ant_geometry; breadth -> ant_flow;
+  ant_geometry -> c1; ant_flow -> c1;
+  archive -> c1; archive -> c2; archive -> c3; archive -> c4;
+  c2 -> c1 [style=dashed label="dominated p=0.27"];
+  c3 -> c1 [style=dashed label="rejected p=0.03"];
+  c4 -> c1 [style=dashed label="rejected p=0.07"];
+  c1 -> tp -> ticket;
+}

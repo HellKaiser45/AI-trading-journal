@@ -1,0 +1,21 @@
+digraph decision_tree {
+  rankdir=TB; node [fontname="monospace" fontsize=10];
+  id [label="RUN IDENTITY: journal agent run 2026-12-18 (Claude, Anthropic) · pipeline agent/trading-manual/SKILL.md\nUSER REQUEST: browse the market and find 2 good trades to place today\nBreadth scan: 70 Aster USDT perps, 750 1h klines each (tools/scan.py)"];
+  regime [label="Class 1 regime: BTC 44,279 (-2.85%) below ALL six VWAP horizons, Pos7 0.29\ncap -3.34%, OI -1.10%, liqs $193.4M (shorts $121.1M > longs $72.3M), Fear&Greed 10\nBTC ETF net OUTFLOW -$89.35M on 17 Dec · Sharpe top losers: TRUMP MNT BCH HYPE ... ZEC ... SOL"];
+  zec_geometry [label="ZEC HTF DOWN: LH ladder 1014 -> 970 -> 880 -> 982 spike -> 850 -> 800 -> 749 -> 737 -> 720 (15 Dec)\n16 Dec vertical leg 720 -> 593.69 broke the 700 shelf\nLTF: 593.69-640 base, 17 Dec squeeze to 689.56 FAILED 47 pts under the 737 LH,\n11h slide back to 636.16 = back inside the base, closing on the low · Pos 0.28 · ATR1h 1.35%"];
+  zec_flow [label="Class 1 flow: Aster funding +0.0100% at the CAP nine settlements running = longs paying into a fall\nspot below 5 of 6 VWAP (24h 665.59 over 168h 663.47 = the 660-666 shelf)\nClass 2: NOTHING ZEC-specific; 22:00Z OPEX, 22 Dec CB confidence, 23 Dec Core PCE beyond\nClass 3: quantum-resistant addresses live - the bullish story the 17 Dec bounce already spent;\n'Death Cross' article offsetting · Class 4 Polymarket year-end: only downside rungs live\n($500 24.5c, $400 10.5c); upside ladder already resolved\nSmart money: 9L/90S one_sided 0.818 SHORT but median open 835, fresh 5%, age 126h = STALE crowd"];
+  archive [label="Archive n=60 (weak confidence): SHORT +43.39% / LONG +5.79%\nSTOP_MARKET +61.10% (11W/3L/11 unfilled) · LIMIT -18.77%\nZEC itself n=12: +17.68%, 5W/3L/3 unfilled - deepest symbol in the book\n16 Dec ZEC SHORT STOP_MARKET 592.0 never triggered (low 593.69) then +16% bounce\nBook: LTC LONG open, SOL SHORT 55.6 pending unfilled -> ZEC would be the 2nd crypto short"];
+  c1 [label="zec_short_breakdown SHORT STOP_MARKET 630.0 / TP 585.0 / SL 660.0\n-> JEV SELECTED p=0.53, all three requirements supported\nrisk +4.76% (1.8x ATR4h), reward -7.14%, RR 1.50"];
+  c2 [label="zec_short_retest SHORT LIMIT 662.0 / TP 610 / SL 694\np=0.31 - better RR 1.63 but needs a 3.9% bounce first; limits miss"];
+  c3 [label="zec_long_floor LONG LIMIT 600.0 / TP 650 / SL 578\np=0.05 - stop inside 4h ATR, contradicted; buys a floor that keeps rejecting"];
+  c4 [label="zec_long_reclaim LONG STOP_MARKET 692.0 / TP 730 / SL 664\np=0.01 - squeeze branch above the 689.56 rejection high, rejected"];
+  ticket [label="TICKET 2: ZECUSDT SHORT STOP_MARKET 630.0 / TP 585.0 / SL 660.0\nrisk +4.76%, reward -7.14%, RR 1.50 · trigger 0.9% under today's 636.16 low,\nTP above the 593.69 floor, SL above the 24h VWAP 665.6 / below the 689.56 invalidation"];
+  id -> regime;
+  regime -> zec_geometry; regime -> zec_flow;
+  zec_geometry -> c1; zec_flow -> c1;
+  archive -> c1; archive -> c2; archive -> c3; archive -> c4;
+  c2 -> c1 [style=dashed label="runner-up p=0.31"];
+  c3 -> c1 [style=dashed label="rejected p=0.05"];
+  c4 -> c1 [style=dashed label="rejected p=0.01"];
+  c1 -> ticket;
+}

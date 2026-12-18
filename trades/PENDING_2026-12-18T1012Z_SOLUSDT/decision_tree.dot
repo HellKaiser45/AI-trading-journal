@@ -1,0 +1,48 @@
+digraph decision {
+  rankdir=TB;
+  node [fontname="monospace" fontsize=10];
+  run [label="RUN IDENTITY\nmodel: claude (Sonnet 4.5) vision read of the user screenshot\nprompt: agent/trading-manual/SKILL.md pipeline (repo commit eb5f92e), stages 0-6\nrun time 2026-12-18T10:12Z | user chart workspace/261218_11h06m57s_screenshot.png"];
+
+  chart [label="CHART (vision, 29 Nov 22:00Z - 18 Dec 10:00Z, 445 x 1h)\nspot tag 54.92 | high 74.23 (1 Dec) | low 51.87 (4 Dec)\nPos 0.14 | span 40.6% | ATR14(1h) 0.588 (1.07%)\nHTF DOWN 19d: 74.23 -> 51.87 then lower highs\n  62.95 / 63.25 / 58.71 / 58.67 / 58.65  over  higher lows\n  51.87 -> 52.96 (16 Dec) = descending triangle\nflat ceiling 58.60-58.71 touched 3x | double floor 52.96-53.01\nLTF DOWN: 52.96 -> 58.65 squeeze (+10.7%) -> 54.92 (-6.4%)\n18 Dec lower-high staircase 56.82 56.63 56.20 55.67 55.89\n  55.81 55.66 55.42 55.06 | 6h shelf 55.24-55.89 broke 08:00Z"];
+
+  class1 [label="CLASS 1\nVWAP 6h 55.43 | 12h 56.00 | 24h 56.93 | 48h 55.59 | 72h 55.60\n  | 168h 56.32 -> spot BELOW ALL SIX\n48h/72h VWAP 55.59-55.60 sits inside the broken shelf\nAster funding flipped to +0.0100% CAP over the 17 Dec squeeze\ncoin OI (Binance) 9.334M SOL: +0.36% 24h, -9.61% 7d,\n  14.3% below the 4 Dec peak -> leverage shed, no short piling\n24h liqs $192M: $71M long / $121M SHORT -> squeeze side paid\nF&G 10 | avg RSI 41.8 | BTC dom 53.05%\nBTC 44,253 -1.9%: daily LH 46,470 -> 45,511, -13.3% /20d"];
+
+  class2 [label="CLASS 2\nno hard-veto print in 18-22 Dec (no FOMC/CPI/NFP/PCE,\n  no SOL unlock, no roll)\ntoday: UMich final 16:00Z, Canadian retail 14:30Z,\n  MONTHLY OPEX triple witch 22:00Z  <- the one liquidity event\n21 Dec near-empty | Core PCE 23 Dec + Christmas 24-25 Dec\n  sit OUTSIDE a 96h ticket from 18 Dec 10:00Z"];
+
+  class3 [label="CLASS 3\nwire uniformly bearish, no fresh shock:\n'Can Solana clear $55.90 while its daily trend stays bearish?'\n'rebound faces the $57.19 resistance as daily trend stays bearish'\n'struggles near $55 as derivatives demand weakens'\n'Samani-linked wallet unstakes 246,800 SOL (~$13.6M)'\n'Five Solana Treasury Firms SOL holdings -72.8%'\n'BlackRock sets a high bar for XRP/Solana ETFs'\nno hedge-fund/regulatory/CEO shock -> no veto either side"];
+
+  class4 [label="CLASS 4 (Polymarket SOL 14-20 Dec, resolves 21 Dec 04:59Z)\nP(touch 50) 14c | P(40) 3.5c | P(30) 2c\nP(touch 60) 13c | P(70) 1.8c | P(80) 1.6c\n-> 50 (8.9% under spot) priced slightly ABOVE 60 (9.2% over)\nmildly bearish skew with a real tail"];
+
+  class5 [label="CLASS 5\nSolana stablecoin supply $13.00B: +0.08% 1d, -0.94% 7d,\n  -6.39% 30d -> no net dollar inflow\nSolana DEX volume $1.08B/24h, -4.89% 1d, -2.43% 7d\nactivity decelerating with price, no divergence"];
+
+  smart [label="STAGE 2C SMART-MONEY (veto-only, may not initiate)\n348 rows -> 347 addresses after cross-venue dedupe, $120.4M\n5 LONG / 342 SHORT -> one_sidedness 0.971 SHORT\nfresh_share 0.098 < 0.30 | top1 0.119 top4 0.346\nmedian open price 72.73; dense cluster 55.12-58.86\n  built ON this week's squeeze\n=> the intended SHORT is the crowded side with a low fresh_share;\nthe same signature killed XRP -2.11% and ETH -2.76% on 17 Dec\n/open-orders resting TP/SL: illegal parameter without addresses\n  -> UNVERIFIED"];
+
+  book [label="STAGE 3B BOOK after stage 0\nZECUSDT SHORT 729.0 -> CLOSE verdict, EXPIRED (TP printed\n  without a fill on 14 Dec) - cancelled this run\nXRPUSDT SHORT 0.7590 -> LOSS-2.11% (SL 15:00Z 17 Dec)\nETHUSDT SHORT 1414 -> LOSS-2.76% (SL 14:00Z 17 Dec)\nLIVE: TRX LONG open +0.39% | XMR LONG open +1.42% |\n  LTC LONG open -0.12%  => 3 crypto longs, 0 shorts"];
+
+  recips [label="LEARNING PASS (casebook n=60 clean graded, 30-trade floor)\nSHORT n=53 +43.39% (w14/l15/u16) vs LONG n=28 +5.79% (w8/l13/u5)\nLIMIT n=50 -18.77% (w9/l25/u11) vs STOP_MARKET n=29 +61.10%\nPos 0.00-0.25 n=38 +30.39% (w11/l12/u12)\nmean R +0.02 | PF 1.04 | top 5 of 60 = 98.6% of the total\nSOLUSDT n=3: 4 Nov LONG filled in 4 min at the impulse top, -1.45%;\n  2 Nov SHORT limit 96.00 never filled, target printed 5.4% lower;\n  6 Dec SHORT stop filled 14h55m late into a defended base, -0.12%\n17 Dec recaps written this run: both shorts died to the squeeze"];
+
+  cal1 [label="CALIBRATION #1 (jev_noul, 9 propositions)\nP(reach 55.60 in 24h) 0.66\nP(53.05 before 57.00 in 96h | 55.60 fill) 0.54\nP(shelf 55.58-55.89 rejects the retest) 0.46\nP(a 57.00 stop survives 48h) 0.36  <- binding against a tight stop\nP(53.00 before 58.71 in 96h) 0.78\nP(below 51.87 before 22 Dec) 0.21\nP(another +5% squeeze in 48h) 0.40\nP(BTC below 43,650 in 48h) 0.51\nP(fill materially below 50% for a 1.2% retrace limit) 0.30"];
+
+  jev1 [label="JEV CONCLAVE #1 (jev_decide, 6 candidates, hatches on)\nshort_limit_5560_sl5700_tp5305 0.56 | short_market 0.14\nshort_limit_5685_sl5880_tp5305 0.13 | short_stop_5280 0.06\nlong_limit_5305_sl5160_tp5630 0.03 | long_stop_5695 0.01\nCONTRADICTED requirement 1 for the winner: SL 57.00 sits 0.2%\nabove the 18 Dec high 56.82 and 0.07 above the 24h VWAP 56.93\n-> not an invalidating level, re-test the level triple"];
+
+  cal2 [label="CALIBRATION #2 (jev_noul, 8 propositions)\nP(>=55.90 in 48h) 0.47 | P(>=56.30 in 48h) 0.37\nP(57.20 hit within 48h after a 55.60 fill) 0.30\nP(53.05 before 57.20 | 55.60 fill) 0.75\nP(53.05 before 57.20 | 55.90 fill) 0.72\nP(53.05 before 57.60 | 56.30 fill) 0.72\nP(54.58 prints before 55.60 in the next 24h) 0.61\nP(hourly candle closes back below 55.60 on the retest) 0.56\nNOTE: #2 and #1 disagree (0.75 vs 0.54 for a 0.20 stop move)\n  -> read as model noise, averaged to about 0.6-0.65"];
+
+  jev2 [label="JEV CONCLAVE #2 (jev_decide, 6 refined triples)\n5560/5720/5305 0.23 | 5560/5760/5305 0.22\n5590/5720/5305 0.21 | 5630/5760/5305 0.14\nlong 5305/5160/5630 0.12 | 5590/5720/5260 0.01\nall requirements supported for the winner, no contradiction\nconfidence 0.13 = the four near-market short variants are tied;\nthe entry JEV keeps picking is 55.60, so 55.60 stands"];
+
+  ticket [label="TICKET (chosen)\nSOLUSDT SHORT LIMIT 55.60\nTP 53.05 (+4.59%) | SL 57.20 (-2.88%) | RR 1.59 (output)\nentry = broken 6h shelf low 55.58-55.89 + 48h/72h VWAP\n  55.59-55.60, 1.2% above spot 54.92\nSL = 24h VWAP 56.93 + 0.46 ATR above the 18 Dec high 56.82\nTP = just above the 52.96-53.01 double bottom\nplace 2026-12-18T10:12Z | settlement interval 1h | chart 1h\nno clock: nothing cancels or expires the order"];
+
+  altA [label="REJECTED: SHORT LIMIT 56.85 / SL 58.80 / TP 53.05\nRR 1.95 and a stop above the 58.71 triple ceiling (survives a\nrepeat squeeze) but fill needs a +3.5% rally -> JEV 0.13"];
+  altB [label="REJECTED: SHORT MARKET 54.92 / SL 57.00 / TP 53.05\nbuys the breakdown after it happened; stop 0.2' under the 24h\nVWAP -> contradicted on the stop requirement -> JEV 0.14"];
+  altC [label="REJECTED: LONG LIMIT 53.05 / SL 51.60 / TP 56.30\nbest raw RR 2.24 at the double bottom, but it bids a floor in a\n19-day downtrend with spot below all six VWAPs and funding at\nthe long-paying cap -> JEV 0.12 in #2, 0.03 in #1"];
+  altD [label="REJECTED: SHORT STOP_MARKET 52.80 / SL 54.60 / TP 51.00\nuntil the 52.96-53.01 floor actually breaks, and RR only 1.00\n-> JEV 0.06"];
+
+  gates [label="FALSIFICATION GATES\nsequence: entry 55.60 is ABOVE the last extreme (10:00Z low\n  54.86) -> t_extreme < t_fill not triggered, a retrace into\n  supply from below is the right order for a fade\nmarket control: a MARKET short at 54.92 starts 0.2% from the\n  intraday low, ranked and lost on the stop requirement\nhorizon: 96h clock to 22 Dec 10:00Z clears the 22:00Z OPEX and\n  stops before the 23 Dec Core PCE; 48h resting window covers\n  two full weekend sessions\ncorporate actions: no split, no roll, no SOL unlock\nwhat would make this wrong: an hourly close above 57.0 puts the\n  thesis on the 58.65-58.71 triple top again"];
+
+  run -> chart; chart -> class1; chart -> class2; chart -> class3;
+  chart -> class4; chart -> class5; chart -> smart; chart -> book; chart -> recips;
+  class1 -> cal1; smart -> cal1; recips -> cal1; book -> cal1;
+  cal1 -> jev1; jev1 -> cal2; cal2 -> jev2; jev2 -> ticket;
+  altA -> jev2 [style=dashed]; altB -> jev2 [style=dashed];
+  altC -> jev2 [style=dashed]; altD -> jev1 [style=dashed];
+  ticket -> gates;
+}

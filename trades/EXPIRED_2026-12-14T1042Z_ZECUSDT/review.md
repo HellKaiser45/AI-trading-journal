@@ -1,0 +1,1 @@
+- 2026-12-18T10:07:54Z PENDING -> EXPIRED: Stage 0 CLOSE: short LIMIT 729.0 never touched (resting order unfilled); its own TP 700.0 printed at 2026-12-14T14:00:00Z without a fill - the down-move happened without us, order stale; cancelled.

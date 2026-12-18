@@ -1,0 +1,16 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "ANTUSDT"
+side     = "LONG"
+
+[entry]
+type     = "LIMIT"
+interval = "1h"
+chart_interval = "1h"
+price    = 137.2
+
+[exit]
+tp       = 147.0
+sl       = 129.6
+
+[schedule]
+place_at  = 2026-12-18T10:41:03Z

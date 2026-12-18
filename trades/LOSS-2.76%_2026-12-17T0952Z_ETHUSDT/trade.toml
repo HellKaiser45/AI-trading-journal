@@ -5,6 +5,7 @@ side     = "SHORT"
 [entry]
 type     = "LIMIT"
 price    = 1414.0
+fill_price = 1414.0
 
 [exit]
 tp       = 1336.0
