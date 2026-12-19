@@ -1,0 +1,16 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "SOLUSDT"
+side     = "LONG"
+
+[entry]
+type     = "LIMIT"
+interval = "1h"
+chart_interval = "1h"
+price    = 58.9
+
+[exit]
+tp       = 62.95
+sl       = 57.35
+
+[schedule]
+place_at  = 2026-12-19T14:47:16Z

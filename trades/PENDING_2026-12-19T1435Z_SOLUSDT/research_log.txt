@@ -1,0 +1,117 @@
+THESIS
+SOLUSDT broke its 7-day double ceiling 58.65 (17 Dec 17:00Z) / 58.67 (13 Dec 05:00Z) on the
+19 Dec 00:00Z candle and has boxed 59.58-60.64 for nine hours since. The base 52.96-58.67
+built 16-18 Dec is the launch pad; the trade reads as: a retrace to the broken ceiling and
+the 24h VWAP (58.83-58.90) fills a long, and the squeeze carries to the 6 Dec swing high
+62.95. Invalidated by an hourly close back under 57.08.
+
+DATA CHECKED
+- news: CryptoPanic global wire (19 Dec), FinancialJuice calendar + squawk (19 Dec),
+  CryptoPanic /news/uniswap/ as a sentiment cross-read
+- prices: Aster klines 1h/4h (SOLUSDT, ETHUSDT, BTCUSDT, TAOUSDT, ENAUSDT, UNIUSDT,
+  HYPEUSDT, WLDUSDT), Aster ticker 24h, Aster premiumIndex funding, Aster openInterest
+- cross-venue: Sharpe.ai market-brief (liquidations, Fear&Greed, stablecoins),
+  Sharpe.ai open-interest (venue OI table), Aster smart-money large-profit-position panel
+- Polymarket /crypto (crowd brackets), Binance fapi openInterestHist (404 - not available),
+  Binance premiumIndex funding
+- tokenomics: none fetched this run (SOL liquid staking TVL not read)
+
+LINKS
+- https://www.sharpe.ai/market-brief
+- https://www.sharpe.ai/open-interest
+- https://www.financialjuice.com/home
+- https://cryptopanic.com/
+- https://cryptopanic.com/news/uniswap/
+- https://polymarket.com/crypto
+- https://www.asterdex.com/en/smart-money
+
+2026-12-19T14:20Z  CHART (vision, Aster 1h 500-bar render 28 Nov 19:00Z -> 19 Dec 14:00Z, plus
+the 4h 400-bar frame 14 Oct -> 19 Dec; the render is a faithful replica of the Aster 1h book,
+not a user screenshot). SOLUSDT spot 60.30, last closed bar 19 Dec 14:00Z O 60.27 H 60.41
+L 60.22 C 60.30. Visible 7-day high 60.64 (19 Dec 08:00Z) and 7-day low 52.96 (16 Dec 18:00Z):
+Range span 7.68 = 12.7% of spot, Pos7 = (60.30-52.96)/(60.64-52.96) = 0.96. 20-day frame
+51.87 (4 Dec) -> 74.23 (1 Dec): Pos20 0.38. HTF DOWN: the 4h chart is a six-week distribution
+74.23 -> 51.87 with lower highs 74.23 / 63.25 (9 Dec) / 58.67 (13 Dec) / 58.65 (17 Dec) and a
+4 December capitulation low 51.87 followed by a 12-day base. LTF (final quarter, 18-19 Dec)
+UP and vertical: 54.64 (18 Dec 13:00Z) -> 55.11 -> 58.65 -> 60.64 (19 Dec 08:00Z) = +11.0%
+in 19 hours, then a 9-hour box 59.58-60.64 with two rejections at 60.51-60.64. ATR14(1h)
+0.5279 = 0.88% of spot. Volume shelves over the last 90 four-hour bars: 57.26-57.80 16%,
+55.64-56.18 10%, 56.18-56.72 8%, 56.72-57.26 7% - the dense shelf is 2.5-5% below spot.
+Endpoint sanity check: Aster 1h last close 60.30 at 14:00Z equals the render's last print;
+the 7-day kline extremes 60.64 / 52.96 are the chart's visible extremes - symbol and axis
+confirmed SOLUSDT 1h.
+2026-12-19T14:21Z  CLASS 1 POSITIONING & PRICE GEOMETRY. VWAP vs spot 60.30 (Aster 1h, quote-
+volume weighted): 6h 60.24, 12h 60.11, 24h 58.83, 48h 57.77, 72h 56.75, 168h 56.57 - spot is
+above all six, and the 24h VWAP 58.83 sits exactly on the broken 58.65/58.67 double ceiling.
+Aster funding SOLUSDT (8h settlements, last twelve): +0.0084 / +0.0070 / +0.0026 / +0.0009 /
++0.0100 / +0.0061 / +0.0100 / +0.0100 / +0.0052 / +0.0100 / +0.0100 (current +0.0100% = the
+positive cap) - leveraged longs are paying, i.e. the long side is the crowded side. Aster coin
+OI 1,541,531 SOL (~$93M notional); Aster 24h quote volume $104M, the deepest liquid name on
+the venue after BTC/ETH. Market: cap $1.77T +3.54% 24h, open interest $62.53B +6.51%,
+24h liquidations $177.54M of which SHORT $147.91M vs LONG $29.63M (5:1 short flush - the
+squeeze is the tape); Fear&Greed 12 Extreme Fear, altcoin season 68, average RSI 44.8,
+stablecoin supply $283.70B -0.49% 7d (no new money entering - the bid is short-covering).
+BTC 47,236 +6.7% 24h but 7d -1.6% and Pos20 0.31 of the 41-49k base; its 6h/12h VWAPs
+47.18/47.09 sit under spot. Sharpe venue table: Aster OI $810.75M, +1.36% 7d, RWA share
+16.29%.
+2026-12-19T14:22Z  CLASS 2 SCHEDULED CATALYSTS (FinancialJuice calendar chars 0-7000, 19 Dec).
+Nothing on 19 Dec or 20 Dec (Saturday/Sunday). Forward: 21 Dec PBoC rate (02:00Z), Chicago
+Fed NAI; 22 Dec US CB Consumer Confidence 16:00Z; 23 Dec US Core PCE 3.3% y/y + GDP final
++ durable goods + EIA crude 14:30Z; 24 Dec 19:00Z early cash close; 25 Dec US holiday. No SOL
+unlock, upgrade or listing date inside the window. A 48-72h ticket clears the 23 Dec PCE and
+the Christmas drain.
+2026-12-19T14:23Z  CLASS 3 UNSCHEDULED CATALYSTS / WIRE (CryptoPanic global wire, 19 Dec).
+SOL is not the subject of any headline on the wire. Market-level items: "Bitcoin, Ethereum
+Rebounds Past $47,000 and $1,560 as Spot ETFs End Outflow Streak" - US spot BTC ETFs +$12.6M
+Friday after six days of outflow, ETH ETFs +$43.0M; "Bitcoin ETFs lose $902.4M in a week";
+"Binance overtook CME in Bitcoin open interest"; IRS Notice 2027-4 withholding relief on
+staking rewards; a Base post-quantum working group. Verdict: the wire is a relief bounce, no
+SOL-specific shock either way.
+2026-12-19T14:24Z  CLASS 4 IMPLIED CROWD PROBABILITIES (Polymarket /crypto, 19 Dec). Solana
+brackets: "What price will Solana hit in December?" - P(touch 70) 29c, P(touch 50) 21c.
+Crypto-wide: P(BTC touch 48,000 by 20 Dec) 66c, P(ETH touch 1,600 in December) 84c, and the
+19 Dec crowd is 55% "up" on the 5m BTC coin flip. The crowd prices a 70 touch at 29c against
+a 50 touch at 21c = mildly upside-skewed, nothing dated inside a 72h window.
+2026-12-19T14:25Z  CLASS 5 STRUCTURAL / ON-CHAIN. Not fetched for SOL this run (no
+stablecoins.llama.fi / DefiLlama SOL read). Logged as a gap; the market-level stablecoin
+supply read (-0.49% 7d) is the only capital-flow number in hand.
+2026-12-19T14:26Z  STAGE 2C SMART-MONEY PANEL (asterdex large-profit-position, SOLUSDT,
+PNL_10K tier, 100 rows -> 100 unique addresses): 23 LONG / 77 SHORT, one_sidedness 0.540
+toward SHORT, fresh_share 0.060, top-1 0.13, top-4 0.35, notional $100.2M, median open
+83.45, median row age 71.5h. Read: the visible profitable side is SHORT, but at a median
+open of 83.45 that is the stale crash crowd 28% in profit - not fresh squeeze fuel built at
+this week's level. What it does say is that the profitable shorts have not covered. The
+counter-side reading: funding at the cap says the longs are now paying. /open-orders whale
+resting TP/SL not verified this run.
+2026-12-19T14:27Z  STAGE 3 ARCHIVE (casebook.py, n=63 clean graded trades, at the 30-trade
+floor = weak confidence). Headline: 88 folders, 86 settled, WIN 24 / LOSS 29 / EXPIRED 23,
+sum +58.01%, mean +0.92%, mean R +0.04, profit factor 1.08, max drawdown 13.96 R, top 5 of
+63 = 83.6% of the total. BY SIDE: LONG n=32 sum +17.50% (win 10 / loss 13 / 7 unfilled);
+SHORT n=54 sum +40.51% (win 14 / loss 16 / 16 unfilled). BY ENTRY TYPE: LIMIT n=54 sum
+-9.94% (11W / 26L / 12 unfilled); STOP_MARKET n=30 sum +61.10% (11W / 3L / 11 unfilled);
+MARKET n=2. BY RANGE POSITION: 0.75-1.00 n=12 sum +18.83%; 0.00-0.25 n=39 +27.51%. BY HTF
+SIGN: >=0 n=27 +46.57%; <0 n=56 +18.23%. BY LTF SIGN: >=0 n=40 +24.96%; <0 n=43 +39.84%.
+SOLUSDT SPECIFIC n=4: LOSS-2.88% (18 Dec, SHORT LIMIT 55.60 - stopped one hour after the fill
+by this same squeeze; the recap's lesson was that the rejection never happened and the stop
+sat on a level the market was trading through), LOSS-1.45% (4 Nov, LONG), EXPIRED (2 Nov),
+EXPIRED-0.12% (6 Dec) - 0 wins in the book. Quote it as an anecdote: n=4.
+2026-12-19T14:28Z  STAGE 3B BOOK (stage 0 output this run): 2 PENDING / 0 OPEN. ZECUSDT
+SHORT STOP_MARKET 630.0 (placed 18 Dec 10:41Z, 27.8h, KEEP - untouched, spot 664.4, entry
+5.18% away, TP 585 / SL 660); ETHUSDT LONG LIMIT 1552.0 (placed 19 Dec 09:38Z, 4.8h, KEEP -
+untouched, spot 1560.67, entry 0.56% away, TP 1625 / SL 1514). Live exposure: one crypto
+long, one crypto short. A SOL long would make the book two crypto longs (SOL + ETH) against
+one crypto short.
+2026-12-19T14:29Z  FALSIFICATION GATES. Sequence check: the entry 58.90 is BELOW the last
+extreme (today's high 60.64), so a LIMIT there is a pullback bid into a level the market has
+already traded through, not a chase; a STOP_MARKET above 60.64 would be the chase and would
+also sit inside the two rejection wicks. Horizon: a 48-72h ticket clears the 23 Dec Core PCE
+and the 24-25 Dec holiday drain. Crowding counter-gate: funding at the +0.0100% cap means
+longs are paying; if the squeeze stalls the long is the crowded side - the stop 57.35 is
+placed under the 18 Dec 19:00/21:00 lows so a mere retest of the broken ceiling does not
+kill it. Liquidity: Aster 24h $104M quote volume, OI $93M - a 2.6% stop envelope is inside
+three 1h ATR.
+2026-12-19T14:30Z  NOT FOUND: Aster openInterestHist coin-OI history (404), Binance
+fapi openInterestHist (404 this run), Aster smart-money /open-orders whale resting TP/SL
+(needs an address list), a Polymarket or Kalshi bracket on SOL's 19-22 Dec price (only
+monthly December rungs), SOL stablecoin/on-chain flow (Class 5 gap), and any SOL-specific
+scheduled event inside the window.

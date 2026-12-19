@@ -1,0 +1,104 @@
+THESIS
+ENAUSDT has climbed out of its whole November-December base (top 0.11283) and sits at 0.97 of
+its 20-day range. The 18 Dec 21:00Z candle broke the base and the price has boxed
+0.1212-0.12571 for fourteen hours under the ceiling. Funding is at the mid clamp (+0.0050%/8h),
+not the cap, so the long side is not yet paying for the move. The trade reads as: a break of
+the 0.12571 box ceiling on a stop order continues the measured move to 0.1355; invalidated by
+a break back under the box floor 0.1212.
+
+DATA CHECKED
+- news: CryptoPanic global wire (19 Dec), FinancialJuice calendar (19 Dec)
+- prices: Aster klines 1h/4h (ENAUSDT plus the candidate set SOLUSDT, TAOUSDT, UNIUSDT,
+  HYPEUSDT, WLDUSDT for comparison), Aster ticker 24h, Aster premiumIndex funding,
+  Aster openInterest, Binance premiumIndex funding as a cross-venue check
+- cross-venue: Sharpe.ai market-brief, Sharpe.ai open-interest, Aster smart-money
+  large-profit-position panel, Polymarket /crypto
+- tokenomics: none fetched this run (no DefiLlama stablecoin/DEX read for Ethena)
+
+LINKS
+- https://www.sharpe.ai/market-brief
+- https://www.sharpe.ai/open-interest
+- https://www.financialjuice.com/home
+- https://cryptopanic.com/
+- https://polymarket.com/crypto
+- https://www.asterdex.com/en/smart-money
+
+2026-12-19T14:20Z  CHART (vision, Aster 1h 500-bar render 28 Nov 19:00Z -> 19 Dec 14:00Z, plus
+the 4h 400-bar frame 14 Oct -> 19 Dec). ENAUSDT spot 0.12449, last closed bar 19 Dec 14:00Z
+O 0.12491 H 0.12510 L 0.12420 C 0.12509. Visible 7-day high 0.12571 (19 Dec 13:00Z) and 7-day
+low 0.09465 (16 Dec 00:00Z): range span 0.03106 = 24.9% of spot, Pos7 = (0.12449-0.09465)/
+(0.12571-0.09465) = 0.96. 20-day frame: low 0.07755 (4 Dec) high 0.12571 (today) = Pos20 0.97,
+the highest of any candidate scanned. HTF: a 5-week decline 0.22594 (24 Oct) -> 0.07755
+(4 Dec) that has now built a two-week base and reclaimed the November top 0.11283. LTF (final
+quarter, 18-19 Dec) UP: higher lows 0.09465 (16 Dec) -> 0.11268 (18 Dec 15:00Z), breakout
+candle 18 Dec 21:00Z (O 0.11841 C 0.12289, qv 0.23M - the largest hour of the window), then a
+14-hour box 0.1212-0.12571 with the last three closes 0.12500 / 0.12456 / 0.12509 pinned to
+the ceiling. ATR14(1h) 0.00180 = 1.45% of spot. Volume shelves over the last 90 four-hour
+bars: 0.0956-0.0976 23%, 0.0976-0.0996 10%, 0.1036-0.1056 10%, 0.1016-0.1036 9% - the volume
+sits 10-25% BELOW spot, which is what a fresh breakout out of a base looks like. Endpoint
+sanity check: Aster 1h last close 0.12509 at 14:00Z equals the render's last print; the
+7-day kline extremes 0.12571 / 0.09465 are the chart's visible extremes - symbol and axis
+confirmed ENAUSDT 1h.
+2026-12-19T14:21Z  CLASS 1 POSITIONING & PRICE GEOMETRY. VWAP vs spot 0.12449 (Aster 1h,
+quote-volume weighted): 6h 0.12384, 12h 0.12349, 24h 0.12183, 48h 0.12009, 72h 0.11328,
+168h 0.10393 - spot is above all six horizons and the 24h VWAP 0.12183 sits on the box floor.
+Aster funding ENAUSDT (8h settlements, last nine): +0.0050% x 9 - the mid clamp, NOT the
++0.0100% cap: the long side is not paying a crowding premium yet (contrast SOL, UNI, ZEC which
+are all pinned at the cap). Aster coin OI 3,215,965 ENA (~$0.40M notional) and 24h quote
+volume $1.0M - the venue book is THIN, the single most important caveat in this ticket;
+Binance funding for the same name is +0.0050% too, so the neutral funding is cross-venue and
+not an Aster artefact. Market: cap $1.77T +3.54% 24h, OI $62.53B +6.51%, 24h liquidations
+$177.54M (SHORT $147.91M vs LONG $29.63M = 5:1 short flush), Fear&Greed 12 Extreme Fear,
+altcoin season 68, average RSI 44.8, stablecoin supply $283.70B -0.49% 7d. BTC 47,236 +6.7%
+24h, 7d -1.6%, Pos20 0.31. Sharpe top-gainers list today: VIRTUAL, MORPHO, NIGHT, WLD, TAO,
+STRK, AERO, PEPE, ZRO - ENA is not on the list, i.e. not the day's headline squeeze name.
+2026-12-19T14:22Z  CLASS 2 SCHEDULED CATALYSTS (FinancialJuice calendar chars 0-7000, 19 Dec).
+Nothing on 19-20 Dec (weekend). Forward: 21 Dec PBoC; 22 Dec US CB Consumer Confidence 16:00Z;
+23 Dec US Core PCE 3.3% y/y + GDP final + durable goods + EIA crude 14:30Z; 24 Dec 19:00Z
+early cash close; 25 Dec US holiday. No ENA unlock, upgrade or listing inside the window. A
+48-72h ticket clears the 23 Dec PCE.
+2026-12-19T14:23Z  CLASS 3 UNSCHEDULED CATALYSTS / WIRE (CryptoPanic global wire, 19 Dec).
+No ENA-specific headline on the wire today. Market-level items: BTC/ETH spot ETFs ended a
+six-day outflow streak (BTC +$12.6M, ETH +$43.0M Friday); "Bitcoin ETFs lose $902.4M in a
+week"; IRS Notice 2027-4 staking-reward withholding relief; Arthur Hayes' "buy back the alts"
+narrative circulating from 5 days ago mentions ENA specifically ("'Smart Money' Hayes Buys
+Back These Alts After 45% Drop" - UNI and ENA) - a narrative tailwind, not a dated flow.
+Verdict: no ENA shock either way; nothing dated inside 72h.
+2026-12-19T14:24Z  CLASS 4 IMPLIED CROWD PROBABILITIES (Polymarket /crypto, 19 Dec). No ENA
+bracket exists on the board. Crypto-wide: P(BTC touch 48,000 by 20 Dec) 66c, P(ETH touch 1,600
+in December) 84c, SOL touch 70 in Dec 29c vs touch 50 21c. The crowd is priced for a continued
+relief bounce and offers nothing on ENA itself. Logged as a gap for this symbol.
+2026-12-19T14:25Z  CLASS 5 STRUCTURAL / ON-CHAIN. Ethena's substrate (sUSDe funding-rate carry,
+stablecoin supply) was NOT fetched this run. Logged as a gap. The only capital-flow number in
+hand is market-wide: stablecoin supply -0.49% 7d.
+2026-12-19T14:26Z  STAGE 2C SMART-MONEY PANEL (asterdex large-profit-position, ENAUSDT,
+PNL_10K tier, 100 rows -> 100 unique addresses): 72 LONG / 28 SHORT, one_sidedness 0.440
+toward LONG, fresh_share 0.040, top-1 0.15, top-4 0.44, notional $18.5M, median open 0.10913,
+median row age 48.9h. Read: the visible profitable crowd is LONG, opened at a median 0.1091,
+i.e. only ~14% in profit - not a stale crowd sitting on a large cushion, and one_sidedness
+0.44 is not an extreme. The feed is profit-conditioned and mechanically aligned with the
+uptrend, so this is weak evidence; /open-orders whale resting TP/SL not verified this run.
+2026-12-19T14:27Z  STAGE 3 ARCHIVE (casebook.py, n=63 clean graded, at the 30-trade floor =
+weak confidence). Headline: 88 folders, 86 settled, WIN 24 / LOSS 29 / EXPIRED 23, sum
++58.01%, mean +0.92%, mean R +0.04, profit factor 1.08, max drawdown 13.96 R. BY SIDE: LONG
+n=32 sum +17.50%; SHORT n=54 sum +40.51%. BY ENTRY TYPE: LIMIT n=54 sum -9.94% (11W / 26L /
+12 unfilled); STOP_MARKET n=30 sum +61.10% (11W / 3L / 11 unfilled) - the STOP_MARKET bucket
+is the only strongly positive entry type, but 11 of its 30 never triggered. BY RANGE
+POSITION: 0.75-1.00 n=12 sum +18.83% (4W / 3L / 4 unfilled). BY HTF SIGN: >=0 n=27 +46.57%.
+ENAUSDT SPECIFIC: n=0 - this symbol has never been traded in this journal.
+2026-12-19T14:28Z  STAGE 3B BOOK (stage 0 output this run): 2 PENDING / 0 OPEN. ZECUSDT
+SHORT STOP_MARKET 630.0 (27.8h, KEEP, spot 664.4, 5.18% away); ETHUSDT LONG LIMIT 1552.0
+(4.8h, KEEP, spot 1560.67, 0.56% away). This run's first ticket is SOLUSDT LONG LIMIT 58.90.
+An ENA long would make the book three crypto longs (SOL, ETH, ENA) against one crypto short
+(ZEC) - the most one-sided the book has been all week.
+2026-12-19T14:29Z  FALSIFICATION GATES. Sequence check: the entry 0.1258 is ABOVE the last
+extreme (today's high 0.12571), so a STOP_MARKET there is a breakout continuation, not a
+pullback bid; the alternative pullback LIMIT at the box floor 0.1205 was the runner-up in the
+conclave at p=0.29. Horizon: 48-72h clears the 23 Dec Core PCE and the 24-25 Dec holiday
+drain. Liquidity gate: Aster $1.0M/24h and $0.40M OI is thin - a stop order can slip, and the
+stop 0.1212 is the box floor, so it is the level the market would break if the weekend fades.
+Crowding gate: funding is not at the cap, which is the strongest argument against the crowding
+objection; the 5:1 short-heavy liquidation flow is the fuel.
+2026-12-19T14:30Z  NOT FOUND: Aster openInterestHist (404), Binance fapi openInterestHist
+(404), smart-money /open-orders whale resting levels (needs an address list), a Polymarket
+or Kalshi ENA price bracket, and any DefiLlama / Ethena on-chain read (Class 5 gap).

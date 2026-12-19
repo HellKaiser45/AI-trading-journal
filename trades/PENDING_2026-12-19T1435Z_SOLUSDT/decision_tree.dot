@@ -1,0 +1,20 @@
+digraph decision_tree {
+  rankdir=TB; node [fontname="monospace" fontsize=10];
+  id [label="RUN IDENTITY: journal agent run 2026-12-19 (Claude, Anthropic) · pipeline agent/trading-manual/SKILL.md\nUSER REQUEST: find 2 best trades right now (no chart attached; market browse)\nBreadth scan: 58 Aster USDT perps, 750 1h klines each (tools/scan.py), then 4h/1h renders for the shortlist\nStages run: 0 book review -> 1 chart reading (vision, own renders) -> 2 research (classes 1-5 + smart money) -> 3 casebook/recaps -> 4 JEV -> 5 finalize"];
+  regime [label="Class 1 regime: cap $1.77T +3.54% 24h, OI $62.53B +6.51%, liqs $177.54M = SHORT $147.91M vs LONG $29.63M (5:1 short flush)\nFear&Greed 12 Extreme Fear, altcoin season 68, avg RSI 44.8, stablecoin supply $283.70B -0.49% 7d\nBTC 47,236 +6.7% 24h, 7d -1.6%, Pos20 0.31 · Wire: BTC spot ETF +$12.6M Friday ends a 6-day outflow streak"];
+  geometry [label="SOL geometry: 7d base 52.96 (16 Dec 18:00Z) -> double ceiling 58.65/58.67 BROKEN 19 Dec 00:00Z\nLTF vertical 54.64 -> 60.64 = +11.0% in 19h, then 9h box 59.58-60.64, two rejections at 60.51-60.64\nHTF still a 6-week downtrend 74.23 -> 51.87 with lower highs · Pos7 0.96 of a 12.7% span · Pos20 0.38\nATR14(1h) 0.528 = 0.88% · VWAP 24h 58.83 sits ON the broken ceiling · 168h 56.57\nvolume shelf 57.26-57.80 = 16% of the last 90 4h bars"];
+  flow [label="Class 1 flow: Aster funding +0.0100%/8h = the POSITIVE CAP, longs paying (crowded side)\nAster coin OI 1.54M SOL (~$93M), 24h quote $104M = deepest liquid alt on the venue\nClass 2: NOTHING 19-20 Dec (weekend) · 22 Dec CB confidence, 23 Dec Core PCE 3.3% y/y, 24 Dec early close, 25 Dec holiday\nClass 3: no SOL headline; market wire is an ETF-outflow-ending relief bounce\nClass 4 Polymarket: SOL touch 70 in Dec 29c vs touch 50 21c = mildly upside-skewed, nothing dated inside 72h\nClass 5: NOT FETCHED (gap logged) · Smart money: 23L/77S one_sided 0.540 SHORT, fresh 0.060, medOpen 83.45, age 71.5h = STALE crash shorts, not fresh fuel"];
+  archive [label="Archive n=63 clean graded (weak confidence): WIN 24 / LOSS 29 / EXPIRED 23, sum +58.01%, mean R +0.04, PF 1.08\nLONG n=32 +17.50% · SHORT n=54 +40.51% · LIMIT n=54 -9.94% (11W/26L/12 unfilled) · STOP_MARKET n=30 +61.10%\nPos 0.75-1.00 n=12 +18.83% · HTF>=0 n=27 +46.57%\nSOLUSDT n=4: 0 wins - LOSS-2.88% 18 Dec (SHORT LIMIT 55.60, stopped 1h after fill), LOSS-1.45% 4 Nov, 2 EXPIRED\nThe last three shorts (XRP 17 Dec, ETH 17 Dec, SOL 18 Dec) were all stopped by this squeeze\nBook: ZEC SHORT 630 pending (5.18% away) + ETH LONG 1552 pending (0.56% away)"];
+  c1 [label="sol_long_limit LONG LIMIT 58.90 / TP 62.95 / SL 57.35\n-> JEV SELECTED p=0.84 (stop 0.06, short fade 0.01, short breakdown 0.00), confidence 0.81, all 3 requirements supported\nrisk -2.63% (3.0x ATR1h) · reward +6.88% · RR 2.6\nentry = the broken 58.65/58.67 double ceiling + 24h VWAP 58.83; SL under the 18 Dec 19:00/21:00 lows 57.40/57.08; TP = 6 Dec swing high 62.95 (9 Dec high 63.25 above)"];
+  c2 [label="sol_long_stop LONG STOP_MARKET 60.75 / TP 62.95 / SL 59.30 (p=0.06)\nrequirement 3 CONTRADICTED: RR 1.5 and the trigger sits inside the 60.51-60.64 rejection wicks = chase"];
+  c3 [label="sol_short_fade SHORT LIMIT 62.95 / TP 59.00 / SL 64.60 (p=0.01)\nneeds a further +4.4% squeeze first; the same fade pattern lost three times in three days"];
+  c4 [label="sol_short_breakdown SHORT STOP_MARKET 59.45 / TP 56.60 / SL 60.75 (p=0.00)\nfights the fresh breakout and a 5:1 short-heavy liquidation flow"];
+  ticket [label="TICKET 1: SOLUSDT LONG LIMIT 58.90 / TP 62.95 / SL 57.35\nrisk -2.63%, reward +6.88%, RR 2.6 · fills only on a 2.3% pullback; invalidation = hourly close below 57.08\nforecast path: retest 58.90 fills, then 62.95 by 20 Dec 20:00Z"];
+  id -> regime -> geometry;
+  geometry -> c1; flow -> c1;
+  archive -> c1; archive -> c2; archive -> c3; archive -> c4;
+  c2 -> c1 [style=dashed label="dominated p=0.06 (RR contradicted)"];
+  c3 -> c1 [style=dashed label="rejected p=0.01"];
+  c4 -> c1 [style=dashed label="rejected p=0.00"];
+  c1 -> ticket;
+}
