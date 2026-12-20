@@ -1,0 +1,235 @@
+THESIS
+HYPEUSDT has rebuilt from the 16 Dec low 60.94 to a new 7-day high 67.516 on
+20 Dec 01:00Z, then failed to extend: the same hour printed 67.516 on 1.04M
+quote volume and price fell to 65.55 two hours later. For 26 hours it has
+chopped 65.55-67.52, now mid-range at 66.00, on fading volume (0.14-0.30M
+per hour vs 1.04M at the spike). The 4h is overbought (RSI14 79.1) after a
++10.3% seven-day advance while BTC is falling (-1.1% 24h, 1h RSI 30.5, DVOL
+rising 66.5 -> 68.4) in a market where 24h liquidations are long-side heavy
+($40.8M vs $29.4M) and Fear & Greed is 13. The level that the whole read
+hangs on is 67.516, which coincides with the $67.61 daily EMA50 that
+CryptoPanic quotes as the recovery's cap. The ticket therefore rests a SHORT
+LIMIT at 67.75 — 0.35% above the 7d high and 0.2% above that EMA50 — so it
+fills only if the level is attacked and not held; target 63.50 = the middle of
+the seven-day range 59.133-67.516 and above the 18 Dec low 62.22; stop 69.20
+= 1.45 above entry (2.5x ATR1h, 2.9x ATR1h above the level) so an ordinary
+wick through 67.5 does not take it. Invalidation: an hourly close above 69.2.
+The counter-read is that HYPE's structure is an unbroken ladder of higher lows
+(60.94 -> 62.22 -> 65.55) with higher highs (66.85 -> 67.07 -> 67.52), and a
+fade of an intact uptrend from pos7 0.83 with no negative funding is a bet
+against momentum, exactly the shape that was stopped out on SOLUSDT on 18 Dec
+(-2.88%, stop 0.2% above the swing high). A long STOP_MARKET one tick over
+67.516 with TP 72.00 was the other half of the candidate set and lost the
+conclave by 0.01 probability (0.37 vs 0.38).
+
+DATA CHECKED
+- news: CryptoPanic /news/hyperliquid/ (20 Dec), /news/dogecoin/ and
+  /news/uniswap/ (20 Dec, for the comparison names); FinancialJuice calendar
+  + squawk (20 Dec, calendar chars 0-14000)
+- prices: Aster klines 1h (200 bars and 168-bar history replica 13-20 Dec),
+  4h (40-120 bars), 15m (24 bars); Aster fundingRate history 30 settlements
+  and fundingInfo (interval 4h, cap 2%); Aster premiumIndex and openInterest;
+  Binance openInterestHist (404 for every symbol — no OI history available)
+- other assets: 46-symbol Aster 1h scan (pos7/pos20, span, ATR, VWAPs, 6h/24h/
+  7d change) — DOGEUSDT, UNIUSDT, ARBUSDT, ENAUSDT, XMRUSDT, SOLUSDT, BNBUSDT,
+  ZECUSDT, ETHUSDT, BTCUSDT and 35 others; Deribit DVOL BTC 68.4 / ETH 73.6
+- tokenomics: DefiLlama Hyperliquid L1 stablecoin supply (daily), Hyperliquid
+  fees, Hyperliquid perp DEX volume
+- positioning: Sharpe.ai /market-brief and /open-interest (20 Dec 09:52Z)
+- smart money: asterdex large-profit-position HYPEUSDT (100 unique wallets),
+  DOGEUSDT, UNIUSDT, ARBUSDT for comparison
+
+LINKS
+- https://fapi.asterdex.com/fapi/v1/klines
+- https://fapi.asterdex.com/fapi/v1/fundingRate
+- https://fapi.asterdex.com/fapi/v1/fundingInfo
+- https://www.sharpe.ai/market-brief
+- https://www.sharpe.ai/open-interest
+- https://www.sharpe.ai/positioning-risk
+- https://www.financialjuice.com/home
+- https://cryptopanic.com/news/hyperliquid/
+- https://polymarket.com/crypto
+- https://stablecoins.llama.fi/stablecoincharts/Hyperliquid%20L1
+- https://api.llama.fi/summary/fees/hyperliquid
+- https://api.llama.fi/overview/dexs/Hyperliquid%20L1
+- https://www.asterdex.com/en/smart-money
+
+2026-12-20T10:05Z  CHART (vision, no user screenshot this run — the run was a
+"find the best trade" request, so the chart read is the Aster HYPEUSDT 1h
+replica rendered at 500 bars from fetched klines, 2026-11-29 14:00Z ->
+2026-12-20 09:00Z, and compared by eye against the DOGEUSDT / UNIUSDT /
+ARBUSDT / ENAUSDT / XMRUSDT / BTCUSDT replicas rendered the same way). Visible
+window: high 72.141 (1 Dec 12:00Z), low 54.638 (5 Dec 12:00Z), last 66.09.
+The left third is a November uptrend that peaked 72.14 on 1 Dec, then a
+decline to 54.64 on 5 Dec, then a 15-day BASE: 57.09 (3 Dec) / 57.19 (7 Dec) /
+57.54 (11 Dec) / 59.03 (13 Dec) / 59.13 (15 Dec) / 60.94 (16 Dec) floor,
+with 63.38 (7 Dec) / 64.95 (9 Dec) / 62.24 (13 Dec) / 63.42 (14 Dec) /
+65.32 (15 Dec) / 66.85 (17 Dec) ceilings. HTF (full frame) DOWN-then-BASE
+then UP: the last four days are a ladder of higher lows 59.13 (15 Dec) ->
+60.94 (16 Dec) -> 62.22 (18 Dec 00:00Z) -> 65.55 (20 Dec 03:00Z) and higher
+highs 65.32 (15 Dec) -> 66.85 (17 Dec) -> 67.07 (19 Dec) -> 67.516 (20 Dec
+01:00Z); the 7-day change is +8.46% but the 20-day is still below the 72.14
+top — a rebound inside a base, not a fresh trend. LTF (final quarter, 19 Dec
+00:00Z -> 20 Dec 10:00Z) UP-then-COILED: 64.75 (18 Dec 16:00Z low) -> 67.516
+= +4.3% in 33 hours, then 26 hours in a 65.55-67.52 box (2.99 points, 3.0%
+wide), and the last twelve hourly closes are 66.801 / 66.618 / 66.415 /
+66.548 / 67.093 / 66.741 / 66.079 / 66.168 / 65.923 / 65.950 / 66.266 /
+66.037 / 66.398 / 66.023 — flat, drifting sideways mid-box. The
+20 Dec 01:00Z candle printed 67.516 on 1.04M quote volume (the largest hour
+since 19 Dec 19:00Z's 1.33M) and closed 66.741, i.e. the high was sold; the
+20 Dec 03:00Z candle printed 65.55 on 1.04M and closed 66.168, so the box
+floor was also bought — a genuine two-sided coil. ATR14(1h) 0.582 = 0.88% of
+spot; ATR14(4h) 1.18 = 1.78%. RSI14: 1h 47.7 (neutral), 4h 79.1 (hot), 15m
+42.2 (cool) — the 4h is the stretched frame. Key supports: 65.55 (20 Dec box
+floor), 65.74-66.03 (box lower third), 63.42-63.64 (13-14 Dec highs, now
+support), 62.22 (18 Dec low), 60.94 (16 Dec low). Key resistances: 67.07
+(19 Dec high), 67.516 (20 Dec 7d high), 67.61 (daily EMA50, per CryptoPanic
+quote), 69.74 (23 Nov high), 72.14 (1 Dec high). VWAPs (Aster 1h,
+quote-volume weighted, vs spot 66.023): 12h 66.365 (-0.52%), 24h 66.238
+(-0.33%), 48h 65.777 (+0.37%), 72h 65.345 (+1.04%), 168h 63.643 (+3.74%) —
+spot is below the 12h and 24h VWAP, above the three longer ones. Endpoint
+sanity check: Aster 1h close 66.023 at 10:00Z, 7d high 67.516 and 4h high
+72.141 match the visible extremes; symbol and axis confirmed HYPEUSDT 1h.
+2026-12-20T10:06Z  CLASS 1 POSITIONING & PRICE GEOMETRY. Aster HYPEUSDT
+funding +0.0050% per 4h settlement for 12 consecutive settlements (interval
+4h per /fundingInfo, cap 2.0%), i.e. exactly one interest-rate unit — the
+neutral setting, no crowding in either direction; the 30-settlement range is
+-0.0030% to +0.0050%, so funding is at the top of its own range but the
+range is tiny. Aster coin OI 52,200 HYPE (venue OI $3.45M). Binance
+futures/data/openInterestHist returned HTTP 404 for every symbol queried
+today (DOGE, UNI, ARB, HYPE, XMR) — coin-denominated OI history is NOT
+available this run and no USD-OI substitute is used. Cross-market (Sharpe.ai
+/market-brief, 09:52Z): total mcap $1.73T -5.59% 24h, total OI $61.67B
+-1.52% 24h, 24h liquidations $70.22M (-68.5% d/d) split LONG $40.80M vs
+SHORT $29.42M — the flush is long-side; Fear & Greed 13 (Extreme Fear),
+altcoin season 68, average RSI 47.5, BTC dominance 54.15%, stablecoin supply
+$283.85B -0.52% 7d, 24h volume $36.62B. BTC 46,499 -1.1% 24h, 7d range
+42,489-48,149 (pos 0.70), RSI1h 30.5. ETH 1,550.1 -1.0%. DVOL: BTC 68.4 and
+ETH 73.6, both rising from 66.5 / 70.7 24h ago — implied vol up while spot
+falls. Sharpe /open-interest (same minute): total OI $61.47B -1.74% 24h,
+crypto OI $48.47B -1.93%; Aster venue OI $796.33M, share 1.30%, -1.76% 7d.
+HYPE 24h volume on Aster 12.2M quote, 24h change -0.10% after a +8.46% week.
+2026-12-20T10:07Z  CLASS 2 SCHEDULED CATALYSTS (FinancialJuice calendar, 20
+Dec 10:00Z read, chars 0-14000). Sunday: nothing scheduled today. 21 Dec:
+01:30Z Australian credit, 02:00Z PBoC 1y/5y (3.0%/3.5% expected unchanged),
+12:00Z UK CBI, 16:00Z Eurozone consumer confidence flash (-16.6 fcst),
+22:00Z S.Korean PPI. 22 Dec 16:00Z US CB Consumer Confidence (101.5 fcst vs
+103.3 prev) + Richmond Fed. 23 Dec 14:30Z US Core PCE 3.3% y/y / 0.2% m/m,
+PCE 3.7%, GDP Final 4.3%, durable goods, EIA crude. 24 Dec early cash close,
+25 Dec US holiday. A 24-36h ticket from 20 Dec clears the 22 Dec 16:00Z print;
+anything held past 23 Dec 14:30Z carries Core PCE.
+2026-12-20T10:08Z  CLASS 3 UNSCHEDULED CATALYSTS / WIRE (CryptoPanic
+/news/hyperliquid/, 20 Dec 09:45Z snapshot; screened with jev_screen on the
+combined headline set: injection 0.02, substance 0.98, relevance 0.97, pass).
+NEGATIVE-FRESH: "Hyperliquid Restricts KuCoin-Linked Wallets on Its Website"
+(coindoo, 3h) and the French-language duplicate (4h) — the only same-day
+HYPE-specific items, a compliance restriction tied to EU sanctions, i.e. a
+small cut to the addressable flow, not a solvency or exchange event.
+NEGATIVE-TECHNICAL: "Hyperliquid recovery remains capped by the $67.61 daily
+EMA50" (cryptonomist, 1d) — the exact level this ticket rests under.
+MARKET-WIDE NEGATIVE: "US crypto ETF flows lose $842.6M as Bitcoin funds shed
+$902.4M" (23h). STRUCTURAL NEGATIVES (2d): "Hyperliquid is burning its supply
+faster than buyers are arriving — Where will this lead?"; "Unit to Close MON
+Bridge Between Monad and Hyperliquid". NEUTRAL: "Trader Altoshi opens $19.23M
+20x long on 12,354 ETH at Hyperliquid" (1d); "Hyperliquid Whale Opens $36.68M
+SOXL Long" (1d) — that is SOXL, not HYPE. No hack, no delisting, no unlock
+notice. Verdict: the wire carries one fresh mild negative and one
+level-specific technical cap; nothing that resolves the 65.55-67.52 coil.
+2026-12-20T10:09Z  CLASS 4 IMPLIED CROWD PROBABILITIES (Polymarket /crypto,
+20 Dec 09:55Z read). No HYPE contract is quoted. BTC: "What price will Bitcoin
+hit December 14-20?" 46,000 down = 67c YES, 48,000 up = 26c; "What price will
+Bitcoin hit on December 20?" 47,000 up = 71c, 46,000 down = 66c; "Bitcoin
+price on December 20?" 46,000-48,000 = 77c, 44,000-46,000 = 19c. ETH:
+"Ethereum price on December 20?" 1,500-1,600 = 89c, 1,600-1,700 = 5c; "What
+price will Ethereum hit December 14-20?" 1,600 up = 37c, 1,500 down = 34c.
+SOL: December 70 up = 24c, 50 down = 20c. Read: the crowd prices the majors
+to hold their boxes into today's settlement with a slight down-bias (66-67c
+for a 46k flush), no expressed HYPE view. This supports fading a push into
+range-top resistance rather than expecting a clean breakout of it.
+2026-12-20T10:10Z  CLASS 5 STRUCTURAL / ON-CHAIN (DefiLlama). Hyperliquid L1
+stablecoin supply $5.676B today vs $5.675B eight days ago and $5.589B five
+days ago — flat-to-slightly-up, +0.07% net 7d, no USDC margin pool bleed and
+no inflow wave. Hyperliquid fees $2.30M 24h vs $21.66M 7d with change_1d
+-31.4% — fee generation is contracting into the weekend while the 7-day run
+stays large. Hyperliquid perp DEX volume $155.3M 24h, -14.9% 1d, $1.395B 7d.
+Read: the venue's own flows are a weekend lull, not an event; the supply burn
+argument in the wire is a slow structural positive that has no bearing on a
+24-36h range ticket.
+2026-12-20T10:11Z  STAGE 2C SMART-MONEY PANEL (asterdex
+large-profit-position, HYPEUSDT, 100 rows, 100 unique addresses after
+cross-venue dedupe): 37 LONG / 63 SHORT, one_sidedness 0.260 toward SHORT,
+fresh_share 0.040, top-1 0.18, top-4 0.33, total notional $509.4M, median
+open price 74.18, median age 331.3h (n=87 with age). Read: the short flow is
+concentrated (top-1 18% of notional) and its median open 74.18 is 12% ABOVE
+spot, so the median profitable short wallet is stale and already in profit —
+the panel documents a crowd that has been short since higher prices, not an
+opinion formed at 66. Fresh rows are 4% of the list, and the largest single
+row is 18% of notional (one desk can carry the read). The same minute read for
+comparison: DOGEUSDT 99 unique, 30 LONG / 69 SHORT, one_sidedness 0.394,
+fresh 0.192, $10.2M, median open 0.05973; UNIUSDT 89 unique, 47/42,
+one_sidedness 0.056, fresh 0.056, $6.9M, median open 4.328; ARBUSDT 49
+unique, 17/32, one_sidedness 0.306, fresh 0.061, $2.2M. /open-orders (whale
+resting TP/SL) is unreachable without a wallet connection — not found.
+2026-12-20T10:12Z  STAGE 3 ARCHIVE (casebook.py, 91 folders, 87 settled, n=64
+clean graded — at the 30-trade floor, WEAK confidence). Headline: WIN 25 /
+LOSS 29 / EXPIRED 23, sum +65.72%, mean +1.03%, mean R +0.08 (n=62), profit
+factor 1.15, max drawdown 13.96 R, top 5 of 64 = 74.5% of the total, fees
+-6.40 pts at 10 bps round trip. BY ENTRY TYPE: LIMIT n=54 sum -9.94% (11 win
+/ 26 loss / 12 unfilled / 5 expired%) — the worst structure in the book;
+STOP_MARKET n=31 sum +68.81% (12 win / 3 loss / 11 unfilled); MARKET n=2
++6.85%. BY SIDE: LONG n=33 (11 win / 13 loss / 7 unfilled) +25.21%; SHORT
+n=54 (14 win / 16 loss / 16 unfilled) +40.51% — half of the SHORT bucket's
+positive sum sits in tickets that never filled, and 8 more expired with a %.
+BY RANGE POSITION: 0.00-0.25 n=39 +27.51%; 0.25-0.50 n=17 +5.79%; 0.50-0.75
+n=15 +12.67%; 0.75-1.00 n=13 +26.54% (5 win / 3 loss / 4 unfilled). BY HTF
+SIGN: >=0 n=28 +54.28%; <0 n=56 +18.23%. BY LTF SIGN: >=0 n=41 +32.67%; <0
+n=43 +39.84%. HYPEUSDT SPECIFIC: n=3, 1 win / 2 loss, sum -2.04% — the win
+was a LONG (+6.22%, 28 Nov), the two losses -4.83% (28 Nov) and -3.43% (21
+Nov); an anecdote at n=3 and it says nothing about range-top fades.
+2026-12-20T10:13Z  STAGE 3B BOOK, RECENT RECAPS, AND THE COUNTER-CASE. Stage 0
+this run (09:49Z): ZECUSDT SHORT STOP_MARKET 630.0 (TP 585 / SL 660)
+untouched, spot 670.55, entry 6.05% away, KEEP; ETHUSDT LONG LIMIT 1552.0
+(TP 1625 / SL 1514) OPEN, marked -0.10% at spot 1550.46; SOLUSDT LONG LIMIT
+58.90 (TP 62.95 / SL 57.35) OPEN, marked +1.36% at spot 59.7; BNBUSDT LONG
+LIMIT 447.0 (TP 458.5 / SL 440.0) placed 09:33Z today, 0.3h ago, BROKEN
+(fewer than 2 candles). So the live book is: two open alt longs, one resting
+alt long, one resting short. THAT is the strongest argument for the SHORT
+side of today's candidate set: a further long on HYPE would be a fourth
+ticket in the same "alt rebound continues" thesis, while a short at a 7-day
+high with a stop 2.5% away is a hedge that does not correlate with the ETH,
+SOL and BNB tickets. Last five outcomes: ENAUSDT LONG STOP_MARKET +7.71% (19
+Dec, one tick over a 14h box ceiling, filled in 0.53h, TP in 6h, the window
+then ran 0.21% past TP, SL never closer than 3.6%); SOLUSDT SHORT LIMIT -2.88%
+(18 Dec, SL 0.2% above the 18 Dec swing high, wicked within the same hour);
+ANTUSDT LONG LIMIT +7.14% (18 Dec); LTCUSDT LONG LIMIT +4.57% (16 Dec);
+ETHUSDT SHORT LIMIT -2.76% (17 Dec). The two recaps carry the same lesson from
+opposite directions: the SOL recap asks whether stops parked <0.6% above the
+swing high reach TP before a wick takes them, and the ENA recap notes the stop
+was never priced by the candles because it sat 3.6% away. This ticket's stop
+is 2.5x ATR1h above entry and 2.9x ATR1h above the level, which is the ENA
+configuration rather than the SOL one.
+2026-12-20T10:14Z  FALSIFICATION GATES. (1) Level check: entry 67.75 is 0.35%
+ABOVE the 20 Dec 7d high 67.516 and 0.2% above the $67.61 daily EMA50, so the
+order fills only on an attack of the level, not on a chase; TP 63.50 is the
+midpoint of the 7d range and sits 1.9% above the 18 Dec low 62.22; SL 69.20
+is 2.5% above entry. (2) Counter-gate: the strongest opposing evidence is that
+HYPE's structure is an intact higher-low ladder with neutral funding, the 4h
+RSI 79 has been 79 during the whole advance, and the archive's SHORT bucket
+carries 16 unfilled tickets — so this ticket may simply never fill, which is
+the single most likely outcome given the 26h coil and the weekend volume.
+(3) Horizon: 24-36h clears the 22 Dec 16:00Z US confidence print; the 23 Dec
+Core PCE is outside. (4) Liquidity: HYPE Aster 24h quote volume 12.2M — the
+deepest alt in today's scan after SOL/ETH/BTC — so a 25k-notional style ticket
+is nothing to this book, but the 4h ATR of 1.78% means the 2.5% stop is 1.4x
+the 4h ATR, not 3x. (5) Conclave: the first JEV call over six candidates
+escaped (none 0.34, confidence 0.26) and contradicted the "does not duplicate
+the open longs" requirement for every long; the binary {LONG ticket, SHORT
+ticket} conclave at the same level returned SHORT 0.38 vs LONG 0.37, both with
+all three requirements supported — a coin-flip on the level, decided by the
+book's existing long exposure.
+2026-12-20T10:15Z  NOT FOUND: Binance coin-denominated OI history (HTTP 404
+on futures/data/openInterestHist for all five symbols tried); asterdex
+smart-money /open-orders whale resting TP/SL (wallet connection required); a
+HYPE-specific Polymarket contract (none listed on /crypto); a per-venue HYPE
+basis read beyond the funding table; HYPE liquidation-heatmap buckets (the
+Sharpe page renders the panel but no per-coin buckets in the text layer).

@@ -1,0 +1,16 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "HYPEUSDT"
+side     = "SHORT"
+
+[entry]
+type     = "LIMIT"
+interval = "1h"
+chart_interval = "1h"
+price    = 67.75
+
+[exit]
+tp       = 63.5
+sl       = 69.2
+
+[schedule]
+place_at  = 2026-12-20T10:05:58Z
