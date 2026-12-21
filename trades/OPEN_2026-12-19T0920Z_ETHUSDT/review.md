@@ -1,2 +1,0 @@
-- 2026-12-19T09:38:09Z IDEA -> PENDING: limit order via finalize.py
-- 2026-12-19T21:43:29Z PENDING -> OPEN: limit filled in candle 2026-12-19T10:00Z (book_review FILLED)
