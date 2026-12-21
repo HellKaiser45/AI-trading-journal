@@ -1,0 +1,1 @@
+- 2026-12-21T16:33:45Z IDEA -> PENDING: stop_market order via finalize.py

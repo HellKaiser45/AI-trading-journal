@@ -1,0 +1,24 @@
+digraph decision_tree {
+  rankdir=TB; node [fontname="monospace" fontsize=10];
+  id [label="RUN IDENTITY: journal agent run 2026-12-21 16:32Z (Claude, Anthropic) · pipeline agent/trading-manual/SKILL.md\nUSER REQUEST: find the best trade for today\nUniverse: Aster USDT perps, 62 symbols over 300k quote volume, 750 1h klines each (tools/scan.py)\nChart reading: vision on Aster 1h/4h ETHUSDT candles re-rendered by tools/mkchart.py (no user screenshot this run)"];
+  regime [label="Class 1 regime: 4 of top 70 perps up, 66 down · mcap $1.68T -5.02% 24h\nOI $59.72B -2.26% · liqs $128.98M, LONG $101.88M vs SHORT $27.10M (3.8:1)\nFear & Greed 14 Extreme Fear · stablecoin supply -0.46% 7d · avg RSI 45.1\nBTC 45,140 -2.9% below VWAP6-72 · ETH 1,479 -3.6% · SOL 57.7 -3.9% · ZEC 622 -6.4%"];
+  geometry [label="ETHUSDT 1h: 7d hi 1589.28 (19 Dec) -> lower high 1583.35 (20 Dec 13:00Z)\nlower lows 1510.88 -> 1492.80 -> 1487.05 -> 1469.46 (21 Dec) on rising volume\n14:00Z hour 45.5M qv, largest of the day, closed 13 pts off the low\nspot 1478.99 BELOW vwap6 1483.58 / v12 1493.63 / v24 1506.50 / v48 1527.17 / v72 1534.43\nonly vwap168 1463.05 below spot; ATR1h 0.92%; Pos7 0.62, Pos20 0.52"];
+  flow [label="Class 1 flow: Aster funding +0.0088%/8h (pinned +0.0100 through the fall)\nBinance funding +0.0023% · Aster coin OI 93,244 ETH (flat: not a new short build)\nETH 24h quote volume 368.4M, deepest alt book on the venue"];
+  research [label="Class 2 DATED: 22 Dec 16:00Z CB Consumer Confidence · 23 Dec 14:30Z Core PCE 3.3% + GDP final + durables · 24 Dec early close, 25 Dec holiday\nClass 3 WIRE: Bitmine hits 5% of ETH supply (bid story), ICO whale moves 100k ETH, ETF outflows $902M — none dated inside the window\nClass 4 POLYMARKET: ETH 21 Dec down 1,450 = 40c, up 1,550 = 9c; December down 1,400 = 65c\nClass 5: stablecoin supply -0.46% 7d only"];
+  smart [label="2C smart money ETHUSDT: 12 LONG / 88 SHORT, one_sided 0.760, fresh_share 0.070\nnotional $422.3M, median open 2081.96, median age 128.7h\n-> profitable book is SHORT but OLD trend shorts, not a fresh chase (n=100)"];
+  archive [label="Stage 3 archive n=67 (weak confidence): SHORT n=54 +40.51% vs LONG n=36 +18.56%\nSTOP_MARKET n=31 +68.81% mean +3.44% vs LIMIT n=57 -16.59% mean -0.37%\nPos 0.50-0.75 n=15 +12.67% · HTF<0 n=57 +16.66% · LTF<0 n=43 +39.84%\nETHUSDT OWN RECORD n=7: 0 win / 5 loss / 1 unfilled / 1 expired, sum -7.58% — worst in the book"];
+  lessons [label="Stage 3B book: ZEC SHORT 630.0 OPEN +0.60% · HYPE SHORT 67.75 OPEN +2.26% · ANT SHORT 141.8 PENDING\nSettled this run: ETH LONG 1552 -> LOSS-2.45%, SOL LONG 58.90 -> LOSS-2.63%, BNB LONG 447 -> LOSS-1.57%\nAll three were LONG LIMIT pullback bids; all three printed MFE in consecutive hours on 20 Dec and died within 30h"];
+  c1 [label="eth_short_floor_break SHORT STOP_MARKET 1466.0 / TP 1420.0 / SL 1496.0\nrisk 2.05%, reward 3.14%, RR 1.53 · JEV p=0.87 of four candidates"];
+  c2 [label="eth_long_shelf_bid LONG LIMIT 1446.0 / TP 1520.0 / SL 1424.0\np=0.00 — the same shape as the three losses just booked"];
+  c3 [label="crcl_long_breakout LONG STOP_MARKET 47.35 / TP 50.5 / SL 45.9\np=0.01 — HTF 4h is a 78 -> 39 decline, Pos7 0.96, 1.6M 24h turnover, three failures at 47.31"];
+  c4 [label="nvda_long_shelf LONG LIMIT 139.6 / TP 147.5 / SL 136.4\np=0.03 — a real shelf and a real uptrend, but fills only on another breakdown of it"];
+  conclave [label="Binary conclave at the ETHUSDT level: SHORT 0.72 vs LONG 0.28, confidence 0.44\n(confidence is low on purpose: ETH own record 0/7 and Polymarket 60c that 1469 holds today)"];
+  ticket [label="TICKET: ETHUSDT SHORT STOP_MARKET 1466.0 / TP 1420.0 / SL 1496.0\nlevel = break of 21 Dec low 1469.46 into the 168h VWAP 1463.05\nTP 1420.0 just above the 18 Dec lows 1418.84/1414.71 and inside the 1433.9-1445.8 volume shelf\nSL 1496.0 above the 21 Dec 14:00Z high 1494.87; whole idea invalid on a reclaim of 1510.88"];
+  id -> regime -> geometry; regime -> flow; geometry -> research; flow -> smart;
+  research -> conclave; smart -> conclave; archive -> conclave; lessons -> conclave;
+  archive -> c1; archive -> c2; archive -> c3; archive -> c4;
+  c2 -> c1 [style=dashed label="dominated p=0.00"];
+  c3 -> c1 [style=dashed label="rejected p=0.01"];
+  c4 -> c1 [style=dashed label="rejected p=0.03"];
+  conclave -> ticket;
+}
