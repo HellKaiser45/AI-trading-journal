@@ -1,0 +1,16 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "NVDAUSDT"
+side     = "SHORT"
+
+[entry]
+type     = "STOP_MARKET"
+interval = "1h"
+chart_interval = "1h"
+price    = 134.0
+
+[exit]
+tp       = 129.0
+sl       = 136.9
+
+[schedule]
+place_at  = 2026-12-22T09:58:44Z

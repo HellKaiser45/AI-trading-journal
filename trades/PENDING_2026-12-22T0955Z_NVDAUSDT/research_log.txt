@@ -1,0 +1,91 @@
+THESIS
+NVDAUSDT is the NVIDIA perp on Aster. 21 Dec made the 7-day high 146.39 (09:00Z) and then a lower high 142.56 (23:00Z); on 22 Dec the
+structure broke down in three steps: 04:00Z 140.33 -> 138.18, 07:00Z 136.50 -> 134.58, and the 09:00-09:15Z bounce to 136.64 failed
+(09:30-09:45Z back to 134.80, last 135.40). Spot is BELOW every VWAP from 6h to 72h (v6 136.46, v12 138.19, v24 142.23, v48 142.28,
+v72 142.21) and above only the 168h VWAP 131.28. The trade reads as: continuation short on a break of the 22 Dec low 134.40/134.58, stop
+above the failed-bounce high 136.64, target the 129.7-130.60 pivot cluster (12-14 Dec highs) sitting just above the 168h VWAP.
+Invalidation: an hourly close back above 136.64.
+
+DATA CHECKED
+- news: FinancialJuice wire + calendar (fetched 09:55Z), CryptoPanic semiconductor timeline (empty today), Sharpe market-brief 09:39Z
+- prices: Aster klines 1h / 15m / 4h NVDAUSDT, 24h ticker, fundingRate history, openInterest (coin)
+- peers: SOXLUSDT SNDKUSDT SKHYNIXUSDT MUUSDT QQQUSDT MSTRUSDT (Aster 1h, tools/stats.py); BTCUSDT ETHUSDT context
+- smart money: asterdex large-profit-position PNL_10K for NVDAUSDT, SOXLUSDT, SNDKUSDT
+- on-chain: none fetched for NVDA (RWA equity perp; DefiLlama has no NVIDIA flow)
+
+LINKS
+- https://www.sharpe.ai/market-brief
+- https://www.financialjuice.com/home
+- https://cryptopanic.com/news/semiconductor/
+- https://www.asterdex.com/en/smart-money
+- https://fapi.asterdex.com/fapi/v1/klines?symbol=NVDAUSDT&interval=1h&limit=500
+
+2026-12-22T09:50Z  CHART (vision on rendered Aster 1h replica, 300 bars 9 Dec 22:00Z -> 22 Dec 09:00Z, plus 168-bar replica for the
+record; last 135.4 at 09:50Z). Read from the image: a 10-16 Dec base 117.4-130.6 (16 Dec 00:00Z low 117.4), then a 17-19 Dec staircase
+117.4 -> 146.39 with three pauses (17 Dec 21:00 high 138.87, 19 Dec 00:00 high 142.19), a 19-21 Dec shelf 139.0-142.5, the 21 Dec 09:00Z
+blow-off 146.39 followed by a lower high 142.56 at 23:00Z, and on 22 Dec a stair-step decline: 04:00Z 140.33 -> 138.18, 05:00Z ->
+136.60, 07:00Z 136.50 -> 134.58 (0.16M qv, the largest bar of the leg), a bounce to 136.64 at 09:00-09:15Z, then 09:30Z 135.40 and 09:45Z
+134.80. HTF: UP from the 16 Dec low 117.4 to 146.39 (+24.7%) but rolling over - 7d high 146.39 on 21 Dec 09:00Z vs lower high 142.56 at
+23:00Z, now a two-day lower-high / lower-low sequence inside the 7d range. LTF (final quarter, 22 Dec): DOWN, ten of the last twelve
+hourly closes lower, and the 09:00-09:15 bounce was rejected at 136.64. 7d range 117.4-146.39, span 24.7%, Pos7 0.62; 20d (30d high
+160.2) Pos20 0.47. ATR14(1h) 1.399 = 1.03%. Resistances: 136.6-137.9 (22 Dec 06:00-06:15 breakdown shelf) / 139.0-139.2 (20-21 Dec
+lows) / 140.5 (21 Dec 19-20:00 low) / 142.56 / 146.39. Supports: 134.40-134.58 (22 Dec low) / 133.19-133.20 (17-18 Dec lows) / 129.7-130.6
+(12-14 Dec high cluster) / 127.4 (12-12 low) / 117.4. VWAPs vs spot 135.4: v6 136.46 / v12 138.19 / v24 142.23 / v48 142.28 / v72 142.21 /
+v168 131.28. Endpoint sanity check: 24h ticker hi 146.12 lo 134.40 and the 22 Dec 09:00Z kline close 135.5 match the rendered axis, so
+the symbol and axis are confirmed NVDAUSDT 1h.
+2026-12-22T09:51Z  CLASS 1 POSITIONING & PRICE GEOMETRY. Aster funding 0.0000% (last 12 settlements all +0.0000%), no carry on a short.
+Binance funding 0.0000%, mark 135.35. Aster coin-denominated OI 8,502.55 NVDA ($1.15M) - Aster publishes no openInterestHist for RWA
+perps (openInterestHist 404), so no OI delta. 24h ticker -6.80%, hi 146.12 lo 134.40, quote volume only 3.7M = thin book, so a stop can
+gap. Peers at 09:20Z: SNDKUSDT -6.76% (Pos7 0.38), SKHYNIXUSDT -6.44% (0.38), MUUSDT -5.77%, SOXLUSDT -15.42% (3x levered, Pos7 0.56),
+QQQUSDT -1.58%, MSTRUSDT -1.31%. Semis are the epicentre of the day, so the move is sector-wide, not idiosyncratic. Regime (Sharpe
+market-brief 09:39Z 22 Dec): 14 of top 71 perps up, 57 down; total crypto mcap $1.69T -3.04% 24h; crypto OI $59.25B -1.65%; 24h
+liquidations $155.94M, LONG $110.31M vs SHORT $45.63M (2.4:1 long-side flush); Fear & Greed 12 Extreme Fear; average RSI 42.2;
+stablecoin supply $283.68B -0.50% 7d; BTC dominance 54.24%; BTC 45,359 +0.04%.
+2026-12-22T09:52Z  CLASS 2 SCHEDULED CATALYSTS. 22 Dec 14:15Z US ADP weekly, 14:55Z Redbook, 16:00Z US CB Consumer Confidence
+(fcst 101.8, prev 103.3) + Richmond Fed (fcst 4, prev 3), 22:30Z API crude. 23 Dec 14:30Z US Core PCE 3.3% y/y with PCE 3.7%, GDP Final
+4.3%, Durable Goods, Consumer Spending, 16:30Z EIA crude. 24 Dec US early close 19:00Z, 25 Dec US holiday. The US cash session opens
+14:30Z today, inside any 24-48h window, and the 23 Dec PCE print sits inside a 24h ticket's life.
+2026-12-22T09:52Z  CLASS 3 UNSCHEDULED CATALYSTS. FinancialJuice wire 22 Dec morning: 07:31Z Intel plans Q2 2027 mass production of the
+Crescent Island AI chip, wins China commitments for over 2M chips; 08:04Z ASML says the Congressional vote on the MATCH Act does not in
+itself introduce immediate changes to its operations, still intends to raise DUV immersion capacity 30% in 2027; 08:33Z South Korea sees
+limited impact from new US chip laws; 08:20Z Israel Army Chief war isn't over. No NVDA- or SOXL-dated headline: the semiconductor move
+is policy-driven (US chip export law) rather than earnings-driven. CryptoPanic has no semiconductor news volume today
+(/news/semiconductor/ returns no items).
+2026-12-22T09:52Z  CLASS 4 IMPLIED CROWD PROBABILITIES. No NVDA or SOXL price-bracket market found on Polymarket/Kalshi; nothing dated
+inside 72h.
+
+2026-12-22T09:53Z  CLASS 5 STRUCTURAL & ON-CHAIN. Not applicable in the usual sense: NVDAUSDT is an RWA equity perp, so DefiLlama
+protocol/TVL/fee metrics say nothing about it; the flow that matters is the US cash market, which opens 14:30Z. Recorded as not found
+rather than guessed.
+2026-12-22T09:53Z  STAGE 2C SMART-MONEY PANEL (asterdex large-profit-position, PNL_10K): NVDAUSDT rows=1, uniq=1, 0 LONG / 1 SHORT,
+one_sidedness 1.000 toward SHORT, fresh_share 0.000, top-1 1.00, notional $0.2M, median open 143.24, median age 7.1h. SOXLUSDT rows=17
+-> 9 unique: 1 LONG / 8 SHORT, one_sidedness 0.778, fresh_share 0.444, top-1 0.30, top-4 0.91, notional $2.1M, median open 41.59, median
+age 4.6h. SNDKUSDT 7/7 SHORT, median open 91.14. Read: the visible profitable book is short the semiconductor complex and it is FRESH
+(44% of SOXL rows active under an hour), so the short side is the crowded side here and this is not a contrarian signal. Feed is
+profit-conditioned (losers invisible), and n=1 for NVDA is an anecdote. Weighed as weak evidence AGAINST the short.
+2026-12-22T09:54Z  STAGE 3 ARCHIVE (casebook.py, 95 folders, n=70 clean graded - above the 30-trade floor, weak confidence). WIN 26 /
+LOSS 34 / EXPIRED 23, sum +60.47%, mean +0.86%, mean R +0.04, PF 1.07, maxDD 13.96R, top 5 of 70 = 81% of total. BY SIDE: LONG n=36
+11W/16L/7 unfilled +18.56% mean +0.64% · SHORT n=57 15W/18L/16 unfilled +41.91% mean +1.02%. BY TYPE: LIMIT n=59 12W/30L/12 unfilled
+mean -0.28% · STOP_MARKET n=32 12W/4L/11 unfilled mean +3.18% (+66.76%) · MARKET n=2 +6.85%. BY POS: 0.00-0.25 n=39 +27.51% · 0.25-0.50
+n=18 +2.97% (weakest) · 0.50-0.75 n=16 +10.62% · 0.75-1.00 n=17 +26.16%. BY HTF SIGN: >=0 n=33 +50.60% · <0 n=57 +16.66%. SYMBOL OWN
+RECORD: NVDAUSDT, SOXLUSDT and WLDUSDT have NO tickets in the archive (casebook --symbol returns empty ROWS) - untested symbols.
+2026-12-22T09:54Z  STAGE 3B RECENT RECAPS (last three settled, 22 Dec 09:11Z). ANTUSDT SHORT LIMIT 141.80 -> LOSS-2.82%: filled in
+the first hour on a bounce, never stopped rising, SL 3h after the fill; its lesson: short tickets entered at an extreme in the last 12h
+were stopped in 3-6h by a 3-5% bounce. ETHUSDT SHORT STOP_MARKET 1466.0 -> LOSS-2.05%: filled at the 168h VWAP, MFE only +0.58%,
+squeezed 6h later. HYPEUSDT SHORT LIMIT 67.75 -> WIN+6.27%: a limit 1.3% ABOVE spot at a 7d-high / EMA cluster, filled in 10h, MAE
+-0.89%, TP 34h later, 2.93R. BOOK (stage 0 this run, 09:52Z): ZECUSDT SHORT STOP_MARKET 630.0 filled, marked +2.71% (spot 612.92, TP
+585.0) KEEP; ASTERUSDT SHORT LIMIT 0.3995 unfilled, 0.5h old. Existing exposure is already two short crypto tickets.
+2026-12-22T09:55Z  FALSIFICATION GATES. (1) Sequence: a break of 134.40/134.58 is 0.4-0.8% below spot - a continuation entry, not a chase
+of the extreme; stop 136.9 sits 0.2% above the 136.64 failed-bounce high and 1.0% below the 137.9 shelf top. (2) Counter-evidence: the
+move is already -6.8% in 24h with SOXL -15.4% and the peer group -6%: the washout low may be in, and the 168h VWAP 131.28 just below the
+TP is the likeliest bounce shelf; the smart-money panel is unanimously short and fresh (crowded); the archive's POS 0.50-0.75 bucket is
+middling; the last two short tickets were stopped within 6h by exactly the bounce pattern this ticket assumes has failed; the US cash
+open 14:30Z can gap the thin $3.7M book either way; Core PCE is inside the window. (3) JEV p=0.34 with the LONG 131.5 candidate close
+behind at p=0.33 and confidence 0.25 - a LOW-CONVICTION ticket and it is recorded as such.
+2026-12-22T09:55Z  JEV DECISION (jev_decide, 5 candidates, requirements: entry attached to visible structure, stop outside the
+falsifying structure, target on a real confluence): selected NVDAUSDT SHORT STOP_MARKET 134.0 / TP 129.0 / SL 136.9, p=0.34;
+nvda_long_limit 131.5 p=0.33; nvda_short_limit 137.8 p=0.18; soxl_short_limit 40.3 p=0.06; soxl_short_stop 38.4 p=0.01 (its target
+requirement was CONTRADICTED - 36.0 sits mid-air); none 0.05; investigate 0.02; ask_user 0.01; confidence 0.25.
+2026-12-22T09:55Z  NOT FOUND: Aster coin-OI history for NVDA/SOXL (openInterestHist 404 for RWA perps); any NVDA- or SOXL-dated
+headline in the last 24h; any Polymarket/Kalshi bracket; per-wallet resting TP/SL levels (open-orders needs an address list); US cash
+NVDA quote data (stooq endpoints returned 404), so cash-session VWAPs are not available; any NVDAUSDT or SOXLUSDT ticket in the archive.
