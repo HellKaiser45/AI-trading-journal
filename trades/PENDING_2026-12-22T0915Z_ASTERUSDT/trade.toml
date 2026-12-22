@@ -1,0 +1,16 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "ASTERUSDT"
+side     = "SHORT"
+
+[entry]
+type     = "LIMIT"
+interval = "1h"
+chart_interval = "1h"
+price    = 0.3995
+
+[exit]
+tp       = 0.386
+sl       = 0.4075
+
+[schedule]
+place_at  = 2026-12-22T09:23:13Z

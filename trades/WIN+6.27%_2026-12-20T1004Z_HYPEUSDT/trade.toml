@@ -7,6 +7,7 @@ type     = "LIMIT"
 interval = "1h"
 chart_interval = "1h"
 price    = 67.75
+fill_price = 67.75
 
 [exit]
 tp       = 63.5
