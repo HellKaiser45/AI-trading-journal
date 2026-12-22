@@ -7,6 +7,7 @@ type     = "STOP_MARKET"
 interval = "1h"
 chart_interval = "1h"
 price    = 630.0
+fill_price = 630.0
 
 [exit]
 tp       = 585.0
