@@ -1,0 +1,141 @@
+THESIS
+No symbol was named by the user this run ("can you find the best trade for today"), so the chart was
+chosen by a 25-symbol Class-1 scan and the reading was done with vision on a replica rendered from
+the fetched Aster 1h klines (artifacts/chart_BTCUSDT_1h.png, 240 bars 13 Dec 10:00Z -> 23 Dec 09:00Z).
+BTCUSDT: on 22 Dec the whole complex squeezed - BTC 44,444.4 (21 Dec 20:00Z) -> 49,557.1 (22 Dec
+22:00Z), +11.5% in 26 hours on the window's largest volume - and gave 90% of it back to 46,905.4 by
+23 Dec 04:00Z. Since 04:00Z six hourly bars coil between 46,905 and 47,471 with the range contracted
+to 36% of the prior 12h. Spot 47,158 therefore sits back UNDER the twice-tested ceiling 47,420.9 /
+47,451.5 (20 Dec 13:00Z, 19 Dec 08:00Z) that the spike broke and could not hold. Binance
+coin-denominated OI rose only +0.76% over 24h against that +11.5% move: the spike was short covering
+that is now finished, not new long demand ($198M of shorts were liquidated in 24h). The trade reads
+as: sell the break of the coil floor 46,905 with a STOP_MARKET at 46,900, target the spike-origin
+shelf 45,410-45,551 (45,600), invalidated above the coil high 47,470.9 at 47,620. Invalidation for
+the whole idea: an hourly close back above 47,650, which re-opens the 49,557 high.
+
+DATA CHECKED
+- news: FinancialJuice calendar + wire (09:35Z), CryptoPanic /news/zcash/ (09:2xZ), Sharpe market-brief (09:09Z)
+- prices: Aster klines BTCUSDT 1h/4h/15m; 8-day scan of 25 Aster perps (scan23.py: spot, 7d pos, ATR%, RSI, VWAP 6/12/24/72/168, 24h change)
+- flow: Aster premiumIndex funding + 12-settlement history, Aster coin OI, Binance coin OI history (48h)
+- peers: ZECUSDT ETHUSDT SOLUSDT XRPUSDT DOGEUSDT BNBUSDT (same-window klines, 1h and 4h pivots)
+- smart money: asterdex large-profit-position for BTCUSDT ZECUSDT DOGEUSDT
+- on-chain / Class 5: none fetched this run (recorded as not found)
+- Class 4: no BTC/ZEC/DOGE price-bracket market found on Polymarket or Kalshi for this window
+
+LINKS
+- https://www.sharpe.ai/market-brief
+- https://www.financialjuice.com/home
+- https://cryptopanic.com/news/zcash/
+- https://www.asterdex.com/en/smart-money
+- https://fapi.asterdex.com/fapi/v1/klines?symbol=BTCUSDT&interval=1h&limit=1000
+- https://fapi.binance.com/futures/data/openInterestHist?symbol=BTCUSDT&period=1h&limit=48
+
+2026-12-23T09:30Z  CHART (vision on the rendered replica artifacts/chart_BTCUSDT_1h.png, Aster
+BTCUSDT 1h, 240 bars 13 Dec 10:00Z -> 23 Dec 09:00Z, last 47,213.9; cross-checked against the fetched
+klines: 24h high 49,557.1, 24h low 42,488.7, 09:00Z close 47,288.1 - symbol and axis confirmed).
+Read from the image: a 13-14 Dec shelf 47,700-48,150, a staircase down through 15 Dec to the 16 Dec
+low 42,488.7, a V-bounce to 17 Dec 46,470.6, back to the 18 Dec 13:00 low 43,803.7, then a recovery
+leg 19 Dec 47,451.5 -> 20 Dec 47,420.9 (a DOUBLE TOP = the ceiling), 21 Dec down to 44,444.4, and on
+22 Dec a near-vertical stack of 1h candles 44,444 -> 47,023 -> 48,008 -> 49,557 followed by four
+lower hourly closes (48,012, 47,478, 47,218, 47,466) and a give-back to 46,905.4 at 04:00Z on 23 Dec.
+HTF (full visible frame): DOWN from the 13 Dec shelf, then a 16-22 Dec BASE with RISING lows (42,488
+-> 44,444) and a higher high (49,557 vs 47,451) - so the HTF is turning up while the last 24h is a
+FAILED upside extension. LTF (final quarter, 22-23 Dec): UP +11.5% vertical, then DOWN 52% of the
+leg, now a six-bar coil 46,905-47,471 (1h range 293 pts vs 816 in the prior 12h = 36%).
+Range: 7d low 42,488.7, 7d high 49,557.1, span 7,068.4 = 14.98% of spot; Pos7 = (47,158-42,488.7)/
+7,068.4 = 0.66. 20d range 40,807.4-64,570, Pos20 0.27; 4h Pos 0.27. ATR14(1h) 705.8 = 1.49% of spot;
+RSI14 1h 64.7, 4h 60.3. VWAPs vs spot 47,158: v6 47,254 / v12 47,591 / v24 47,107 / v48 46,328 /
+v72 46,287 / v168 45,679 - spot BELOW v6 and v12, ON v24, ABOVE v48/v72/v168.
+Resistances: 47,420.9-47,451.5 (twice-tested ceiling) / 47,470.9 (coil high) / 48,008-48,211 (spike
+closes) / 49,557.1 (spike high). Supports: 46,905.4 (coil floor) / 46,398-46,470 (61.8% retrace +
+17 Dec high) / 46,287-46,328 (v72/v48) / 45,679 (v168) / 45,410-45,551 (spike-origin shelf) / 44,444.
+Volume shelves (90 bars): 47,001-47,214 15%, 45,083-45,297 10%, 44,870-45,083 9%, 46,362-46,575 8%.
+2026-12-23T09:31Z  CLASS 1 POSITIONING & PRICE GEOMETRY. Aster funding BTCUSDT +0.0100%/8h (baseline);
+last 12 settlements -0.0021 +0.0100 +0.0100 -0.0007 +0.0054 +0.0045 +0.0041 -0.0006 +0.0034 +0.0085
++0.0100 +0.0100: no crowding premium anywhere on the board (ETH +0.0032%, SOL +0.0016%, ZEC +0.0100%,
+DOGE -0.0147%). Aster coin OI 5,551.8 BTC ($262.4M), 24h quote volume $917.5M. Binance
+COIN-denominated OI: 115,900 BTC now, +0.16% 1h, +1.05% 6h, +0.76% 24h, +1.61% 48h - an +11.5% price
+spike bought almost no new OI, so the move was short covering; compare ZEC +15.17% 24h and +19.40% 48h
+(real new money), DOGE +5.24% 24h, ETH -2.47% 24h, SOL +0.75% 24h. Sharpe market-brief (09:09Z, data
+06:04Z): 49 of top 70 perps UP / 21 down; total mcap $1.76T +0.67%; crypto OI $59.98B +1.19%; 24h
+liquidations $292.69M (+89.39%), SHORT $198.24M vs LONG $94.45M - a 2.1:1 SHORT-side flush, the
+mirror image of the 18-22 Dec long flush; Fear & Greed 10 Extreme Fear; average RSI 46.1; stablecoin
+supply $283.17B -0.61% 7d; BTC dominance 53.86%; top gainers ZEC, FRAX, MON, ALGO, ATOM; top losers
+WLD, ETHFI, GRASS, LIT, TAO. Peers at 09:30Z: ETH 1518.6 (-4.15% off its 1584.34 spike high), SOL
+58.82 (-5.83% off 62.46), XRP 0.7704 (-3.78% off 0.8007), DOGE 0.04978 (-5.33% off 0.05258), ZEC
+713.76 (-15.47% off its 844.40 wick) - BTC has given back 4.87% of its spike, the least of the five,
+and every one of them coiled in the last 6h (1h range 34-49% of the prior 12h).
+2026-12-23T09:32Z  CLASS 2 SCHEDULED CATALYSTS. FinancialJuice calendar, 23 Dec: 13:00Z US MBA
+mortgage applications; 14:30Z US Core PCE Price Index y/y (fcst 3.3%, prev 3.3%), Core PCE m/m
+(0.2%), PCE y/y 3.7%, GDP QoQ Final 4.3%, Durable Goods -0.7%, Core Durable Goods -0.4%, Consumer
+Spending 0.3%, Personal Income 0.3%, Canadian GDP m/m; 16:00Z US New Home Sales; 16:30Z EIA crude;
+19:00Z US 5-Year TIPS + Baker Hughes; 19:30Z BoC minutes. 24 Dec: US Initial Jobless Claims 188k f,
+19:00Z EARLY MARKET CLOSE. 25 Dec: US holiday. The Core PCE print is ~5h away and sits inside the
+first day of this ticket, on a holiday-thinned book.
+2026-12-23T09:32Z  CLASS 3 UNSCHEDULED CATALYSTS. FinancialJuice wire: 09:35-09:36Z China weighs
+rare earth export curbs in retaliation for US chip legislation, possible total ban on rare earth
+exports; 10:16-10:17Z Trump (WSJ): the US should shield only Blackwell and future elite chips and
+"should sell China everything else", and chip-export legislation would "likely cause a large-scale
+trade war, and worse"; 08:41Z Iran claims two oil tankers hit mines near Hormuz (Press TV); 09:33Z
+ECB Simkus: not the end of rate hikes; 08:33Z Japan second supplementary budget Y14.1T. CryptoPanic
+/news/zcash/ (09:2xZ): the driver of the 22 Dec move was ANTHROPIC publishing post-quantum
+cryptography research that praises Zcash's design (headlines 12h to 28min old: "Zcash surges 25%",
+"Zcash Price Pumps 28%", "ZEC Rallies 19%"); also 3h ago "Zcash groups propose halting Sapling
+withdrawals Jan 12", 19h ago "Zcash whale loses $15 million as ZEC drops below $600". No BTC-specific
+catalyst on the wire in the last 24h; the BTC leg was the index leg of the same squeeze.
+2026-12-23T09:33Z  CLASS 4 IMPLIED CROWD PROBABILITIES. No BTC, ZEC or DOGE price-bracket market
+found on Polymarket / Kalshi dated inside 72h; macro markets are Fed-path and 2028 election stories
+that do not touch this window. Recorded as not found, not guessed.
+2026-12-23T09:33Z  CLASS 5 STRUCTURAL & ON-CHAIN. Not fetched this run (no DefiLlama query, no ETF
+flow query) - recorded as not found.
+2026-12-23T09:34Z  STAGE 2C SMART-MONEY PANEL (asterdex large-profit-position; 10 unique rows each,
+all HYPERLIQUID): BTCUSDT 1 LONG / 9 SHORT, one_sidedness 0.500, notional $279.4M, fresh_share 0.100,
+top1 0.250, top4 0.769, LONG median open 42,930, SHORT median open 64,930 (ages 0-58h, two under 12h).
+ZECUSDT 2 LONG / 8 SHORT, one_sidedness 0.723, notional $21.1M, fresh_share 0.000, top1 0.312,
+top4 0.738, SHORT median open 1,048 (ages 2.5-11h). DOGEUSDT 2L/8S, one_sidedness 0.525, notional
+$4.6M. Read: the visible profitable book is short from levels 37-100% ABOVE spot and is days old, and
+the feed is conditioned on unrealised profit (losers invisible), so its unanimity is a selection
+artifact. Weighed as near-zero evidence with one mild note: the crowded side is the short side.
+2026-12-23T09:35Z  STAGE 3 ARCHIVE (casebook.py 09:20Z, 97 folders, 73 clean graded - above the
+30-trade floor, weak confidence): WIN 26 / LOSS 37 / EXPIRED 23; sum +51.55%, mean +0.71%, mean R
+-0.01, profit factor 0.99, maxDD 13.96R, top 5 of 73 = 95.0% of the total return. BY SIDE LONG n=36
+(11W/16L/7 unfilled) +18.56% mean +0.64% · SHORT n=60 (15W/21L/16 unfilled) +32.99% mean +0.75%.
+BY ENTRY TYPE: LIMIT n=60 (12W/31L/12 unfilled) sum -15.14% mean -0.32% · STOP_MARKET n=34
+(12W/6L/11 unfilled) sum +59.84% mean +2.60% · MARKET n=2. BY POS: 0.00-0.25 n=40 +22.75% ·
+0.25-0.50 n=19 +0.97% · 0.50-0.75 n=17 +8.46% · 0.75-1.00 n=17 +26.16%. HTF>=0 n=35 +46.44% ·
+HTF<0 n=58 +11.90%. SYMBOL OWN RECORD: BTCUSDT n=4, 1W/3L, sum -3.20% (the one win was WIN+2.60%
+13 Dec). ZECUSDT n=13 5W/4L +12.92% (its big wins were SHORT STOP_MARKET breakdowns, +8.90% and
++5.76%). ETHUSDT n=8 0W/6L -9.63%. SOLUSDT n=5 0W/3L -7.08%. BNBUSDT n=7 1W/2L -7.75%.
+2026-12-23T09:35Z  STAGE 3B RECENT RECAPS. The last FOUR tickets all lost. ZECUSDT SHORT STOP_MARKET
+630.0 LOSS-4.76% (22 Dec): the resting stop filled 2.5 days late on structure that an 11.4% rally had
+already invalidated; MFE +6.55%, TP missed by 3.71 pts. ASTERUSDT SHORT LIMIT 0.3995 LOSS-2.00%
+(22 Dec): the SL 0.4075 sat INSIDE its own named invalidation shelf and one 1h wick took it. NVDAUSDT
+SHORT STOP_MARKET 134.0 LOSS-2.16% (22 Dec): filled on continuation, MFE +0.28%, the sector bounced.
+BNBUSDT LONG LIMIT 447.0 LOSS-1.57% (20 Dec): TP 458.5 was parked 0.16% above a twice-tested high.
+ACTIVE BOOK (stage 0, 09:25Z): 1 PENDING - BNBUSDT SHORT STOP_MARKET 448.0 / TP 428.9 / SL 458.5,
+placed 09:08Z, spot 452.5, entry 0.9% below spot, verdict BROKEN only because no second candle exists
+yet. So the book ALREADY carries one post-squeeze short on a correlated large-cap alt.
+2026-12-23T09:35Z  WHAT THE RECORD DOES NOT SAY: the STOP_MARKET edge (+59.84%, n=34) is 95%
+concentrated in 5 trades; LIMIT's -15.14% (n=60) is the one reasonably-sized bucket in the book and
+it is negative; n=73 graded trades total.
+2026-12-23T09:36Z  FALSIFICATION GATES. (1) Sequence: entry 46,900 is 0.55% BELOW spot, under the
+6h coil floor 46,905.4, so it fills only on a real break; SL 47,620 sits 0.36% above the coil high
+47,470.9 and the twice-tested ceiling 47,451.5 - OUTSIDE the structure, the ASTER lesson applied -
+and 1.7% under the 47,650 candle high that carried the spike; TP 45,600 sits on the spike-origin
+shelf 45,410-45,551, 0.9% above the 44,444 higher low. (2) Counter-evidence: 16-22 Dec is a rising
+low / rising high sequence so a short here is a counter-trend fade; v24 47,107, v48 46,328, v72
+46,287 and the 61.8% retrace 46,398 all sit in the path of the target; the smart-money panel is
+9/10 SHORT (crowded side); BTC's own record is 1W/3L; the book already carries the BNBUSDT short
+placed 27 minutes ago, so this doubles the same bet on the same squeeze; the last four tickets lost;
+and Core PCE at 14:30Z can sweep a 1.7% stop in one bar on a holiday book. (3) Falsifier of the
+whole idea: an hourly close above 47,650.
+2026-12-23T09:36Z  JEV DECISION (jev_decide, 4 candidates {BTC SHORT STOP 46,900, BTC LONG STOP
+47,520, ZEC LONG STOP 732.0, ZEC SHORT LIMIT 745.0}; requirements: entry on a named chart structure,
+stop outside the falsifying structure, RR >= 1.8 to a named level): selected btc_short_stop p=0.59;
+btc_long_stop 0.26; zec_long_stop 0.08; none 0.04; ask_user 0.02; investigate 0.01; zec_short_fade
+0.00 (its stop-inside-structure requirement CONTRADICTED). Confidence 0.52 - the highest-confidence
+conclave of this session, still a MODERATE ticket against a 1W/3L symbol record.
+2026-12-23T09:36Z  NOT FOUND: any BTC/ZEC/DOGE price-bracket market on Polymarket or Kalshi for this
+window; DefiLlama / BTC ETF flow data this run; Binance /fapi/v1/openInterest from a plain query
+(404 - use /futures/data/openInterestHist); per-address resting TP/SL on Aster (open-orders needs
+an address list).
