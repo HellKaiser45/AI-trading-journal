@@ -30,7 +30,7 @@ Refresh `outcome_candles.csv` for every `PENDING` / `OPEN` folder (`place_at` ->
 
 `FOLDER` is a positional argument. `CLOSE` is LIMIT-only: it fires when the resting order was never touched and its own `TP` already printed - the move happened without us, the order is stale. An untouched `STOP` or `STOP_MARKET` is always `KEEP`. `CLOSE` is the only route to `EXPIRED`: an agent judgement, never a clock. Nothing is triggered by a clock; the elapsed hours `book_review.py` prints are information only.
 
-Fill model in brief. Settlement is pessimistic and all-or-nothing (no fees, no funding, no partial fills): `MARKET` fills at the worse of the first candle's open and close; `STOP` / `STOP_MARKET` at the worse of the stop and the trigger candle's open (a gap fills at the gap); `LIMIT` at its limit price on touch. The fill candle counts only the `SL`; a `TP`-resolved trade whose realised % is `<= 0` is booked as `LOSS`. Full model, metrics and the recap convention: `settlement.md` (stage 0 and stage 6 reference).
+Fill model in brief. Settlement is pessimistic, all-or-nothing (no funding, no partial fills) and **cost-adjusted**: `MARKET` fills at the worse of the first candle's open and close; `STOP` / `STOP_MARKET` at the worse of the stop and the trigger candle's open (a gap fills at the gap); `LIMIT` at its limit price on touch; then the measured **cost model** is applied on top - entry slippage in adverse bps off the ticket level (`LIMIT` 0, `STOP`/`STOP_MARKET`/`MARKET` +14.1), exit slippage (+3.3 bps on a stop, -3.4 bps on a TP touch) and maker/taker fees per leg (1.25 / 4.0 bps) - so the booked % is what the venue would have shown, not the price the ticket asked for. Slippage is charged only on a fill that landed at the ticket's own level, so a gapped fill is never charged twice. The fill candle counts only the `SL`; a `TP`-resolved trade whose cost-adjusted realised % is `<= 0` is booked as `LOSS`. Full model, metrics and the recap convention: `settlement.md` (stage 0 and stage 6 reference); constants and their calibration: `docs/cost_model.md`.
 
 ### 1. Chart analysis
 
@@ -88,7 +88,7 @@ Based on all the evidence in hand: chart geometry (`HTF`, `LTF`, `Pos`, `Range`)
 
 Refine `chart_prediction.svg` and use JEV (`jev_decide`, `jev_classify`, `jev_rerank`, `jev_verify`) to decide side, order type, entry, `TP` and `SL`. If you have a skill about JEV or TypeSafe, read it: JEV knows nothing on its own, so you must hand it the context it needs, and every decision you make, explicit or implicit, goes through it.
 
-There are no rules for this decision - no preferred side, level, distance, order type or book shape - so the conclave's answer is the answer.
+There are no rules for this decision - no preferred side, level, distance, order type or book shape - so the conclave's answer is the answer. **Quote the measured cost of the order type into the conclave**: `STOP_MARKET` / `MARKET` entries pay ~14 bps of taker slippage plus taker fees, `LIMIT` entries pay 0 slippage and maker fees, so the same R:R is worth ~0.2% less on a stop entry than the ticket shows. That is evidence for the conclave to weigh, not a gate this document applies.
 
 **There is no `NO_TRADE` branch.** Presenting a riskless do-nothing branch to a decision engine beside two risky branches selects the riskless branch by construction. The candidate set is always `{LONG ticket, SHORT ticket}`. If the level that makes a setup coherent is not current price, that level is what the ticket carries; which level and which order type is the conclave's choice.
 

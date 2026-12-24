@@ -51,7 +51,7 @@ def review_one(path, now, status):
                 raw = raw[len(PREFIX):]
             reason = raw.splitlines()[0] if raw else 'outcome_candles.csv is unreadable'
             return dict(verdict='BROKEN', info=info, status=status, age_h=age_h, text=reason)
-    res = replay(info, candles)
+    res = replay(info, candles, costed=True)
     kind = res['kind']
     spot = candles[-1][4]
     side = info['side']

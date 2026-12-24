@@ -16,6 +16,7 @@ from casebook import risk_anchor  # noqa: E402
 from fetch_candles import interval_from_toml  # noqa: E402
 from journal import TomlError, parse_iso, ts, validate_trade  # noqa: E402
 from resolve_expired import load_candles, replay, write_review  # noqa: E402
+import costs  # noqa: E402
 
 SCRIPTS = os.path.join(REPO_ROOT, "scripts")
 
@@ -392,7 +393,7 @@ class FillPriceTests(unittest.TestCase):
             make_folder(trades, name, toml_text(tp=110.0, sl=95.0), candles=CANDLES_WIN)
             r = self._settle(d, name)
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-            done = os.path.join(trades, "WIN+10.00%_2026-01-01T0000Z_BTCUSDT")
+            done = os.path.join(trades, "WIN+10.01%_2026-01-01T0000Z_BTCUSDT")
             self.assertTrue(os.path.isdir(done), r.stdout + r.stderr)
             self.assertIn("fill_price = 100.0", self._toml(done))
 
@@ -404,7 +405,7 @@ class FillPriceTests(unittest.TestCase):
             make_folder(trades, name, toml_text(tp=110.0, sl=95.0), candles=CANDLES_LOSS)
             r = self._settle(d, name)
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-            done = os.path.join(trades, "LOSS-5.00%_2026-01-01T0000Z_BTCUSDT")
+            done = os.path.join(trades, "LOSS-5.08%_2026-01-01T0000Z_BTCUSDT")
             self.assertTrue(os.path.isdir(done), r.stdout + r.stderr)
             self.assertIn("fill_price = 100.0", self._toml(done))
 
@@ -437,7 +438,7 @@ class FillPriceTests(unittest.TestCase):
             make_folder(trades, name, toml_text(tp=110.0, sl=95.0), candles=CANDLES_WIN)
             r = self._settle(d, name)
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-            done_name = "WIN+10.00%_2026-01-01T0000Z_BTCUSDT"
+            done_name = "WIN+10.01%_2026-01-01T0000Z_BTCUSDT"
             done = os.path.join(trades, done_name)
             before = self._toml(done)
             self.assertEqual(before.count("fill_price"), 1)
@@ -458,7 +459,7 @@ class DataQualityTests(unittest.TestCase):
         make_folder(trades, name, toml_text(tp=110.0, sl=95.0), candles=self.csv)
         r = self._settle(d, name, now)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        done = os.path.join(trades, "WIN+10.00%_2026-01-01T0000Z_BTCUSDT")
+        done = os.path.join(trades, "WIN+10.01%_2026-01-01T0000Z_BTCUSDT")
         self.assertTrue(os.path.isdir(done), r.stdout + r.stderr)
         with open(os.path.join(done, "review.md"), encoding="utf-8") as fh:
             return fh.read()
@@ -488,7 +489,7 @@ class DataQualityTests(unittest.TestCase):
             make_folder(trades, name, toml_text(tp=110.0, sl=95.0), candles=CANDLES_WIN)
             r = self._settle(d, name, "2026-01-01T02:00:00Z")
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-            done = os.path.join(trades, "WIN+10.00%_2026-01-01T0000Z_BTCUSDT")
+            done = os.path.join(trades, "WIN+10.01%_2026-01-01T0000Z_BTCUSDT")
             with open(os.path.join(done, "review.md"), encoding="utf-8") as fh:
                 text = fh.read()
             self.assertNotIn("Data quality:", text)
@@ -506,7 +507,7 @@ class DataQualityTests(unittest.TestCase):
                                  "2026-01-01T00:30:00Z,100,111,99,110\n"))
             r = self._settle(d, name, "2026-01-01T02:00:00Z")
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-            done = os.path.join(trades, "WIN+10.00%_2026-01-01T0000Z_BTCUSDT")
+            done = os.path.join(trades, "WIN+10.01%_2026-01-01T0000Z_BTCUSDT")
             self.assertTrue(os.path.isdir(done), r.stdout + r.stderr)
             with open(os.path.join(done, "review.md"), encoding="utf-8") as fh:
                 text = fh.read()
@@ -561,6 +562,80 @@ class ChartIntervalTests(unittest.TestCase):
                 text = fh.read()
             self.assertIn('interval = "1h"', text)
             self.assertIn('chart_interval = "15m"', text)
+
+
+
+class CostModelTests(unittest.TestCase):
+    """The measured cost model (scripts/costs.py) applied at settlement."""
+
+    def _info(self, side, etype, price, tp, sl):
+        return {"side": side, "etype": etype, "price": price, "tp": tp, "sl": sl}
+
+    def test_limit_entry_has_no_entry_slippage(self):
+        r = costs.entry_slip_bps({"etype": "LIMIT", "price": 100.0}, 100.0)
+        self.assertEqual(r, 0.0)
+
+    def test_stop_market_entry_carries_the_measured_slip(self):
+        r = costs.entry_slip_bps({"etype": "STOP_MARKET", "price": 100.0}, 100.0)
+        self.assertAlmostEqual(r, 14.1)
+
+    def test_gapped_stop_fill_is_not_charged_twice(self):
+        # the replay filled a gap at the candle open, above the stop: no extra slip
+        r = costs.entry_slip_bps({"etype": "STOP_MARKET", "price": 100.0}, 101.5)
+        self.assertEqual(r, 0.0)
+
+    def test_fee_legs_follow_maker_taker(self):
+        self.assertAlmostEqual(costs.fee_bps({"etype": "LIMIT"}, "WIN"), 2.5)
+        self.assertAlmostEqual(costs.fee_bps({"etype": "LIMIT"}, "LOSS"), 5.25)
+        self.assertAlmostEqual(costs.fee_bps({"etype": "STOP_MARKET"}, "WIN"), 5.25)
+        self.assertAlmostEqual(costs.fee_bps({"etype": "STOP_MARKET"}, "LOSS"), 8.0)
+
+    def test_costs_deepen_a_loss_and_barely_move_a_limit_win(self):
+        # Measured geometry: a TP exit fills 3.4 bps BETTER than the level (touched, never
+        # crossed) while a LIMIT round trip costs 2.5 bps of maker fees - so a clean limit
+        # win books a hair better than gross, not worse.
+        win = costs.apply(self._info("LONG", "LIMIT", 100.0, 110.0, 95.0), 100.0, 110.0, "WIN", level=110.0)
+        self.assertAlmostEqual(win["net_pct"], 10.01, places=2)
+        self.assertAlmostEqual(win["net_pct"] - win["gross_pct"], 0.0124, places=3)
+        # A stop exit takes taker fees plus adverse slip, so a loss always books deeper.
+        loss = costs.apply(self._info("LONG", "LIMIT", 100.0, 110.0, 95.0), 100.0, 95.0, "LOSS", level=95.0)
+        self.assertLess(loss["net_pct"], loss["gross_pct"])
+        self.assertAlmostEqual(loss["net_pct"], -5.08, places=2)
+        # A STOP_MARKET ticket pays the taker entry slip too, so its win is curtailed.
+        sw = costs.apply(self._info("LONG", "STOP_MARKET", 100.0, 110.0, 95.0), 100.0, 110.0, "WIN", level=110.0)
+        self.assertLess(sw["net_pct"], sw["gross_pct"])
+
+    def test_replay_is_gross_by_default_and_costed_on_request(self):
+        info = self._info("LONG", "LIMIT", 100.0, 110.0, 95.0)
+        candles = [candle(0, 100, 101, 99, 100), candle(1, 100, 111, 99, 110)]
+        gross = replay(info, candles)
+        self.assertAlmostEqual(gross["pct"], 10.0)
+        costed = replay(info, candles, costed=True)
+        self.assertNotAlmostEqual(costed["pct"], gross["pct"], places=3)
+        # a LIMIT win: maker both legs (2.5 bps) against the favourable TP touch (-3.4 bps)
+        self.assertAlmostEqual(costed["pct"], 10.01, places=2)
+        self.assertAlmostEqual(costed["gross_pct"], 10.0)
+
+    def test_limit_loss_books_deeper_than_gross(self):
+        info = self._info("LONG", "LIMIT", 100.0, 110.0, 95.0)
+        candles = [candle(0, 100, 101, 99, 100), candle(1, 100, 101, 94, 95)]
+        gross = replay(info, candles)
+        costed = replay(info, candles, costed=True)
+        self.assertAlmostEqual(gross["pct"], -5.0)
+        self.assertLess(costed["pct"], gross["pct"])
+        self.assertAlmostEqual(costed["pct"], -5.08, places=2)
+
+    def test_cost_model_can_flip_a_marginal_win_to_a_loss(self):
+        # a STOP_MARKET ticket whose TP is 3 bps away: the 14.1 bps taker entry slip eats it,
+        # so the cost-adjusted result is negative and the folder must book a LOSS, not a WIN.
+        info = self._info("LONG", "STOP_MARKET", 100.0, 100.03, 95.0)
+        candles = [candle(0, 100, 100.05, 99.9, 100), candle(1, 100, 100.10, 99.9, 100.03)]
+        gross = replay(info, candles)
+        self.assertEqual(gross["kind"], "WIN")
+        res = replay(info, candles, costed=True)
+        self.assertEqual(res["kind"], "LOSS")
+        self.assertLess(res["pct"], 0)
+        self.assertIn("cost-adjusted", res["label_note"])
 
 
 if __name__ == "__main__":

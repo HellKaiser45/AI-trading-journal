@@ -13,7 +13,10 @@ writes review.md. Outcomes are WIN, LOSS, OPEN (filled, bracket unresolved) and 
 (the order was never touched): only WIN or LOSS settles a folder. --now is only the end cap
 of the candle scan.
 
-Fill model (all-or-nothing: no fees, no funding, no partial fills), pessimistic about drift:
+Fill model (pessimistic about drift), then the measured cost model is applied
+(scripts/costs.py): entry and exit slippage in adverse bps off the ticket level plus
+maker/taker fees per leg, so the booked %% is the result the venue would have shown.
+No funding, no partial fills:
   MARKET        fills at max(open, close) for LONG / min(open, close) for SHORT on the first candle
   STOP/STOP_MARKET  fills at max(stop, open) for LONG / min(stop, open) for SHORT on the trigger candle
                 (a gap through the stop fills at the gap, never better than the stop)
@@ -40,6 +43,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import costs  # noqa: E402
 from journal import (CANDLE_FILENAMES, FOLDER_RE, NL, REPO_ROOT, TOML_HEADER,  # noqa: E402
                      TOML_KEY, TomlError, die, iter_trades, load_trade, num,
                      parse_iso, sl_crossed, status_of, tp_crossed, trades_root, ts)
@@ -212,8 +216,11 @@ def load_candles(path, t0, t1, interval=None):
     return [(t,) + rows[t] for t in times], step
 
 
-def replay(info, candles):
+def replay(info, candles, costed=False):
     # candle = (time, open, high, low, close)
+    # costed=True books the result the venue would have shown (slippage + fees);
+    # costed=False replays the gross fill model only - the prices a perfect fill gets,
+    # which is what the unit tests and --dry-run style inspection want.
     up = info['side'] == 'LONG'
     tp, sl, entry = info['tp'], info['sl'], info['price']
     etype = info['etype']
@@ -250,7 +257,7 @@ def replay(info, candles):
         fill_i = 0
         tp_from = 1   # fill candle counts only the SL, never the TP
 
-    def done(kind, exit_px, i):
+    def done(kind, exit_px, i, level=None):
         p = (exit_px - fill_px) / fill_px * 100.0
         signed = p if up else -p
         label = kind
@@ -261,7 +268,20 @@ def replay(info, candles):
         elif kind == 'LOSS' and signed >= 0:
             label = 'WIN'
             label_note = 'SL level resolved but realised %% is %+.2f%% (>= 0); booked as WIN' % signed
-        return {'kind': label, 'pct': signed, 'fill_i': fill_i, 'fill_px': fill_px,
+        # The measured cost model (scripts/costs.py): slippage in adverse bps off the
+        # ticket level plus maker/taker fees per leg. Slippage is charged only on a fill
+        # that landed at the ticket's own level, so a gapped fill is not charged twice.
+        c = costs.apply(info, fill_px, exit_px, label, level=level)
+        net = c['net_pct'] if (costed and c['net_pct'] is not None) else signed
+        if costed and c['net_pct'] is not None:
+            if label == 'WIN' and net <= 0:
+                label = 'LOSS'
+                label_note = ('cost-adjusted realised %% is %+.2f%% (<= 0); booked as LOSS' % net)
+            elif label == 'LOSS' and net >= 0:
+                label = 'WIN'
+                label_note = ('cost-adjusted realised %% is %+.2f%% (>= 0); booked as WIN' % net)
+        return {'kind': label, 'pct': net, 'gross_pct': signed, 'cost': c,
+                'fill_i': fill_i, 'fill_px': fill_px,
                 'exit_i': i, 'exit_px': exit_px, 'label_note': label_note}
 
     for i in range(fill_i, len(candles)):
@@ -272,11 +292,11 @@ def replay(info, candles):
                 exit_px = min(sl, c[1]) if up else max(sl, c[1])
             else:
                 exit_px = sl
-            return done('LOSS', exit_px, i)
+            return done('LOSS', exit_px, i, level=sl)
         if i >= tp_from and tp_crossed(c, info['side'], tp):
-            return done('WIN', tp, i)
+            return done('WIN', tp, i, level=tp)
     # filled, bracket unresolved: mark to the last candle close
-    return done('OPEN', candles[-1][4], len(candles) - 1)
+    return done('OPEN', candles[-1][4], len(candles) - 1, level=None)
 
 
 def set_status(root, name, status, note, force=False):
@@ -306,6 +326,14 @@ def write_review(path, final, res, candles, step, info, first_gap=None,
                  info['etype'], num(res['fill_px']), ts(candles[res['fill_i']][0])),
              'Exit: %s at %s (candle %s)' % (
                  res['kind'], num(res['exit_px']), ts(candles[res['exit_i']][0]))]
+    c = res.get('cost')
+    if c and c.get('net_pct') is not None:
+        lines.append('Costs: gross %+.2f%% -> booked %+.2f%% '
+                     '(entry slip %+.1f bps, exit slip %+.1f bps, fee %.2f bps; scripts/costs.py)'
+                     % (c['gross_pct'], c['net_pct'], c['entry_slip_bps'],
+                        c['exit_slip_bps'], c['fee_bps']))
+        lines.append('Cost fill: entry %s, exit %s (the prices the venue would have filled)'
+                     % (num(c['entry_fill']), num(c['exit_fill'])))
     if res.get('label_note'):
         lines.append('Label: ' + res['label_note'])
     if first_gap and first_gap.total_seconds() > 0:
@@ -324,6 +352,9 @@ def write_review(path, final, res, candles, step, info, first_gap=None,
         lines.append('Data quality: candle spacing %s differs from configured interval step %s; '
                      'the outcome is AMBIGUOUS' % (_dur(spacing_mismatch), _dur(step)))
     lines += ['',
+              'Cost model: entry slippage +14.1 bps on STOP/STOP_MARKET/MARKET, 0 on LIMIT;',
+              'exit slippage +3.3 bps on a stop fill, -3.4 bps on a TP touch; fees 1.25 bps maker',
+              'and 4.0 bps taker per leg (scripts/costs.py, measured from real venue fills);',
               'Rules: MARKET fills at the worse of the first candle open and close;',
               'STOP/STOP_MARKET fills at the worse of the stop and the trigger open (a gap fills at the gap);',
               'LIMIT fills at its limit price on touch; TP and SL fill at their level on touch;',
@@ -400,7 +431,7 @@ def main():
         print('warning: %s: candle spacing %s differs from configured interval step %s; '
               'the outcome is AMBIGUOUS' % (
                   name, _dur(spacing_mismatch), _dur(step)), file=sys.stderr)
-    res = replay(info, candles)
+    res = replay(info, candles, costed=True)
     kind = res['kind']
     if kind == 'UNFILLED':
         if m.group('status') == 'OPEN':
@@ -432,7 +463,8 @@ def main():
     cur = set_status(root, cur, final, note + ' (resolve_expired.py)', a.force)
     write_review(os.path.join(root, cur), final, res, candles, step, info, first_gap,
                  interval=interval, legacy_interval=legacy_interval)
-    write_fill_price(os.path.join(root, cur), res['fill_px'])
+    c = res.get('cost') or {}
+    write_fill_price(os.path.join(root, cur), c.get('entry_fill', res['fill_px']))
     print('%s -> %s' % (name, cur))
 
 

@@ -38,7 +38,28 @@ Settlement is deterministic. `resolve_expired.py` replays one fill model over
 - A filled `PENDING` folder is renamed twice (`PENDING` to `OPEN`, then to `WIN` or `LOSS`).
 - A `TP`-resolved trade whose realised % is `<= 0` is booked as `LOSS`, never a negative
   `WIN`; a `SL`-resolved trade whose realised % is `>= 0` is booked as `WIN`.
-- The model is all-or-nothing: no fees, no funding, no partial fills.
+- The model is all-or-nothing: no funding, no partial fills.
+
+## Cost model (applied on top of the fill model)
+
+`replay(..., costed=True)` - which is what `resolve_expired.py` and `book_review.py` call - books the
+**venue result**, not the ticket result. Constants live in `scripts/costs.py`; their measurement and
+calibration are in `docs/cost_model.md`.
+
+- **Entry slippage**, adverse bps off the entry level: `LIMIT` 0.0 (measured 0 on 8/8 fills),
+  `STOP` / `STOP_MARKET` / `MARKET` **+14.1** (mean of 6 real fills).
+- **Exit slippage**, signed: stop fill **+3.3** bps, TP touch **-3.4** bps (the level is touched,
+  never crossed), a mark 0.
+- **Fees per leg**: maker 1.25 bps, taker 4.0 bps. `LIMIT` entries and TP exits are maker legs;
+  `STOP` / `STOP_MARKET` / `MARKET` entries and stop exits are taker legs.
+- Slippage is charged **only when the simulated fill landed at the ticket's own level**: a gapped
+  fill already carries its slippage and is not charged twice.
+- The booked % is the cost-adjusted one; a marginal winner whose net goes `<= 0` is booked `LOSS`
+  (and the reverse), with `Label: cost-adjusted realised % ...` in `review.md`. `review.md` also
+  records the cost breakdown and the cost-adjusted fills, and `entry.fill_price` is the
+  cost-adjusted entry fill, so R multiples anchor on the price the venue would have filled.
+- `replay(info, candles)` with no `costed` argument returns the gross fill model (prices at the
+  ticket levels, no costs) - that is the inspection / unit-test view.
 
 ## Metrics
 
@@ -49,7 +70,9 @@ Settlement is deterministic. `resolve_expired.py` replays one fill model over
   breakage.
 
 Read the metrics sceptically. A headline win rate on a handful of trades means very little,
-and the learning pass should say so rather than draw a conclusion.
+and the learning pass should say so rather than draw a conclusion. The constants are means over
+3-11 real fills on one venue at ~400 USDT clips: they are a measured average, not precision, and
+they do not cover funding or partial fills.
 
 ## recap.md convention
 
