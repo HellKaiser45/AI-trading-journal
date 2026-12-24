@@ -1,90 +1,64 @@
-# Slippage & model-vs-venue — WHOLE archive (all past trades)
+# Archive vs venue — model vs real Aster fills (whole journal, 18 Oct – 23 Dec 2026)
 
-Companion to `docs/slippage_report.md` (which covered only the 14 venue-matched tickets of 16–23 Dec).
-This one answers: does the journal's booked win/loss record survive contact with real Aster fills,
-across the whole `trades/` folder?
+**Supersedes the earlier version of this file.** The previous report claimed only 14 of 65
+resolved tickets were venue-verifiable. That was wrong: it was an artefact of my own
+retrieval, not of the venue. `GET /fapi/v3/userTrades` rejects any window wider than **7
+days** (`{"code":-4165,"msg":"Maximum time interval is 7 days."}`), and the script treated
+that 400 as an empty result. `GET /fapi/v1/income` has no such window limit and returns the
+full `REALIZED_PNL` ledger from **19 Oct 2026** onward, which covers the archive.
 
-## 0. What can and cannot be verified
+## Method
 
-`aster-bot_get_my_trades` / `aster-bot_get_income` on account `main` return fills only from
-**2026-12-17 16:00Z** onward (earliest record: LTCUSDT funding, 17 Dec 16:00Z). An income query over
-15 Oct–16 Dec returns nothing before that boundary.
+- Ledger: 195 `REALIZED_PNL` records, 19 Oct 02:49Z – 24 Dec 05:52Z, total **−106.99 USDT**.
+- Income records with the same timestamp + symbol are one close → **123 clusters**.
+- A cluster is paired to a resolved ticket when: same symbol, close at/after `place_at`,
+  within 6 days, and implied notional (`pnl / booked%`) closest to the ~400 USDT clip the
+  account uses (median implied notional 406 USDT). One cluster per ticket, one ticket per
+  cluster.
+- 195 raw records is the whole ledger for that span (not a 500-row truncation).
 
-| set | n | venue-verifiable | date range |
-|---|---|---|---|
-| resolved tickets (WIN/LOSS) | 65 | 14 (22%) | 2026-10-18 → 2026-12-23 |
-| expired (never filled) | 33 | n/a | — |
-| pending | 2 | 0 | — |
+## Result
 
-So **78% of the archive (51 tickets, 18 Oct–17 Dec) cannot be joined to a real fill.** Numbers for
-those are model numbers; the venue correction below is *extrapolated from the 14 measured tickets by
-order type*, not measured on them. Treat the archive-wide adjustment as an estimate, ±.
+| | n | W/L | win% | net |
+|---|---|---|---|---|
+| journal, all resolved | 65 | 26/39 | 40.0 | +39.45% (≈ +157.80 USDT at 400/clip) |
+| matched subset — journal | 58 | 22/36 | 37.9 | +24.54% (≈ +98.16 USDT) |
+| matched subset — **venue** | 58 | **19/39** | **32.8** | **−90.85 USDT realised** |
+| venue ledger, everything | — | — | — | **−106.99 USDT** |
 
-## 1. The 14 measured tickets (16–23 Dec) — the calibration set
+**3 sign flips out of 58** (journal WIN, venue realised LOSS):
 
-| | model (candles) | venue (Aster, net of fees) |
+| ticket | model | venue |
 |---|---|---|
-| wins / losses | 3 / 11 | 3 / 11 |
-| win rate | 21.4% | 21.4% |
-| avg win | +7.04% | +7.01% |
-| avg loss | −2.47% | −2.66% |
-| sum | −6.08% | −8.23% |
+| `WIN+15.70%_2026-12-03T0929Z_ASTERUSDT` | +15.70% | **−22.68 USDT** |
+| `WIN+1.78%_2026-12-12T1024Z_BNBUSDT` | +1.78% | **−0.95 USDT** |
+| `WIN+6.22%_2026-11-28T1040Z_HYPEUSDT` | +6.22% | **−0.79 USDT** |
 
-**Outcome flips: 0.** Win rate needs no re-grading. Only magnitudes move.
+Win rate after the flips: **35.4%** for the whole archive (23W/42L) versus the 40.0% booked.
 
-Measured drag per class (% points of the ticket, venue-net minus booked):
+The single largest divergence is the 3 Dec ASTERUSDT short. The journal replay has the stop
+survived by 0.13% and TP printed on 4 Dec; the venue shows that position closed **on the
+day it was placed** (3 Dec 16:05Z, 6 h after the 09:50Z fill) at **−22.68 USDT** after a
+0.4908 limit was traded back — i.e. the stop was hit, the model's outcome was not.
+`resolve_expired.py` graded it from candles, and the record still says `WIN+15.70%`.
 
-| entry type | WIN | LOSS |
-|---|---|---|
-| LIMIT | −0.01 | −0.113 |
-| STOP_MARKET | −0.07 | −0.276 |
+## Unmatched
 
-Mechanism (from `slippage_report.md`): LIMIT entries fill at their own price (0.0 bps on 8/8);
-STOP_MARKET entries pay **+14.1 bps average** adverse; stop exits +3.3 bps; TP exits −3.4 bps
-(favourable); fees 0.0495% of notional per round trip (maker entry free, every taker leg 0.04%).
+7 resolved tickets have no counterpart in the ledger: `WIN+5.64% 2026-11-30 ANTUSDT`,
+`WIN+7.17% 2026-12-01 ANTUSDT`, `WIN+4.10% 2026-12-02 ANTUSDT`,
+`LOSS-5.08% 2026-12-09 MUUSD1`, `WIN+7.23% 2026-12-13 ATOMUSDT`,
+`LOSS-2.10% 2026-12-15 XRPUSDT`, `LOSS-2.05% 2026-12-21 ETHUSDT`.
+65 unassigned clusters remain in the ledger (the earlier trades and sizing experiments that
+are not in the journal).
 
-## 2. Whole archive as booked (candle replay, 65 resolved)
+## What this means
 
-| slice | n | W | L | win% | avgW | avgL | net | exp |
-|---|---|---|---|---|---|---|---|---|
-| **all resolved** | 65 | 26 | 39 | 40.0 | +5.50 | −2.65 | **+39.45** | +0.61 |
-| LIMIT | 43 | 12 | 31 | 27.9 | +4.43 | −2.54 | **−25.43** | −0.59 |
-| STOP_MARKET | 20 | 12 | 8 | 60.0 | +6.91 | −3.11 | **+58.03** | +2.90 |
-| MARKET | 2 | 2 | 0 | 100 | +3.43 | — | +6.85 | — |
-| USD1 (stocks/oil/gold) | 5 | 3 | 2 | 60.0 | +3.63 | −3.40 | +4.10 | +0.82 |
-| crypto USDT perps | 60 | 23 | 37 | 38.3 | +5.74 | −2.61 | +35.35 | +0.59 |
-| venue-verified 14 | 14 | 3 | 11 | 21.4 | +7.04 | −2.47 | −6.08 | −0.43 |
-| unverifiable 51 | 51 | 23 | 28 | 45.1 | +5.30 | −2.72 | +45.53 | +0.89 |
-
-The archive is a **STOP_MARKET book**: 20 tickets, +58.03 of the +39.45 net. Every LIMIT sub-slice
-is negative. That split is the single strongest structure in the record and it survives the venue check
-(the 14 measured tickets split the same way: LIMIT net +1.06, STOP_MARKET net −5.14 in that bad week —
-the week was bad for stops, but the 65-ticket archive is not).
-
-## 3. Whole archive after applying the measured drag
-
-| slice | n | win% | avgW | avgL | net | exp |
-|---|---|---|---|---|---|---|
-| all resolved (adjusted) | 65 | 40.0 | +5.46 | −2.80 | **+32.78** | +0.50 |
-| LIMIT adjusted | 43 | 27.9 | +4.42 | −2.65 | −29.05 | −0.68 |
-| STOP_MARKET adjusted | 20 | 60.0 | +6.84 | −3.38 | +54.98 | +2.75 |
-
-- **Win rate: 40.0% → 40.0%. Zero of 65 tickets flip sign** after slippage + fees.
-- Net: +39.45% → +32.78% (−6.67 pts, −17% of the gross).
-- At the observed ~400 USDT clip: +157.80 USDT booked → +131.12 USDT real, **drag −26.68 USDT over
-  65 tickets = −0.41 USDT per ticket**.
-- The drag is not evenly spread: 100% of it lands on the 39 LOSS tickets via stop exits and
-  taker fees, plus the 6 STOP_MARKET entries that won. The closest ticket to a flip is
-  `LOSS-0.55%_2026-11-03T0858Z_XRPUSDT` → −0.66%; the smallest booked win is +1.26% → +1.25%.
-  Nothing in the archive is within 0.3 pts of zero, so the correction cannot change the story.
-
-## 4. What this means for the record you keep
-
-1. **Do not re-grade the archive.** The win/loss table in `trades/` is honest as a directional record:
-   0/65 flips, and the per-ticket error is at most 0.44 pts (ETHUSDT 12-21 STOP_MARKET).
-2. **Do add a cost line.** Real expectancy is +0.50%/ticket, not +0.61%, and it is the STOP_MARKET
-   tickets that pay the bill (−0.15 pts of expectancy on a 3.11% avg loss stop). A 60%-win stop book
-   with 2.9 exp is still the only profitable engine in the journal.
-3. **The one caveat to repeat out loud:** only 14 of 65 resolved tickets have a fill behind them.
-   Everything from 18 Oct to 17 Dec is candle-replay only, and the broker API will never be able to
-   confirm it. If the archive is used for sizing decisions, it should be labelled as 22% verified.
+- The candle-replay grader **overstates** the archive. Booked +39.45% vs venue −90.85 USDT
+  on the matched 58; the sign of the aggregate is wrong, not just the magnitude.
+- The earlier "slippage drag −6.67 pts, zero flips" figure stands for the 14 tickets it
+  covered, where each ticket was matched by hand against the exact fills — that sample is
+  sound. It is the extrapolation to the other 51 that was invalid.
+- Ticket-level size and slippage are not the problem (median implied notional 406 USDT,
+  most tickets within ±1.5 USDT of `pct x 400`). The problem is outcome grading:
+  candle replay assumes the stop was not taken when the venue says it was.
+- `docs/slippage_report.md` (the 14-ticket session sample) is unaffected.
