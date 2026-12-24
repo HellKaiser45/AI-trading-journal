@@ -102,9 +102,13 @@ they do not cover funding or partial fills.
 
 ## recap.md convention
 
-Budget: at most 2,200 characters, aim 1,500 (~330 words). Line 2 is always `**TL;DR**`
-(<= 180 characters): the status plus the single reusable verdict. No tables. The fixed
-sections, exactly these headings in this order:
+**There is no length budget.** Do not compress a recap to fit a character count: if the
+trade went wrong, the recap is as long as it takes to explain what happened and why. A
+clean trade that followed the forecast can be short (a few hundred words); a loss, a
+premature exit or a trade whose path diverged from the prediction is expected to be long
+and specific. Never drop a causal step to stay short, and never pad with restated numbers.
+Line 2 is always `**TL;DR**` (one sentence): the status plus the single reusable verdict.
+No tables. The fixed sections, exactly these headings in this order:
 
 ```markdown
 # Recap — <folder name>
@@ -115,11 +119,26 @@ sections, exactly these headings in this order:
 ## Plan / predicted    the ticket, and the forecast path it assumed
 ## Why (chart input)   the measured structure that motivated it, one or two sentences
 ## What happened       measured from outcome_candles.csv: fill context, MFE, MAE, when each level printed
-## Right / wrong       which part of the reasoning the path confirmed or refuted
+## Right / wrong       prediction vs outcome, part by part: which part of the reasoning the path confirmed or refuted and, when it failed, WHY it failed
+## Why it went wrong   required on every LOSS / EXPIRED-%, omitted on a WIN: the causal account - the level, the candle and time, the flow, the news or the timing that broke the forecast
 ## Right trade         the trade the same candles would have paid, from `outcome_candles.csv`
 ## Lesson              max two numbered, falsifiable observations with the numbers that support or refute them
 Evidence: `review.md` `trade.toml` `decision_tree.dot` `outcome_candles.csv`
 ```
+
+**`## Right / wrong` and `## Why it went wrong` are the point of the recap.** Compare the
+trade against its own forecast - `chart_prediction.svg` and the forecast rows of
+`graphpoints.csv` - and say, with the candles' own numbers, (a) which piece of the forecast
+held, (b) which piece broke, and (c) what broke it. Name the mechanism wherever the record
+and the research support one: the level that was stale, the candle that blew through the
+stop, the liquidation or squeeze print, the funding/OI shift, the scheduled event, the
+headline, the session or liquidity, the wrong order type, the entry placed into a move
+already running. If the forecast was right and only the bracket was too tight, say that;
+if the entry, the order type, the size, the timing or the stop placement was the error, say
+that. "It just reversed" is not a cause. The same applies after a stage-0 discretionary
+exit: a recap written for an `EXPIRED±%` folder must also say what the bracket would have
+paid and whether the exit was right (`resolve_expired.py FOLDER --dry-run` on the pre-exit
+candles).
 
 It is written by the agent, never by a script, and never in a PENDING/OPEN/IDEA folder.
 Write it in the same run that settles the trade, immediately after `resolve_expired.py`
