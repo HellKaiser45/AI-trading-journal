@@ -36,10 +36,12 @@ TAKER_FEE_BPS = 4.0
 # Entry slippage, adverse bps of the entry level.
 ENTRY_SLIP_BPS = {'LIMIT': 0.0, 'STOP': 14.1, 'STOP_MARKET': 14.1, 'MARKET': 14.1}
 # Exit slippage, signed drag: > 0 adverse, < 0 favourable.
-EXIT_SLIP_BPS = {'LOSS': 3.3, 'WIN': -3.4, 'OPEN': 0.0}
+# CLOSE is the discretionary market exit of exit_now.py: it has no ticket level, so it is
+# charged the measured taker-exit drag unconditionally.
+EXIT_SLIP_BPS = {'LOSS': 3.3, 'WIN': -3.4, 'OPEN': 0.0, 'CLOSE': 3.3}
 
 TAKER_ENTRY_TYPES = ('STOP', 'STOP_MARKET', 'MARKET')
-TAKER_EXIT_KINDS = ('LOSS', 'OPEN')   # SL is a stop-market exit; a mark is valued at the taker fee
+TAKER_EXIT_KINDS = ('LOSS', 'OPEN', 'CLOSE')   # SL, a mark and a market close are taker legs
 
 
 def _sign(side):
@@ -62,6 +64,8 @@ def entry_slip_bps(info, fill_px):
 def exit_slip_bps(exit_px, level, kind):
     """Exit slippage that applies to this simulated exit, signed (positive = adverse)."""
     drag = EXIT_SLIP_BPS.get(kind, 0.0)
+    if kind == 'CLOSE':
+        return drag   # a discretionary market exit has no level by construction
     if drag == 0.0 or level is None:
         return 0.0
     if abs(exit_px - level) > abs(level) * 1e-12:

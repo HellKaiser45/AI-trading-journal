@@ -20,7 +20,12 @@ verdict:
 
 No verdict is a clock event: every verdict is a price event or a read failure. The
 elapsed age_h column is printed for the user's information only and triggers nothing.
-'''
+
+This script only reads price. Ending a live folder on your own judgement - after the
+stage-0 market read (candles in the ticket's window, chart shape, positioning, news) -
+is a separate door and a separate script: exit_now.py [--root ROOT] FOLDER --note TEXT
+(PENDING -> EXPIRED, OPEN -> EXPIRED+X.XX% / EXPIRED-X.XX%). KEEP here means "nothing
+to do by price", not "leave it alone".'''
 import argparse
 import contextlib
 import datetime

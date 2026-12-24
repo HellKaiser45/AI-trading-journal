@@ -342,8 +342,9 @@ def main():
         len(clean_graded),
         'n is too small for statistical confidence (<30)' if len(clean_graded) < 30
         else 'at or above the 30-trade floor for weak confidence'))
-    print('CAVEAT  FUNDING and SLIPPAGE are NOT modelled; there is no position-size field '
-          '(one ticket = one full position).')
+    print('CAVEAT  FUNDING is not modelled; slippage and fees are, by the measured cost model '
+          '(scripts/costs.py) for folders settled after 24 Dec 2026. There is no position-size '
+          'field (one ticket = one full position).')
 
     print()
     print('BY SIDE')

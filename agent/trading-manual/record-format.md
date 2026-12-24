@@ -83,12 +83,14 @@ in agreement. `finalize.py` calls it for you.
 | `OPEN` | position live (`MARKET` goes straight here) |
 | `WIN+X.XX%` | TP hit |
 | `LOSS-X.XX%` | SL hit |
-| `EXPIRED` | the resting order was pulled (stage 0 `CLOSE`), reason in `review.md`; carries no % |
+| `EXPIRED` | the resting order was pulled (stage 0 `CLOSE` or `exit_now.py`), reason in `review.md`; carries no % |
+| `EXPIRED+X.XX%` / `EXPIRED-X.XX%` | an OPEN position closed at market by stage 0 judgement (`exit_now.py`); a counted result, like `WIN` / `LOSS` |
 
 ```
 IDEA    -> PENDING -> OPEN -> WIN+x% | LOSS-x%
 IDEA    -> OPEN            (MARKET fills at placement)
-PENDING -> EXPIRED         (agent-closed at stage 0)
+PENDING -> EXPIRED         (agent-closed at stage 0: a pulled order)
+PENDING -> OPEN -> EXPIRED+x% | EXPIRED-x%   (agent-closed at stage 0: closed at market)
 ```
 
 `set_status.py` is the only thing that renames a folder; `IDEA` to `PENDING` needs a

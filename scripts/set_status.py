@@ -61,8 +61,8 @@ def main():
 
     old_kind, new_kind = parse_status(old_status)[0], parse_status(new_status)[0]
     if new_kind in ('WIN', 'LOSS', 'EXPIRED_PCT') and os.environ.get('_JOURNAL_GRADING') != '1':
-        die('refusing to set result status %s: only resolve_expired.py may grade a trade; '
-            'run resolve_expired.py on this folder' % new_status)
+        die('refusing to set result status %s: WIN/LOSS come from resolve_expired.py and '
+            'EXPIRED+-% from exit_now.py; run one of those on this folder' % new_status)
     if not args.force and new_kind not in ALLOWED.get(old_kind, set()):
         die('transition %s -> %s is not in the state machine (--force to override)' % (old_status, new_status))
     if old_status == 'IDEA' and new_status in ('PENDING', 'OPEN'):

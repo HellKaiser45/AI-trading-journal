@@ -24,11 +24,26 @@ Refresh `outcome_candles.csv` for every `PENDING` / `OPEN` folder (`place_at` ->
 | --- | --- |
 | `FILLED` | `python3 scripts/set_status.py FOLDER OPEN` (the entry is printed) |
 | `SETTLE` | `python3 scripts/resolve_expired.py FOLDER` (bracket resolved; writes WIN/LOSS) |
-| `CLOSE` | `LIMIT` only: tell the user to cancel the resting order on their venue, then `python3 scripts/set_status.py FOLDER EXPIRED --note "<reason>"`. The note IS persisted to `review.md`. |
-| `KEEP` | nothing to do; report the line |
+| `CLOSE` | `LIMIT` only: tell the user to cancel the resting order on their venue, then `python3 scripts/exit_now.py FOLDER --note "<reason>"` (PENDING -> `EXPIRED`). The note IS persisted to `review.md`. |
+| `KEEP` | nothing to do **by price** - but read the market below before leaving it alone |
 | `BROKEN` | report it; do not guess |
 
-`FOLDER` is a positional argument. `CLOSE` is LIMIT-only: it fires when the resting order was never touched and its own `TP` already printed - the move happened without us, the order is stale. An untouched `STOP` or `STOP_MARKET` is always `KEEP`. `CLOSE` is the only route to `EXPIRED`: an agent judgement, never a clock. Nothing is triggered by a clock; the elapsed hours `book_review.py` prints are information only.
+`FOLDER` is a positional argument. `CLOSE` is LIMIT-only: it fires when the resting order was never touched and its own `TP` already printed - the move happened without us, the order is stale. An untouched `STOP` or `STOP_MARKET` is always `KEEP`.
+
+**Then read the market for the live book.** The verdict table is price-only, and price is not the only thing that can end a ticket. After acting on the verdicts, and for every folder the review printed as `KEEP` (a resting order untouched, or a position open and unresolved), do the same market read stage 2 asks for - but pointed at the live folder: the last few hours of candles on that symbol (`15m` and `1h` over the ticket's own window), the shape inside the window against the `chart_prediction.svg` path, cross-asset and funding/OI positioning, and the news wire on that symbol (Class 1-3: a print inside the ticket's life, an invalidation of the structure the ticket was built on, a squeeze, a governance shock, a halt). Compare what you now see with what the ticket assumed when it was written; the record's own `graphpoints.csv` forecast is the baseline.
+
+If the market says the ticket's premise is gone, you have the exit. **`CLOSE` is not the only route to `EXPIRED`**: a live folder may be ended on your own judgement after that read, through one script and two verdicts:
+
+| Situation | Action |
+| --- | --- |
+| `PENDING` resting order, premise gone | `python3 scripts/exit_now.py FOLDER --note "<reason>"` -> `EXPIRED` (no position was ever held, so no %). Tell the user to cancel the order on the venue. |
+| `OPEN` position, premise gone | same command -> `EXPIRED+X.XX%` / `EXPIRED-X.XX%`, closed at market at the last close of `outcome_candles.csv`, cost-adjusted (taker exit). Tell the user to close the position on the venue. |
+| `FILLED` first | `set_status.py FOLDER OPEN`, then the `exit_now.py` line above |
+| `SETTLE` | not yours to exit: `resolve_expired.py` settles it, the bracket already decided |
+
+The `--note` is required and is the reason - it is written into `review.md` and it is the only place a discretionary exit is justified. `exit_now.py` refuses a folder whose bracket already resolved and a `PENDING` folder whose entry has already printed (`FILLED` first). It renames through `set_status.py`, writes `review.md` (and `entry.fill_price` for a closed position), and prints the new name; **`recap.md` is yours to write in the same run**, exactly as for a settled folder (`settlement.md`).
+
+This is discretion, not a rule: the ticket's own bracket stays the default and the record will grade the exit as it grades everything else. Two things keep it honest - the reason is written down, and the record then shows whether the exit improved on what the bracket would have done (`resolve_expired.py FOLDER --dry-run` on the pre-exit candles says what the bracket would have paid). **Nothing is still triggered by a clock**: the elapsed hours `book_review.py` prints remain information only, and no folder expires because it is old. It expires because the market changed and you said so.
 
 Fill model in brief. Settlement is pessimistic, all-or-nothing (no funding, no partial fills) and **cost-adjusted**: `MARKET` fills at the worse of the first candle's open and close; `STOP` / `STOP_MARKET` at the worse of the stop and the trigger candle's open (a gap fills at the gap); `LIMIT` at its limit price on touch; then the measured **cost model** is applied on top - entry slippage in adverse bps off the ticket level (`LIMIT` 0, `STOP`/`STOP_MARKET`/`MARKET` +14.1), exit slippage (+3.3 bps on a stop, -3.4 bps on a TP touch) and maker/taker fees per leg (1.25 / 4.0 bps) - so the booked % is what the venue would have shown, not the price the ticket asked for. Slippage is charged only on a fill that landed at the ticket's own level, so a gapped fill is never charged twice. The fill candle counts only the `SL`; a `TP`-resolved trade whose cost-adjusted realised % is `<= 0` is booked as `LOSS`. Full model, metrics and the recap convention: `settlement.md` (stage 0 and stage 6 reference); constants and their calibration: `docs/cost_model.md`.
 
@@ -127,6 +142,7 @@ python3 scripts/book_review.py     [--root ROOT] [--now T]
 python3 scripts/finalize.py        [--root ROOT] FOLDER --side LONG|SHORT --type MARKET|LIMIT|STOP|STOP_MARKET [--price P] [--ref-price R] --interval I --chart-interval CI --tp X --sl Y  # --price for LIMIT/STOP/STOP_MARKET, --ref-price for MARKET, --interval and --chart-interval required
 python3 scripts/fetch_candles.py   [--root ROOT] FOLDER [--now T] [--interval I]  # interval read from entry.interval; --interval required for legacy folders
 python3 scripts/set_status.py      [--root ROOT] FOLDER NEW_STATUS [--note TEXT] [--force]
+python3 scripts/exit_now.py        [--root ROOT] FOLDER --note TEXT [--now T] [--dry-run]  # stage 0 discretionary exit: PENDING -> EXPIRED, OPEN -> EXPIRED+-X.XX%
 python3 scripts/resolve_expired.py [--root ROOT] [FOLDER] [--list] [--now T] [--dry-run] [--force]
 python3 scripts/casebook.py        [--root ROOT] [--symbol SYM] [--side LONG|SHORT] [--type TYPE] [--limit N] [--check]
 ```
@@ -134,5 +150,6 @@ python3 scripts/casebook.py        [--root ROOT] [--symbol SYM] [--side LONG|SHO
 - `scripts/journal.py` is a shared module imported by every script (folder grammar, `trade.toml` reader, state machine, predicates). It is not a CLI.
 - `FOLDER` and `NEW_STATUS` are positional. `NEW_STATUS` carries the percentage itself (e.g. `WIN+5.32%`); there is no `--folder`, `--to` or `--pct`.
 - `set_status.py --note TEXT` appends the note to `review.md`; it is where a `CLOSE` reason is persisted.
+- `exit_now.py` is the discretionary exit of stage 0 and it takes the reason with `--note` (required). It is the only thing besides `resolve_expired.py` that can grade a folder: `EXPIRED` for a pulled order, `EXPIRED±X.XX%` for a position closed at market. Do not call `set_status.py` to reach either - the result statuses are refused without the grading scripts.
 - `casebook.py` prints the archive digest plus, optionally, the filtered ROWS; `--check` verifies the per-stage file contract.
 - Do not reimplement, wrap, or bypass any of these. Do not pass them flags this manual does not describe.

@@ -61,6 +61,32 @@ calibration are in `docs/cost_model.md`.
 - `replay(info, candles)` with no `costed` argument returns the gross fill model (prices at the
   ticket levels, no costs) - that is the inspection / unit-test view.
 
+## Discretionary exit (stage 0, `exit_now.py`)
+
+The bracket is the default, not the only exit. After the stage-0 market read (candles in
+the ticket's window, the `chart_prediction.svg` path against what price did, positioning,
+news) a live folder whose premise is gone is ended by `exit_now.py FOLDER --note "<reason>"`:
+
+- `PENDING` untouched -> `EXPIRED`; nothing was held, so the folder carries no % and counts in
+  no sum. Tell the user to cancel the order on the venue.
+- `OPEN` -> `EXPIRED+X.XX%` / `EXPIRED-X.XX%`: closed at market at the **last close of
+  `outcome_candles.csv`**, cost-adjusted. `costs.apply(..., kind='CLOSE')`: the entry fill as
+  the venue would have had it, a **taker** exit leg (4.0 bps fee + 3.3 bps measured taker exit
+  slippage, charged unconditionally - a market exit has no level to sit on).
+- `--note` is required: it lands in `review.md` as `Reason: ... (exit_now.py, stage 0
+  discretion)`. `review.md` also carries the same fill/cost breakdown a settled folder gets
+  and `entry.fill_price` is written for a closed position. `recap.md` is the agent's, written
+  in the same run.
+- `exit_now.py` refuses a folder whose bracket already resolved (`SETTLE` - `resolve_expired.py`
+  owns that) and a `PENDING` folder whose entry has already printed (`FILLED` ->
+  `set_status.py FOLDER OPEN` first).
+
+`EXPIRED±%` is a real result and is counted by `casebook.py` (`expired_pct`); it is a different
+thing from `EXPIRED`, a pulled order. Whether the exit beat the bracket is checkable: run
+`resolve_expired.py FOLDER --dry-run` on the pre-exit candles, or read the recap's
+`## Right trade` line. No folder expires because it is old - only because the market changed
+and the reason was written down.
+
 ## Metrics
 
 - Per-trade %: LONG `(exit - entry) / entry * 100`; SHORT `(entry - exit) / entry * 100`.

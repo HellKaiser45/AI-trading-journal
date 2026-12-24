@@ -47,6 +47,9 @@ ALLOWED = {
     "PENDING": {"OPEN", "EXPIRED"},
     "OPEN": {"WIN", "LOSS", "EXPIRED_PCT"},
 }
+# Both EXPIRED forms are discretionary closes: EXPIRED (a pulled resting order, no %) and
+# EXPIRED+X.XX% / EXPIRED-X.XX% (an open position closed at market). Only exit_now.py
+# grades the second one, the same way only resolve_expired.py grades WIN / LOSS.
 TERMINAL = ("WIN", "LOSS", "EXPIRED_PCT", "EXPIRED")
 
 
