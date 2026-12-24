@@ -1,0 +1,16 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "AVAXUSDT"
+side     = "LONG"
+
+[entry]
+type     = "LIMIT"
+interval = "1h"
+chart_interval = "1h"
+price    = 5.79
+
+[exit]
+tp       = 6.06
+sl       = 5.63
+
+[schedule]
+place_at  = 2026-12-24T09:46:29Z
