@@ -1,0 +1,16 @@
+# trade.toml: written by finalize.py, do not edit by hand
+symbol   = "ETHUSDT"
+side     = "LONG"
+
+[entry]
+type     = "STOP_MARKET"
+interval = "1h"
+chart_interval = "1h"
+price    = 1592.5
+
+[exit]
+tp       = 1690.0
+sl       = 1547.0
+
+[schedule]
+place_at  = 2026-12-24T10:32:26Z
