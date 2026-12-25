@@ -1,0 +1,419 @@
+{
+  "updated_at": "2026-12-25T20:16:36Z",
+  "source": "cohort_100pct.csv",
+  "rows": 4064,
+  "addresses": 33,
+  "min_trades": 20,
+  "score_formula": "closed_trades * win_rate * cumulated_pct",
+  "top10": [
+    {
+      "address": "0x7ca83c86b091c86645dd35d042162043e94a1987",
+      "n_trades": 954,
+      "win_rate": 1.0,
+      "win_pct": 100.0,
+      "cumulated_pct": 483.764,
+      "median_gain": 0.5,
+      "best_gain": 2.13,
+      "worst_gain": 0.4992,
+      "losses": 0,
+      "mean_hold_min": 45.0,
+      "coins": [
+        "ZEC"
+      ],
+      "sides": [
+        "long"
+      ],
+      "score": 461510.86,
+      "status": "active"
+    },
+    {
+      "address": "0x37707f0fc89b18778bba2fddc85cd3cbc7bf5c89",
+      "n_trades": 455,
+      "win_rate": 1.0,
+      "win_pct": 100.0,
+      "cumulated_pct": 558.7434,
+      "median_gain": 1.1084,
+      "best_gain": 4.9552,
+      "worst_gain": 0.2579,
+      "losses": 0,
+      "mean_hold_min": 276.9,
+      "coins": [
+        "AAVE",
+        "AVAX",
+        "BCH",
+        "BTC",
+        "DOGE",
+        "ENA",
+        "ETH",
+        "HYPE",
+        "LINK",
+        "LTC",
+        "NEAR",
+        "ONDO"
+      ],
+      "sides": [
+        "long"
+      ],
+      "score": 254228.25,
+      "status": "active"
+    },
+    {
+      "address": "0x42b0578f394b4d7c8ef398aae53cab4ef304d580",
+      "n_trades": 291,
+      "win_rate": 1.0,
+      "win_pct": 100.0,
+      "cumulated_pct": 527.9189,
+      "median_gain": 1.7995,
+      "best_gain": 3.6048,
+      "worst_gain": 1.0006,
+      "losses": 0,
+      "mean_hold_min": 1482.6,
+      "coins": [
+        "AAVE",
+        "ARB",
+        "DOGE",
+        "DOT",
+        "HYPE",
+        "INJ",
+        "ONDO",
+        "RENDER",
+        "SOL",
+        "SUI",
+        "TAO",
+        "UNI"
+      ],
+      "sides": [
+        "long",
+        "short"
+      ],
+      "score": 153624.4,
+      "status": "active"
+    },
+    {
+      "address": "0xe791bd06809a4ea9c7f0721f0897a5fc43fe43e4",
+      "n_trades": 290,
+      "win_rate": 1.0,
+      "win_pct": 100.0,
+      "cumulated_pct": 398.9866,
+      "median_gain": 1.2161,
+      "best_gain": 6.4183,
+      "worst_gain": 0.253,
+      "losses": 0,
+      "mean_hold_min": 396.5,
+      "coins": [
+        "AAVE",
+        "BTC",
+        "DOGE",
+        "ENA",
+        "ETH",
+        "HYPE",
+        "LTC",
+        "NEAR",
+        "ONDO",
+        "SOL",
+        "UNI",
+        "XMR"
+      ],
+      "sides": [
+        "long"
+      ],
+      "score": 115706.11,
+      "status": "active"
+    },
+    {
+      "address": "0x0f47023734313b2169e5d7b41861ef1248e7a539",
+      "n_trades": 214,
+      "win_rate": 1.0,
+      "win_pct": 100.0,
+      "cumulated_pct": 398.6911,
+      "median_gain": 1.7565,
+      "best_gain": 3.9552,
+      "worst_gain": 0.9646,
+      "losses": 0,
+      "mean_hold_min": 961.8,
+      "coins": [
+        "AAVE",
+        "BTC",
+        "ETH",
+        "HYPE",
+        "PUMP",
+        "TAO",
+        "XLM",
+        "ZEC"
+      ],
+      "sides": [
+        "long"
+      ],
+      "score": 85319.9,
+      "status": "active"
+    },
+    {
+      "address": "0x8da025a0748d108edaf9258beeec71df336ecc5c",
+      "n_trades": 68,
+      "win_rate": 1.0,
+      "win_pct": 100.0,
+      "cumulated_pct": 543.6016,
+      "median_gain": 7.8382,
+      "best_gain": 29.8748,
+      "worst_gain": 0.1555,
+      "losses": 0,
+      "mean_hold_min": 2009.3,
+      "coins": [
+        "ALGO",
+        "APEX",
+        "ASTER",
+        "BABY",
+        "BIGTIME",
+        "BLUR",
+        "BSV",
+        "CASHCAT",
+        "CFX",
+        "ENA",
+        "FARTCOIN",
+        "FOGO"
+      ],
+      "sides": [
+        "short"
+      ],
+      "score": 36964.91,
+      "status": "active"
+    },
+    {
+      "address": "0xacdd7f82fd113905f0549c5013be52fa1baef6b3",
+      "n_trades": 168,
+      "win_rate": 1.0,
+      "win_pct": 100.0,
+      "cumulated_pct": 194.866,
+      "median_gain": 1.0441,
+      "best_gain": 5.8468,
+      "worst_gain": 0.2962,
+      "losses": 0,
+      "mean_hold_min": 493.2,
+      "coins": [
+        "AAVE",
+        "ADA",
+        "BTC",
+        "DOT",
+        "ENA",
+        "ETH",
+        "HYPE",
+        "LTC",
+        "NEAR",
+        "ONDO",
+        "SOL",
+        "UNI"
+      ],
+      "sides": [
+        "long"
+      ],
+      "score": 32737.49,
+      "status": "active"
+    },
+    {
+      "address": "0x2ce71bafdbfe3789344ebd37affc0c2869b1cc8b",
+      "n_trades": 94,
+      "win_rate": 1.0,
+      "win_pct": 100.0,
+      "cumulated_pct": 278.7361,
+      "median_gain": 1.3672,
+      "best_gain": 28.8671,
+      "worst_gain": 0.344,
+      "losses": 0,
+      "mean_hold_min": 3920.1,
+      "coins": [
+        "xyz:AMD",
+        "xyz:ANT",
+        "xyz:AVGO",
+        "xyz:BABA",
+        "xyz:COIN",
+        "xyz:EBAY",
+        "xyz:HOOD",
+        "xyz:HYUNDAI",
+        "xyz:INTC",
+        "xyz:LLY",
+        "xyz:META",
+        "xyz:MINIMAX"
+      ],
+      "sides": [
+        "long",
+        "short"
+      ],
+      "score": 26201.19,
+      "status": "active"
+    },
+    {
+      "address": "0x9824ea5b68c7a21881beea702e82f2d4cf13be68",
+      "n_trades": 114,
+      "win_rate": 1.0,
+      "win_pct": 100.0,
+      "cumulated_pct": 151.8788,
+      "median_gain": 0.8768,
+      "best_gain": 6.5576,
+      "worst_gain": 0.1173,
+      "losses": 0,
+      "mean_hold_min": 992.6,
+      "coins": [
+        "BTC",
+        "ETH",
+        "SOL",
+        "io:ANDURIL",
+        "xyz:ANT",
+        "xyz:DRAM",
+        "xyz:GOOGL",
+        "xyz:MSTR",
+        "xyz:SP500",
+        "xyz:XYZ100"
+      ],
+      "sides": [
+        "long",
+        "short"
+      ],
+      "score": 17314.18,
+      "status": "active"
+    },
+    {
+      "address": "0xd0e3ffa906d807dd724f1b2c68efd45d33d01a40",
+      "n_trades": 117,
+      "win_rate": 1.0,
+      "win_pct": 100.0,
+      "cumulated_pct": 121.4342,
+      "median_gain": 0.854,
+      "best_gain": 9.6388,
+      "worst_gain": 0.4323,
+      "losses": 0,
+      "mean_hold_min": 248.7,
+      "coins": [
+        "HYPE",
+        "LIT",
+        "xyz:SILVER"
+      ],
+      "sides": [
+        "long"
+      ],
+      "score": 14207.8,
+      "status": "active"
+    }
+  ],
+  "reserve": [
+    {
+      "address": "0xecf0d91bee588abee614097cf8c50e53edb32322",
+      "n_trades": 99,
+      "score": 13342.6
+    },
+    {
+      "address": "0x9c0e1439afc921cae46b0fbee18488cf72ce549a",
+      "n_trades": 66,
+      "score": 9512.2
+    },
+    {
+      "address": "0xd27534f7fc108fbd0848881ffcd77f1794d05d60",
+      "n_trades": 108,
+      "score": 9264.9
+    },
+    {
+      "address": "0x06866ea1c0c5159889566e1618f1c6873e4962d8",
+      "n_trades": 63,
+      "score": 8266.33
+    },
+    {
+      "address": "0x0c0a186806ce9f9d9c10b5a5e7892f9e7bac3c89",
+      "n_trades": 90,
+      "score": 8107.91
+    },
+    {
+      "address": "0xb4c983692736608466accda92d6f85924880a8fb",
+      "n_trades": 73,
+      "score": 6466.65
+    },
+    {
+      "address": "0xa2fddbe2e46386a8cd1c709aba3098d402c91604",
+      "n_trades": 86,
+      "score": 6138.65
+    },
+    {
+      "address": "0xc22db2c04e054786426671cec0b766c07304fb20",
+      "n_trades": 65,
+      "score": 4831.09
+    },
+    {
+      "address": "0x8b87caccb7913988f39af5890705ea9f7d079c3b",
+      "n_trades": 71,
+      "score": 3795.97
+    },
+    {
+      "address": "0x7836f3c88a7de7c1b9f90d55000c1e7cc8d57055",
+      "n_trades": 59,
+      "score": 3780.04
+    },
+    {
+      "address": "0x63b0500e0f5a6d67a7b625c115aeacd3910c1988",
+      "n_trades": 53,
+      "score": 2918.79
+    },
+    {
+      "address": "0x6ee90c8d7ff8ecec51d26e4c472f0398d064dacc",
+      "n_trades": 36,
+      "score": 2839.02
+    },
+    {
+      "address": "0x0627438477f071f4459b22099f1f1602723c9061",
+      "n_trades": 67,
+      "score": 2604.32
+    },
+    {
+      "address": "0x3d2b551c44bba75c280cc0ce1150010739a5c5dc",
+      "n_trades": 25,
+      "score": 2087.18
+    },
+    {
+      "address": "0xaaa38ba6db273ed5719eb09e6e54e48569312a2d",
+      "n_trades": 47,
+      "score": 1913.81
+    },
+    {
+      "address": "0xafe62f929c84b4a7730ae98a3835a936fd86bde0",
+      "n_trades": 40,
+      "score": 1344.0
+    },
+    {
+      "address": "0x0ff219ac20596b457558341bc410bc7a08a1394c",
+      "n_trades": 23,
+      "score": 1233.09
+    },
+    {
+      "address": "0x0bb81e516c88881c54529e1790470cb5e9f8740d",
+      "n_trades": 37,
+      "score": 1149.78
+    },
+    {
+      "address": "0x68350a86f41bb9ad2a60778c733b4a11001901bc",
+      "n_trades": 34,
+      "score": 1011.54
+    },
+    {
+      "address": "0x13e5567e4adb215e89ce1730c2de9139004a3493",
+      "n_trades": 34,
+      "score": 970.94
+    },
+    {
+      "address": "0x0296dd9d17ed4513cf75060d03d35cbd18eacc94",
+      "n_trades": 64,
+      "score": 712.67
+    },
+    {
+      "address": "0xa4b2bb744ac3b8fcbfb88ab457e0fad5f9add8a3",
+      "n_trades": 42,
+      "score": 290.79
+    }
+  ],
+  "graveyard": [],
+  "unlisted": [
+    {
+      "address": "0x1d14c6221aa536eb86360b611089d881cc5cd4b3",
+      "n_trades": 17,
+      "score": 242.71,
+      "reason": "below_floor"
+    }
+  ],
+  "note": "reference evidence only - the registry never decides a trade; JEV does"
+}

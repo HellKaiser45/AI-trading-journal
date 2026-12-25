@@ -12,6 +12,10 @@ Two pillars. Nothing else.
 
 There are **no trading rules** in this journal: nothing here prescribes entry, target, stop, order type, size, timing, concurrency or how many trades to carry, and no earlier version of this file binds you. The only restriction is the **shape of the record** - folder grammar, the files each stage holds, `trade.toml`, the scripts that write them, the two-block reply. A ticket is legal when it is executable on whatever venue the user uses and correctly written down; the journal does not assume or name an execution venue, and its levels are the conclave's business.
 
+The one declared exception is `traders.md`: a reference bank of observed trader patterns with their sample size and their failure modes. It classifies and cites; it never decides. Side, level, order type, size, timing and target remain JEV's, and no row of it is a gate.
+
+**Reference data file** (read-only, in the skill folder): `agent/trading-manual/reference/trades_100pct_nolosspct.csv` - the 33-address / 4,064-row cohort the rule ids were fitted on (columns: address, coin, side, entry_time_utc, exit_time_utc, duration_mins, pct_gain, wallets_in_cluster, n_rows_collapsed); 0 losing rows. The same rows live as `registry/cohort_100pct.csv` for the live registry. When a rule id is quoted into stage 4, its number can be re-derived from that file; it is reference data, not a signal.
+
 ## Pipeline order
 
 One fixed order. Do not reorder it, and do not skip a stage because it looks unnecessary.
@@ -47,6 +51,10 @@ This is discretion, not a rule: the ticket's own bracket stays the default and t
 
 Fill model in brief. Settlement is pessimistic, all-or-nothing (no funding, no partial fills) and **cost-adjusted**: `MARKET` fills at the worse of the first candle's open and close; `STOP` / `STOP_MARKET` at the worse of the stop and the trigger candle's open (a gap fills at the gap); `LIMIT` at its limit price on touch; then the measured **cost model** is applied on top - entry slippage in adverse bps off the ticket level (`LIMIT` 0, `STOP`/`STOP_MARKET`/`MARKET` +14.1), exit slippage (+3.3 bps on a stop, -3.4 bps on a TP touch) and maker/taker fees per leg (1.25 / 4.0 bps) - so the booked % is what the venue would have shown, not the price the ticket asked for. Slippage is charged only on a fill that landed at the ticket's own level, so a gapped fill is never charged twice. The fill candle counts only the `SL`; a `TP`-resolved trade whose cost-adjusted realised % is `<= 0` is booked as `LOSS`. Full model, metrics and the recap convention: `settlement.md` (stage 0 and stage 6 reference); constants and their calibration: `docs/cost_model.md`.
 
+### 0b. Trader registry - reference only
+
+If `registry/traders_top10.json` is missing or older than this session: `python3 scripts/registry.py --refresh registry/cohort_100pct.csv`, then `python3 scripts/registry.py --list`. The list is the top ten of a win-rate-selected cohort, ranked by `score = closed_trades x win_rate x cumulated_pct` (eligibility: at least 20 closed trades, no negative row). An address with a negative row since the last refresh goes to the graveyard, dated in `registry/audit.log`; `--refresh` does that itself. Candidates come from outside (browser, profile pages, venue API) - the script only scores and ranks. Report rank changes, not a full dump. The ten are a watchlist to check against: they are never a signal and never a gate.
+
 ### 1. Chart analysis
 
 Start the folder with a plain copy of the template:
@@ -78,7 +86,7 @@ Decide what to search, why, and how (parallel, sequential, or mixed) using JEV (
 
 **The 5-class information hierarchy.** Classify every piece of research into five classes. The classes are a filing system the record is sorted by; which class carries weight on a given chart is for the conclave to argue.
 
-1. **Class 1 — Positioning & Price Geometry**: Multi-timeframe klines (`15m`, `1h`, `4h`), session/multi-day VWAPs (`12h`, `24h`, `48h`, `72h`, `7d`), ATR, official cash-session close benchmarks (for stock/ETF/commodity perps), funding rates, **coin-denominated Open Interest** (never rely on USD-denominated OI alone, which falls mechanically when price drops), 24h long vs short liquidation skew, and implied volatility (`Deribit DVOL`).
+1. **Class 1 — Positioning & Price Geometry**: Multi-timeframe klines (`15m`, `1h`, `4h`), session/multi-day VWAPs (`12h`, `24h`, `48h`, `72h`, `7d`), ATR, official cash-session close benchmarks (for stock/ETF/commodity perps), funding rates, **coin-denominated Open Interest** (never rely on USD-denominated OI alone, which falls mechanically when price drops), 24h long vs short liquidation skew, and implied volatility (`Deribit DVOL`). The registry addresses' most recent orders or positions on the same symbol are one more Class-1 line - only when `registry/traders_top10.json` is fresh in this session, and only as a watchlist entry with its address, never as a signal.
 2. **Class 2 — Scheduled Catalysts**: Macroeconomic calendar prints (`US Core PCE`, `CPI`, `FOMC`, `NFP`, `PMI`, `EIA Crude Inventories`), earnings dates, stock splits, futures contract roll dates, and token unlocks.
 3. **Class 3 — Unscheduled Catalysts & Real-Time Wires**: breaking regulatory actions, executive/board changes, geopolitical strikes, exchange notices, and primary SEC filings (`SEC EDGAR`).
 4. **Class 4 — Implied Crowd Probabilities**: real-money prediction-market odds on discrete macro, geopolitical, and weekly price-bracket outcomes (`Polymarket`, `Kalshi`).
@@ -94,6 +102,7 @@ Whatever you find, log it in `research_log.txt` with its class and a link; what 
 2. Read the last handful of `recap.md` files - especially the ones on the same symbol, or with the same geometry.
 3. Compare your own past forecasts with what happened: `graphpoints.csv` forecast rows and `chart_prediction.svg` against `outcome_candles.csv`. Did the path you drew occur? Did your levels hold? Where does your reading systematically miss - direction, timing, distance, or the level itself?
 4. Take the tables as evidence with their `n` attached. A bucket of four trades is an anecdote; the record says so and so must you, in `research_log.txt`.
+5. If the registry was refreshed this session, read `registry/traders_top10.json` against the rule ids in `traders.md`: a target band, hold or side that matches the trade's geometry is evidence with a sample size, and it is quoted into stage 4 the same way.
 
 What the record shows is not a rule and does not bind the next ticket: it is quoted into the conclave with its sample size, and it may be contradicted. The active book belongs here too - stage 0 has already printed one line per live folder this run, and the symbol, side, level and status of each `PENDING` / `OPEN` folder is part of what the conclave is deciding about.
 
@@ -108,6 +117,8 @@ There are no rules for this decision - no preferred side, level, distance, order
 **There is no `NO_TRADE` branch.** Presenting a riskless do-nothing branch to a decision engine beside two risky branches selects the riskless branch by construction. The candidate set is always `{LONG ticket, SHORT ticket}`. If the level that makes a setup coherent is not current price, that level is what the ticket carries; which level and which order type is the conclave's choice.
 
 **Feed JEV the counter-case.** Present the strongest opposing evidence alongside the bull evidence for every candidate, explicitly labelled, together with the archive numbers from stage 3 and their sample size. A conclave returning `0.95-1.00` support on every run is a ritual, not a check.
+
+**The rule bank is evidence, not a gate.** When a candidate matches a row of `traders.md` (target band, hold, side), hand JEV the row id, its `n` and its `failure mode` beside the counter-case - and nothing else about it. A ticket that cites no row is legal; it simply lacks that evidence. No row may remove a candidate, shrink the candidate set, or be read as permission.
 
 **What your venue can execute (mechanics, not advice).** The journal does not assume or name an execution venue: the user places the order manually on whatever venue they use. Verify what your venue supports; as examples, some order panels offer:
 
@@ -145,6 +156,7 @@ python3 scripts/set_status.py      [--root ROOT] FOLDER NEW_STATUS [--note TEXT]
 python3 scripts/exit_now.py        [--root ROOT] FOLDER --note TEXT [--now T] [--dry-run]  # stage 0 discretionary exit: PENDING -> EXPIRED, OPEN -> EXPIRED+-X.XX%
 python3 scripts/resolve_expired.py [--root ROOT] [FOLDER] [--list] [--now T] [--dry-run] [--force]
 python3 scripts/casebook.py        [--root ROOT] [--symbol SYM] [--side LONG|SHORT] [--type TYPE] [--limit N] [--check]
+python3 scripts/registry.py        [--root ROOT] [--refresh CSV] [--list] [--check ADDRESS]   # trader registry, reference only
 ```
 
 - `scripts/journal.py` is a shared module imported by every script (folder grammar, `trade.toml` reader, state machine, predicates). It is not a CLI.
