@@ -117,3 +117,59 @@ Not a page - free JSON, and the complement to the list above:
   source that shows a squeeze as it happens and can be matched to the candle minute.**
 - **Use for**: Class 1 - "why did it move" (e.g. ZEC 22 Dec: short liquidations $3.05M vs
   long $0.17M inside 20 minutes).
+
+---
+
+## 11. Pre-trade source book - the six questions to ask before an order
+
+Reference, not a gate: every answer is stage-2 evidence, quoted with its class, timestamp
+and link, like anything else.
+
+| # | Question | Source | What to look at |
+| --- | --- | --- | --- |
+| 1 | What is scheduled in the next few hours? | FinancialJuice calendar (1) - Laevitas (7) - DefiLlama unlocks - Tokenomist (6) | Releases with forecast and prior, speakers, options expiry, cliff unlocks on the symbol |
+| 2 | What just happened in the last hour? | Tree News (tree.news) - per-coin CryptoPanic (4) | Headlines on your coin; Tree News shows listings and delistings live, some sources 5 s late |
+| 3 | Is leverage crowded? | Sharpe brief + liquidation heatmap (screenshot) - CoinGlass funding/OI (3) - OKX liquidation feed (10) | OI, funding, basis, long/short liquidation skew |
+| 4 | Is real buying behind the move? | aggr.trade - Coinbase premium (CoinGlass) | Live tape across venues, buy/sell pressure, large prints; US spot premium or discount vs price |
+| 5 | Where is the liquidity? | CoinGlass liquidity heatmap (screenshot - walls can be pulled at any moment) | Order walls near the entry and the stop |
+| 6 | What proves you wrong? | the record itself | Entry, invalidation level and size written down before the click (stages 4-5) |
+
+Daily, once before the session - bias, never timing:
+
+| Job | Source | What to look at |
+| --- | --- | --- |
+| Spot ETF flows | Farside `farside.co.uk/btc/` | Latest net flow and multi-day trend; arrives after the US session |
+| Stablecoin supply | DefiLlama stablecoins (5) | 1-day and 7-day supply change |
+| Exchange net flows | DefiLlama CEX reserves | 24 h and 7-day net inflows per exchange |
+| Token unlocks | DefiLlama unlocks - Tokenomist (6) | Large unlocks this week on anything traded |
+| Options levels and expiries | Deribit statistics (8) - Laevitas (7) | Next expiry, OI by strike, put/call, max pain (not a price target) |
+| Wider markets | TradingView | Dollar index, US 10-year yield, Nasdaq futures |
+
+Only when the trade calls for it:
+
+| Situation | Source | What to look at |
+| --- | --- | --- |
+| A large transfer or a known fund moving | Arkham `intel.arkm.com` | Labelled wallets and alerts; some tracing tools are paid only |
+| Small token: pool depth | DEX Screener (9) | Pool liquidity against your order size, volume, pair age |
+| Small token: who holds it | Bubblemaps | Clusters of linked wallets; contract risk via Sharpe's rug check |
+| DeFi pools and yields | DefiLlama yields | Pool size, yield, where capital moves |
+| Fed decision days | CME FedWatch | Market-implied odds for the next rate decision |
+| Before sending size to an exchange | that exchange's status page | Maintenance, paused withdrawals, degraded matching |
+
+Aster Smart Money `asterdex.com/en/smart-money` shows top addresses' positions on Aster and
+Hyperliquid. It is brand new and built around copy trading: a clue, not a signal.
+
+**Left out on purpose**: CryptoPanic as a news duplicate of Tree News (one directory reports
+its free feed refreshes every 5-10 min; kept above only for the per-coin timeline) - Sharpe
+news and stablecoin pages (Tree News, DefiLlama) - CoinGlass/Coinalyze funding, OI and
+liquidations as separate sources (Sharpe covers them; CoinGlass stays for the per-coin table
+in 3) - Hyperdash and HyperTracker (Aster Smart Money already reads Hyperliquid wallets;
+HyperTracker swaps in for positioning grouped by trader type) - SoSoValue (Farside) -
+CryptoQuant and Glassnode (free tiers limited or delayed) - Tokenomist beyond what DefiLlama
+shows - Polymarket (blocked in France since July 2026) - CFTC positioning report (weekly,
+too slow).
+
+**Trust**: the Sharpe page was loaded directly and the main picks were checked through web
+searches. TradingView, DEX Screener, Bubblemaps, CME FedWatch and the DefiLlama unlocks and
+yields pages come from background knowledge and were not re-checked - verify before quoting.
+Free tiers change often: review this list every few months.

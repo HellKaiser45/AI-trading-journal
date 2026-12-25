@@ -13,7 +13,7 @@ One folder per trade, named by the grammar below. A folder's files depend on its
 | `chart.svg` | SVG replica of each chart image, original series in blue. | IDEA onward |
 | `graphpoints.csv` | `timestamp,close_price`, UTC. Rows up to the folder time are read from the chart image; rows after it are the forecast path. | IDEA onward |
 | `research_log.txt` | Dated findings that bear on the forecast, with links and classes; what could not be found. Append-only. | IDEA onward |
-| `decision_tree.dot` | Free-form reasoning record (Graphviz); no script reads it. | IDEA onward |
+| `decision_tree.dot` | Free-form reasoning record (Graphviz); no script reads it. First line is the stage-3b classification `family: S1a`…`S8` or `none` (see `strategies.md`). | IDEA onward |
 | `chart_prediction.svg` | The chart completed with the forecast: history blue, prediction orange/magenta from a "now" line, entry yellow, TP green, SL red, support bands light green, resistance bands light red, invalidation dashed grey. | PENDING / OPEN onward |
 | `trade.toml` | Written by `finalize.py`. | PENDING / OPEN onward |
 | `outcome_candles.csv` | Candles for settlement (`time,open,high,low,close`, UTC). | PENDING / OPEN onward |
