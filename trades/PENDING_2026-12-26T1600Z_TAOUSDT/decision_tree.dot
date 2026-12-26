@@ -36,4 +36,13 @@ digraph decision {
 
   risk [label="risks and invalidation\n- hourly close below 170.60 falsifies the breakout read; 168.3 stop is the hard end\n- no catalyst: the whole ticket is flow (OI build) and geometry; a weekend tape can be\n  swept with no book behind it\n- if TAO runs to 180.18 without a 1.6% pullback the order never fills and expires\n  (the AVAX failure mode, 13 of 60 limits unfilled)\n- TAO is crypto beta: BTC stalling under 50,270 or ZEC/HYPE longs rolling over would\n  drag this with them, so the book's long side would be three tickets on one factor"];
   where -> risk;
+
+  exec [label="EXECUTION 2026-12-26T16:03Z, main account (Aster), reported by the user\nBUY LIMIT GTC 2.849 TAO @ 175.5, orderId 608724158, RESTING UNFILLED\nnotional ~500.0 USDT (2.849 x 175.5 = 499.99), 5x cross, margin ~100 USDT\nmax risk 2.849 x (175.5 - 168.3) = 20.51 USDT gross = 6.2% of the 332 USDT\navailable balance (the user's ~6%)\nSL reduce-only STOP_MARKET 168.3 attached, orderId 608724470\nTP: the venue rejects a reduce-only limit TP while the position is zero, so a\nTEMPORARY reduce-only TAKE_PROFIT_MARKET @ 190.0 stands in until the fill"];
+  risk -> exec;
+
+  monitor [label="MONITORING PLAN\n1 resting: the 16:00Z bar low 178.24 is 1.56% above the bid and Binance last 178.9\n  at 16:03Z, so the 175.5 bid is still ~1.6% under the market and untouched\n2 on fill: write fill_price 175.5 into trade.toml, swap the temporary reduce-only\n  TAKE_PROFIT_MARKET @ 190.0 for a maker LIMIT TP @ 190.0 when the band allows,\n  keep the reduce-only STOP_MARKET @ 168.3\n3 invalidation while resting: an hourly close below 170.60 (the 26 Dec retest low)\n  falsifies the read and the resting order is pulled in stage 0 (EXPIRED)\n4 invalidation once filled: 168.3 is the hard end; TP printed in the fill candle is\n  ignored by the grading rule\n5 never filled while price runs to 180.18+: the AVAX failure mode - expiry, not loss"];
+  exec -> monitor;
+
+  state [label="folder state after this update: PENDING, kept\ntrade.toml field set unchanged and no fill_price - the order is resting, not filled\n(order ids, size and leverage are execution record, so they live here and in\nresearch_log.txt, not in trade.toml)\noutcome_candles.csv written: 1 candle, 16:00Z, O 178.38 H 178.74 L 178.24 C 178.74"];
+  monitor -> state;
 }

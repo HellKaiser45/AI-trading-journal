@@ -140,3 +140,59 @@ requirement stated explicitly {e1755-sl1683-tp190, e1761-sl1698-tp190,
 e1755-sl1704-tp190, e1730-sl1683-tp190, e1755-sl1683-tp185} -> selected
 LONG LIMIT 175.5 / SL 168.3 / TP 190.0 (P 0.78, no contradicted requirement, R:R
 2.01). Ticket written as decided.
+
+2026-12-26T16:03Z  EXECUTION  journal update, no new analysis. The ticket was executed on
+the main account (Aster), reported 2026-12-26T16:03Z:
+- BUY LIMIT GTC 2.849 TAO @ 175.5, orderId 608724158, RESTING UNFILLED.
+  Notional ~500.0 USDT (2.849 x 175.5 = 499.99), 5x cross, margin ~100 USDT.
+  Max risk 2.849 x (175.5 - 168.3) = 20.51 USDT gross = 6.2% of the 332 USDT
+  available balance (the user's ~6.1% / ~6%).
+- SL: reduce-only STOP_MARKET @ 168.3 attached, orderId 608724470.
+- TP: the platform rejects a reduce-only limit TP while the position is zero, so a
+  TEMPORARY reduce-only TAKE_PROFIT_MARKET @ 190.0 is attached in its place; it is to
+  be swapped to a maker LIMIT TP @ 190.0 after the fill, when the price band allows.
+- Order ids, clip size and leverage are execution record, not part of trade.toml's
+  field set, so they are written here and in decision_tree.dot. trade.toml is
+  unchanged and carries no fill_price: the order rests, the position is not filled.
+
+2026-12-26T16:03Z  STAGE 0 read of the live book (Binance 1h klines, to the 16:00Z
+bar; Aster/Binance TAO last 178.74-178.9):
+- TAOUSDT: 16:00Z bar O 178.38 H 178.74 L 178.24 C 178.74 - low is 1.56% above the
+  175.5 bid, so the entry is still 1.6% under the market and unfilled. Kept PENDING.
+- the four 25 Dec folders (BTC/SOL short, ZEC/HYPE long) all filled, all four
+  brackets untouched, all four kept PENDING. No terminal folder this run.
+outcome_candles.csv written for the TAO folder (first stage 0 read since placement).
+
+2026-12-26T16:03Z  MONITORING PLAN for the resting TAO bid:
+- while resting: the bid sits on the 50% retrace 175.39 of the 170.60 -> 180.18 leg,
+  inside the 174.6-176.7 shelf. Invalidation is an hourly close below 170.60, the
+  26 Dec breakout retest low that the whole read leans on; that pulls the resting
+  order in stage 0 (EXPIRED, no percentage). Note the venue's SL is already live at
+  168.3 and rests with the order.
+- the fill mode the record warns about (AVAXUSDT, 13 of 60 limits unfilled): if TAO
+  runs to 180.18+ without the 1.6% pullback the ticket never fills and expires.
+- on fill: (1) write fill_price = 175.5 into trade.toml; (2) replace the temporary
+  reduce-only TAKE_PROFIT_MARKET @ 190.0 with a maker LIMIT TP @ 190.0; (3) keep
+  the reduce-only STOP_MARKET @ 168.3; (4) confirm the venue position size 2.849 and
+  the 5x cross margin against the ticket.
+- once filled: 168.3 is the hard end (-4.10% from entry), 190.0 the target (+8.26%),
+  R:R 2.01, graded on 1h candles; a TP printed in the fill candle is ignored by the
+  grading rule and only the SL counts there.
+- correlated risk unchanged from the ticket: the book is already BTC short, SOL
+  short, ZEC long, HYPE long - a crypto-beta roll-over drags all five together, and
+  TAO is the fifth leg on that one factor.
+
+2026-12-26T16:03Z  CLASS 6  Execution note (user follow-up): temporary protective TP added to the
+resting TAOUSDT ticket while the entry is unfilled.
+entry BUY LIMIT 175.5 qty 2.849 TAO, orderId 608724158 (client tao_long_entry_1755)
+SL  STOP_MARKET SELL reduce-only qty 2.849 trigger 168.3 CONTRACT_PRICE, orderId 608724470
+TP  (temp) TAKE_PROFIT_MARKET SELL reduce-only qty 2.849 trigger 190.0 CONTRACT_PRICE,
+    orderId 608725727 (client tao_long_tp_temp_190) - placed 2026-12-26T16:03Z, accepted (algo order,
+    bypasses the percent-price band, same as the SL).
+    Trigger rule TAKE_PROFIT_MARKET SELL: fires when latest/mark >= 190.0.
+REPLACEMENT PLAN: this TAKE_PROFIT_MARKET is a placeholder so the position is protected
+the instant the entry fills. Once the entry fills, it should ideally be cancelled and
+replaced by a reduce-only LIMIT SELL @ 190.0 (maker) covering 2.849 TAO - but only when
+the price band allows it (mark >= ~181). A maker LIMIT at 190.0 is preferred over the
+market-on-touch TP because it earns the maker fee instead of paying taker. Do not touch
+any other position or order while doing so.
