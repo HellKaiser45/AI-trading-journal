@@ -1,0 +1,32 @@
+family: S1b
+digraph decision_tree {
+  rankdir=TB; node [fontname="monospace" fontsize=10];
+  id [label="RUN IDENTITY: journal agent run 2026-12-25 20:40-21:00Z (Claude, Anthropic) - pipeline agent/trading-manual/SKILL.md; TypeSafe skills read (typesafe-ai, browsermcp-power-user); JEV used: jev_decide (stage 4), jev_screen + jev_verify on fetched exterior text\nUSER REQUEST: 'find me 4 best trades for today' - no screenshot; symbol chosen by the Class-1 Aster scan, reading made with vision on the Aster replica (240x1h + 192x15m)\nStages: 0 book review (empty book) -> 0b registry -> 1 chart reading -> 2 research -> 3 casebook + recaps -> 3b family -> 4 JEV decide -> 5 finalize"];
+
+  book [label="STAGE 0 BOOK (20:42Z): pending 0 . open 0 - (empty book)"];
+
+  family [label="FAMILY (stage 3b): r1d = 5.56% (min 3.71 max 10.35) on a 24/7 crypto perp => S1b screen (r1d 5-12%, long, re-enter lower). S1b band: target 0.84%, maker-limit exit, no stop, hold 0.5-2h, n=837. Counter-case quoted to JEV: both tickets carry a 3.2-3.5% target (4x the band) and a stop the family does not use"];
+
+  geometry [label="SOLUSDT chart read (vision on the Aster replica, spot 60.90 at 20:50Z)\nHTF (1h, 15-25 Dec): UP off the 16 Dec low 52.96, but capped. 22 Dec H 62.46 -> 23 Dec L 57.91 -> 24 Dec H 62.24 -> 25 Dec H 62.64 = THREE tests of 62.2-62.64 in four sessions. 7d +5.65%, 30d -13.68%. 10d range 56.46-62.64 span 10.2%, Pos 0.72\nLTF (last 12h): DOWN. 07:00 61.82 close (5.6M USD), 10:00 H 62.64 C 62.33, 11:00 62.34, 12:00 62.24; 13:00 an 8.2M USD red bar 62.23 -> 61.28 C 61.62 (largest bar of the day), 14:00 C 61.09, 15:00 L 60.57 C 60.96 (5.5M), then 16:00-20:00 lower highs 61.08 -> 61.02 -> 61.18 -> 61.05 -> 60.99 over flat lows 60.82/60.69/60.80/60.83/60.73; closes 61.02 60.85 61.03 60.98 60.90\nVWAP 1h: v6 60.93 v12 61.47 v24 61.42 v48 60.73 v72 60.24 v168 59.44 (spot on v6, 0.9% under v24/v12, 0.3% over v48). 15m v8 60.91 v16 60.91 v48 61.44 v96 61.40\nresistance 61.40-61.47 (v24/v12 + 15m shelf) · 61.8-62.0 (25 Dec 14:00-16:00 shelf) · 62.24/62.46/62.64 TRIPLE TOP · 63.25 (9 Dec high)\nsupport 60.57 (25 Dec low) · 60.73 (v48) · 60.24 (v72) · 59.44 (v168) · 58.8 (24 Dec low) · 57.91 (23 Dec low) · 56.46 (22 Dec low)\nATR14 1h 0.497 = 0.82%"];
+
+  flow [label="Class 1 flow: CoinGlass 20:45Z SOL +1.45%, funding -0.0015% (no long crowding), USD OI 24h +3.89%, liq $5.31M. Binance COIN OI +0.91% 24h / -0.78% 6h. Aster 24h quote volume $70.8M (2nd deepest alt)\nSharpe 20:39Z: 55/71 perps up · BTC +2.26% · mcap -3.39% 24h · OI $63.44B +2.23% · liq 24h $129.82M = LONG $53.27M vs SHORT $76.56M (1.44:1) · F&G 15 · BTC dom 54.45% · alt season 36 · stablecoins -0.34% 7d"];
+
+  research [label="Class 2 (FinancialJuice 20:45Z): 25 Dec US HOLIDAY, 26-27 Dec weekend, 27 Dec Chinese Industrial Profit 02:30Z, 28 Dec US data + Dallas Fed, 30 Dec 20:00Z FOMC MINUTES. Nothing inside 24h\nClass 3 (CryptoPanic, jev_screen pass): no SOL-specific headline this hour; carried macro = Tokyo CPI 3.1% (BOJ), Arthur Hayes $10,000 BTC crash call\nClass 4 not found; Class 5 stablecoins -0.34% 7d; smart-money REST 405 = not found"];
+
+  archive [label="ARCHIVE (casebook 20:45Z: 100 folders, 76 clean graded, weak confidence): WIN 26 / LOSS 40 / EXPIRED 24, sum +44.56%, mean +0.59%, mean R -0.05, PF 0.92, maxDD 13.96R\nBY SIDE LONG n=38 +15.45% | SHORT n=62 +29.11% (the profitable side)\nBY TYPE LIMIT n=61 12W/31L -15.14% (13 unfilled) | STOP_MARKET n=37 12W/9L +52.85%\nSOLUSDT OWN RECORD n=5 0W/3L/1 unfilled/1 expired -7.08% - the second worst symbol in the book (LOSS-2.88% 18 Dec, LOSS-2.63% 19 Dec, LOSS-1.45% 4 Nov, EXPIRED 2 Nov, EXPIRED-0.12% 6 Dec)\nRECAPS: last six tickets lost or expired unfilled; 23 Dec BTC -1.54% and 23 Dec BNB -2.34% shorts died in the same 24 Dec 05:00Z impulse = two correlated fades are one bet; 24 Dec ETH -3.11% and 24 Dec AVAX EXPIRED unfilled"];
+
+  c1 [label="candidate SHORT - SOLUSDT LIMIT 61.45 / TP 59.45 / SL 62.70 (risk 2.03%, reward 3.25%, RR 1.60)\nFOR: entry = vwap24 61.42 + 15m vwap48 61.44 confluence, needs a 0.9% bounce to fill = a sale into strength; SL 62.70 clears the 62.64 triple-top high; TP the vwap168 59.44; the day's biggest volume bar was the 13:00Z 8.2M down bar and the evening made lower highs; the short side is the archive's profitable side (+29.11%, n=62); funding -0.0015% = longs not paid to stay; the triple top is the chart-named invalidation\nAGAINST: SOLUSDT is 0W/3L -7.08% in this book and two of those losses were shorts into exactly this fade; a triple top 0.6% above spot is also the S4 fat tail if 62.64 breaks; LIMIT is the worst archive bucket; F&G 15 with a 1.44:1 short-liquidation tape = squeeze risk live; a 2.03% stop is 2.5xATR1h"];
+
+  c2 [label="candidate LONG - SOLUSDT LIMIT 60.20 / TP 62.30 / SL 59.20 (risk 1.66%, reward 3.49%, RR 2.10)\nFOR: entry at the vwap72 60.24, 1.15% under spot; SL 59.20 under the vwap168 59.44; TP just under the triple top; HTF still up off 52.96; the record's long side is +15.45% (n=38)\nAGAINST: SOLUSDT has never won a ticket here (0W/3L -7.08%); LTF is a staircase down on the day's biggest down volume; a 1.15% limit may fill into a falling tape (adverse selection - the 24 Dec AVAX limit never filled at all); coin OI -0.78% 6h; LIMIT is the worst bucket"];
+
+  jev [label="JEV (jev_decide 20:53Z, escape_hatches off, 3 requirements): short_ticket p=0.85 SELECTED vs long_ticket p=0.15, confidence 0.70; all 3 requirements SUPPORTED for both candidates"];
+
+  ticket [label="TICKET: SOLUSDT SHORT LIMIT 61.45 / TP 59.45 (+3.25%) / SL 62.70 (-2.03%), RR 1.60\nsettlement interval 1h, chart interval 1h (Aster klines replica; no user screenshot this run)\nforecast path: 60.90 -> 61.05 (25 Dec 22:00Z) -> 61.45 fill (26 Dec 03:00Z) -> 60.80 (09:00Z) -> 60.20 (15:00Z) -> 59.60 (21:00Z) -> 59.45 TP (27 Dec 03:00Z)\ninvalidation: a move to 62.70 = the 62.24/62.46/62.64 triple top broken, the fade is wrong"];
+
+  id -> book; book -> family; book -> archive; book -> geometry;
+  geometry -> flow; geometry -> c1; geometry -> c2; research -> c1; research -> c2;
+  archive -> c1; archive -> c2; flow -> c1; c1 -> jev; c2 -> jev; jev -> ticket;
+  c2 -> ticket [style=dashed label="rejected p=0.15"];
+}
+
+// 2026-12-25T20:53:29Z IDEA -> PENDING: limit limit order placed - pre-rework finalize.py pipeline

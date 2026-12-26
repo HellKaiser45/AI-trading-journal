@@ -1,0 +1,32 @@
+family: S1b
+digraph decision_tree {
+  rankdir=TB; node [fontname="monospace" fontsize=10];
+  id [label="RUN IDENTITY: journal agent run 2026-12-25 20:40-21:00Z (Claude, Anthropic) - pipeline agent/trading-manual/SKILL.md; TypeSafe skills read (typesafe-ai, browsermcp-power-user); JEV used: jev_decide (stage 4), jev_screen + jev_verify on fetched exterior text\nUSER REQUEST: 'find me 4 best trades for today' - no screenshot; symbol chosen by the Class-1 Aster scan (24h quote volume >= $12M), reading made with vision on the Aster replica (240x1h + 192x15m)\nStages: 0 book review (empty book) -> 0b registry -> 1 chart reading -> 2 research -> 3 casebook + recaps -> 3b family -> 4 JEV decide -> 5 finalize"];
+
+  book [label="STAGE 0 BOOK (20:42Z): pending 0 . open 0 - (empty book). Nothing live, nothing to settle"];
+
+  family [label="FAMILY (stage 3b): r1d = 6.29% (min 3.04 max 10.16, last 10d 1d klines) on a 24/7 crypto perp => S1b screen (r1d 5-12%, long, re-enter lower). S1b band: target 0.84%, maker-limit exit, no stop, hold 0.5-2h, n=837, y 777.5. Counter-case quoted to JEV: this ticket's 3.20% target is 3.8x the band and it carries a stop the family does not use"];
+
+  geometry [label="HYPEUSDT chart read (vision on the Aster replica, spot 69.57 at 20:50Z)\nHTF (1h, 15-25 Dec): UP. 16 Dec low 60.942 -> 22 Dec H 69.838 -> 23 Dec L 65.144 -> 24 Dec H 70.93 -> 25 Dec 68.612-70.93. Higher lows every day since 22 Dec: 63.4 -> 65.144 -> 67.984 -> 68.612. 7d +6.46%, 30d +12.44% (one of the few alts positive on the month). 10d range 63.4-70.93 span 10.8%, Pos 0.82\nLTF (last 12h): DOWN from the double top then a modest bounce. 03:00 H 70.796, 06:00 H 70.93 (= the 24 Dec high exactly), lower highs all session 70.93 -> 70.40 -> 70.18 -> 69.95 -> 69.80 -> 69.65; 13:00 red bar 69.8 -> 68.893 C 69.368 (1.0M USD), 15:00 L 68.612 C 68.83 (1.2M USD); last four hours higher lows 68.64 -> 68.761 -> 69.027 -> 68.97, closes 69.036 68.80 69.287 69.145 69.57\nVWAP 1h: v6 68.99 v12 69.30 v24 69.77 v48 69.31 v72 68.52 v168 67.18 (spot under v24, above v48/v72)\nresistance 69.95-70.18 shelf · 70.79-70.93 DOUBLE TOP (24 Dec high = 25 Dec high) · 72.141 (1 Dec high)\nsupport 68.612 (25 Dec low) · 68.107 (30 Nov high) · 67.984 (24 Dec low) · 67.18 (v168) · 65.144 (23 Dec low)\nATR14 1h 0.559 = 0.80%"];
+
+  flow [label="Class 1 flow: CoinGlass 20:45Z HYPE +1.07%, funding 0.0069% (baseline), USD OI 24h +1.12%, liq $691K. Binance COIN OI -0.51% 24h / -0.62% 6h with price +1.75% = covering. Aster 24h quote volume $14.9M (4th deepest alt)\nSharpe 20:39Z: 55/71 perps up · BTC +2.26% · mcap -3.39% 24h · OI $63.44B +2.23% · liq 24h $129.82M = LONG $53.27M vs SHORT $76.56M (1.44:1) · F&G 15 · BTC dom 54.45% · alt season 36 · stablecoins -0.34% 7d"];
+
+  research [label="Class 2 (FinancialJuice 20:45Z): 25 Dec US HOLIDAY, 26-27 Dec weekend, 27 Dec Chinese Industrial Profit 02:30Z, 28 Dec US data + Dallas Fed, 30 Dec 20:00Z FOMC MINUTES. Nothing inside 24h\nClass 3 (CryptoPanic, jev_screen pass): no HYPE-specific headline this hour; macro carried = Tokyo CPI 3.1% (BOJ), Arthur Hayes $10,000 BTC crash call, ZEC whale $150M. HYPE items from 24 Dec (not re-verified today): Hyperliquid Labs unstaked 226,376 HYPE; 21Shares shuts its HYPE ETF Jan 2027\nClass 4 not found; Class 5 stablecoins -0.34% 7d; smart-money REST 405 = not found"];
+
+  archive [label="ARCHIVE (casebook 20:45Z: 100 folders, 76 clean graded, weak confidence): WIN 26 / LOSS 40 / EXPIRED 24, sum +44.56%, mean +0.59%, mean R -0.05, PF 0.92, maxDD 13.96R\nBY SIDE LONG n=38 +15.45% | SHORT n=62 +29.11%\nBY TYPE LIMIT n=61 12W/31L -15.14% (13 unfilled) | STOP_MARKET n=37 12W/9L +52.85% (95% in 5 trades)\nBY POS 0.75-1.00 n=18 +23.05%\nHYPE OWN RECORD n=4 2W/2L +4.23%: WIN+6.27% 20 Dec SHORT, WIN+6.22% 28 Nov LONG, LOSS-4.83% 28 Nov SHORT, LOSS-3.43% 21 Nov SHORT - both losses were shorts\nRECAPS: last six tickets lost or expired unfilled; 24 Dec ETH STOP_MARKET -3.11% (wick fill, 3.5xATR stop taken by one 34.5-pt hourly candle); 24 Dec AVAX LIMIT 2.5% under spot never filled while TP printed"];
+
+  c1 [label="candidate LONG - HYPEUSDT LIMIT 68.70 / TP 70.90 / SL 67.30 (risk 2.04%, reward 3.20%, RR 1.57)\nFOR: entry at the 25 Dec low 68.612 + vwap72 68.52 + 30 Nov high 68.107 = three-way confluence 1.25% under spot; SL 67.30 under the 24 Dec low 67.984 and the vwap168 67.18 = beyond the falsifying structure; TP just under the 70.93 double top; higher low ladder for four days; own record positive and its only wins are longs; a limit only fills if the pullback completes\nAGAINST: lower highs all session; the 70.93 double top is two sessions old; coin OI -0.51% = covering not demand; LIMIT is the archive's worst bucket (-15.14% n=61, 13/61 unfilled); a 2.04% stop is 2.5xATR1h in a thin holiday book; the 1 Dec high 72.141 caps the upside"];
+
+  c2 [label="candidate SHORT - HYPEUSDT LIMIT 70.90 / TP 68.65 / SL 72.30 (risk 1.97%, reward 3.17%, RR 1.61)\nFOR: 70.93 printed twice (24 Dec and 25 Dec 06:00Z) = a clean double top; SL 72.30 clears the 1 Dec high 72.141; target the 25 Dec low; coin OI falling into the high\nAGAINST: shorting the strongest alt of the month (30d +12.44%) into a tape that liquidated shorts 1.44:1 is the S4 fat tail; HYPE's own two losses were both shorts; the 1 Dec high sits only 1.7% above the entry; LIMIT is the worst archive bucket"];
+
+  jev [label="JEV (jev_decide 20:52Z, escape_hatches off, 3 requirements): long_ticket p=0.73 SELECTED vs short_ticket p=0.27, confidence 0.46; all 3 requirements SUPPORTED for BOTH candidates (entry on a named level, stop beyond the falsifying structure, RR >= 1.5)"];
+
+  ticket [label="TICKET: HYPEUSDT LONG LIMIT 68.70 / TP 70.90 (+3.20%) / SL 67.30 (-2.04%), RR 1.57\nsettlement interval 1h, chart interval 1h (Aster klines replica; no user screenshot this run)\nforecast path: 69.57 -> 69.4 (25 Dec 22:00Z) -> 68.9 (26 Dec 04:00Z) -> 68.70 fill (08:00Z) -> 69.6 (14:00Z) -> 70.4 (20:00Z) -> 70.90 TP (27 Dec 04:00Z)\ninvalidation: a move to 67.30 = the 24 Dec low 67.984 and the vwap168 67.18 gone, the higher-low ladder broken"];
+
+  id -> book; book -> family; book -> archive; book -> geometry;
+  geometry -> flow; geometry -> c1; geometry -> c2; research -> c1; research -> c2;
+  archive -> c1; archive -> c2; flow -> c1; c1 -> jev; c2 -> jev; jev -> ticket;
+  c2 -> ticket [style=dashed label="rejected p=0.27"];
+}
+
+// 2026-12-25T20:53:27Z IDEA -> PENDING: limit limit order placed - pre-rework finalize.py pipeline

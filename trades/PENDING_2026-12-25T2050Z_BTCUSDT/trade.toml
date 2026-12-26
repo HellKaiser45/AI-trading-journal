@@ -1,0 +1,16 @@
+symbol   = "BTCUSDT"
+side     = "SHORT"
+
+[entry]
+type     = "LIMIT"
+interval = "1h"
+chart_interval = "1h"
+price    = 49900.0
+fill_price = 49900.0
+
+[exit]
+tp       = 48300.0
+sl       = 50720.0
+
+[schedule]
+place_at  = 2026-12-25T20:53:32Z

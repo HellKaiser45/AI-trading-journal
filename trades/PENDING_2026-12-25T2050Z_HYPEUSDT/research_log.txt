@@ -1,0 +1,52 @@
+RUN 2026-12-25T20:50Z (agent: Claude, Anthropic; pipeline agent/trading-manual/SKILL.md; TypeSafe skills read: typesafe-ai, browsermcp-power-user)
+SYMBOL HYPEUSDT. No user screenshot this run: the reading was made with vision on an Aster kline replica
+(chart.svg = Aster 1h klines 15-25 Dec 168 bars; wider read used 240x1h and 192x15m renders).
+Data source + timeframe: Aster fapi klines, 1h (chart interval 1h), fetched 20:45-20:50Z 25 Dec 2026.
+
+THESIS
+HYPE is one of the few alts positive on the month (30d +12.44%) and has made a higher low every day since
+22 Dec (63.4 -> 65.144 -> 67.984 -> 68.612). Today it printed an exact double top at 70.93 (24 Dec and
+25 Dec 06:00Z) and flushed to 68.612. Bid that flush low (68.70) and let the higher-low ladder carry it back
+to the 70.93 top. Invalidation: a move under the 24 Dec low 67.984 and the vwap168 67.18 (SL 67.30).
+What would falsify the read: an hourly close below 67.18 (vwap168), or 70.93 rejected a third time with a
+lower high below 69.95.
+
+DATA CHECKED (class, timestamp, link)
+1. Class 1 - Aster klines 240x1h + 192x15m, 20:45Z: spot 69.57. 25 Dec: 03:00 H 70.796, 06:00 H 70.93
+   (= 24 Dec high exactly), 12:00 H 69.954, 13:00 red bar 69.8 -> 68.893 C 69.368 (1.0M USD),
+   15:00 L 68.612 C 68.83 (1.2M USD), then 16:00-20:00 closes 69.036 68.80 69.287 69.145 69.57 with
+   higher lows 68.64 -> 68.761 -> 69.027 -> 68.97. HTF 16 Dec L 60.942 -> 22 Dec H 69.838 -> 23 Dec
+   L 65.144 -> 24 Dec H 70.93 -> 25 Dec 68.612-70.93. 10d range 63.4-70.93, Pos 0.82.
+   VWAP1h v6 68.99 v12 69.30 v24 69.77 v48 69.31 v72 68.52 v168 67.18. ATR14 1h 0.559 = 0.80%.
+   Aster 24h quote volume $14.9M. https://fapi.asterdex.com/fapi/v1/klines?symbol=HYPEUSDT&interval=1h
+2. Class 1 - CoinGlass 20:45Z: HYPE $69.545 +1.07% 24h, funding 0.0069%, vol $1.19B -16.33%,
+   OI $2.76B, OI 1h +0.72%, OI 24h +1.12%, 24h liquidations $691K. https://www.coinglass.com/
+3. Class 1 - Binance coin-denominated OI (20:47Z): -0.51% 24h, -0.62% 6h while price +1.75% => covering,
+   not new money. https://fapi.binance.com/futures/data/openInterestHist?symbol=HYPEUSDT&period=1h
+4. Class 1 - Sharpe AI market brief 20:39Z (data 18:04Z): 55/71 perps up; BTC +2.26%; mcap $1.82T
+   -3.39% 24h; OI $63.44B +2.23%; 24h liquidations $129.82M = LONG $53.27M vs SHORT $76.56M (1.44:1
+   short-heavy); Fear & Greed 15 Extreme Fear; BTC dominance 54.45%; alt season 36; avg RSI 48.3;
+   stablecoin supply $283.92B -0.34% 7d. https://www.sharpe.ai/market-brief
+5. Class 2 - FinancialJuice calendar 20:45Z: 25 Dec US HOLIDAY; 26-27 Dec weekend; 27 Dec 02:30Z Chinese
+   Industrial Profit; 28 Dec US data + Dallas Fed; 30 Dec 20:00Z FOMC Minutes. Nothing inside 24h.
+   https://www.financialjuice.com/home
+6. Class 3 - CryptoPanic 20:45Z: nothing HYPE-specific on the front wire this hour. Macro items carried:
+   45min Tokyo core CPI 3.1% (BOJ hike case); 1h Arthur Hayes $10,000 BTC crash warning; 46min "OpenAI and
+   Anthropic found a security flaw - is your Bitcoin safe?"; 1h ZEC whale $150M. HYPE-specific from the
+   previous run's log (24 Dec, not re-verified today): Hyperliquid Labs unstaked 226,376 HYPE for its team;
+   21Shares shutting its HYPE ETF in Jan 2027. https://cryptopanic.com/
+7. Class 4 - no HYPE bracket market found (Polymarket blocked FR) - NOT FOUND.
+8. Class 5 - stablecoin supply -0.34% 7d - logged, not used. Smart-money REST 405 - NOT FOUND.
+9. Registry (fresh 20:16Z): rank 1 = 0x7ca83c86 (ZEC only, 954 trades). Rank 2 = 0x37707f0f (455 trades,
+   long only, median 1.108%, hold 277 min, coins include HYPE) - watchlist entries, never signals.
+
+OTHER ASSETS / CROSS-CHECKS
+BTC +2.16% (49,400), ETH +2.23% (1575), SOL +1.45% (60.92), ZEC +6.64% (804), XRP +2.35%. The complex
+topped 10:00-12:00Z and flushed 13:00-15:00Z together: this ticket is a crypto-beta ticket.
+
+LINKS
+https://fapi.asterdex.com/fapi/v1/klines?symbol=HYPEUSDT&interval=1h
+https://www.coinglass.com/
+https://www.sharpe.ai/market-brief
+https://www.financialjuice.com/home
+https://cryptopanic.com/

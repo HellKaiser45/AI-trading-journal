@@ -1,0 +1,60 @@
+RUN 2026-12-25T20:50Z (agent: Claude, Anthropic; pipeline agent/trading-manual/SKILL.md; TypeSafe skills read: typesafe-ai, browsermcp-power-user)
+SYMBOL BTCUSDT. No user screenshot this run: the reading was made with vision on an Aster kline replica
+(chart.svg = Aster 1h klines 15-25 Dec 168 bars; wider read used 240x1h and 192x15m renders).
+Data source + timeframe: Aster fapi klines, 1h (chart interval 1h), fetched 20:45-20:50Z 25 Dec 2026.
+
+THESIS
+BTC ran 19% off the 16 Dec low 42,488 and today's high 50,666.6 stopped 0.8% under the 9 Dec high 51,057 -
+the top of the 9-13 Dec supply shelf. The 13:00Z bar was the largest of the day (68.1M USD) and closed 1%
+under its open, and the last five hours are a flat coil on collapsing volume under the vwap24 49,719.
+Sell a bounce into the vwap12 49,918 / 50,000 round number, stop above the 25 Dec high, target the vwap72
+48,280. Invalidation: any trade above 50,720 (SL).
+What would falsify the read: an hourly close above 50,666.6, or a reclaim of 49,900 that holds.
+
+DATA CHECKED (class, timestamp, link)
+1. Class 1 - Aster klines 240x1h + 192x15m, 20:45Z: spot 49,389. 25 Dec: 05:00 20.8M USD, 07:00 H 50,228
+   C 49,797 (41.0M), 08:00 50,091 (29.2M), 09:00 H 50,544 C 50,346 (45.9M), 10:00 H 50,666.6 C 50,388.7
+   (38.1M), 11:00 C 50,314 (29.9M), 12:00 C 50,247.3; 13:00 a 68.1M USD red bar 50,243.3 -> 49,372
+   C 49,729.1 (largest of the day and of the last three sessions); 14:00 C 49,447.2; 15:00 L 49,105
+   C 49,443.9 (26.6M); 16:00-20:00 coil: closes 49,508.1 49,373.2 49,461.4 49,430.9 49,389, highs
+   49,561/49,530/49,506/49,506/49,465, lows 49,311/49,247/49,315/49,329/49,246, volume 12.2M -> 4.7M USD/h.
+   HTF: 16 Dec L 42,488 -> 22 Dec H 49,557 -> 23 Dec L 46,110 -> 24 Dec H 49,947 -> 25 Dec H 50,666.6
+   (December crash 3-5 Dec: 59,617 -> 41,682). 7d +7.95%, 30d -17.97%. 10d range 44,444.4-50,666.6, Pos 0.80.
+   VWAP1h v6 49,389 (spot exactly on it) v12 49,918 v24 49,719 v48 49,012 v72 48,280 v168 47,119.
+   ATR14 1h 423 = 0.86%. Aster 24h quote volume $519.5M (deepest book on the venue).
+   https://fapi.asterdex.com/fapi/v1/klines?symbol=BTCUSDT&interval=1h
+2. Class 1 - CoinGlass 20:45Z: BTC $49,400.5 +2.16% 24h, funding 0.0055% (baseline), vol $61.85B -14.33%,
+   OI $39.07B, OI 1h -0.24%, OI 24h +3.50%, 24h liquidations $168.35M (largest of any coin).
+   https://www.coinglass.com/
+3. Class 1 - Binance coin-denominated OI (20:47Z): +0.34% 24h (flat), -0.49% 6h, -0.32% 1h while price is
+   +2.2% => the move was short covering, not new demand.
+   https://fapi.binance.com/futures/data/openInterestHist?symbol=BTCUSDT&period=1h
+4. Class 1 - Sharpe AI market brief 20:39Z (data 18:04Z): 55 of the top 71 perps up; BTC +2.26%;
+   mcap $1.82T -3.39% 24h; OI $63.44B +2.23%; 24h liq $129.82M = LONG $53.27M vs SHORT $76.56M
+   (shorts liquidated 1.44:1); F&G 15 Extreme Fear; BTC dominance 54.45% (rising = alts lagging);
+   alt season 36; avg RSI 48.3; stablecoins $283.92B -0.34% 7d.
+5. Class 2 - FinancialJuice 20:45Z: 25 Dec US HOLIDAY (equity and bond markets shut); 26-27 Dec weekend;
+   27 Dec 02:30Z Chinese Industrial Profit; 28 Dec 14:30Z US advance goods trade / wholesale inventories,
+   16:30Z Dallas Fed; 30 Dec 20:00Z FOMC MEETING MINUTES. Nothing inside 24h.
+6. Class 3 - CryptoPanic 20:45Z: 1h "Arthur Hayes warns a 1929-style crash could send Bitcoin to $10,000,
+   but expects stimulus to follow"; 46min "OpenAI and Anthropic found a security flaw - is your Bitcoin
+   safe?"; 54min "six days left: can Bitcoin still hit Bernstein's $125,000 target?"; 1h ZEC whale $150M.
+   https://cryptopanic.com/
+7. Class 4 - no BTC bracket market found (Polymarket blocked in FR per sources.md) - NOT FOUND.
+8. Class 5 - stablecoins -0.34% 7d = no new dollars - logged, not used. Smart-money REST 405 - NOT FOUND.
+9. Registry (fresh 20:16Z): rank 1 = 0x7ca83c86 (ZEC only); rank 2 = 0x37707f0f (long only, 455 trades,
+   coins include BTC); rank 9 = 0x9824ea5b (114 trades, median 0.877%, 100% win rate but -$355.4K all-time
+   on $141.66M volume per the cohort note). Watchlist only, never a signal.
+
+OWN RECORD REMINDER
+BTCUSDT n=5, 1W/4L = -4.74%: WIN+2.60% 13 Dec SHORT; LOSS-4.00% 14 Nov LONG; LOSS-1.54% 23 Dec SHORT
+(stopped by the 24 Dec 05:00Z impulse after 1.68% MFE); LOSS-1.08% 4 Nov LONG; LOSS-0.72% 29 Oct SHORT.
+The 23 Dec recap's own lesson: "flat coin OI through a spike says the covering happened, not that it is
+finished". Evidence, not a veto.
+
+LINKS
+https://fapi.asterdex.com/fapi/v1/klines?symbol=BTCUSDT&interval=1h
+https://www.coinglass.com/
+https://www.sharpe.ai/market-brief
+https://www.financialjuice.com/home
+https://cryptopanic.com/

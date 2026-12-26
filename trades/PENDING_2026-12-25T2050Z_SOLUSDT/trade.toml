@@ -1,0 +1,16 @@
+symbol   = "SOLUSDT"
+side     = "SHORT"
+
+[entry]
+type     = "LIMIT"
+interval = "1h"
+chart_interval = "1h"
+price    = 61.45
+fill_price = 61.45
+
+[exit]
+tp       = 59.45
+sl       = 62.7
+
+[schedule]
+place_at  = 2026-12-25T20:53:29Z
