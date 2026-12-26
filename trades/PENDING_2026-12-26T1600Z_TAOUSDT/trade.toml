@@ -1,0 +1,15 @@
+symbol   = "TAOUSDT"
+side     = "LONG"
+
+[entry]
+type     = "LIMIT"
+interval = "1h"
+chart_interval = "1h"
+price    = 175.5
+
+[exit]
+tp       = 190.0
+sl       = 168.3
+
+[schedule]
+place_at  = 2026-12-26T16:02:11Z

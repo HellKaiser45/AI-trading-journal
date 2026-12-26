@@ -1,0 +1,39 @@
+digraph decision {
+  rankdir=TB;
+  node [shape=box, fontname="Helvetica"];
+
+  // Run identity: model Claude (Anthropic, agentic Claude Code runtime), prompt =
+  // agent/system_prompt.md + agent/trading-manual/SKILL.md (+ record-format.md,
+  // strategies.md, sources.md read at the stages that name them).
+  // Run 2026-12-26T15:54Z -> 16:02Z. Stage order 0, 0b, 1, 2, 3, 4, 5.
+  run [label="run 2026-12-26T1600Z\nstage 0 book review: 4 live folders, all 4 filled, all 4 brackets untouched,\nall 4 kept (outcome_candles.csv rewritten from Binance 1h klines to 15:00Z)"];
+  stage0 [label="stage 0\nBTCUSDT SHORT 49900 filled 25 Dec 21:00Z, min 48618 vs TP 48300, max 50272.6 vs SL 50720 -> keep\nSOLUSDT SHORT 61.45 filled 25 Dec 21:00Z, min 59.52 vs TP 59.45, max 61.84 vs SL 62.7 -> keep\nZECUSDT LONG 793 filled 26 Dec 04:00Z, max 817.0 vs TP 844, min 789.0 vs SL 771 -> keep\nHYPEUSDT LONG 68.70 filled 26 Dec 04:00Z, max 70.04 vs TP 70.90, min 68.506 vs SL 67.30 -> keep"];
+  run -> stage0;
+
+  scan [label="stage 1/2 candidate search (no user image: a written ask)\ntop-70 USDT perps by 24h quote volume, coin-OI 24h change, 7d range position, ATR1h, funding\nliquid OI builds: TAO +9.5%, AT +8.5% (funding -5.1%, ATR 4.07% = pump)\nalt movers MOVE +426% / ID +349% / ME +154% OI = new listings, no gradable levels"];
+  stage0 -> scan;
+
+  tao [label="TAOUSDT geometry\nlast 178.34 | 24h +6.0% | 7d pos 92% | 30d pos 80% | ATR1h 1.46%\ncoin OI 190,112 -> 208,258 = +9.5% with price up = new longs, not covering\nfunding +0.0013%/8h, mark 178.377 vs index 178.505 (-0.07%): not crowded\nbase 20-25 Dec 166.96-172.16 (42% of 168h volume)\n26 Dec 01:00Z spike 180.18 on 9.96M USDT, 04:00Z retest 170.60 HELD, second leg 179.73\nVWAP24 174.60, VWAP72 171.25; 4h EMA20 170.76 > EMA50 167.29"];
+  scan -> tao;
+
+  alt [label="rejected alternatives\nXMR SHORT LIMIT 397/TP 375/SL 407.5: failed 7d high 417.5, -3.41% under VWAP24,\n  needs a 2.2% bounce, failure mode a V-reclaim of 400 (JEV P 0.07)\nsecond ZEC long: book already holds ZEC LONG 793 (JEV P 0.01)\nTAO LONG LIMIT 173.0: 3% deep, record says deep bids miss (JEV P 0.01)\nTAO LONG STOP_MARKET 180.5: exactly the two-record-failure shape, pays taker (JEV P 0.00)\nTAO LONG MARKET 178.34: buys 1.2% over the shelf under today's high, R:R 1.46 (JEV P 0.00)\nno new ticket: four live tickets all in profit (JEV P 0.17)"];
+  tao -> alt;
+
+  record [label="stage 3 learning pass (evidence, not rules)\nBNB 448.0 + ETH 1592.5: STOP_MARKET into a level just attacked died on the fill-candle wick [n=2]\nAVAX 5.79: bid 2.5% under spot never filled in 29.7h while TP printed in 5.2h\nHYPE 67.75 short: limit 1.3% from spot filled in 10h for 2.93R\nLIMIT bucket 13 unfilled of 60; the 4 limits placed 25 Dec (0.4-1.3% off) all filled < 9h\ncorrelated tickets: BTC + BNB shorts died in the same 24 Dec 05:00Z bar = one bet"];
+  tao -> record;
+
+  jev1 [label="JEV decide #1 (jev_decide, 16:00Z)\ncandidates: tao-limit-176 .73 | do-nothing .17 | xmr-short-397 .07 | tao-limit-173 .01 | stop/market .00\nWARNING: requirement 0 contradicted - the 169.8 stop sat inside one ATR(1h) of the 170.60 retest low", shape=diamond];
+  record -> jev1;
+
+  jev2 [label="JEV decide #2 on the geometry (jev_decide, 16:01Z)\nrequirements: stop <= 168.0 (1 x ATR under 170.60) | R:R >= 1.80 | limit <= 2.0% under spot\nselected e1755-sl1683-tp190 P 0.78, no contradicted requirement", shape=diamond];
+  jev1 -> jev2;
+
+  ticket [label="TICKET TAOUSDT LONG LIMIT 175.5\nTP 190.0 (+8.26%) | SL 168.3 (-4.10%) | R:R 2.01\nplace_at 2026-12-26T16:02:11Z, Aster TAOUSDT (tick 0.01, min notional 5)\nentry 175.5 = 50% retrace of 170.60->180.18 (175.39), inside the 174.6-176.7 shelf,\n  0.9 above the 12:00Z 4h bar low 174.68, 1.6% under spot = the band that fills\nSL 168.3 = 1.3 x ATR(1h) under the 170.60 retest low, under 168.60 (26 Dec open)\nTP 190.0 = just under the 27 Nov high 190.31, through the 19 Dec high 182.84"];
+  jev2 -> ticket;
+
+  where [label="where chart, research and record disagree\nrecord's best evidence (HYPE 67.75) says a limit 1.3% from spot fills; the level stack\nputs the cleanest bid at 175.5 (1.6%). Followed the JEV geometry with the wider stop:\nentering at 176.1 to buy 0.35% closer would have put the stop inside one ATR of the\nretest low, which is the failure the record actually wrote down twice."];
+  ticket -> where;
+
+  risk [label="risks and invalidation\n- hourly close below 170.60 falsifies the breakout read; 168.3 stop is the hard end\n- no catalyst: the whole ticket is flow (OI build) and geometry; a weekend tape can be\n  swept with no book behind it\n- if TAO runs to 180.18 without a 1.6% pullback the order never fills and expires\n  (the AVAX failure mode, 13 of 60 limits unfilled)\n- TAO is crypto beta: BTC stalling under 50,270 or ZEC/HYPE longs rolling over would\n  drag this with them, so the book's long side would be three tickets on one factor"];
+  where -> risk;
+}

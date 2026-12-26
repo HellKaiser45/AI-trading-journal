@@ -1,0 +1,142 @@
+THESIS
+TAOUSDT LONG LIMIT 175.5, TP 190.0, SL 168.3, placed 2026-12-26T16:02Z.
+TAO broke out of the 20-25 Dec base (value area 166.96-172.16, ~42% of the week's
+volume) today at 01:00Z to 180.18, retested 170.60 at 04:00Z and HELD the top of the
+base, then built a second leg to 179.73 with rising hourly volume. A bid at 175.5 sits
+on the 50% retrace (175.39) of that 170.60 -> 180.18 leg and inside today's mid-leg
+shelf 174.6-176.7, with a 0.9 point cushion above the 12:00Z 4h bar low 174.68.
+TP 190.0 sits just under the 27 Nov high 190.31, the top of the 27-29 Nov supply
+186.88-190.31 that the 19 Dec high 182.84 failed into.
+INVALIDATION: an hourly close below 170.60 (the retest low of today's breakout); the
+stop at 168.3 sits 1.3 x ATR14(1h) under that level so a sweep of the low does not end
+the read.
+
+CHART SOURCE
+Data source and timeframe: Aster futures 1h klines, TAOUSDT, 168 bars,
+2026-12-19T16:00Z -> 2026-12-26T15:00Z, fetched 2026-12-26T15:58Z from
+https://fapi.asterdex.com/fapi/v1/klines . chart.svg is a candle replica of that
+series; chart_prediction.svg adds the close-path forecast from graphpoints.csv.
+No image was supplied with the request, so the reading was made on the klines series
+itself and cross-checked against the venue's own ticker: Aster last 178.49, 24h high
+179.77, 24h low 168.06, funding 0.00005, index 178.505 (2026-12-26T15:59Z). Binance
+futures the same moment: last 178.34, 24h 167.88-180.18, no disagreement in the level
+set. Aster TAOUSDT filters (MIN_NOTIONAL 5, tick 0.01, step 0.001) accept all three
+ticket prices.
+
+2026-12-26T15:58Z  CLASS 1  Positioning and price geometry - klines and venue data
+- Aster 1h: 01:00Z bar 175.20 -> 180.18 on the largest hourly quote volume of the
+  window (9.96M USDT on Binance futures), close 176.58; 04:00Z low 170.60 (held);
+  second leg 09:00Z->15:00Z closes 173.76, 173.15, 175.43, 176.44, 179.20, 177.75,
+  178.49; 13:00Z bar 7.85M, 14:00Z 6.00M USDT.
+- Coin-denominated open interest, Binance futures, /futures/data/openInterestHist
+  period=1h limit=48: 190,112 24h ago -> 208,258 now = +9.5% with price +6.0%. Price
+  up + coin OI up = new long positioning, not short covering (contrast the 22 Dec BTC
+  and BNB squeezes in the record, where price spiked with flat coin OI).
+- Funding: Binance +0.0013%/8h (=0.00001253 at 15:56Z; last eight prints 0.00000077,
+  0.00005, 0.0000279, -0.00001141, 0.00003377, 0.00005, 0.00005, 0.00005), Bybit
+  0.005%/8h, OKX 0.0071%/8h. Mark 178.377 vs index 178.505 = -0.07% discount. No long
+  crowding, no squeeze fuel either - the move is not a funding-paid one.
+- ATR14(1h) 2.60 = 1.46%. 7d range 157.60-180.18, position 92%. 30d range
+  130.73-190.31, position 80%. VWAP24 174.60, VWAP72 171.25, VWAP168 169.79. 4h EMA20
+  170.76 > 4h EMA50 167.29; 1h EMA50 171.75.
+- 168h volume-by-price (24 buckets): the value area is 166.96-172.16 with ~42% of the
+  week's volume (168-169, 169-170, 170-171 each ~9%); 174.24-176.32 carries ~12% and
+  177.36-179.44 ~6%. There is little traded volume between 180.5 and 182.5 - the
+  shelf price has to climb through is the Nov supply, not the December base.
+LINK https://fapi.asterdex.com/fapi/v1/klines?symbol=TAOUSDT&interval=1h&limit=169
+
+2026-12-26T15:58Z  CLASS 1  Cross-sectional scan, top 70 USDT perps by 24h quote
+volume (Binance futures): the only liquid names with a material coin-OI build today
+were TAOUSDT +9.5% and ATUSDT +8.5% (AT: funding -5.1%/8h, 24h range 31%, ATR1h 4.07%
+- a pump, rejected). The remaining OI growth sat in new-listings and microcaps: MOVE
++426%, ID +349%, ME +154%, FOGO +61%, SKYAI +25%, BTW +29%, ICNT +19%. Rejected: no
+depth history, 3-6% ATR1h, and no level the record can grade them on.
+Notable non-candidates: ZECUSDT +1.35% (already long in the book), SOLUSDT -1.30%
+(already short), HYPEUSDT +1.63% (already long), BTCUSDT +0.03% (already short),
+XMRUSDT +0.81% (see below), LITUSDT +6.49% (OI +0.82%, no OI support), CAPI/PLAY/GWEI
+microcaps.
+LINK https://fapi.binance.com/fapi/v1/ticker/24hr
+
+2026-12-26T15:58Z  CLASS 1  Market regime: BTC 49,348, +9% on 7d, 30d range position
+40% (30d range 40,797-62,207), funding +0.0018%/8h, coin OI +0.33%, 4h EMA20 48,668 >
+EMA50 47,601. ETH 1574.9 (+0.3%, coin OI -1.66%), ZEC 804.9 (+24% on 7d, 7d position
+84%), HYPE 69.9, SOL 60.0. Today's tape: majors flat, breadth carried by small caps.
+LINK https://fapi.binance.com/fapi/v1/premiumIndex
+
+2026-12-26T15:57Z  CLASS 1  Rejected alternative XMRUSDT: failed at the 7d high 417.5
+on 25 Dec 22:00Z, then rolled through the 400 and 392 shelves; last 388.5, -3.41% under
+VWAP24 402.22, funding +0.01%/8h, coin OI +1.52%, and the day's largest hourly bar
+(4.04M USDT) printed on the 15:00Z break. A SHORT LIMIT 397 / TP 375 / SL 407.5 (R:R
+2.15) was considered; the heaviest 168h volume node 369.9-375.5 (24% of the week) is
+the obvious target. Not chosen: the bounce it needs is 2.2% and the failure mode is a
+V-shaped reclaim of 400.
+LINK https://fapi.binance.com/fapi/v1/klines?symbol=XMRUSDT&interval=1h&limit=26
+
+2026-12-26T15:55Z  CLASS 2  Scheduled catalysts: 26 December 2026 is a US-holiday
+Saturday; no economic print, no TAO unlock or listing event and no exchange notice was
+found for the window 26-28 Dec. Not found, and that absence is part of the read: the
+ticket carries no catalyst and is priced on flow and geometry alone.
+SEARCHED: https://tree.news/api/news?limit=60 (60 items, 25 Dec 21:00Z -> 26 Dec
+15:43Z, no TAOUSDT item), https://hn.algolia.com/api/v1/search_by_date?query=Bittensor
+(no story), https://hn.algolia.com/api/v1/search_by_date?query=TAO%20crypto (nothing
+relevant), DefiLlama unlocks API (returns 402 for the free tier - not retrieved:
+https://api.llama.fi/emissions).
+
+2026-12-26T15:55Z  CLASS 3  Wires: nothing TAO-specific. Items that touch the tape:
+Binance to shift notified users to Bhutan-regulated Binance Asia on 1 Jan 2027 (Wu
+Blockchain 08:43Z); Curve legacy pools drained ~$55k (15:43Z); Coinbase Christmas
+breach - no lost funds (25 Dec 21:06Z); Manta Pacific block production paused (05:47Z).
+None is a reason to be long or short TAO.
+LINK https://tree.news/
+
+2026-12-26T15:55Z  CLASS 4  Implied crowd probabilities: not fetched for TAO - no
+Polymarket/Kalshi market was located on a TAO price level in this run. Logged as not
+found.
+LINK https://gamma-api.polymarket.com/events?limit=20&active=true&closed=false
+
+2026-12-26T15:56Z  CLASS 5  Structural / on-chain: not fetched for dTAO subnet net
+inflows this run; the record has no previous TAOUSDT ticket to anchor a comparison.
+Logged as missing. The registry cohort (registry/traders_top10.json, updated
+2026-12-25T20:16Z) lists no trader whose coin set includes TAO; coins traded by the
+top-10 are ZEC, AAVE, AVAX, BCH, BTC, DOGE, ENA, ETH, HYPE, LINK, LTC, NEAR, ONDO,
+SOL, SUI, XRP, XLM, XMR, ANTA, LIT and the TradFi/xyz perps. Reference only, a
+watchlist, never a signal.
+
+2026-12-26T16:00Z  CLASS 5  Learning pass on the record (sample sizes in brackets):
+- STOP_MARKET breakouts into a level just attacked: 2 identical failures in 30 hours
+  (LOSS-2.34%_2026-12-23T0901Z_BNBUSDT MFE +0.59% in the first hour; LOSS-3.11%
+  2026-12-24T1041Z_ETHUSDT whose fill candle closed 0.8% back under the trigger). Both
+  recaps concluded the fill candle's close should be checked against the trigger and
+  that a 3.5x ATR(1h) stop was still too tight in a holiday flush. This is a bucket of
+  two - an anecdote, not a rule - but it is the shape today's TAO 180.18 high would be
+  bought into with a stop entry, so the stop entry was dropped.
+- LIMIT fills: AVAXUSDT 5.79, a bid 2.5% under spot, never filled in 29.7h while its
+  TP printed in 5.2h (EXPIRED_2026-12-24T0935Z_AVAXUSDT); the LIMIT bucket showed 12
+  unfilled of 60 then, 13 of 60 after it. Against that, HYPEUSDT short limit 1.3% from
+  spot filled in 10h and paid 2.93R (WIN+6.27%_2026-12-20T1004Z_HYPEUSDT), and the
+  four LIMIT tickets placed on 25 Dec at 0.4-1.3% from spot all four filled inside 9
+  hours. Sample: ~60 LIMIT tickets, 13 unfilled. The bid here is 1.6% from spot, inside
+  the band that has been filling.
+- Correlated tickets are one bet: BTCUSDT 46,900 and BNBUSDT 448.0 shorts both died in
+  the same 24 Dec 05:00Z bar. The live book (BTC/SOL shorts, ZEC/HYPE longs) is a
+  crypto-beta book already; TAO's leg is its own - a 5-day base breakout with a +9.5%
+  coin-OI build - and is not the same level as any of the four.
+- ZEC reads have paid the record its largest wins (WIN+8.90% 06 Dec, WIN+5.53% 27 Nov,
+  WIN+4.54% 24 Nov) and ZEC is the one name in the registry cohort with a 954-trade,
+  100%-win-rate long-only wallet. A second ZEC long was rejected: this book already
+  holds ZEC LONG 793 (filled 26 Dec 04:00Z, 804.5 now).
+
+2026-12-26T16:00Z  WHAT COULD NOT BE FOUND: a TAO-specific news catalyst; a Polymarket
+/ Kalshi market on TAO; dTAO subnet economics for this week; any TAOUSDT ticket in the
+journal's own record (first TAO ticket), so the symbol has no self-history to grade it
+against.
+
+DECISION
+Taken to JEV (typesafe jev_decide, 2026-12-26T16:00Z): candidate set
+{tao-limit-176, tao-limit-173, tao-stop-180, xmr-short-397, tao-market-178,
+do-nothing} -> selected tao-limit-176 (P 0.73), with one requirement contradicted (the
+stop sat inside one ATR of the retest low). Re-asked on the geometry with the stop
+requirement stated explicitly {e1755-sl1683-tp190, e1761-sl1698-tp190,
+e1755-sl1704-tp190, e1730-sl1683-tp190, e1755-sl1683-tp185} -> selected
+LONG LIMIT 175.5 / SL 168.3 / TP 190.0 (P 0.78, no contradicted requirement, R:R
+2.01). Ticket written as decided.
