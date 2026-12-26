@@ -14,3 +14,4 @@ digraph decision {
   pair [label="Setup E dispersion:\nuncorrelated with SOL/BNB/SNDK shorts\nbalances book delta, jev p=0.97", shape=box];
   ticket -> pair;
 }
+// checkmate group="DISPERSION-20261208" role="GOLD_CEILING_BREAKOUT_LONG"

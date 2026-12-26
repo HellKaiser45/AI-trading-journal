@@ -57,7 +57,7 @@ Updated 26 December 2026. Sharpe and FinancialJuice block plain scripted request
 
 Before sending size to an exchange, also check that exchange’s own status page.
 
-## APIs for scripts
+## APIs that return numbers directly
 
 | Source | Link | What it returns |
 | --- | --- | --- |

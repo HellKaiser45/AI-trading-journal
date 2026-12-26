@@ -20,3 +20,4 @@ digraph decision {
   conclave2 -> chosen;
   conclave2 -> rejected [style=dashed];
 }
+// cancel_at=2026-12-14T12:00:00Z

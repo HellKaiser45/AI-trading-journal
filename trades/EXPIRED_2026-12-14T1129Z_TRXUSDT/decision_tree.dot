@@ -13,3 +13,4 @@ digraph decision_tree {
   rej1 -> jev [style=dotted]; rej2 -> jev [style=dotted];
   cand_long -> jev; cand_short -> jev; jev -> ticket;
 }
+// cancel_at=2026-12-15T11:45:00Z

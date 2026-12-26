@@ -1,7 +1,7 @@
 # graphpoints.csv: UTC points of the chart, one row per point
 # Rows up to the folder time are the 1h close series (no user image this run; market-browse chart from Aster fapi); rows after it are the forecast, up to expire_at
 # fetched_at: 2026-12-11T09:15Z
-timestamp,close price
+timestamp,close_price
 2026-12-06T09:00:00Z,3.558
 2026-12-06T10:00:00Z,3.558
 2026-12-06T11:00:00Z,3.558

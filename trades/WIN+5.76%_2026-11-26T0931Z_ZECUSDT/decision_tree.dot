@@ -25,3 +25,4 @@ digraph decision {
   jev_conclave -> cand4 [label="rank #3"];
   jev_conclave -> cand_long [label="P=0.00"];
 }
+// checkmate group="ZEC-20261126-NEAR-MARKET" role="NEAR_MARKET_TREND_SHORT"

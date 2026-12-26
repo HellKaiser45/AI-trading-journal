@@ -25,3 +25,4 @@ digraph decision {
   jev_conclave -> cand_limit [label="P=0.00"];
   jev_conclave -> cand_far [label="rank #5"];
 }
+// checkmate group="BNB-20261128-BASE-BREAK" role="FRAGILE_BASE_BREAKDOWN_SHORT"

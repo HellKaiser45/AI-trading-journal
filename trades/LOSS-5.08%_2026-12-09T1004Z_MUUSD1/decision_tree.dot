@@ -12,3 +12,4 @@ digraph decision {
   states [label="Hawkish hike + hot CPI: MU breakdown fills, TP 612\nDovish surprise / soft CPI: MU rips, trigger never fills $0\nChop inside 651-682: neither level, EXPIRED±", shape=note];
   idea -> macro -> plan -> comp -> levels1 -> levels2 -> verify -> ticket -> states;
 }
+// checkmate group="FOMC-CPI-20261209" role="SEMI_SHORT"

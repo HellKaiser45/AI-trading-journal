@@ -27,3 +27,4 @@ digraph decision_tree {
   c1 -> cand_s; c2 -> order; sm -> cand_s; book -> order; learn -> cand_s;
   cand_s -> jev1; cand_l -> jev1; jev1 -> jev2; jev2 -> order;
 }
+// cancel_at=2026-12-14T23:00:00Z

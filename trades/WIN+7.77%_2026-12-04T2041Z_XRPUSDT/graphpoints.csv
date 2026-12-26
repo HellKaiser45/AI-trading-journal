@@ -2,7 +2,7 @@
 # Rows up to the folder time are extracted from the chart image(s); rows after it are the forecast, up to expire_at
 # fetched_at: 2026-12-04T20:42Z
 # origin: market scan (Aster V3 fapi klines, 1h) -- no user chart image was supplied for this idea
-timestamp,close price
+timestamp,close_price
 2026-11-25T17:00:00Z,0.9243
 2026-11-25T18:00:00Z,0.9285
 2026-11-25T19:00:00Z,0.9386

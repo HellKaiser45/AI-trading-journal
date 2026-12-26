@@ -2,7 +2,7 @@
 # Rows up to the folder time are extracted from the chart image; rows after it are the forecast, up to expire_at
 # extraction: 253 hourly bars pixel-read from 261104_15h31m25s_screenshot.png (calibration price = 82500 - 7.8342*(y-65), 5.954 px/h);
 # the 2026-11-04 07:00Z..14:00Z closes and the 14:00Z high/low were replaced with real Binance spot values (server time 14:45Z, last 79349.04)
-timestamp,close price
+timestamp,close_price
 2026-10-25T02:00:00Z,80878.30
 2026-10-25T03:00:00Z,80823.50
 2026-10-25T04:00:00Z,80925.30

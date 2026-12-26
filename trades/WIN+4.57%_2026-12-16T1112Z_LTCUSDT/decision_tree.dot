@@ -19,3 +19,4 @@ digraph decision_tree {
   ltc_nm -> ltc_shelf [style=dashed label="dominated"];
   class2 -> ticket; book -> ticket; ltc_shelf -> ticket;
 }
+// cancel_at=2026-12-17T12:00:00Z

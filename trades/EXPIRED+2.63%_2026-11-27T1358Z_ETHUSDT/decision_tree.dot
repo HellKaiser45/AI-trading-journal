@@ -34,3 +34,4 @@ digraph decision {
   idea [label=idea];
   idea -> decide [style=dotted, label="skip"];
 }
+// checkmate group="MTF-REALIGN-20261127-PAIR" role="ETH_INDEX_BREAKDOWN_SHORT"

@@ -1,7 +1,7 @@
 # graphpoints.csv: UTC points of the chart, one row per point
 # Rows up to the folder time are extracted from the chart image(s); rows after it are the forecast, up to expire_at
 # fetched_at: 2026-11-13T15:31Z
-timestamp,close price
+timestamp,close_price
 2026-11-01T21:00:00Z,715
 2026-11-01T22:00:00Z,716
 2026-11-01T23:00:00Z,718

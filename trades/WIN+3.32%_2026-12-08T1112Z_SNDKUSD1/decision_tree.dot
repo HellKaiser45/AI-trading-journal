@@ -16,3 +16,4 @@ digraph decision {
   pair [label="Setup E dispersion pair\nSNDK short + XAU long\njev_decide p=0.97", shape=box];
   ticket -> pair;
 }
+// checkmate group="DISPERSION-20261208" role="MEMORY_BREAKDOWN_SHORT"

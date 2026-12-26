@@ -1,4 +1,3 @@
-# trade.toml: written by finalize.py, do not edit by hand
 symbol   = "ANTUSDT"
 side     = "LONG"
 

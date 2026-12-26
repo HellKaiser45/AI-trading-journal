@@ -31,3 +31,4 @@ digraph decision {
   jev_conclave -> cand_silver [label="veto: stale mark"];
   jev_conclave -> cand_aster [label="veto: no strength"];
 }
+// checkmate group="HYPE-20261128-FLOOR-DEFENCE" role="FLOOR_BREAKDOWN_SHORT"

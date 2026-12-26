@@ -23,3 +23,4 @@ digraph decision_tree {
   eth_stop -> levels [style=dashed label="rejected 0.00"];
   levels -> class2; class2 -> ticket; book -> ticket; levels -> ticket;
 }
+// cancel_at=2026-12-18T10:00:00Z

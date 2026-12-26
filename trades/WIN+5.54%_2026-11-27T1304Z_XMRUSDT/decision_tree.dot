@@ -25,3 +25,4 @@ digraph decision {
   jev_conclave -> cand_limit [label="P=0.00"];
   jev_conclave -> cand_long [label="P=0.00"];
 }
+// checkmate group="XMR-20261127-BREAKDOWN" role="FRAGILE_FLOOR_BREAKDOWN_SHORT"

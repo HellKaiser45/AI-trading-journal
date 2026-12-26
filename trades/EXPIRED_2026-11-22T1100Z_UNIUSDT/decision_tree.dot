@@ -10,3 +10,4 @@ digraph DecisionTree {
   jev -> leg2;
   jev -> leg1;
 }
+// checkmate group="UNI-20261122-CHECKMATE" role="BREAKDOWN_SHORT"

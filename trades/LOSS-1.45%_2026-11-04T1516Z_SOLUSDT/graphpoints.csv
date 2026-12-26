@@ -2,7 +2,7 @@
 # no chart screenshot was supplied this run, so history is taken from the Binance 1h feed instead of extracted from an image
 # rows from 2026-11-04T16:00:00Z onward are the forecast path, carried to the 2026-11-06T06:00Z expiry
 # fetched_at: 2026-11-04T15:19:25Z
-timestamp,close price
+timestamp,close_price
 2026-11-02T00:00:00Z,94.11000
 2026-11-02T01:00:00Z,94.94000
 2026-11-02T02:00:00Z,95.01000

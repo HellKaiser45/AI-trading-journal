@@ -15,3 +15,4 @@ digraph decision {
   nearmid -> geomS [label="pullback entry at shelf"];
   geomS -> jev; geomL -> jev; altS -> jev; book -> jev; cat2 -> jev;
 }
+// cancel_at=2026-12-15T12:00:00Z

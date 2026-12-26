@@ -21,3 +21,4 @@ digraph ASTER_20261213 {
   yes [label="finalize: LIMIT 0.4055, TP 0.3935, SL 0.4135\nplace 12-13T11:15Z, cancel 12-14T11:15Z (24h)\nexpire 12-15T11:15Z (48h, before US PPI 14:30Z)\njev_verify: 6/6 claims verified (1 flagged review: calendar absence)\nladder: RR 1.50 -> half off at 0.3995, BE stop 0.4055"];
   no [label="REJECTED alternatives (research_log)"];
 }
+// cancel_at=2026-12-14T11:15:00Z

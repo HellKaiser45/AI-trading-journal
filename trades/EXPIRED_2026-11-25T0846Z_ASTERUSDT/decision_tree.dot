@@ -7,3 +7,4 @@ digraph decision {
   jev [label="Stage 4 JEV Conclave (jev_decide P=0.82 -> P=1.00):\nSelect Single Setup B Fragile-Floor Breakdown Trigger\nASTERUSDT SHORT STOP_MARKET @ 0.4710\nTP 0.4520 (+4.03%) | SL 0.4900 (-4.03%) | RR 1.00 | Exp 48h", shape=diamond];
   chart -> research -> guardrails -> jev;
 }
+// checkmate group="ASTER-20261125-BREAKDOWN" role="FRAGILE_FLOOR_BREAKDOWN_SHORT"

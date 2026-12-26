@@ -1,4 +1,3 @@
-# trade.toml: written by finalize.py, do not edit by hand
 symbol   = "UNIUSDT"
 side     = "LONG"
 
@@ -13,7 +12,3 @@ sl       = 4.565
 [schedule]
 place_at  = 2026-11-26T10:16:00Z
 expire_at = 2026-11-28T10:16:00Z
-
-[checkmate]
-group    = "DISPERSION-20261126-PAIR"
-role     = "ETH_DEFI_LEADER_LONG"

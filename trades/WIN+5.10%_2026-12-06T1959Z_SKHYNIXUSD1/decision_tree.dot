@@ -20,3 +20,4 @@ digraph decision {
   book [label="BOOK: ZEC short + UNI long working.\nThis adds one equity short:\ncrypto 2S/1L, equity 1S, metals 2L.", shape=box];
   book -> decide;
 }
+// checkmate group="OPEN-20261207" role="SEMI_SHORT"

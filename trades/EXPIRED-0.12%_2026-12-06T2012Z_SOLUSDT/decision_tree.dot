@@ -18,3 +18,4 @@ digraph decision {
   book [label="BOOK: crypto 2 short (ZEC working + SOL) /\n1 long (UNI). Equity 1 short / 2 long.\nNo group above two same-direction tickets.", shape=box];
   book -> decide;
 }
+// checkmate group="OPEN-20261207" role="CRYPTO_SHORT"

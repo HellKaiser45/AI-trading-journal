@@ -25,3 +25,4 @@ digraph decision {
 
   conclave -> ticket;
 }
+// cancel_at=2026-12-17T10:15:00Z

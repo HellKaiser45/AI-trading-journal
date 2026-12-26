@@ -1,6 +1,6 @@
 {
   "updated_at": "2026-12-25T20:16:36Z",
-  "source": "cohort_100pct.csv",
+  "source": "agent/trading-manual/reference/trades_100pct_nolosspct.csv",
   "rows": 4064,
   "addresses": 33,
   "min_trades": 20,

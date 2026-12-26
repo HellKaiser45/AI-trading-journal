@@ -22,3 +22,4 @@ digraph decision {
   jev1 -> jev2; jev2 -> ticket;
   long_alt -> jev2 [style=dashed];
 }
+// cancel_at=2026-12-16T12:00:00Z

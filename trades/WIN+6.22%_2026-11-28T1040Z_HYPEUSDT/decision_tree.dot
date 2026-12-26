@@ -25,3 +25,4 @@ digraph decision {
   jev_conclave -> cand_sol [label="P=0.00"];
   jev_conclave -> cand_xau [label="veto: exposure"];
 }
+// checkmate group="HYPE-20261128-FLOOR-DEFENCE" role="HIGHER_LOW_DEFENCE_LONG"

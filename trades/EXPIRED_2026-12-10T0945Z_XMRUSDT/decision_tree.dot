@@ -21,3 +21,4 @@ digraph decision {
   structure -> a; structure -> d; structure -> b283; structure -> b268;
   b268 -> ticket;
 }
+// checkmate group="FOMC-CPI-20261209" role="XMR_BREAKDOWN_SHORT"

@@ -1,7 +1,7 @@
 # graphpoints.csv: UTC points of the chart, one row per point
 # Rows up to the folder time are extracted from the chart image(s); rows after it are the forecast, up to expire_at
 # fetched_at: 2026-12-10T09:45Z  source: vision read of user-supplied XMRUSDT 1h Aster chart (Dec2 10:00Z - Dec10 09:42Z)
-timestamp,close price
+timestamp,close_price
 2026-12-02T10:00:00Z,397.5
 2026-12-02T11:00:00Z,392.0
 2026-12-02T12:00:00Z,388.0

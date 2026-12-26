@@ -15,3 +15,4 @@ digraph decision {
   keep [label="KEEP CL LONG unchanged into CPI\nTP 84.20 / SL 80.40 · expire Dec11 10:00Z\nETH stop cancelled $0 · MU LOSS-5.08 / BNB EXPIRED-3.82 / XAU EXPIRED $0 / ZEC WIN+3.53", shape=box, style=filled, fillcolor="#1f2937", fontcolor="#22c55e"];
   states -> postfomc -> jevpost -> keep;
 }
+// checkmate group="FOMC-CPI-20261209" role="CRUDE_LONG"

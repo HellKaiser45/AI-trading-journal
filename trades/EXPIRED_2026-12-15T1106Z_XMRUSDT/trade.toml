@@ -1,4 +1,3 @@
-# trade.toml: written by finalize.py, do not edit by hand
 symbol   = "XMRUSDT"
 side     = "LONG"
 
@@ -12,5 +11,4 @@ sl       = 332.8
 
 [schedule]
 place_at  = 2026-12-15T11:10:00Z
-cancel_at = 2026-12-16T11:10:00Z
 expire_at = 2026-12-19T11:10:00Z

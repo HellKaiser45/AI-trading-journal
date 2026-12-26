@@ -3,7 +3,7 @@
 # user screenshot (261218_11h06m57s_screenshot.png) and cross-checked against the Aster 1h kline
 # endpoint for the same window; rows after it are the forecast, up to 2026-12-21T10:00Z.
 # fetched_at: 2026-12-18T10:12Z
-timestamp,close price
+timestamp,close_price
 2026-11-29T22:00:00Z,70.48
 2026-11-29T23:00:00Z,71.34
 2026-11-30T00:00:00Z,71.46

@@ -33,3 +33,4 @@ digraph decision {
   ticket [label="PENDING: NATGASUSDT LONG LIMIT 3.498\nTP 3.66 (+4.63%) / SL 3.42 (-2.23%)\nplace 12-11T09:30Z expire 12-13T09:30Z\ngroup FOMC-CPI-20261209 role NATGAS_DISPERSION_LONG", shape=ellipse, color=green];
   jev -> ticket;
 }
+// checkmate group="FOMC-CPI-20261209" role="NATGAS_DISPERSION_LONG"

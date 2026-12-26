@@ -22,3 +22,4 @@ digraph DecisionTree {
     book -> jev;
     jev -> ticket;
 }
+// checkmate group="DISPERSION-20261126-PAIR" role="ETH_DEFI_LEADER_LONG"

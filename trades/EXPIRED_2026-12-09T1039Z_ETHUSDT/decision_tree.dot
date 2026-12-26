@@ -14,3 +14,4 @@ digraph decision {
   states [label="Hawkish hike + hot CPI: floor breaks, fill, cascade to 1318\nDovish surprise / soft CPI: ETH rips, trigger never fills $0\nChop 1402-1478: neither level, EXPIRED unfilled $0\nGroup: MU short + ETH short + CL long cover both tails", shape=note];
   idea -> scan -> macro -> study -> struct -> lvl1 -> lvl2 -> verify -> port -> ticket -> states;
 }
+// checkmate group="FOMC-CPI-20261209" role="CRYPTO_SHORT"

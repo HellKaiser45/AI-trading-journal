@@ -1,4 +1,3 @@
-# trade.toml: written by finalize.py, do not edit by hand
 symbol   = "XAUUSD1"
 side     = "LONG"
 
@@ -13,7 +12,3 @@ sl       = 3774.0
 [schedule]
 place_at  = 2026-12-08T11:12:00Z
 expire_at = 2026-12-09T19:00:00Z
-
-[checkmate]
-group    = "DISPERSION-20261208"
-role     = "GOLD_CEILING_BREAKOUT_LONG"

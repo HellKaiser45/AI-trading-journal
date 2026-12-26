@@ -24,3 +24,4 @@ digraph decision {
   jev1 -> cal; cal -> jev2; jev2 -> ticket;
   altA -> jev2 [style=dashed]; altB -> jev2 [style=dashed]; altC -> jev2 [style=dashed];
 }
+// cancel_at=2026-12-18T09:35:00Z

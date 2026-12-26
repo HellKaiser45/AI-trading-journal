@@ -2,7 +2,7 @@
 # Rows up to the folder time are extracted from the chart image(s); rows after it are the forecast, up to expire_at
 # fetched_at: 2026-12-16T09:51Z
 # history: vision read of the 1h Aster chart (Dec 6 - Dec 16), 6h sampling, cross-checked against fapi.asterdex.com ZECUSDT 1h klines (window high 858.93 @ Dec6 12:00Z, window low 595.00 @ Dec15 15:00Z, last close 608.67 @ Dec16 09:00Z)
-timestamp,close price
+timestamp,close_price
 2026-12-06T00:00:00Z,830.0
 2026-12-06T06:00:00Z,841.0
 2026-12-06T12:00:00Z,846.0

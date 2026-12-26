@@ -18,3 +18,4 @@ digraph decision {
   book [label="BOOK: adds a US semis long, corr to BTC\nonly +0.41. Pairs with SKHYNIX short as a\nsemis dispersion pair (DOJ helps NVDA, not the\nKorean memory lower-high structure).", shape=box];
   book -> decide;
 }
+// checkmate group="OPEN-20261207" role="SEMI_LONG"

@@ -30,3 +30,4 @@ digraph decision {
   c4 -> conclave;
   conclave -> final [color="#3fb950"];
 }
+// checkmate group="ZEC-20261123-NEAR-MARKET" role="NEAR_MARKET_TREND_SHORT"
