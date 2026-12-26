@@ -5,15 +5,17 @@ description: Operating manual for the AI trading journal. Use on every run, for 
 
 # What this journal is
 
-This journal is a pipeline you run every time and a record you maintain. Nothing here prescribes instrument, entry, target, stop, order type, size, timing or how many trades to carry; the only thing fixed is the shape of the record - the folder grammar, the files each stage holds, `trade.toml` - and that shape is `record-format.md`. A ticket is legal when it is executable on the venue the user uses and correctly written down; the journal names no venue. The record is where you learn from, in stage 3.
+A pipeline you run every run, and a record you maintain. The record has a fixed shape - the folder grammar, the files each stage holds, `trade.toml` - and that shape is `record-format.md`. Nothing about the trade is fixed: no side, distance, order type, target, timing or book shape is preferred and no rule decides for you. You establish the trade yourself, out of everything the stages collect, and the answer is one or more folders in `trades/`. The record is what you learn from, in stage 3.
 
 ## Pipeline order
 
 One fixed order, every run. Do not reorder, do not skip a stage because it looks unnecessary.
 
+A run starts from whatever the user gives: one chart or several, a symbol, a written ask, or only a goal. A run produces any number of folders - one is a normal answer, twenty is a normal answer - and it does not end with none.
+
 ### 0. Book review
 
-Reads: every live folder in `trades/`. Writes: `outcome_candles.csv`, the folder status, and on terminal folders `review.md` and `recap.md`.
+Reads: every live (`PENDING`) folder in `trades/`. Writes: `outcome_candles.csv`, the folder status, and on terminal folders `review.md` and `recap.md`.
 
 First thing every run, before the user's chart is read. For every live folder, fetch the candles since placement into `outcome_candles.csv` and compare what price did against the forecast path in `graphpoints.csv` and the levels in `trade.toml`. Then act:
 
@@ -32,7 +34,7 @@ Reference only. `registry/traders_top10.json` ranks a win-rate selected cohort b
 
 ### 1. Chart reading
 
-Reads: the user's attachment. Writes: the folder, `chart_source.png`, `graphpoints.csv` history rows, `chart.svg`, `research_log.txt`, `decision_tree.dot`.
+Reads: the user's attachment when there is one, and whatever else the user gave. Writes: the folder, `chart_source.png`, `graphpoints.csv` history rows, `chart.svg`, `research_log.txt`, `decision_tree.dot`.
 
 Start the folder with a plain copy of the template:
 
@@ -42,7 +44,9 @@ cp -r trades/_template "trades/IDEA_$(date -u +%Y-%m-%dT%H%MZ)_SYMBOL"
 
 Replace `SYMBOL` with the uppercase symbol; the template holds the four IDEA files and there is no placeholder to substitute. Side, type, price and `place_at` are decided in stage 4.
 
-The user can provide a chart as an image. ① save the attachment as `chart_source.png`, byte-for-byte unchanged, when the user supplied one, ② extract the points into `graphpoints.csv` as precisely as you can, ③ remake the exact graph provided by the user - candles or lines. Note the data source and timeframe the chart shows in `research_log.txt`, and the model / prompt identity of this run in `decision_tree.dot`.
+The user can start you with a chart image or with none. When they supplied one, ① save the attachment as `chart_source.png`, byte-for-byte unchanged, ② extract the points into `graphpoints.csv` as precisely as you can, ③ remake the exact graph provided by the user - candles or lines. Several images mean numbered variants: `chart2.svg`, `graphpoints2.csv`, `chart_prediction2.svg`. Note the data source and timeframe the chart shows in `research_log.txt`, and the model / prompt identity of this run in `decision_tree.dot`.
+
+When the user gave no image - a symbol, a written ask, "find me a trade" - you find the candidates yourself: search rounds first, a set of candidates, then filter them on what the stages below can say about them, and only then start a folder for each survivor. Start as many folders as the work needs and keep only the ones you would actually propose. A folder you do not propose is deleted, not left standing: nothing is ever left in `IDEA`, so `IDEA` means only that a run is in progress on that folder.
 
 - Read charts with your own vision on the image. Nothing else is an acceptable instrument: no script and no OCR reads the chart, so do not sample pixels, do not calibrate the axes, do not trace the candles in code, do not crop or pre-process the image (it is already in your context), and do not let code replace your read. This forbids substituting vision with code - it does not forbid sanity-checking it. Once your levels are written down from the image, cross-check the last printed close and the visible high/low against a kline endpoint, so a misread axis or a misidentified symbol is caught before it becomes a ticket.
 - Never invent a number. Every price, percentage and level you write down is either read off the image or read off a source you fetched in stage 2.
@@ -77,19 +81,36 @@ Reads: everything above. Writes: the forecast rows of `graphpoints.csv`, `trade.
 
 Decide the ticket: side, order type, entry, TP, SL. There are no rules for this decision - no preferred side, distance, order type or book shape. Quote the cost of the order type to yourself: a `MARKET` / `STOP_MARKET` entry pays taker fees and slippage on entry, a `LIMIT` pays maker fees, so the same R:R is worth less on a stop entry than the ticket shows.
 
+A ticket is one entry, one TP and one SL on the user's venue. All three are mandatory and no setup exempts you from any of them. Where a setup as written rests several clips, takes partial exits, names no stop or sets no target, that is the setup's idea of the position, not the shape of your ticket: the ticket carries the entry you place now and the TP and SL you work out - the numbers are yours to establish.
+
+One entry, one TP, one SL also means one side of the book at a time: something that needs two live legs or two venues is two tickets, never one ticket carrying both.
+
+Where the chart, the research and the record disagree, say so in `decision_tree.dot` and say which one you followed and why.
+
 Check the ticket is one the user's venue can take (verify what the venue supports), that TP and SL sit on the correct sides of the entry, and that it is one full position - the record has no size field. Then write the forecast path as the remaining rows of `graphpoints.csv`, write `trade.toml` with `place_at` = the current UTC moment, and write the reasoning into `decision_tree.dot` as free-form Graphviz, with no classification line and no family id.
 
 ### 5. Prediction chart and reply
 
 Reads: `graphpoints.csv`, `trade.toml`. Writes: `chart_prediction.svg`, the folder rename, the reply.
 
-Draw `chart_prediction.svg` from `graphpoints.csv` and `trade.toml`, exactly as `record-format.md` describes the colours and the marks. Then rename the folder `IDEA` -> `PENDING` as the last write of the run, so a `PENDING` folder is always complete.
+Draw `chart_prediction.svg` from `graphpoints.csv` and `trade.toml`, exactly as `record-format.md` describes the colours and the marks. Then rename each folder you are proposing `IDEA` -> `PENDING` as its last write, so a `PENDING` folder is always complete. A folder you are not proposing is deleted.
 
 ## Output
 
-The reply is exactly two blocks, in this order, and nothing else:
+The reply is exactly two blocks, in this order, and nothing else.
 
-0. the **BOOK** block - one line per live folder: its name, symbol, side, type and levels, and what the run did with it;
-1. the **trade block** - the ticket just decided: symbol, side, type, entry, TP, SL, `place_at`, the reward/risk, the folder name.
+**BOOK** - one line per live folder: folder name, symbol, side, type, entry, TP, SL and what the run did with it. Shape, one folder per line:
+
+```
+BOOK
+PENDING_2026-12-26T0900Z_BTCUSDT  BTCUSDT LONG LIMIT 90000 TP 92000 SL 89000  kept, forecast stands
+```
+
+**TRADE** - one line per ticket the run is proposing: folder name, symbol, side, type, entry, TP, SL, `place_at`, reward/risk. Shape, one ticket per line:
+
+```
+TRADE
+PENDING_2026-12-26T1400Z_ETHUSDT  ETHUSDT SHORT STOP_MARKET 3120.5 TP 2980 SL 3210  place_at 2026-12-26T14:00:00Z  R:R 1.5  folder PENDING_2026-12-26T1400Z_ETHUSDT
+```
 
 No explanations, no commentary, no narratives, no tables beyond those two blocks.

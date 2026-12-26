@@ -4,6 +4,15 @@ Six setups. Each one is written as instructions: what the position is, where the
 orders go, what tells you to send them, what must be true first, and how it ends.
 No instrument is fixed, no side is fixed, no operator is fixed.
 
+Knowledge, not a playbook. A setup is how one trader reads a market, not a shape
+your ticket has to take: follow one, adapt one, combine two, or ignore all six and
+build the trade yourself — what the record needs is the ticket, and the ticket is
+always one entry, one TP and one SL. Where a setup rests several clips, takes
+partial exits, names no stop or fixes no target, it is telling you how that trader
+thought about the position; the numbers your ticket carries are yours to establish.
+A setup that needs two live legs or two venues is two tickets, never one ticket
+pretending to be both.
+
 ---
 
 ## 1. Exhaustion ladder
@@ -34,12 +43,14 @@ average entry, not from the market. Take nothing off at the first favourable tic
 Exit with a passive order on the other side; if the stretch reverses, the exit order
 sits and waits.
 
-**No stop.** That is the defining feature and the exposure. The only protection is
-sizing: each clip must be small enough that the full ladder, filled and moving
-further against you, is still survivable. If you want a stop, put it beyond the
-level where a finished move would have started to reverse — anywhere closer and a
-normal retracement takes you out of a position you are right about. A position can
-be closed by hand when the thesis is dead; write that rule down before you start.
+**No fixed stop in the setup.** The setup hands you no level and the ticket still
+carries one. Where it sits is yours to decide — closer, a normal retracement takes
+you out of a position you were right about; further, a filled ladder has room to
+keep filling.
+
+The protection the setup itself relies on is sizing, and it needs the venue's
+funding schedule and liquidation rules checked first: this setup carries size
+through days.
 
 **Breaks when** — the move you are fading does not exhaust. The instrument keeps
 going in the same direction, the ladder keeps filling, and the position grows into
@@ -98,7 +109,9 @@ reading someone else's trades: only the decision is visible, never its reason, s
 the copy is of the position, not of the thesis.
 
 **Exit** — partial exits at consecutive levels, a large runner left behind, and the
-tail of the runner cut by hand. Target here is a multiple, not a percent.
+tail of the runner cut by hand. There is no fixed target and no clock: the trader
+decides when to take what. A ticket cannot hold that, so the TP and SL it carries
+are one reading of it, taken where you judge the trade to be done and to be wrong.
 
 **Breaks when** — the reason disappears. There is no mechanical protection: this
 setup's worst trades are not small stops, they are carried positions. If you copy it,
@@ -107,6 +120,9 @@ you inherit decisions you cannot see.
 ---
 
 ## 4. Two-ladder variant
+
+Two resting ladders, one on each side of the same market, both live at once, so
+that a move in either direction fills one of them.
 
 **Structure** — two resting ladders live at once, one on each side of the market.
 Each has its own target, fixed when it is placed.
@@ -132,30 +148,34 @@ target), placed with the entry.
 **Breaks when** — the placement is late, or the trend picks a ladder. A pair placed
 at stale levels is a pair at the wrong distance from market.
 
+Both ladders live at once is two positions, so it is two tickets — one folder per
+ladder, each named for the side it takes — or one ladder and one ticket. A single
+ticket cannot represent a pair.
+
 ---
 
 ## 5. Cross-venue funding spread
 
-**Structure** — the same instrument carried in opposite senses on two venues at
-once, same size in notional, so the net price exposure is zero and the only thing
-left to earn is the difference between what each venue charges to hold it. One
-venue pays, the other collects. This is a spread trade, not a price trade: the
-underlying can go anywhere.
+**Structure** — the same instrument held on several venues, read side by side: what
+each venue charges to hold it, what each venue's oracle or index price says, what
+each venue's pool looks like. When the user's venue is out of line with the others,
+that dislocation is the edge. The trade itself is not a hedge — it is placed on the
+user's venue only, one leg, one entry, one TP, one SL.
 
-**Entry** — both legs as close in time as you can make them. The leg that pays
-nothing (or receives) goes on the venue with the worst rate, the other on the
-venue with the best. Match notional, not contract count — two venues define the
-size differently. Take the spread on both legs when the alternative is carrying
-one leg unhedged for minutes.
+**Entry** — one position on the user's venue, taken on the side the dislocation
+favours: the side the venue's rate pays, or the side its price is out of line on.
+The other venues are not filled. They are the comparison that says the user's venue
+is the wrong price, or the wrong rate, to be holding on that side.
 
-**Trigger** — the gap between the two venues' rates, over the intended holding
-window, after subtracting the fee to open and close both legs, the spread on both,
-and the cost of moving collateral. The trigger is a computed number, not a rate
-level. A high rate on one venue is not a signal; only the difference is.
+**Trigger** — the gap between the user's venue and the others, over the intended
+holding window, after subtracting the fee to open and close, the spread, and the
+cost of collateral. The trigger is a computed number, not a rate level. A high rate
+on one venue is not a signal; only the difference is.
 
 **Preconditions** —
 
-- both venues must carry the same instrument, with comparable depth;
+- both venues must carry the same instrument, and their depth must be comparable
+  enough that the comparison means something;
 - the payment clocks must be compared before comparing the numbers: a venue that
   settles every hour against one that settles every eighth hour differs by that
   factor in weight;
@@ -164,22 +184,21 @@ level. A high rate on one venue is not a signal; only the difference is.
   notional disagrees;
 - know the cap and its direction. A capped rate cannot widen further on that side,
   and a spike gets clipped before it pays you;
-- collateral must already sit on both venues. Moving it takes time, and the gap can
-  widen while it is in transit;
-- each leg is margined on its own. A loss on one leg cannot be covered by the other
-  venue's balance during the hold.
+- know where the user's venue sits relative to the others, and relative to spot: the
+  dislocation you are reading is only an edge if the user's venue is the one out of
+  line, and only tradeable in the direction its own liquidation price allows.
 
-**Exit** — close both legs together when the spread closes or flips. Close for the
-spread, never for a price: price is not the trade. If one leg is liquidated or
-stopped out, the hedge is gone — flatten the surviving leg immediately, at whatever
-it costs.
+**Exit** — close the position on the user's venue when the dislocation closes or
+flips. Close for the spread, never for a price: price is not the trade. The TP and
+SL on the ticket are yours to place, taken where the read is done and where it is
+wrong.
 
-**Breaks when** — the gap widens before it narrows. Basis between two venues can
-move against you by more than the rate you are collecting, and the leg you cannot
-reach (wrong margin, transfer delay, venue degraded) is the one that hurts. It also
-breaks on a fee change, on the cap, and on instruments whose two venues disagree
-about what the underlying is. Two margins, two liquidation prices, two failure
-modes: this is not one trade, it is two trades with a hedge between them.
+**Breaks when** — the gap widens before it narrows, and the user's venue is the one
+carrying it. Basis can move against you by more than the rate you are collecting,
+and a venue you cannot reach or a margin that is short is the failure mode that
+hurts. It also breaks on a fee change, on the cap, and on venues that disagree
+about what the underlying is. Per-venue liquidation is the whole risk: the position
+is margined on the user's venue alone, so nothing elsewhere covers it.
 
 ---
 

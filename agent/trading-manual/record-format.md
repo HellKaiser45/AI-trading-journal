@@ -12,7 +12,7 @@ One folder per trade, named by the grammar below. A folder's files depend on its
 | --- | --- | --- |
 | `chart_source.png` | Optional, strongly recommended: the user's original screenshot, preserved byte-for-byte; when present it is the ground truth the reconstruction was drawn from. | IDEA onward |
 | `chart.svg` | SVG replica of each chart image, original series in blue. | IDEA onward |
-| `graphpoints.csv` | `timestamp,close_price`, UTC. Rows up to the folder time are read off the chart; rows after it are the forecast path, appended in stage 4. | IDEA onward |
+| `graphpoints.csv` | `timestamp,close_price`, UTC. Rows up to the folder time are read off the chart; rows after it are the forecast path, appended in stage 4 - the close path only, never a candle. | IDEA onward |
 | `research_log.txt` | Dated findings that bear on the forecast, with links and classes; what could not be found. Append-only. | IDEA onward |
 | `decision_tree.dot` | Free-form reasoning record (Graphviz). | IDEA onward |
 | `chart_prediction.svg` | The chart completed with the forecast: history blue, prediction orange/magenta from a "now" line, entry yellow, TP green, SL red, support bands light green, resistance bands light red, invalidation dashed grey. Drawn in stage 5. | PENDING onward |
@@ -30,6 +30,9 @@ required nor an error.
 The folder also records, inside the existing stage files: the **data source and timeframe**
 the chart shows (in `research_log.txt`, with the class and link of anything fetched) and the
 **model / prompt identity** of the run that produced the reading (in `decision_tree.dot`).
+
+`graphpoints.csv` is the close path, read off the image by your own vision and written down as numbers so a forecast can be compared with what followed. It is not OHLC and cannot rebuild a candle: the candles in `chart.svg` and in `chart_prediction.svg` are drawn from the image you read, not from the CSV.
+
 `research_log.txt` is append-only: never rewrite an earlier line, add a new one with a
 timestamp. `research-logs/` run folders from research tools are git-ignored and must not be
 relied on.
@@ -72,6 +75,8 @@ EXPIRED_2026-10-19T0900Z_BTCUSDT
 | `EXPIRED` | the order was pulled; carries no % |
 | `EXPIRED+X.XX%` / `EXPIRED-X.XX%` | a position closed at market, reason in `review.md` |
 
+There is no `OPEN` state. A filled position and a resting order are both `PENDING`; which of the two it is shows in `trade.toml` - `fill_price` present means the position is filled. Nothing is left in `IDEA`: a folder the run does not propose is deleted.
+
 ```
 IDEA    -> PENDING -> WIN+x% | LOSS-x%
 PENDING -> EXPIRED                    (stage 0: the resting order was pulled)
@@ -96,6 +101,8 @@ There is no other field. `interval` and `chart_interval` are two different thing
 the chart the user showed and you read. A `MARKET` entry carries no price at all: the fill
 is recorded in `fill_price`. The ticket format has no size field: one ticket is one full
 position, never a half or fractional size.
+
+One entry, one TP, one SL, one venue - mandatory, with no exemption for any setup: the levels are yours to establish.
 
 Records written before this revision may be missing `interval`, `chart_interval` or
 `fill_price`; those gaps are history and no reason to leave a field out of a new ticket. Notes
