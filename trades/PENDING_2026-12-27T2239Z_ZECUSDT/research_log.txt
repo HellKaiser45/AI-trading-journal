@@ -1,0 +1,707 @@
+THESIS
+(what you expect, why, and what would invalidate it)
+
+DATA CHECKED
+- news:
+- prices:
+- other assets:
+- forums:
+- tokenomics:
+
+LINKS
+-
+
+=== STAGE 1 APPEND — run 2026-12-27T2220Z, strategy desk (chart reading / candidate search) ===
+Folder created 2026-12-27T22:39Z. No user chart image this run: the operator's ask is "find one
+additional good trade/order for today" on Aster futures (account main). chart.svg is a replica of
+FETCHED klines, read by the agent's own vision on a PNG viewing copy; every level below was read
+off that image and cross-checked against the kline endpoint at 22:41-22:42Z.
+
+[2026-12-27T22:35Z] CLASS 1 — chart source + timeframe. Aster fapi public 1h klines, ZECUSDT,
+72 bars (2026-12-24T23:00Z .. 2026-12-27T22:00Z), fetched 22:35-22:36Z.
+Link: https://fapi.asterdex.com/fapi/v3/klines?symbol=ZECUSDT&interval=1h&limit=72
+Raw JSON: docs/runs/2026-12-27T2220Z/stage1_data/klines_ZECUSDT_1h.json (same dir: _4h 42 bars,
+_1d 30 bars). Renderer: stage1_data/render_chart.py. The 22:00Z bar was FORMING at fetch; its
+close 800.80 is the last print, not a final close. graphpoints.csv holds the 72 fetched closes.
+
+[2026-12-27T22:40Z] CLASS 1 — visual read of chart.svg (via rsvg-convert PNG copy, seen with own
+vision; no OCR, no pixel sampling). What I see:
+- DOUBLE TOP: two spike wicks to ~836 — late 25 Dec and 27 Dec ~18:00Z — both rejected. The 20:00Z
+candle erased the whole 17:00-19:00 rally in one hour on the day's heaviest volume (a failed
+breakout / bull trap at the second top).
+- FLOOR CLUSTER: four lower wicks ~787 (25 Dec ~16:00), ~789 (26 Dec ~04:00), ~793-794 (26 Dec
+~22:00 and 27 Dec ~13:00). A 5-day coil 787-836.
+- INTERMEDIATE SHELF: wicks ~816-819 (26 Dec ~13:00, 27 Dec ~08:00 and ~14:00) — the sweep zone
+between spot and the ceiling.
+- Last print 800.8 sits between floor and shelf after the rejection.
+Cross-checked vs klines (22:41-22:42Z fetch, klines limit=4 + ticker/24hr): double top = 836.22
+(25 Dec 22:00Z bar high) and 835.57 (27 Dec 18:00Z bar high); larger ceiling 844.40 (22 Dec
+20:00Z 4h high, the squeeze top); floor = 787.14 (25 Dec 15:00Z low), 789.15 (26 Dec 04:00Z),
+793.63 (26 Dec 22:00Z), 793.75 (27 Dec 13:00Z); shelf = 816.48 (26 Dec 13:00Z), 818.96 (27 Dec
+08:00Z), 816.00 (27 Dec 14:00Z). Reversal candle 27 Dec 20:00Z: O 825.07 H 825.08 L 802.00
+C 804.40, vol 994 ZEC vs 270 the prior hour. 24h ticker high 835.57 low 793.75 = matches.
+Forming 22:00Z close at cross-check: 800.36 (was 800.80 at render); bar traded 796.62-811.68 so
+far — a bounce attempt to 811.68 already failed back to 800. History row stands as rendered.
+
+[2026-12-27T22:35Z] CLASS 1 — funding/positioning. GET /fapi/v3/premiumIndex (all symbols),
+stage1_data/premiumIndex_all.json: ZEC lastFundingRate +0.00010000 = +0.0100%/8h, AT THE CAP;
+nextFundingTime 2026-12-28T00:00Z (inside any ticket written tonight). Mark 801.2816, index
+801.6847. Longs are the crowded, paying side. CAUTION from the record: ZEC squeezed UP 11.4%
+(18-21 Dec) and 13.5% (23 Nov, 795->902.40) even with capped positive funding — the cap is a
+tell, not a shield.
+
+[2026-12-27T22:35Z] CLASS 1 — venue tradability. GET /fapi/v3/exchangeInfo,
+stage1_data/exchangeInfo.json: ZECUSDT status TRADING, PRICE_FILTER tickSize 0.0100, LOT_SIZE
+stepSize 0.001 minQty 0.001, MIN_NOTIONAL 5, onboardDate 2025-10-01. A stop/limit at any 0.01
+multiple is placeable; stage 4 to re-verify the full filter set (incl. PERCENT_PRICE) before sizing.
+
+[2026-12-27T22:36Z] CLASS 1 — HTF context (fetched 4h/1d). 1d 30 bars: range 588.71-982.75;
+daily closes 21 Dec 610.00 -> 22 Dec 782.70 (+28.3% squeeze day) -> 23 Dec 712.56 -> 24 Dec
+809.02 -> 25 Dec 810.56 -> 26 Dec 804.14 -> 27 Dec 800.80 (forming). The 787-836 coil is the
+post-squeeze consolidation; ceilings descend 844.40 -> 836.22 -> 835.57. ATR14: 1d 83.20
+(10.39%), 4h 24.93 (3.11%), 1h 10.54 (1.32%). Below the floor: 742.94 (24 Dec 20:00Z 4h swing
+low), 736.40 (23 Dec 12:00Z 4h swing high); measured move 836.22-787.14 = 49.08 -> 738.06.
+So the 738-743 target zone sits on fetched structure, not a round number.
+
+[2026-12-27T22:34Z] CLASS 1 — market-wide tape (why now). GET /fapi/v3/ticker/24hr (all 649
+symbols), 22:34:28Z, stage1_data/ticker24hr_all.json: a synchronized roll — ETH 1619.36->1578.68,
+SOL 61.32->59.94, XRP 0.8100->0.7943, BNB 473.19->465.55, DOGE 0.04929->0.04810, ENA
+0.13307->0.12616 all printed local highs 17:00-19:00Z and sold into 22:00Z; BTC 50409.2->49516.9
+(the live BTC short is aligned). ZEC's second-top rejection is the idiosyncratic expression of a
+market-wide turn, not a lone wiggle.
+
+[2026-12-27T22:38Z] LEARNING (stage 3 will deepen) — the record on ZEC, read from trade.toml of
+all 14 terminal ZEC folders: SHORT n=10: 4 WIN (+2.95% 19 Nov LIMIT 950, +4.54% 24 Nov
+STOP_MARKET 738.5, +5.76% 26 Nov LIMIT 746, +8.90% 6 Dec LIMIT 816.5), 2 LOSS (-3.40% 23 Nov
+LIMIT 795, -4.76% 18 Dec STOP_MARKET 630), 1 EXPIRED+1.14% (19 Oct), 3 bare EXPIRED (unfilled).
+LONG n=4: 2 WIN / 2 LOSS. Shorts are the fund's best ZEC bucket; n=10 is still an anecdote.
+- 23 Nov recap lesson (LOSS-3.40%): never SHORT LIMIT inside a coil with SL below the upper
+  VWAP shelf — upper-boundary sweeps tag <4% stops before the breakdown (795 entry, 822 stop,
+  swept to 902.40, then collapsed to 704.82). The counterfactual winner was SHORT STOP_MARKET
+  below the coil floor (+4.77%). Today's coil floor is 787.14; the sweep shelf is 816-819.
+- 18 Dec recap lesson (LOSS-4.76%): a resting stop fills on ANY later break, even inside
+  invalidated structure — levels must stay fresh and the ticket must carry an expiry/invalidation.
+- 6 Dec WIN+8.90%: SHORT LIMIT 816.5 -> TP 743.8 — the same shelf and the same target zone as
+  tonight's read. It filled and paid; it is one instance, not a base rate.
+- 25 Dec WIN+4.31% (long, closed today 18:59Z at amended 826): "836 acted as supply twice... the
+  exit belongs at the shelf, not above it." The fund's own last ZEC trade named tonight's ceiling.
+
+[2026-12-27T22:30Z] CLASS 0b — registry reference only. ZEC is the cohort's most-traded coin
+(1,222 rows, rank-1's only coin; registry refreshed 25 Dec 20:16Z, cohort ends 25 Dec 12:01Z).
+Watchlist entry, NEVER a signal; it says nothing about 26-27 Dec price action.
+
+[2026-12-27T22:44Z] NOT FOUND / STAGE 2 MUST VERIFY (logged absences are findings):
+- Scheduled prints inside the ticket's life (~Sun 22:40Z -> Tue 29 Dec): economic calendar NOT
+  fetched this stage (FinancialJuice blocks scripted requests per sources.md — needs a browser).
+  No print is KNOWN to this desk inside the horizon; that is not the same as none existing.
+- ZEC-specific catalyst for the 22 Dec squeeze and today's double top: Tree News / wires not
+  fetched. If the second top is news-driven, the fade changes character.
+- Coin-denominated OI, long/short liquidation skew, 5d/7d VWAP: not fetched/computed this stage.
+  The 23 Nov lesson turns on the VWAP shelf — stage 2 must locate it before stage 4 places an SL.
+- Cross-venue ZEC funding (Sharpe) and the cap direction: not fetched; Aster's +0.0100% cap is
+  this venue's own.
+- Token unlocks: DefiLlama not queried; ZEC is PoW with no known cliff — unverified, not asserted.
+
+LINKS (appended)
+- https://fapi.asterdex.com/fapi/v3/klines?symbol=ZECUSDT&interval=1h&limit=72 (22:35Z)
+- https://fapi.asterdex.com/fapi/v3/klines?symbol=ZECUSDT&interval=4h&limit=42 (22:36Z)
+- https://fapi.asterdex.com/fapi/v3/klines?symbol=ZECUSDT&interval=1d&limit=30 (22:36Z)
+- https://fapi.asterdex.com/fapi/v3/premiumIndex (22:35Z)
+- https://fapi.asterdex.com/fapi/v3/exchangeInfo (22:35Z)
+- https://fapi.asterdex.com/fapi/v3/ticker/24hr (22:34:28Z and 22:41Z)
+- https://fapi.asterdex.com/fapi/v3/klines?symbol=ZECUSDT&interval=1h&limit=4 (22:41Z cross-check)
+- record: trades/LOSS-3.40%_2026-11-23T1054Z_ZECUSDT/recap.md, trades/LOSS-4.76%_2026-12-18T1037Z_ZECUSDT/recap.md,
+  trades/WIN+8.90%_2026-12-06T0955Z_ZECUSDT/, trades/WIN+4.31%_2026-12-25T2050Z_ZECUSDT/recap.md
+
+=== STAGE 2 APPEND — run 2026-12-27T2220Z, research desk ===
+Written 2026-12-27T23:00Z. Fetch window 22:49–23:00Z (per-call UTC ledger:
+docs/runs/2026-12-27T2220Z/stage2_data/fetch_log.txt; raw JSON/HTML + scripts in stage2_data/).
+Browser-only sources opened in the operator's Chrome: FinancialJuice (calendar+wire), Sharpe
+(market-brief, open-interest, liquidation-heatmap), CoinGlass (orderbook heatmaps BTC/ZEC).
+Horizon assessed: 27 Dec 22:45Z -> 29 Dec ~10:00Z (the ~24-36h ticket life).
+Companion: docs/runs/2026-12-27T2220Z/market_read.md (market desk, written 22:55Z) — cited below
+where it corrects or confirms this desk; research_book.md (same dir) carries the live-book scan.
+
+[2026-12-27T22:50Z] CLASS 1 — VWAP SHELF ANSWER (the stage-4 SL input). Aster 1h 200 bars
+(fetched 22:49:17Z) + Binance 1h 200 bars (22:51:00Z), typical-price (H+L+C)/3 x base volume,
+COMPLETED bars only (forming 22:00Z bar excluded). ZEC last completed close 802.48 (21:00Z);
+22:00Z bar later finalized 804.44 (22:58:32Z re-fetch).
+  rolling: 12h 810.49 (Aster) / 812.56 (Binance); 24h 809.11 / 811.02; 48h 807.63 / 808.77;
+  72h 807.80 / 808.70; 5d(120) 777.03 / 770.75; 7d(168) 751.28 / 739.68.
+  session-anchored 00:00Z: Dec25 808.49 / 809.57; Dec26 807.01 / 808.05; Dec27 809.87 / 811.41;
+  week-anchored Mon Dec21 751.76 (Aster).
+ANSWER: the 5d/7d VWAPs sit BELOW spot and BELOW the 787.14 coil floor (the 22 Dec squeeze +
+23 Dec flush volume drags them down). EVERY measured VWAP (12h->7d, both venues) is <= 812.6 —
+there is NO upper VWAP shelf above the 816-819 sweep shelf tonight. The 23 Nov failure mode
+(SL below an upper VWAP shelf that then sweeps) does NOT reproduce on these numbers. BUT the
+market desk (market_read.md §1c, same method, same Aster data: 5d 777.03 / 7d 751.28 — exact
+agreement) shows 816-819 was ALREADY swept upward today (17:00-19:00Z completed closes
+825.32/827.20/825.07, high 835.57) and coil volume acceptance above 836 is 0.0%: an SL just
+above 819 still sits inside today's demonstrated sweep range; the sweep-proof SL is above
+836.22. The overhead mean that matters intraday is the coil/session VWAP ~807-812 (price below
+it; the 22:16/22:20Z bounce to 811.68 tagged it and failed). Binance-venue cross-check agrees.
+Links: https://fapi.asterdex.com/fapi/v3/klines?symbol=ZECUSDT&interval=1h&limit=200 ;
+https://fapi.binance.com/fapi/v1/klines?symbol=ZECUSDT&interval=1h&limit=200 ;
+stage2_data/vwap_summary.json ; docs/runs/2026-12-27T2220Z/market_read.md §1c/§1g.
+
+[2026-12-27T22:49Z] CLASS 1 — coin-denominated OI. Aster current: 5,040.767 ZEC (~$4.05M at
+803.5; venue snapshot 22:48:44Z; thin venue, no OI history endpoint — market desk NO_DATA
+confirms). Binance openInterestHist (coin): 507,435 (24 Dec 23:00Z) -> peak 537,248 (25 Dec
+09:00Z, into the FIRST top) -> 515,158 (26 Dec 22:00Z) -> 519,702 (27 Dec 10:00Z) -> 514,828
+(27 Dec 22:00Z, $413.3M). Last 24h -0.06% (flat), last 12h -0.94%: OI FELL while price rallied
+to the second top 835.57 and reversed — the second top was NOT built on new Binance longs
+(short-covering rally + long closure on the reversal), and no cascade flush has printed yet
+(market desk §1e agrees: OI +1.46% over 3d, not flushed). Bybit: 145,923 -> 138,942 ZEC
+(-4.8% 3d, -6.3% 24h — positions closing). OKX: 177,627.91 ZEC ($142.7M) now. Aggregate
+context: DefiLlama ZEC OI $1.298B (CEX $1.095B + DEX $203M); CoinStats $1.79B (+31.99% 7d) —
+coverage differs, both logged.
+Links: https://fapi.asterdex.com/fapi/v1/openInterest?symbol=ZECUSDT ;
+https://fapi.binance.com/futures/data/openInterestHist?symbol=ZECUSDT&period=1h&limit=72 ;
+https://api.bybit.com/v5/market/open-interest?category=linear&symbol=ZECUSDT&intervalTime=1h&limit=72 ;
+https://www.okx.com/api/v5/public/open-interest?instId=ZEC-USDT-SWAP ; https://defillama.com/unlocks/zcash (token page).
+
+[2026-12-27T22:49-22:51Z] CLASS 1 — CROSS-VENUE ZEC FUNDING + cap direction (7 venues fetched).
+Aster +0.0100%/8h, pinned 27 of last 30 settlements (streak since 18 Dec 00:00Z); next settle
+28 Dec 00:00Z (in-horizon). Binance +0.0100%, pinned 24 of last 30 (same streak). Bybit
++0.009365% current, history pinned +0.0100% but LAST settlement (27 Dec 16:00Z) eased to
++0.00587%. Bitget +0.0092% (explicit cap ±2% from API). OKX +0.00154% current; last settlements
+27 Dec 16:00Z -0.0134%, 08:00Z -0.00056% — FLIPPED NEGATIVE (shorts pay longs). Gate -0.00119%.
+Hyperliquid +0.00125%/h (= +0.01%/8h baseline interest, zero premium). MEXC detail returned
+null funding fields (logged). READ: positive pin = longs pay the baseline carry on
+Aster/Binance/Bybit/Bitget; OKX/Gate mildly negative; HL neutral — crowding is NOT uniform
+across venues. CAP DIRECTION: positive. IMPORTANT CORRECTION adopted from market_read.md §1b
+(venue 200-settlement history): +0.0001 is Aster's DEFAULT INTEREST-RATE PIN, not a hard cap —
+ZEC settled +0.0697% on 07 Nov and 45 of 658 USDT pairs print above +0.0001 right now; the
+22 Dec +28.3% squeeze ran at NEUTRAL funding. Stage-1's "at the cap / longs crowded" framing is
+overstated: the short's evidence is geometry + timing, not funding crowding. Binance top-trader
+POSITION ratio 1.5918 (61.4% long) at 22:00Z, UP from 1.5176 24h ago — big positions net long
+and ADDING into the dip (squeeze risk for a short; retail accounts net short 0.7702 per market
+desk F36).
+Links: https://fapi.asterdex.com/fapi/v1/fundingRate?symbol=ZECUSDT&limit=30 ;
+https://fapi.binance.com/fapi/v1/premiumIndex?symbol=ZECUSDT ;
+https://fapi.binance.com/fapi/v1/fundingRate?symbol=ZECUSDT&limit=30 ;
+https://api.bybit.com/v5/market/tickers?category=linear&symbol=ZECUSDT ;
+https://www.okx.com/api/v5/public/funding-rate?instId=ZEC-USDT-SWAP ;
+https://api.gateio.ws/api/v4/futures/usdt/contracts/ZEC_USDT ;
+https://api.bitget.com/api/v2/mix/market/current-fund-rate?symbol=ZECUSDT&productType=USDT-FUTURES ;
+https://api.hyperliquid.xyz/info (metaAndAssetCtxs) ;
+https://fapi.binance.com/futures/data/topLongShortPositionRatio?symbol=ZECUSDT&period=1h&limit=24 ;
+docs/runs/2026-12-27T2220Z/market_read.md §1b/§1e.
+
+[2026-12-27T22:57Z approx, browser] CLASS 1 — realized liquidation skew (Sharpe
+liquidation-heatmap, opened in Chrome — the page is a 24h REALIZED-liq table by coin, NOT a
+forward price-level heatmap). ZEC 24h: longs $1.00M / shorts $1.54M / total $2.54M; heaviest
+4h block 16:00-20:00Z $1.05M (the top+reversal window); 20:00-24:00Z $309.65K. Today's ZEC
+liquidations were SHORT-skewed (shorts squeezed on the 17-19Z rally, then the turn). SOL: L
+$1.18M / S $849K. BTC: L $10.60M / S $16.14M / total $26.74M. Market-wide (Sharpe market-brief,
+22:55Z): liquidations $75.26M (+34.97%), L $38.81M / S $36.44M; market cap $1.80T -2.34%/24h;
+OI $63.60B +0.89%; Fear & Greed 16 (Extreme Fear); BTC dominance 55.48%; stablecoin supply
+$284.01B +0.10%/7d. CoinGlass header (23:02Z): 24h liq $144.9M, OI $98.1B, L/S accounts
+50.53/49.47 (wider venue coverage than Sharpe — both logged). FORWARD liquidation levels below
+787: NOT FETCHED — see NOT FOUND register.
+Links: https://www.sharpe.ai/liquidation-heatmap ; https://www.sharpe.ai/market-brief ;
+https://www.coinglass.com/LiquidityHeatmap/ZEC (header aggregates).
+
+[2026-12-27T23:02-23:04Z approx, browser] CLASS 1 — resting order-book walls (CoinGlass
+orderbook heatmap, Binance perp, live). ZEC last 803.50: bid depth 1% below $6.02M (7.5K ZEC)
+vs ask $3.76M (4.7K ZEC), imbalance +23.2% BIDS HEAVIER. LARGEST BID WALL 788.8 ($996K,
+-1.72%, resting 52 min) — a ~$1M defender sits INSIDE the 787.14-793.75 floor cluster; a break
+of 787 must eat it. LARGEST ASK WALL 825.2 ($814K, +2.82%, appeared 40s before read) — overhead
+between the 816-819 shelf and the 836 ceiling. BTC: bid wall 48,280 ($12.33M), ask wall 50,150
+($11.75M), +16% bids heavier, last 49,497.6. Walls are pullable single snapshots (market desk
+§1d caveat applies; Aster's own book there shows the 787-793 floor $693k bids and an air
+pocket 770-787 ~$115k). Links: https://www.coinglass.com/LiquidityHeatmap/ZEC ;
+https://www.coinglass.com/LiquidityHeatmap/BTC ; market_read.md §1d.
+
+[2026-12-27T22:49Z] CLASS 1/2 — expiries + vol. Deribit instruments (944 BTC options, 14 BTC
+futures, SOL options): expiries INSIDE horizon = DAILY 28 Dec 08:00Z and 29 Dec 08:00Z (BTC and
+SOL); NO weekly/monthly/quarterly inside — next Friday 1 Jan 08:00Z; December monthly already
+expired 25 Dec 08:00Z (Christmas). CME closed 25 Dec; no CME expiry in-window. DVOL BTC 62.55
+last (72h range 58.8-63.58, easing from 63.99) — elevated, not spiking. Funding settles every
+8h; next 28 Dec 00:00Z (~1h into any ticket written tonight).
+Links: https://www.deribit.com/api/v2/public/get_instruments?currency=BTC&kind=option&expired=false ;
+https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=BTC (72h, 1h resolution).
+
+[2026-12-27T22:52-22:56Z, browser] CLASS 2 — SCHEDULED PRINTS INSIDE THE TICKET'S LIFE
+(FinancialJuice calendar opened in Chrome; page displays UTC+1 — converted to Z below, and
+cross-checked against federalreserve.gov and bls.gov). Horizon 27 Dec 22:45Z -> 29 Dec ~10:00Z:
+- Mon 28 Dec 13:30Z: US Advance Goods Trade Balance (fcst -146.4B, prev -149.68B) + Wholesale
+  Inventories Advance (0.7% vs 1.0%) + Retail Inventories Ex-Auto. SECONDARY tier.
+- Mon 28 Dec 15:30Z: Dallas Fed Mfg Business Index (fcst 5.3, prev 6.80). SECONDARY.
+- Mon 28 Dec 16:30Z: US 3/6-month bill + 2-year note auction results; 18:00Z: 5-year note
+  auction results. Holiday-week supply; SECONDARY.
+- Mon 28 Dec 21:15-21:30Z: Fed H.8 / H.10 / H.4.1 statistical releases (federalreserve.gov
+  December calendar). MINOR.
+- Japan 27 Dec 23:50Z: Industrial Output Prelim (fcst 1.4%), Retail Sales (2.5% vs 3.6%). MINOR
+  for crypto, in-horizon.
+- Tue 29 Dec: NOTHING before ~10:00Z. Redbook 13:55Z, CaseShiller/FHFA 14:00Z, 7-year auction
+  18:00Z — all AFTER the horizon end.
+- NO CPI / PCE / NFP / FOMC decision inside the horizon. BLS December calendar: Dec 28 and 29
+  have ZERO releases (next: Metro Area Employment 30 Dec 15:00Z, minor, outside).
+- FOMC MINUTES (Dec 8-9 meeting): 30 Dec 14:00 ET = 19:00Z — VERIFIED OUTSIDE THE HORIZON on
+  both federalreserve.gov/newsevents/2026-december.htm and FinancialJuice (30 Dec 20:00 CET).
+  Next FOMC decision: Jan 26-27, 2027 (Polymarket event text citing the official calendar).
+- Holiday-week liquidity: Christmas passed 25 Dec, Boxing Day 26 Dec, many desks off to Jan 1 —
+  thin books are themselves a fact for the decision (stage-1 flagged; confirmed by the calendar).
+STATEMENT FOR THE DECISION: no hard-veto print inside the ticket's life; the in-horizon prints
+are secondary-tier Mon 28 Dec 13:30Z / 15:30Z / auctions; the first major catalyst AFTER the
+horizon is FOMC minutes 30 Dec 19:00Z.
+Links: https://www.financialjuice.com/home ; https://www.federalreserve.gov/newsevents/2026-december.htm ;
+https://www.bls.gov/schedule/2026/12_sched.htm (scripted 403; read via web fetch pipeline).
+
+[2026-12-27T22:52-22:58Z] CLASS 2 — ZEC/SOL-specific scheduled events + unlocks. ZEC: PoW, no
+vesting/unlock schedule (DefiLlama has no /unlocks/zcash page — redirects to the token page;
+circ 17.1M / max 21M). Sapling-withdrawal-pause soft-fork PROPOSAL posted 22 Dec by 10 orgs
+(ZF, Zcash Labs, ZODL, Shielded Labs et al.); ZCAP + coinholder polls 23 Dec -> 5 Jan 2027
+23:59Z (non-binding); proposed activation 12 Jan 2027 — ALL OUTSIDE the horizon. NU8
+(post-quantum transparent signatures, Bonsai) activated 17 Dec block 3,685,000 — DONE. Winklevoss
+Zcash ETF 'WINK' amended S-1 filed 23 Dec — NOT listed, no date. Q4 CDRGP coinholder vote open
+(forum, last post 27 Dec 16:50Z) — governance, no activation date in-window. SOL: DefiLlama
+'unlocks/solana' — NO upcoming unlock into circulation; continuous staking release ~390,723
+SOL/week ($23.6M/week, 3.41%/yr of circ); next vesting event 11 Jan 2027. Alpenglow live 21 Oct;
+post-quantum target Feb 2027 (a goal, not an activation); SIMD-0723 durable-nonce PR 25 Dec, no
+activation date. STATEMENT: no ZEC- or SOL-specific scheduled event inside the ticket's life
+found on any source fetched; the continuous SOL emission (~55.8K SOL/day) is the only in-window
+supply flow and it is baseline, not a cliff.
+Links: https://defillama.com/unlocks/solana ; https://defillama.com/unlocks/zcash ;
+https://forum.zcashcommunity.com/latest.json ; https://coinstats.app/ai/a/latest-news-for-zcash ;
+https://coinstats.app/ai/a/latest-news-for-solana ; https://api.llama.fi/unlocks (404 — see NOT FOUND).
+
+[2026-12-27T22:54-22:59Z] CLASS 3 — ZEC CATALYST WIRES. (a) The whale-trim wire is dated 25 DEC,
+not today: CryptoPanic/Binance Square 'ZEC's Largest Long Holder Gradually Trims Position, Sells
+$5.68 Million' — address 0xe614 opened ~$17.16M long 25 Dec morning avg ~$800, then trimmed
+$5.68M (BlockBeats on-chain detection). It explains the FIRST top (25 Dec 22:00Z 836.22), NOT
+today's second top. CryptoPanic's ZEC feed has NOTHING newer than 25 Dec 18:50Z. (b) TODAY's
+second top: NO ZEC-specific wire found for 26-27 Dec. The timing candidate is MACRO: FinancialJuice
+wire (UTC) — 19:10-19:12Z Houthis claim attacks on a Riyadh power station / 'sensitive target'
+and a Jeddah power transmission station; 20:55-20:56Z Trump warns Iran ('they are overdoing the
+pressure', 'increase in Iranian military activity'); 21:26-21:29Z Trump refuses to sign the
+Export Controls Modernization Act of 2026 (says China ag purchases 'DEAD', harms the China
+relationship); 21:31Z UKMTO: tanker hit by unidentified projectile in the Strait of Hormuz
+(18nm NE of Khasab); 21:36-21:37Z Saudi coalition intercepts Houthi drones toward Riyadh.
+Market tops printed 17:00-19:00Z and the ZEC reversal bar is 20:00Z — the escalation cluster
+fits the turn's timing; CAUSALITY IS INFERRED, NOT CONFIRMED by any source. (c) The 22 Dec
+squeeze catalyst: Anthropic published 222 cryptography research notes 22 Dec, one discussing
+Zcash; coverage linked the spike; the notes DISCLAIM being a Zcash proposal; Blockchain Reporter
+found no primary single cause (CoinStats). NU8 17 Dec + first Bonsai spend underpin it. The
+bull narrative is reflexive/coverage-driven, still alive — the fade is counter-narrative.
+(d) ZF 23 Dec: recommended AGAINST new FROST deployments, asked FROST-multisig holders to move
+funds; draft emergency-freeze ZIP merged 20 Dec, NO block height — an unscheduled tail-risk
+source, nothing scheduled in-window. (e) ETF institutional bid: Grayscale Zcash ETF (ZCSH)
++$20.5M net inflow 23 Dec (Farside table; The Block 27 Dec 19:02Z: led ALL crypto ETF categories,
+~3x BTC ETFs' Christmas-week +$7.4M), cumulative +$235.4M, fund held 566,917 ZEC on 23 Dec.
+A structural COUNTERWEIGHT to the short. (f) Adjacent: Cashtab (eCash) web-wallet deployment
+compromised today ~15:35-20:15Z, site offline, XECX redeems paused — privacy-adjacent security
+wire, NOT Zcash. (g) BTC context wires: mining difficulty -5.94% early Sunday (2026 first annual
+decline, -14.6%; The Block via Tree News 27 Dec 21:19Z); BlackRock BTC ETF short interest ATH
+79.4M shares (Tree News listing; article page JS-empty, date unverified); Farside BTC ETF flows
+21 Dec -102.0, 22 Dec +8.3, 23 Dec +58.7, 24 Dec +135.7 (IBIT +140.8) — note The Block's '+$7.4M
+Christmas week' does not reconcile with Farside's daily rows (week definition/coverage differs);
+both logged, not reconciled. (h) Exchange notices: Binance latest 15 'New Cryptocurrency Listing'
+announcements (17-23 Dec) contain NO ZEC/SOL item; deeper catalogs not fetched; Aster
+announcement page returned empty (JS) — logged.
+Links: https://cryptopanic.com/news/zcash/ ;
+https://cryptopanic.com/news/33919968/ZECs-Largest-Long-Holder-Gradually-Trims-Position-Sells-568-Million ;
+https://tree.news/ ; https://www.financialjuice.com/home ;
+https://coinstats.app/ai/a/latest-news-for-zcash ; https://farside.co.uk/zec/ ;
+https://tree.news/news/the-block-bitcoin-etfs-logged-their-first-positive-christmas-week-with-7-4-g8kchgk74pmx ;
+https://www.binance.com/bapi/composite/v1/public/cms/article/list/query?type=1&pageNo=1&pageSize=15&catalogId=48 .
+
+[2026-12-27T22:55Z] CLASS 4 — CROWD ODDS (Polymarket gamma API, fetched 22:54-22:55Z; markets
+resolve on Binance BTC/USDT 1m candle at noon ET = 17:00Z). BTC strike ladders: 28 Dec >50k
+35.5% (>48k 85%, >52k 6.1%); 29 Dec >50k 39.5% (>48k 77.5%, >52k 11.65%); 30 Dec >50k 41%
+(>48k 74%, >52k 16%). The TAO ticket's ~40% BTC>50k-on-30-Dec read refreshes to 41% — unchanged.
+Crowd median path: BTC pinned 48-50k through the horizon; a reclaim of the BTC short's 50666.6
+falsifier is priced ~6-16% (>52k). FED: 'Fed Decision in January?' (Jan 26-27 2027 FOMC,
+$26.6M volume, updated 27 Dec 22:52Z): +25bp HIKE 90.5%, no change 8%, +50bp 0.7%, -25bp 0.35%,
+-50bp 0.55%. The crowd prices CONTINUED TIGHTENING after the 9 Dec +25bp to 4.00-4.25% — a
+hawkish macro regime, structurally risk-off for crypto and consistent with the short-side bet
+(and with Trump's 27 Dec wire attacking the Fed for high rates).
+Links: https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-28-2026 ;
+...december-29-2026 ; ...december-30-2026 ;
+https://gamma-api.polymarket.com/events?slug=fed-decision-in-january-20260729233815502 .
+
+[2026-12-27T22:52-22:58Z] CLASS 5 — STRUCTURAL / ON-CHAIN ZEC. Shielded supply 4.91M ZEC =
+28.7% of supply (~$3.95B) live (zecstats.org); 24h boundary flows +6,504 shielded / -5,156
+deshielded = NET +1,347 ZEC into shielded — modest, no parabolic privacy demand. Ironwood holds
+~4.42M (25 Dec, CoinStats); Orchard sealed by NU6.3 (28 Jul, block 3,428,143) and migrating;
+Sprout frozen at NU7; dev-fund 'Lockbox' accrues 12% of subsidy (0.0625 ZEC/block from block
+3,543,405). Issuance: Blockchair inflation_24h 144,666,671,296 zatoshi = ~1,446.7 ZEC/day;
+Blockchair's own inflation_usd_24h ($268.5K) is INCONSISTENT with that x $802.58 (~$1.16M) —
+flagged, zatoshi figure used; circulation field broken (negative). ~17.1M circ (DefiLlama).
+2026 backstory (Alpha Finance, dated): Orchard counterfeiting flaw found 29 May (ZEC halved),
+NU6.2 emergency fix June, Ironwood NU6.3 28 Jul turnstile, Ledger native shielded support 23 Sep,
+NU7/NU8 post-quantum Nov/17 Dec, Anthropic notes 22 Dec, ZCSH ETF inflows. READ for a 1-2 day
+short: issuance ~1.4K ZEC/day is negligible vs $3.96B daily volume; shielding is steady; the
+structural story (post-quantum + ETF + Anthropic) is a LIVE BULL narrative — no fresh structural
+BEAR catalyst in-window found. The short is geometric/timing, counter-narrative, and the ETF bid
+is the named structural counterweight.
+Links: https://zecstats.org/shielded ; https://api.blockchair.com/zcash/stats ;
+https://alphafinance.io/blog/zcash-zec-statistics ; https://coinstats.app/ai/a/latest-news-for-zcash ;
+https://www.theblock.co/data/comparisons/zcash-shielded-supply (4.9M, 21 Dec, via search snippet).
+
+[2026-12-27T23:00Z] NOT FOUND / NOT FETCHED (absences are findings):
+- FORWARD liquidation-heatmap levels below 787 (where forced longs stack): CoinGlass
+  /LiquidationHeatmap/ZEC, /LiquidationHeatmap, /pro/i/liquidation-heatmap ALL returned 404
+  'Oops' in the browser (3 attempts, 23:00-23:03Z). Sharpe's heatmap page is realized-liq only.
+  Best available proxies: realized 24h skew (short-heavy), the 788.8 $996K bid wall, and the
+  market desk's structure+book inference (§1f: thin 770-787 bids -> break accelerates).
+- Sharpe funding-rates UI page: not opened (cross-venue funding sourced from 7 public APIs
+  instead — the comparison IS fetched, the Sharpe UI cross-check is not).
+- Aster OI history / long-short ratio / liquidation feed: endpoints 404 (market desk NO_DATA,
+  confirmed); Aster OI coin conversion unverified (no contractSize in exchangeInfo).
+- Aster announcement page: JS-empty via fetch — exchange-notice check rests on Binance's
+  listing feed only; no ZEC/SOL notice found there.
+- DefiLlama unlocks API: api.llama.fi/unlocks 404, defillama-datasets unlocks.json 404,
+  api.llama.fi/emissions 402 Payment Required (new paywall); the WEBSITE pages worked instead.
+- BLS schedule: scripted requests 403 (both URL forms); read via the web-fetch pipeline.
+- MEXC funding fields: null in contract/detail. Farside HYPE page: /hype/ 404, /hyperliquid/
+  empty (HYPE ETF numbers taken from CoinStats instead — see research_book.md).
+- ZEC wires 26-27 Dec: NONE on CryptoPanic (newest 25 Dec 18:50Z), HN Algolia (no ZEC story
+  since 13 Dec 'Fourfold' / 3 Dec 'Bonsai'), Tree News front page (no ZEC item today). The
+  absence of a fresh ZEC wire is itself the finding: today's second top is not news-driven on
+  any source fetched.
+- zcash forum latest.json: JSON has control characters (strict parse fails); topic titles
+  extracted by regex — 16 topics read, none schedules an in-window activation.
+
+[2026-12-27T23:00Z] SYNTHESIS (research desk, citing docs/runs/2026-12-27T2220Z/market_read.md):
+The market desk confirms the double-top geometry to the tick and REFUTES the funding-cap
+crowding frame (§1b/§5); this desk's 7-venue funding fetch agrees (Aster/Binance at the neutral
++0.0100% pin, OKX/Gate negative, Bybit easing) and adds what the market desk logged as NO_DATA:
+the calendar (no hard print in-horizon; FOMC minutes 30 Dec 19:00Z verified outside), the wires
+(whale trim is 25 Dec = first top; today's turn fits the Middle-East escalation cluster, causality
+unconfirmed; ETF +$20.5M 23 Dec is the structural counterweight), the VWAP answer on TWO venues
+(5d/7d 777/751 Aster, 771/740 Binance — all below the floor; no upper VWAP shelf; per market_read
+§1c the SL tension resolves to 'above 836.22 sweep-proof, or inside today's proven sweep range'),
+the 788.8 $996K bid wall defending the floor and 825.2 $814K ask wall overhead, and a short-skewed
+realized-liq tape. Net: the short's edge is geometry + timing + price below the ~807-812 coil
+VWAP, NOT crowded longs; squeeze risk is real (top traders adding longs, thin asks above 836);
+the ticket lives or dies on 787.14 breaking through a defended floor before the 28 Dec secondary
+prints, with no scheduled rescue or veto in its 24-36h life.
+
+=== STAGE 3 APPEND — run 2026-12-27T2220Z, memory desk (learning pass) ===
+Written 2026-12-27T23:14Z. Read: all 14 terminal ZEC folders, all 6 SOL, all 4 TAO, the
+23 Dec BTC+BNB pair (review.md / recap.md / trade.toml / graphpoints.csv / outcome_candles.csv),
+strategies.md, agent/trading-manual/reference/trades_100pct_nolosspct.csv, and this run's
+market_read.md / scorecard.md / book_review.md. Counts re-derived from the folders themselves
+by script (artifacts/stage3_learning_scratch/analyze.py + buckets.py -> records.json; read-only
+on the journal). Full pass with the five-question answers: docs/runs/2026-12-27T2220Z/learning_pass.md.
+No ticket decision is made here — stage 4 is the director's. Sample sizes travel with every claim.
+
+[2026-12-27T23:14Z] LEARNING — ZEC SHORT bucket VERIFIED n=10: 4W/2L/1 EXPIRED+1.14%/3 bare
+EXPIRED (stage 1's count reproduces exactly). Entry shape and SL placement, winners vs losers:
+- WIN+2.95% 19 Nov: LIMIT 950, a +0.76% retest offer at a stalled lower-high shelf; SL 978
+  (+2.95%) ABOVE the 72h high 972.34; TP 922 = interior 72h VWAP. Filled 22 min, MAE -0.12%,
+  TP in 1h40m. (recap.md)
+- WIN+4.54% 24 Nov: STOP_MARKET 738.5, breakdown below the fragile 739.08 floor; SL 772 (+4.54%)
+  above the 12h VWAP 761.61 and the 771.19 high — post-breakdown structure, NOT the absolute
+  ceiling; TP 705 = 0.72x interior. Filled 57 min, MAE -0.87%, TP in 6h. (recap.md)
+- WIN+5.76% 26 Nov: LIMIT 746, +0.24% offer; SL 789 (+5.76%) above the 788.78 wick and the 168h
+  VWAP 785.82; TP 703 = 0.73x interior. Filled 9 min, MAE -0.59%, TP in 5h05m. (recap.md)
+- WIN+8.90% 6 Dec: LIMIT 816.5, +0.5% offer at the rejection shelf — SAME shelf zone and SAME
+  target zone as tonight (TP 743.8); SL 881 (+7.9%) above the wick envelope. Filled 10 min;
+  adverse spike 858.93 (MAE -5.20%) left the stop untouched by 2.5%; TP printed 07T18:40Z,
+  30h20m after fill. Recap: "a 4% stop would have been swept at 12:45Z; scale SL to the
+  instrument, not a percent template." ONE instance, not a base rate. Context difference:
+  6 Dec was a trend-aligned fade in a -12.9%/72h HTF downtrend; tonight is a post-squeeze coil
+  after a +28.3% day with neutral funding and top traders ADDING longs — squeeze risk the 6 Dec
+  ticket did not carry.
+- LOSS-3.40% 23 Nov: LIMIT 795 INSIDE the 44h 772-804 coil; SL 822 (+3.40%) above the morning
+  816.00 wick but BELOW the 5d/7d VWAP shelf 828.03/853.09. Swept: SL tagged 13:55Z on a 5m bar
+  O 792.73 H 846.14; peak 902.40 at 14:25Z; price then collapsed through TP 765 at 24T01:40Z to
+  704.82. Direction RIGHT, placement wrong. Counterfactual in the recap: SHORT STOP_MARKET 775
+  below the coil floor, TP 738 / SL 804 = +4.77% WIN, never filled by the upper wick.
+- LOSS-4.76% 18 Dec: STOP_MARKET 630, SL 660 (+4.76%). Filled 2.5 DAYS LATE (21T15:00Z) after
+  the 689.56 invalidation had printed on an 11.4% rally; the 22T19:00Z bar ran 596.87->663.94
+  (+12% in 2h) and took the stop. MFE +6.55%, TP 585 missed by 3.71 pts. Freshness failure,
+  not direction: the slide to 588.71 WAS the forecast path.
+Pattern (n=6 resolved directional tickets — an anecdote, but the sign is uniform): winners used
+near-market offers <=0.76% at stalled shelves OR a confirmed breakdown stop; every winning SL sat
+ABOVE the relevant wick envelope / VWAP shelf / post-breakdown high (2.95-7.9%, volatility-scaled);
+every winning TP was interior (VWAP magnet or 0.72-0.73x), never at the extreme. Both losers were
+placement/freshness failures with the direction right.
+
+[2026-12-27T23:14Z] LEARNING — the 23 Nov geometry, corrected and transferred. The brief's "stop
+swept below the double top" phrasing does not match the folder: 23 Nov was a 44h COIL 772-804 with
+repeated upper-wick rejections (804.91 on 22 Nov 12:00Z; 24h high 816.00), not a double top. The
+sweep mechanism was the upper VWAP shelf 828-853 sitting above an SL parked at 822. Tonight that
+specific mechanism does NOT reproduce: every measured VWAP (12h->7d, both venues) is <=812.6 and
+the 5d/7d sit BELOW the floor (stage-2 VWAP answer; market_read §1c). What transfers is the
+principle: the sweep ran to 902.40, far above the wick the SL leaned on — an SL must sit above the
+DEMONSTRATED sweep range, not above the last polite rejection. Tonight's demonstrated range is
+816-835.57 (17:00-19:00Z completed closes above the shelf) with 0.0% coil volume accepted above
+836.22, so "SL above 836.22" is the sweep-proof application of the record's principle. But the
+record does NOT say "only above the double top": the 24 Nov winner's SL 772 sat +4.5% above a
+breakdown entry, above post-breakdown structure, because a breakdown stop never fills during the
+upper sweep. Two record-consistent shapes: (a) retest/near-market offer + wide envelope above the
+ceiling (6 Dec shape), (b) breakdown STOP_MARKET below 787.14 + SL above the reclaim structure
+(24 Nov / 23 Nov C2 shape) — with the freshness and late-trigger lessons below attached.
+ATR arithmetic for stage 4 (input, not a decision): the record's own stop standard (2025Z TAO tree:
+"stop at least 1xATR(1h) outside the level that falsifies the read") applied to a falsifier at
+836.22 with fresh 1h ATR 11.71 puts a sweep-proof SL near 848 — above the 844.40 ceiling too.
+market_read's 838.50 option is only 2.28 pts = ~0.19 ATR above 836.22, the same sub-ATR cushion
+the scorecard flagged on TAO. From an 817 offer: SL 848 / TP 743 = R:R ~2.4; from a 786.50
+breakdown: SL 848 gives R:R ~0.71 to 743. The tension is real and priced; the director chooses.
+
+[2026-12-27T23:14Z] LEARNING — late-trigger and price-event lessons for a breakdown entry
+(n=3, anecdote, identical sign): BNB EXPIRED-1.70% 28 Nov (24h unfilled, then fired into a
+defended base; MFE +0.31% vs TP 5.18% away), SOL EXPIRED-0.12% 6 Dec (14h55m late; MFE +2.25% vs
+a 9.52% target; "a trigger that waits 15h has already lost its catalyst"), ZEC LOSS-4.76% 18 Dec
+(2.5 days late, filled inside invalidated structure). A breakdown STOP_MARKET under 787.14 that
+sits unfilled >1 session has, on this record, decayed — write the expiry/invalidation and respect
+it. Also EXPIRED_2026-12-16T0951Z_ZECUSDT: the resting 592 stop was cancelled when its own SL 623
+printed first (price-event cancel, 2h15m after placement); that recap's archive claim — untouched
+orders whose SL printed first later filled and lost 6/8 (-5.77R), vs 3/4 wins when the SL never
+printed — is cited as the folder's own count, not re-derived here. If 836.22 prints while a
+breakdown order rests, the setup is void before the entry ever fills.
+
+[2026-12-27T23:14Z] LEARNING — entry-shape buckets RE-DERIVED from all 109 folders (trade.toml
+entry type x folder status; the commented-toml EXPIRED+3.95% 18 Oct ASTER counts as LIMIT):
+- LIMIT resolved n=66: 14W / 31L / 5 EXPIRED+-% / 16 bare EXPIRED. Fill 50/66 = 75.8%; win among
+  fills 14/50 = 28.0%; never filled 16/66 = 24.2%. Stage 1's "n=66, 76% fill, 28% win" VERIFIED.
+- STOP_MARKET n=37: 12W / 9L / 5 EXPIRED+-% / 11 bare. Fill 26/37 = 70.3%; win among fills
+  12/26 = 46.2%. VERIFIED. Stop entries grade better among fills but pay taker+slippage the R:R
+  does not show; both buckets miss ~1 in 4.
+- MARKET n=2, both WIN (ZEC 8 Dec +3.53%, SNDK 8 Dec +3.32%) — an anecdote, n=2.
+- Side splits (resolved): LIMIT SHORT n=35, fill 71.4%, win 28.0%; LIMIT LONG n=30, fill 80.0%,
+  win 29.2%; STOP_MARKET SHORT n=27, fill 77.8%, win 38.1%; STOP_MARKET LONG n=10, fill 50%,
+  win 80% (n=5 fills — anecdote).
+
+[2026-12-27T23:14Z] LEARNING — passive SELL retest offers above the market (the inverse of the
+TAO deep-bid miss), resolved n=33, split by distance above the placement-candle open:
+- <=1.0% above: n=20, 19 filled (95.0%), 6 wins among fills. Every ZEC winner offer lived here
+  (+0.19% / +0.5% / +0.76%), and the 23 Nov loser (+0.42%) — fill is near-certain this close;
+  the outcome is decided by the SL and the shelf, not the fill.
+- 1.0-1.5% above: n=3, 1 filled (BNB 21 Nov +1.36%, LOSS-2.44%); ZEC 28 Oct +1.15% MISSED
+  (window high 1320.88, 0.83% short of the 1332 bid; price fell through TP to 1234.25).
+- >1.5% above: n=10, 4 filled (40%), 1 win. ZEC 14 Dec +2.62% MISSED — highest high in 94.1h
+  was 712.40, TP 700 printed 2h after placement, the move ran 5x the TP distance to 593.69.
+  Recap lesson: "where the level is 2%+ from spot and the LTF is not bouncing, the same geometry
+  exists at the near side." Deep offers that DID fill: HYPE 20 Dec +2.61% (WIN+6.27%, filled 10h
+  later into a rally), HYPE 21 Nov +2.2% (LOSS-3.43%), UNI 26 Oct +1.7% (EXPIRED+1.73%), ETH
+  18 Oct +1.64% (LOSS-1.08%) — n=4, anecdote; they filled because the tape bounced, not because
+  the level was right.
+- Sequence gate (EXPIRED+1.14% 19 Oct ZEC): the +0.2% offer filled 14:45Z but the favourable
+  extreme 1110.79 printed 14:00Z, 45 min BEFORE the fill; post-fill MFE only +3.18%, TP never
+  printed, banked drift. If a retest offer fills after the down-leg already printed, reprice
+  P(TP|fill) far down.
+Tonight's arithmetic input: an 817 retest offer is +1.78% above 802.7 — in the >1.5% band
+(4/10 filled, anecdote) where ZEC's own two deep offers went 0/2 while the market fell without
+us; the 22:16/22:20Z bounce to 811.68 already failed and the 808-814 ask walls cap. A <=1%
+near-market offer (the 95%-fill band) sits ~803-811, below the shelf and inside the coil — the
+23 Nov inside-coil shape, which then needs the sweep-proof envelope. The tension is stated,
+not resolved here.
+
+[2026-12-27T23:14Z] LEARNING — correlated shorts, the 23 Dec pair VERIFIED: LOSS-1.54%
+2026-12-23T0936Z_BTCUSDT + LOSS-2.34%_2026-12-23T0901Z_BNBUSDT, both SHORT STOP_MARKET placed
+23 Dec 09:08/09:37Z, filled 13:00Z/14:00Z on the coil-floor break, MFE +1.68%/+0.59% (BNB's
+entire MFE printed in the first hour after fill), then drift up, and BOTH stops printed in the
+SAME 24 Dec 05:00Z 1h bar: BTC O 47176 H 47880 C 47720.1 vs SL 47620; BNB O 454.02 H 458.73
+C 457.60 vs SL 458.5 (outcome_candles.csv, both folders). One impulse, two tickets, -3.88% gross
+combined = ONE bet. BNB recap: the SL sat 0.34 ATR above the last post-fill high — "not an
+invalidation". Prescriptions for adding ZEC (beta 1.56 vs BTC, r 0.935 today — market_read §3b)
+to the live BTC short: (1) size ONE macro exposure, not two edges — ZEC adds ~1.56x BTC-equivalent
+delta on the SAME falsifier (BTC 49900 reclaim that holds / close above 50666.6); (2) the pair
+dies together in one bar if the market reclaims — that is the 24 Dec 05:00Z shape; (3) a ZEC SL
+inside the reclaim noise (sub-ATR above the sweep high) is the BNB defect repeated; (4) "MFE all
+in the first hour = sweep, not trend" is the tell to watch on any breakdown fill. Fresh tape
+(23:10Z fetch): BTC 22:00Z COMPLETED close 49547.7 < 49900 — the third reclaim (22:16Z wick
+49906.2) failed on the close; 23:00Z forming low 49020.6, last 49272.6. The macro premise is
+alive tonight — a timing fact, not a diversification argument.
+
+[2026-12-27T23:14Z] LEARNING — same-geometry forecast honesty (graphpoints.csv forecast rows vs
+the outcome_candles.csv that followed; convention: actual = close of the candle containing the
+forecast timestamp; full table in learning_pass.md). Where past ZEC forecasts missed:
+- 23 Nov LOSS: path 795.6->765 drift; actual 17:00Z 840.57 (+6.64% vs path — the sweep was NOT
+  in the path), then undershoot to 709.92 (-7.14%) and 724.08 at the endpoint vs 765 forecast.
+  Direction right; the path missed the sweep entirely; distance overshot.
+- 19 Nov WIN: TP 922 in 1h40m; the forecast then drew a bounce to 931.4 and endpoint 922 @ 21 Nov
+  — actual collapsed to 679.66 (endpoint err -15.2%, max -25.7%). The win banked before the
+  forecast's remaining 46h went wrong.
+- 24 Nov WIN: endpoint 705; actual 746.84 at the endpoint hour (+5.9%) — TP banked in 6h, the
+  26 Nov squeeze to 788.78 was not in the path.
+- 6 Dec WIN: path missed the +5.2% counter-spike (07T09:00Z fc 772 vs actual 815.76, +5.67%);
+  TP printed ~8h early. The SL envelope, not the path, absorbed the miss.
+- 14 Dec EXPIRED: endpoint 697 vs actual 639.07 (-8.3%, max -15.7%) — direction right, distance
+  badly undershot, entry never filled.
+- 16 Dec EXPIRED: endpoint 568 vs actual 665 (+17.1%) — direction WRONG (the 18-21 Dec squeeze);
+  cancelled on the SL print.
+- 18 Dec LOSS: steady-drift path 638->585; actual rallied to 708.97 first (max err +19.5%); the
+  endpoint LEVEL nearly printed (588.71 vs 585) but 48h late, then the squeeze. Timing/freshness.
+- 25 Dec LONG WIN: dip-then-climb shape right; the final 836->844 step never printed (max high
+  836.22) — the LEVEL itself was one shelf too high; exit at amended 826.
+Systematic signature across ZEC+SOL: levels anchored to fetched structure mostly hold; misses
+cluster in (1) SL inside noise/sweep range, (2) entry sequence — passive orders needing a retest
+the tape refuses, (3) the final forecast step one shelf too far (844, 585, 1105, 54.2), (4)
+steady-drift paths (SOL 25 Dec: 22 of 28h in a band; TAO 1600Z: endpoint in 3h vs a 26h path).
+For tonight's forecast rows: draw the path, but the bracket must survive the coil's demonstrated
+two-way range 787-836 without leaning on the path. "The endpoint is the forecast" (SOL 25 Dec recap).
+
+[2026-12-27T23:14Z] LEARNING — cohort + strategies read-through (reference, never a signal):
+reference/trades_100pct_nolosspct.csv: 4,064 rows / 33 addresses, selected on a 100% win rate —
+shows what worked, cannot show what fails; ends 25 Dec 12:01Z, says nothing about tonight. ZEC
+n=1,222 (1,195 long / 27 short; median gain 0.500%, median hold 10 min — scalps, not this 24-36h
+horizon; the 27 shorts: median +1.3%, hold 34 min). SOL n=54 (43L/11S, median 0.964%, 240 min).
+TAO n=81, ALL long (median 1.797%, 492 min). strategies.md read: setup 6 (wick catch) needs a
+cascade AND a verified persistent wall — tonight's 788.8 $996k bid wall is a single unverified
+snapshot (persistence not checked, stage-2 log), and setup 6's "nothing behind the spike means
+nothing stops it" cuts both ways for the 770-787 air pocket; setup 1's break condition ("the move
+does not exhaust") is the named risk of fading a squeeze that has not printed a lower high on the
+daily. None of the six is a rule; the ticket shape is stage 4's.
+
+[2026-12-27T23:14Z] RECORD DEFECTS + FRESH PRINTS (named, not smoothed; append-only, old lines stand):
+- EXPIRED_2026-12-16T0951Z_ZECUSDT has NO review.md (recap.md present) — record-format requires
+  both on terminal folders. Flagged, not repaired (non-goal: no terminal-folder edits this pass).
+- Stage-2's "22:00Z bar later finalized 804.44 (22:58:32Z re-fetch)": that re-fetch was 88s BEFORE
+  the 22:59:59.999Z closeTime — still forming. FINAL 22:00Z close = 804.78 (fresh Aster fetch
+  23:10Z: O 802.42 H 811.68 L 796.62 C 804.78). SOL final 22:00Z close = 60.10 (not 60.03).
+  VWAP inputs shift <0.05%; the no-upper-shelf answer is unchanged.
+- Fresh tape 23:10Z (Aster fapi public 1h/1m, this desk): ZEC 23:00Z forming O 805.01 H 807.19
+  L 799.30 C 799.44; SOL 23:00Z forming C 59.95, low 59.72 (59.38 floor untouched); BTC 23:00Z
+  forming C 49272.6, low 49020.6; TAO 22:00Z FINAL close 181.69 (the drift leg started), 23:08Z
+  1m low 181.27 — the 181.2 paper bid still UNTOUCHED, 0.07 pts away. TAO stop-cushion question
+  and the ATR-vs-stop record: see learning_pass.md §4 (the record rejected this cushion twice).
+- The brief's "23 Nov stop swept below the double top" phrasing is corrected above: coil, not
+  double top; the lesson transfers by mechanism (upper VWAP shelf sweep), not by shape name.
+
+=== STAGE 4 APPEND — run 2026-12-27T2220Z, DIRECTOR-SIGNED DECISION (written ~2026-12-27T23:37Z) ===
+Model: Qwen (Alibaba Group); exact checkpoint not exposed. Prompt: strategy-desk system prompt
+executing the director's signed decision after chairing the desks (manual stages 4-5 +
+record-format.md; skills fund-mandate / thesis-contract / postmortem-protocol read). The director
+decides between readings; the disagreements are named in decision_tree.dot and below. This desk
+places NOTHING and makes no signed venue call; placement is the execution desk's next step.
+
+[2026-12-27T23:37Z] DECISION — NEW TICKET. ZECUSDT SHORT LIMIT 0.500 @ 810.00, TP 743.80,
+SL 848.00, 5x cross, notional ~405 USDT, margin ~81 USDT. interval 1h, chart_interval 1h.
+place_at = 2026-12-27T23:37:14Z (the UTC moment trade.toml was written). R:R gross 1.742 /
+net 1.719 (maker entry 0, bracket TP/SL taker 0.0004 — risk_review S5, 23:24:11Z). trade.toml
+carries no size field (record-format); qty/leverage/margin are venue facts recorded in
+decision_tree.dot. One entry, one TP, one SL; SHORT sides correct (743.80 < 810.00 < 848.00).
+
+[2026-12-27T23:37Z] LEVEL BASIS (every number traces to a fetched source, timestamped):
+- SL 848.00 = 836.22 double top + 11.78 = 1.006 x ATR14(1h) 11.71 (risk_review P4, 23:26Z);
+  above the 844.40 ceiling by 3.60 -> sweep-proof. Precedent: 6 Dec WIN+8.90% SHORT 816.5 used
+  SL 881 (+7.9%) and absorbed a +5.2% MAE spike (858.93) — a template 3-4% stop would have lost.
+- TP 743.80 interior at the 6 Dec same-shelf demand: measured move 836.22-787.14=49.08 -> 738.06;
+  demand 742.94 (24 Dec 20:00Z 4h low) / 736.40 (23 Dec 12:00Z 4h swing). Never at the extreme.
+- Entry 810.00 at the 808-814 ask walls (~$1.4M, market_read F5 22:49Z) that capped the 22:16Z
+  bounce to 811.68; lower end of the directed 810-812 zone, under the failed-bounce high.
+
+[2026-12-27T23:37Z] DISSENT TO RECORD (stage 3 fill-band vs risk manager wall-anchor):
+Stage 3 (learning_pass §2): 810 is +1.66% above the fresh mark 796.76 (P2 23:26Z) = the >1.5%
+deep-offer band that fills 4/10; ZEC's own deep offers went 0/2 while the market fell without us
+(28 Oct +1.15%, 14 Dec +2.62%); a <=1%-from-spot offer fills ~95% (19/20). The director FOLLOWED
+the risk manager's wall-anchored 810 because (1) the 808-814 walls are tonight's demonstrated
+supply (they capped the 22:16Z bounce), (2) a mid-coil offer ~804 fills more often but at R:R
+~1.42 in the 23 Nov inside-coil entry shape (the shape that got swept to 902.40), and (3) a miss
+is mandate-permitted absence — the live BTC short already carries the risk-off bet. What would
+make stage 3 right: the tape breaks 787.14 without bouncing to 810 (the offer misses while the
+move runs). That miss is priced, not hidden.
+
+[2026-12-27T23:37Z] CORRELATION / SIZE — ZEC+BTC shorts are ONE bet (r 0.935 today, beta 1.56,
+market_read §3b). Simultaneous stop-out costs 35.97 USDT = 4.59% of book equity 784.07
+(risk_review §4; the 23 Dec BTC+BNB one-bar -3.88% lesson). Size kept at 0.500 (not 1.000 =
+~7.0% gross pair stop risk) because the BTC premise is wounded (third reclaim failed on the
+22:00Z close 49547.7; remaining R:R 0.44). The alt-long offset in a broad reclaim is real but not
+guaranteed and HYPE's gain is capped at TP; honest worst case for the macro pair alone -4.59%.
+
+[2026-12-27T23:37Z] FUNDING + CALENDAR (stage-2 correction carried): +0.0100%/8h is the neutral
+default pin, NOT crowded longs (stage-1 'at the cap' frame refuted — market_read §1b). The edge
+is geometry + timing; the short RECEIVES the pin (~+0.12 USDT/24h on 405). Squeeze risk is real
+(top traders adding longs, coin-OI rising); the SL above 836.22 respects it. Calendar clean
+in-horizon; FOMC minutes 30 Dec 19:00Z verified outside (stage-2 append above).
+
+[2026-12-27T23:37Z] FALSIFIERS (before the outcome): completed 1h close above 836.22 (or a
+reclaim of 816-819 that holds after a breakdown fill); market-wide BTC 1h close above 50666.6.
+If 787.14 breaks before any bounce to 810 the offer misses — next stage 0 expires it naming the
+break (bare EXPIRED, no %). Invalidation agrees: SL 848 sits 1.006 ATR above the 836.22 close
+line, reached only after the read is dead.
+
+[2026-12-27T23:37Z] FORECAST (graphpoints.csv appended): bounce ~796.8 -> 810 fill by 28 Dec
+02:00Z, rejection, break 787.14 by 28 Dec 07:00Z, acceleration through the thin 770-787 book
+(~$115k bids) with a relief bounce, TP 743.80 by 29 Dec 08:00Z (~32h). Honest intermediate rows,
+not a straight line; the endpoint is the forecast, the bracket survives the 787-836 two-way coil.
+
+[2026-12-27T23:37Z] VENUE / PLACEMENT STANDARD (execution desk's next step, NOT done here):
+filters verified placeable (risk_review P3 23:26Z: tick 0.01, step 0.001, minNotional 5, entry
++1.66% inside +/-5%; conditional exits validate at spawn per the 6 Dec precedent). Place with
+place_bracket_order, MARK_PRICE + priceProtect, verify failureCode + BOTH resting legs in the
+same read, mirror orderIds back (AVAX 81ms auto-spawn is the bar). Non-goals honoured: no signed
+venue calls, no level changes to the signed ticket. chart_prediction.svg drawn stage 5; the
+IDEA -> PENDING rename is the last write of this run.
+
+=== EXECUTION APPEND — run 2026-12-27T2220Z, execution desk (placed + verified) ===
+Written 2026-12-27T23:51Z (shell clock). The director-signed stage-4 ticket was placed UNCHANGED
+and verified on the venue's own answer. trade.toml carries NO fill_price (entry unfilled); no
+level was changed. Non-goals honoured: no TAO placement, no live-ticket amendments, no transfers,
+no setting changes beyond the authorized leverage/margin confirmation.
+
+[2026-12-27T23:50:48.200Z] CLASS 1 — VENUE PLACEMENT RECEIPT (Aster futures, account main,
+alias AuoCfWoCmYAuSg). ZECUSDT SHORT LIMIT 0.500 @ 810.00, TP 743.80, SL 848.00, 5x cross.
+strategyId 40103034 | clientStrategyId ZEC-20261227T2239Z | strategyType OTOCO | strategyStatus
+WORKING | failureCode 0 | failureReason "" | venue updateTime 1798415448200.
+ENTRY orderId 3045943463 (clientOrderId ZEC-2239Z-ENTRY-810): SELL LIMIT 810, qty 0.500, GTC,
+BOTH, status NEW, executedQty 0, time 1798415448226 (23:50:48.226Z), chain hash
+0x38edbabc2579425adb88cbdbccd90345d654e95c5f13b2ce3dfb1bfae58539ce.
+TP sub2 PENDING (orderId 0 pre-fill): BUY TAKE_PROFIT_MARKET stopPrice 743.8000, closePosition
+true, MARK_PRICE, priceProtect true, venue clientOrderId Vg17GoDMAflQD6yXPheBIK.
+SL sub3 PENDING: BUY STOP_MARKET stopPrice 848, closePosition true, MARK_PRICE, priceProtect
+true, venue clientOrderId eHrWYSyQhh970RA0AwXHv2. Wiring: exits firstDrivenId 1/FILLED/
+PLACE_ORDER (spawn on entry fill) + mutual secondDrivenId CANCEL_ORDER (TP<->SL). This is the
+AVAX 81ms auto-spawn mechanism; legs spawn ONLY on fill — NEXT RUN verifies the spawn.
+Links: POST /fapi/v3/placeStrategyOrder; GET /fapi/v3/strategyOpenOrder?strategyType=OTOCO&
+strategyId=40103034; GET /fapi/v3/openOrders?symbol=ZECUSDT.
+
+[2026-12-27T23:50:57.773Z] CLASS 1 — VERIFICATION (same read). get_strategy_open_order(OTOCO,
+40103034): entry sub1 NEW resting @810 (venue normalized firstDrivenId/secondDrivenId to 0 =
+root, no driver); TP/SL sub2/sub3 PENDING with the spawn+mutual-cancel wiring intact.
+get_open_orders(ZECUSDT): exactly one order, entry 3045943463 NEW. positionRisk ZEC: positionAmt
+0.000, leverage 5, marginType cross (flat, unfilled). Settings confirmed: set_leverage 5 ->
+{leverage:5, maxNotionalValue:20000000}; set_margin_mode CROSSED -> -4046 "No need to change
+margin type." (already cross, idempotent, no change).
+
+[2026-12-27T23:51:24.001Z] CLASS 1 — MARK AT PLACEMENT. premiumIndex ZEC markPrice 797.72,
+index 797.956, funding +0.0100%/8h (next settle 28 Dec 00:00Z). Pre-check mark 795.14
+(23:41:56Z), last 795.14; entry 810 = +1.87% vs pre-check mark, +1.54% vs placement mark —
+INSIDE the PERCENT_PRICE +/-5% band both times (band [755.38,834.90] at 795.14; [757.83,837.61]
+at 797.72). 24h high 835.57 / low 785.55. Link: GET /fapi/v3/premiumIndex?symbol=ZECUSDT;
+GET /fapi/v3/ticker/24hr?symbol=ZECUSDT.
+
+[2026-12-27T23:44Z] CLASS 1 — PLACEMENT TOOLING DEFECT + FIX (named for the next run). The MCP
+place_bracket_order wrapper was REJECTED by the venue: HTTP 400 -1102 "Mandatory parameter
+'secondDrivenId' was not sent, was empty/null, or malformed." The wrapper's OTOCO payload is not
+accepted by this venue; the only prior successful bracket (AVAX 26 Dec 03:56Z, 81ms spawn) was
+WEB-UI placed (web_st_ client ids, GTE_GTC), so no API placeStrategyOrder payload existed in the
+record. Diagnosed against the official docs (github.com/asterdex/api-docs, cloned to
+artifacts/aster-api-docs/V3(Recommended)/EN/aster-finance-futures-api-v3.md) + iterative -1102
+field errors. CORRECT sub-order schema: (1) firstDrivenId AND secondDrivenId PRESENT on EVERY
+sub-order (docs mark them optional; the venue validator requires them) — sentinel "0" = no
+driver; entry firstDrivenId "0"/secondDrivenId "0", exits firstDrivenId "1"/firstDrivenOn
+"FILLED"/firstTrigger "PLACE_ORDER". (2) closePosition = JSON BOOLEAN true/false (string
+"true"/"false" is rejected as malformed). (3) priceProtect = STRING "true"/"false" (opposite of
+closePosition). (4) exits secondDrivenId mutual-cancel TP->"3"/SL->"2", secondDrivenOn "FILLED",
+secondTrigger "CANCEL_ORDER", closePosition true, no quantity. Placed via place_strategy_order
+(the documented escape hatch for custom trigger wiring) — SAME OTOCO, SAME levels, SAME
+protection, NOT a naked-leg fallback. Five rejected -1102 attempts placed NOTHING (parameter
+validation precedes placement; ZEC openOrders [] confirmed between attempts); accepted on the
+6th call. The wrapper bug is reported, not silently worked around.
+
+[2026-12-27T23:33Z] CLASS 1 — 787.14 FLOOR BREAK + RECLAIM (observation for next stage 0). 1m
+klines: the 23:33Z bar printed low 785.55 (O790.00 H790.00 C788.15) — the 787.14 coil floor
+BROKE; second sub-floor print 23:35Z low 786.62; then RECLAIMED (23:34Z close 787.76, 23:36Z
+792.00, mark 797.72 at 23:51Z). Break-and-RECLAIM, NOT a running breakdown. The break printed
+~4 min BEFORE the director's 23:37:14Z signature (director's freshest data was the 23:26Z mark
+796.76). The ticket's s4_falsifier MISS CONDITION delegates the expiry judgment to the NEXT
+stage 0 ("if 787.14 breaks before any bounce to 810 the offer misses while the move runs"); the
+move did NOT run (price reclaimed the floor), so this desk placed the signed ticket as-is and
+flags the print for stage 0's decision. Link: GET /fapi/v3/klines?symbol=ZECUSDT&interval=1m&limit=60.
+
+[2026-12-27T23:51Z] CLASS 1 — BOOK SWEEP (read-only, pre-placement 23:42Z + post-placement
+23:51Z, both confirm; no missing leg). BTC TP 35589290072 (LIMIT BUY 48300) + SL 35589290073
+(STOP_MARKET BUY 50720) NEW resting. HYPE TP 2945264682 (LIMIT SELL 70.9) + SL 2946406531
+(STOP_MARKET SELL 68.3) NEW resting. AVAX TP 1692305023 (TP_MARKET SELL 6.06) + SL 1692305053
+(STOP_MARKET SELL 5.63) NEW resting, MARK_PRICE+priceProtect. BTC/HYPE legs are CONTRACT_PRICE/
+priceProtect=false (pre-existing manual legs, NOT amended — non-goal). TAO venue FLAT
+(positionAmt 0.0000, openOrders [], mark 181.76 at 23:51Z) — director decision DO NOT PLACE TAO
+this run honoured; no TAO order placed. Links: GET /fapi/v3/openOrders?symbol={BTC,HYPE,AVAX,TAO}USDT;
+GET /fapi/v3/positionRisk?symbol=TAOUSDT.

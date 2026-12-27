@@ -1,0 +1,146 @@
+digraph decision {
+  rankdir=TB;
+  // IDEA_2026-12-27T2239Z_ZECUSDT — stage 1 reasoning record. No script reads this file.
+  // Side/type/entry/TP/SL are NOT decided here (stage 4). No forecast rows yet.
+
+  run [label="RUN IDENTITY\nrun 2026-12-27T2220Z, stage 1 (chart reading / candidate search)\nmodel: Qwen (Alibaba Group); exact checkpoint not exposed to this run\nprompt: strategy-desk system prompt (owner of stages 1 and 5) + operator ask:\n'find one additional good trade/order for today', venue Aster futures, account main\nfolder created 2026-12-27T22:39Z; no user image — chart built from fetched klines", shape=note];
+
+  ask [label="Operator wants ONE additional ticket.\nBook: BTC SHORT 0.010@49900 (wounded twice), HYPE LONG 7.27@68.7 (near TP),\nAVAX LONG 35@5.79 (stalled), TAO LONG LIMIT 181.2 unfilled.\nBook is NET-LONG ALTS with one BTC short as the only hedge.", shape=box];
+
+  funnel [label="SEARCH ROUNDS\nR1 22:34:28Z: Aster ticker/24hr all 649 symbols (616 USDT) — top volumes + movers.\nR2 22:35-22:36Z: 1h/4h/1d klines + premiumIndex + exchangeInfo for 16 shortlisted names.\nR3 22:38Z: record pass — every ZEC/ETH/SOL/XRP terminal ticket read side-by-side.\nR4 22:40-22:42Z: own-vision chart read of rendered 1h SVGs + fresh kline cross-check.\nFull candidate list with kill reasons: docs/runs/2026-12-27T2220Z/stage1_candidates.md", shape=box];
+
+  survivors [label="SURVIVORS (2 of 16)\nZECUSDT SHORT — preferred\nSOLUSDT SHORT — alternate (folder IDEA_2026-12-27T2239Z_SOLUSDT)\nBoth are SHORTS: they balance the net-long book instead of adding correlated alt-long.\nNo long survived the filter tonight (ENA retest ladder breaking; SAHARA dislocation unverified).", shape=box];
+
+  why_zec [label="WHY ZEC OVER SOL\n1. Fresh double top 836.22 (25 Dec 22:00Z) / 835.57 (27 Dec 18:00Z), second printed TODAY,\n   under the descending ceiling 844.40 (22 Dec squeeze top).\n2. One-hour high-volume rejection: 20:00Z O825.07 H825.08 L802.00 C804.40 V994 (prior hour V270)\n   erased the 17:00-19:00 rally — a failed breakout, not a drift.\n3. Four-touch coil floor 787.14/789.15/793.63/793.75 — a break level the tape has respected 4x.\n4. Funding +0.0100%/8h AT CAP: longs crowded and paying (next settle 28 Dec 00:00Z, in-horizon).\n5. Record: ZEC SHORT is the fund's best ZEC bucket — 4W/2L of 10 (wins +2.95/+4.54/+5.76/+8.90).\n   The 6 Dec WIN+8.90% was a short from 816.5 into 743.8 — same shelf, same target zone.\n6. The fund's own 25 Dec ZEC long recap named 836 as twice-defended supply.\nSOL's floor 59.38 already broke and reclaimed once today; its structure is a range, not a fresh rejection.", shape=box];
+
+  geometry [label="GEOMETRY (read off chart.svg, cross-checked vs kline endpoint 22:41-22:42Z)\nLEVEL THAT MUST HOLD (thesis): the 836.22/835.57 double top. Supply defended twice;\n  a completed 1h close ABOVE 836.22 kills the thesis outright.\nBREAK LEVEL: coil floor 787.14 (abs low), nearer floor cluster 793.63/793.75.\nSWEEP SHELF between spot and ceiling: 816.00-818.96 (26 Dec 13:00Z 816.48, 27 Dec 08:00Z 818.96,\n  27 Dec 14:00Z 816.00) — the 23 Nov stop-hunt zone.\nDOWNSIDE STRUCTURE: 742.94 (24 Dec 20:00Z 4h low), 736.40 (23 Dec 12:00Z 4h swing);\n  measured move 836.22-787.14=49.08 -> 738.06. Target zone 738-743 is fetched structure.\nATR14: 1h 10.54 (1.32%), 4h 24.93 (3.11%), 1d 83.20 (10.39%). Last print 800.8 (forming; 800.36 at 22:41Z).", shape=box];
+
+  path [label="EXPECTED PATH (premise, not yet the stage-4 forecast)\n800.8 -> retest 793.6/793.75 -> break 787.14 -> 770 -> 755 -> 738-743\nwithin ~24-36h (by 29 Dec 00:00-12:00Z). The 22:00Z bounce to 811.68 already failed back to 800.\nA stall above 793 is not a refutation; the named prints below are.", shape=box];
+
+  falsifier [label="FALSIFIERS (written before the outcome)\nPRIMARY: completed 1h close above 836.22 — double top broken, thesis dead.\nNEAR (for a breakdown entry): a reclaim of the 816-819 shelf that HOLDS\n  (1h close above 819 after the break) = the break failed, 23 Nov sweep pattern.\nMARKET-WIDE: BTC third reclaim of 49900 that holds / close above 50666.6\n  (the live BTC short's own falsifier) — this ticket is the same macro bet.", shape=box];
+
+  entry_tension [label="ENTRY-TYPE TENSION for stage 4 (record lessons, not rules)\n23 Nov LOSS-3.40%: SHORT LIMIT inside the coil with SL below the upper shelf got swept\n  (795/822 -> 902.40 wick, then 704.82). Its counterfactual winner: STOP_MARKET below coil floor.\n  -> A breakdown STOP_MARKET under 787.14 is the record's own fix; it pays taker+slippage.\n  -> But an SL above 816-819 sits BELOW the 836 ceiling: exactly the 'SL under the upper shelf'\n     placement that got swept. An SL above 836.22 is sweep-proof but ~6.3% wide from 787:\n     R:R to 743 is ~1.0. Stage 4 must price this honestly (VWAP shelf location is a stage-2 input).\nLIMIT fill base rate ~76%; deep passive bids miss expanding legs (TAO n=3, AVAX).\n18 Dec lesson: levels must stay fresh; write expire_at; a resting stop fills on ANY later break.", shape=box];
+
+  record [label="RECORD (anecdotes, sample sizes attached)\nZEC SHORT n=10: 4W/2L/1EXPIRED+1.14/3 bare EXPIRED. ZEC LONG n=4: 2W/2L.\nZEC 1d ATR 10.39% — squeezes both ways: 22 Dec +28.3% day; 23 Nov 795->902.40 up-sweep;\n18-21 Dec 636->708.97 up-squeeze with funding AT CAP. Capped funding is a tell, not a shield.\nRegistry: ZEC = cohort's most-traded coin (1,222 rows) — WATCHLIST ONLY, never a signal.", shape=box];
+
+  correlation [label="CONCENTRATION / CORRELATION — say it plainly\nA ZEC short BALANCES the net-long alt book (HYPE+AVAX+TAO bid) rather than adding to it.\nBUT it is a SECOND expression of the same risk-off bet as the live BTC short:\n23 Dec lesson — BNB+BTC correlated shorts died in ONE 24 Dec 05:00Z bar; two correlated\nshorts are one bet. If the market reclaims, BTC short and ZEC short lose together while\nHYPE/AVAX win. Director sizes the pair as one macro exposure, not two independent edges.", shape=box];
+
+  stage2 [label="WHAT STAGE 2 MUST VERIFY (absences logged in research_log.txt)\n1. Calendar inside horizon (Sun 22:40Z -> ~Tue 29 Dec): FinancialJuice via browser — no print\n   KNOWN to this desk, not the same as none existing. Holiday-week liquidity is itself a fact.\n2. ZEC catalyst: Tree News/wires on the 22 Dec squeeze and today's double top. News-driven\n   second top changes the fade's character.\n3. 5d/7d VWAP shelf location (the 23 Nov lesson turns on it) + coin OI + liquidation skew\n   (Sharpe/CoinGlass) — where do forced longs sit below 787?\n4. Cross-venue funding + cap direction (Sharpe): is Aster's +0.0100% the out-of-line rate?\n5. Venue: full exchangeInfo filter set for the chosen entry/SL prices; signed-call placement\n   works this run (venue_audit §0) but margin check needed (USDT wallet -45.34, available 566.55).\n6. Unlocks: DefiLlama — ZEC PoW, no known cliff; verify, do not assume.", shape=box];
+
+  dissent [label="DISSENT\nResearch desk may kill this on a found catalyst (news-driven top) or a VWAP shelf that makes\nany SL placement a sweep target. Director may prefer the SOL alternate or NO trade if the\nmacro bet is already full via the BTC short. What would make them right: a named print or a\nfetched level, not taste. This desk proposes; it does not place.", shape=box];
+
+  run -> ask -> funnel -> survivors -> why_zec -> geometry -> path -> falsifier;
+  geometry -> entry_tension;
+  why_zec -> record;
+  survivors -> correlation;
+  falsifier -> stage2 -> dissent;
+  entry_tension -> stage2;
+
+  // ================= STAGE 4 — DIRECTOR-SIGNED DECISION (run 2026-12-27T2220Z) =================
+  // Written ~2026-12-27T23:37Z. Model: Qwen (Alibaba Group); exact checkpoint not exposed to this
+  // run. Prompt: strategy-desk system prompt (owner of stages 1 and 5) executing the director's
+  // signed decision after chairing the desks; manual agent/trading-manual/SKILL.md stages 4-5 +
+  // record-format.md; skills fund-mandate, thesis-contract, postmortem-protocol read. The director
+  // decides between readings; this file records the decision AND the disagreements, named.
+
+  s4_ticket [label="SIGNED TICKET (stage 4)\nZECUSDT SHORT LIMIT 0.500 @ 810.00 | TP 743.80 | SL 848.00\n5x cross, notional ~405 USDT, margin ~81 USDT. interval 1h, chart_interval 1h.\nplace_at = 2026-12-27T23:37:14Z (the UTC moment trade.toml was written).\nR:R gross (810-743.80)/(848-810) = 66.20/38.00 = 1.742; net 1.719\n(maker entry 0, bracket TP/SL taker 0.0004; S5 commission 23:24:11Z).\ntrade.toml carries no size field (record-format): qty/leverage/margin are venue facts here.\nOne entry, one TP, one SL. SHORT: TP 743.80 < entry 810.00 < SL 848.00, sides correct.", shape=box];
+
+  s4_geometry [label="LEVEL BASIS (every number traces to a fetched source)\nSL 848.00 = 836.22 double top + 11.78 = 1.006 x ATR14(1h) 11.71 (risk_review P4, 23:26Z);\n  above the 844.40 ceiling (22 Dec 20:00Z 4h high) by 3.60 -> sweep-proof. Precedent: the\n  6 Dec WIN+8.90% SHORT 816.5 used SL 881 (+7.9%) and absorbed a +5.2% MAE spike (858.93).\nTP 743.80 interior, at the 6 Dec same-shelf demand: measured move 836.22-787.14=49.08 -> 738.06;\n  demand 742.94 (24 Dec 20:00Z 4h low) / 736.40 (23 Dec 12:00Z 4h swing). Never at the extreme.\nEntry 810.00 at the 808-814 ask walls (~$1.4M, market_read F5 22:49Z) that capped the 22:16Z\n  bounce to 811.68. Lower end of the directed 810-812 zone, under the failed-bounce high.", shape=box];
+
+  s4_dissent [label="DISSENT — RECORDED, NOT SMOOTHED (stage 3 fill-band vs risk manager wall-anchor)\nStage 3 (learning_pass §2): 810 is +1.66% above the fresh mark 796.76 (P2 23:26Z) = the\n  >1.5% deep-offer band that fills 4/10; ZEC's own deep offers went 0/2 while the market fell\n  without us (28 Oct +1.15%, 14 Dec +2.62%). A <=1%-from-spot offer fills ~95% (19/20).\nDirector FOLLOWED the risk manager's wall-anchored 810 because:\n  (1) the 808-814 walls are tonight's DEMONSTRATED supply (they capped the 22:16Z bounce);\n  (2) a mid-coil offer ~804 fills more often but at R:R ~1.42 in the 23 Nov inside-coil entry\n      shape (the shape that got swept to 902.40);\n  (3) a miss is mandate-permitted ABSENCE — the live BTC short already carries the risk-off bet,\n      so a missed ZEC fill is not a lost edge, it is the fund staying out at a bad price.\nWhat would make stage 3 right: the tape breaks 787.14 without bouncing to 810 (the offer misses\n  while the move runs — the 14 Dec / 28 Oct pattern). That miss is priced, not hidden.", shape=box];
+
+  s4_correlation [label="CORRELATION — ONE MACRO BET, SIZED ONCE\nZEC short + live BTC short are the SAME risk-off bet: r(ZEC,BTC) 0.935 today, beta 1.56\n  (market_read §3b). The 23 Dec BTC+BNB shorts died in ONE 24 Dec 05:00Z bar, -3.88% combined.\nSimultaneous BTC+ZEC stop-out (one reclaim bar) = 16.803 + 19.170 = 35.97 USDT = 4.59% of\n  book equity 784.07 (risk_review §4). A loss the fund can carry and learn from.\nSize kept at 0.500 (not 1.000 = ~7.0% gross pair stop risk) because the BTC premise is WOUNDED\n  (two failed reclaims, third failed on the 22:00Z close 49547.7; remaining R:R 0.44).\nThe alt longs (HYPE/AVAX) offset a broad risk-on reclaim but the offset is not guaranteed and\n  HYPE's gain is capped at its TP; honest worst case for the macro pair alone is -35.97 (4.59%).", shape=box];
+
+  s4_funding_calendar [label="FUNDING + CALENDAR (stage-2 correction carried)\nFunding +0.0100%/8h is the venue's NEUTRAL DEFAULT PIN (interest-rate component; 155/200 ZEC\n  settlements sit there), NOT crowded longs — stage-1's 'at the cap / longs crowded' frame was\n  REFUTED (market_read §1b; ZEC settled +0.0697% on 07 Nov; the 22 Dec +28.3% squeeze ran at\n  neutral funding). The edge is GEOMETRY + TIMING, not funding crowding. The short RECEIVES the\n  pin (~+0.03% notional/24h, ~+0.12 USDT on 405) — a small tailwind, not the thesis.\nSqueeze risk is real (Binance top traders 61.4% long and ADDING; coin-OI rising, not flushed);\n  the SL above 836.22 is what respects it. Calendar CLEAN in-horizon (27 Dec 22:45Z -> 29 Dec\n  ~10:00Z): only secondary Mon 28 Dec 13:30Z/15:30Z prints + auctions; FOMC minutes 30 Dec\n  19:00Z verified OUTSIDE (research_log stage 2). No hard-veto print in the ticket's life.", shape=box];
+
+  s4_falsifier [label="FALSIFIERS (written before the outcome)\nPRIMARY: a completed 1h close ABOVE 836.22 — the double top broken, thesis dead.\nNEAR: a reclaim of the 816-819 shelf that HOLDS after a breakdown fill = the break failed\n  (23 Nov sweep pattern).\nMARKET-WIDE: BTC 1h close above 50666.6 (the live BTC short's own falsifier) — same macro bet.\nMISS CONDITION: if 787.14 breaks BEFORE any bounce to 810, the offer misses while the move runs\n  — next stage 0 EXPIRES the resting order naming the 787.14 break (bare EXPIRED, no %).\nInvalidation agrees with the falsifier: SL 848 sits above the 836.22 close line by 1.006 ATR, so\n  the stop is reached only after the read is already dead — not before it.", shape=box];
+
+  s4_forecast [label="FORECAST PATH (graphpoints.csv, appended stage 4)\nBounce ~796.8 -> 810.00 fill by 28 Dec 02:00Z (retest of the 808-814 supply), rejection,\n  break 787.14 by 28 Dec 07:00Z, acceleration through the thin 770-787 book (~$115k bids) with\n  a relief bounce (two-way coil honesty), TP 743.80 by 29 Dec 08:00Z (~32h, inside 24-36h).\nHonest intermediate rows, not a straight line. The endpoint is the forecast; the bracket must\n  survive the coil's demonstrated two-way range 787-836 without leaning on the path\n  (learning_pass §5). chart_prediction.svg drawn stage 5 from these rows + trade.toml.", shape=box];
+
+  s4_venue [label="VENUE / PLACEMENT STANDARD (execution desk's next step — NOT placed here)\nFilters verified placeable (risk_review P3 23:26Z): tick 0.0100 -> 810.00/848.00/743.80 on tick;\n  step 0.001 -> 0.500; notional 405 >= minNotional 5; PERCENT_PRICE +/-5% vs mark 796.76 ->\n  entry +1.66% inside. Conditional SL 848 (+6.43%) / TP 743.8 (-6.65%) sit outside +/-5% at\n  current mark but exit legs validate at spawn/trigger — the 6 Dec precedent (SL +7.9%, TP -8.9%)\n  placed and filled. Confirm via failureCode at placement.\nStandard: place_bracket_order (entry LIMIT + TP/SL auto-spawn on fill, OTOCO), working_type\n  MARK_PRICE, price_protect=true, GTC/GTX; verify failureCode + BOTH resting legs in the SAME\n  read (AVAX 81ms auto-spawn is the bar; BTC 15m33s / HYPE 5h09m53s naked + TAO dropped TP are\n  the failures); mirror orderIds back into trade.toml/decision_tree in the same run.\nThis desk (strategy) does NOT place and makes NO signed venue call — placement is the execution\n  desk's next step. Non-goal honoured: no signed venue calls, no level changes to the signed ticket.", shape=box];
+
+  s4_book [label="REST OF THE BOOK (director-signed, same decision)\nBTC/HYPE/AVAX KEPT per risk_review (one dated director line appended to each research_log):\n  BTC third reclaim failed on the 22:00Z close 49547.7; HYPE weakest keep, 1.10 ATR to stop, do\n  not add; AVAX 0.88 ATR to stop, 5.648 close line live, horizon 28 Dec 08:00Z. Levels unchanged.\nTAO PENDING_2026-12-27T2150Z: 181.2 LIMIT traded through on the 23:00Z bar -> PAPER FILL\n  (fill_price 181.2 added); venue FLAT (bid never placed — prior-cycle signature failure);\n  director accepted risk option (c) DO NOT PLACE NOW; SL 178.4 stands as written (no post-fill\n  amendment — thesis contract); 00:00Z re-evaluation instruction recorded. Levels NOT amended.\nSOL IDEA_2026-12-27T2239Z: DELETED (floor defended, R:R ~1.2, mid-range, same bet a third time).\n  Nothing left in IDEA.", shape=box];
+
+  dissent -> s4_ticket [label="stage 4 resolves"];
+  stage2 -> s4_ticket;
+  s4_ticket -> s4_geometry;
+  s4_ticket -> s4_dissent [label="named disagreement"];
+  s4_ticket -> s4_correlation;
+  s4_ticket -> s4_funding_calendar;
+  s4_ticket -> s4_falsifier;
+  s4_falsifier -> s4_forecast;
+  s4_ticket -> s4_venue;
+  s4_ticket -> s4_book;
+
+  // ================= EXECUTION DESK — PLACED + VERIFIED (run 2026-12-27T2220Z) =================
+  // Written 2026-12-27T23:51Z (shell clock). Model: Qwen (Alibaba Group); exact checkpoint not
+  // exposed. Prompt: execution-desk system prompt (owner of the action and the receipt). The
+  // signed stage-4 ticket was placed UNCHANGED and verified on the venue's own answer. No level
+  // was changed; trade.toml carries NO fill_price (entry unfilled). Non-goals honoured: no TAO
+  // placement, no amendments to live tickets, no transfers, no setting changes beyond the
+  // authorized leverage/margin confirmation.
+  //
+  // VENUE RECEIPT (Aster futures, account main, alias AuoCfWoCmYAuSg):
+  //   place_bracket_order (MCP wrapper) REJECTED: HTTP 400 code -1102 "Mandatory parameter
+  //   'secondDrivenId' was not sent, was empty/null, or malformed." The wrapper's OTOCO payload
+  //   is NOT accepted by this venue (the only prior successful bracket — AVAX 26 Dec — was
+  //   web-UI placed, web_st_ ids, GTE_GTC; no API placeStrategyOrder payload was in the record).
+  //   Diagnosed against the official docs (github.com/asterdex/api-docs, cloned to
+  //   artifacts/aster-api-docs) + iterative -1102 field errors. CORRECT schema discovered:
+  //     * firstDrivenId AND secondDrivenId must be PRESENT on EVERY sub-order (docs say optional;
+  //       venue validator requires them). Sentinel "0" = no driver. Entry: firstDrivenId "0",
+  //       secondDrivenId "0" (root, placed immediately). Exits: firstDrivenId "1", firstDrivenOn
+  //       "FILLED", firstTrigger "PLACE_ORDER" (spawn on entry fill).
+  //     * closePosition must be a JSON BOOLEAN (true/false), NOT the string "true"/"false".
+  //     * priceProtect must be a STRING "true"/"false" (opposite of closePosition).
+  //     * Exits keep secondDrivenId mutual-cancel: TP->"3", SL->"2", secondDrivenOn "FILLED",
+  //       secondTrigger "CANCEL_ORDER". closePosition=true, no quantity on exits.
+  //   Placed via place_strategy_order (the documented escape hatch for custom trigger wiring) —
+  //   SAME OTOCO, SAME levels, SAME protection. NOT a naked-leg fallback. 5 rejected -1102
+  //   attempts placed NOTHING (parameter validation precedes placement; ZEC openOrders []
+  //   confirmed between attempts). Accepted on the 6th call.
+  //
+  //   strategyId 40103034 | clientStrategyId ZEC-20261227T2239Z | OTOCO | WORKING | failureCode 0
+  //   venue updateTime 1798415448200 = 2026-12-27T23:50:48.200Z (placement moment)
+  //   ENTRY sub1: orderId 3045943463, clientOrderId ZEC-2239Z-ENTRY-810, SELL LIMIT 810,
+  //     qty 0.500, GTC, BOTH, status NEW, executedQty 0, time 1798415448226 = 23:50:48.226Z,
+  //     chain hash 0x38edbabc2579425adb88cbdbccd90345d654e95c5f13b2ce3dfb1bfae58539ce.
+  //   TP sub2: status PENDING (orderId 0 — spawns ONLY on entry fill), BUY TAKE_PROFIT_MARKET
+  //     stopPrice 743.8000, closePosition true, MARK_PRICE, priceProtect true, venue clientOrderId
+  //     Vg17GoDMAflQD6yXPheBIK; wiring firstDrivenId1/FILLED/PLACE_ORDER + secondDrivenId3/FILLED/CANCEL_ORDER.
+  //   SL sub3: status PENDING, BUY STOP_MARKET stopPrice 848, closePosition true, MARK_PRICE,
+  //     priceProtect true, venue clientOrderId eHrWYSyQhh970RA0AwXHv2; wiring firstDrivenId1/FILLED/
+  //     PLACE_ORDER + secondDrivenId2/FILLED/CANCEL_ORDER.
+  //   Settings: set_leverage(main,ZECUSDT,5) -> {leverage:5, maxNotionalValue:20000000};
+  //     set_margin_mode CROSSED -> -4046 "No need to change margin type." (already cross; idempotent
+  //     confirmation, no change). positionRisk ZEC: positionAmt 0.000, leverage 5, marginType cross.
+  //   Mark at placement: 797.72 (premiumIndex time 1798415484001 = 23:51:24.001Z, ~36s post-place);
+  //     pre-check mark 795.14 (23:41:56Z). Entry 810 = +1.54% vs 797.72 mark (inside +/-5% band
+  //     [757.83, 837.61]; at pre-check 795.14 band [755.38, 834.90], 810 = +1.87% inside).
+  //   VERIFIED same read 23:50:57.773Z (shell): get_strategy_open_order(OTOCO,40103034) -> entry
+  //     NEW resting @810, TP/SL PENDING spawn-on-fill; get_open_orders(ZECUSDT) -> exactly the one
+  //     entry 3045943463 NEW. This is the AVAX 81ms auto-spawn mechanism; NEXT RUN must verify the
+  //     TP/SL legs spawned (status NEW, real orderIds) after the entry fills.
+  //
+  // OBSERVATION FOR STAGE 0 (named, not smoothed): the 787.14 coil floor BROKE pre-placement —
+  //   1m bar 23:33Z low 785.55 (O790.00 C788.15), second sub-floor print 23:35Z low 786.62, then
+  //   RECLAIMED (23:34Z close 787.76; mark 797.72 at 23:51Z). This is a break-and-RECLAIM, not a
+  //   running breakdown. The break printed ~4 min BEFORE the director's 23:37:14Z signature. The
+  //   ticket's s4_falsifier MISS CONDITION ("if 787.14 breaks before any bounce to 810 the offer
+  //   misses while the move runs — next stage 0 expires it naming the break") is delegated to the
+  //   NEXT stage 0; the move did NOT run (price reclaimed), so the expiry judgment is stage 0's,
+  //   not the execution desk's. Ticket placed as signed; this print is flagged for that decision.
+  //
+  // BOOK SWEEP (read-only, pre-placement 23:42Z + post-placement 23:51Z, both confirm):
+  //   BTC TP 35589290072 (LIMIT BUY 48300) + SL 35589290073 (STOP_MARKET BUY 50720) NEW resting.
+  //   HYPE TP 2945264682 (LIMIT SELL 70.9) + SL 2946406531 (STOP_MARKET SELL 68.3) NEW resting.
+  //   AVAX TP 1692305023 (TP_MARKET SELL 6.06) + SL 1692305053 (STOP_MARKET SELL 5.63) NEW resting,
+  //     MARK_PRICE+priceProtect. (BTC/HYPE legs are CONTRACT_PRICE/priceProtect=false — pre-existing
+  //     manual legs, NOT amended; non-goal.)
+  //   TAO venue FLAT (positionAmt 0.0000, openOrders []; mark 181.76 at 23:51Z) — director decision
+  //     DO NOT PLACE TAO this run honoured. No missing leg anywhere.
+
+  s5_exec [label="EXECUTION DESK — PLACED + VERIFIED (stage 5 execution)\nZECUSDT SHORT LIMIT 0.500 @ 810.00 | TP 743.80 | SL 848.00 | 5x cross\nstrategyId 40103034 (OTOCO, WORKING, failureCode 0)\nclientStrategyId ZEC-20261227T2239Z\nentry orderId 3045943463 NEW resting @810 (executedQty 0, unfilled)\nTP/SL legs PENDING — auto-spawn on fill (AVAX 81ms mechanism), MARK_PRICE+priceProtect,\nclosePosition=true, mutual-cancel OCO wired. Placed 23:50:48.200Z, verified 23:50:57.773Z.\nMark at placement 797.72; entry +1.54% (inside +/-5% band).\nplace_bracket_order wrapper REJECTED -1102 (secondDrivenId); correct schema found via\nofficial docs + field-error iteration; placed via place_strategy_order, SAME levels/protection.\ntrade.toml UNCHANGED, no fill_price. 787.14 broke 23:33Z (785.55) then RECLAIMED — flagged for\nnext stage 0 miss-condition judgment. Book sweep: BTC/HYPE/AVAX legs resting, TAO FLAT (not placed).", shape=box];
+
+  s4_venue -> s5_exec [label="placed + verified"];
+}

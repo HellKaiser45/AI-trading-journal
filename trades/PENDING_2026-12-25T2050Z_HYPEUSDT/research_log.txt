@@ -98,3 +98,55 @@ was set under.
   in this run so the file mirrors the live bracket - otherwise a stop-out at 68.30 would
   have graded as 'SL never touched'. The original 67.3 is in the 2026-12-26T20:20Z line
   above and in decision_tree.dot.
+
+2026-12-27T22:22Z  CLASS 1  VENUE AUDIT (read-only run 2026-12-27T2220Z, fetched 22:20-22:22Z; signed calls SUCCEED): FILLED-AND-BRACKETED - position LONG 7.27 HYPEUSDT entry 68.7 (entry orderId 2943837290 BUY LIMIT placed 2026-12-25T21:05:31.276Z, maker fill 2026-12-26T04:07:20.700Z @68.70000, trade id 24475868, commission 0), mark 70.18800000, uPnL +10.81776000 USDT, 5x cross, liquidationPrice returned 0 by venue (positionRisk); TP orderId 2945264682 SELL LIMIT 70.90000 reduceOnly qty 7.27 CONTRACT_PRICE resting since 2026-12-26T09:17:13.073Z; SL orderId 2946406531 SELL STOP_MARKET 68.30000 reduceOnly qty 7.27 CONTRACT_PRICE resting since 2026-12-26T20:25:14.269Z (clientOrderId hype_sl_6830); original SL 67.30 orderId 2945264683 CANCELED 2026-12-26T20:25:16.400Z (allOrders) - the venue trail time is 20:25Z, the earlier log note '26 Dec 20:45Z trail' is ~20 min off, venue is truth; levels match trade.toml 68.7/70.9/68.3; 24h high 70.65000 low 68.56100 (ticker closeTime 22:19:19.650Z) - bracket untouched; gaps named: entry placement 21:05:31Z vs place_at 20:53:27Z (+12m), fill 04:07:20Z -> first legs 09:17:13Z = 5h09m53s unprotected; full audit docs/runs/2026-12-27T2220Z/venue_audit.md.
+
+2026-12-27T22:28Z  STAGE 0 READ (run 2026-12-27T2220Z, memory desk). Aster fapi 1h klines,
+GET https://fapi.asterdex.com/fapi/v1/klines?symbol=HYPEUSDT&interval=1h&startTime=1798228800000
+fetched 22:28:02Z, 51 candles from the 25 Dec 20:00Z placement candle; outcome_candles.csv
+refreshed (21:00Z and 22:00Z rows added). The 22:00Z row is a FORMING bar at fetch - its close
+69.833 is the last print, not a final close; close-based checks below use completed bars only.
+- Fill re-confirmed per record-format: LIMIT 68.70 first touched in the 26 Dec 04:00Z candle
+  (low 68.506); venue maker fill 04:07:20.700Z @68.70 (audit 4.2). The fill candle counts SL
+  only: low 68.506 is above both the then-standing 67.30 and the later trailed 68.30 - no
+  stop; TP 70.90 not printed in it (high 68.910).
+- Walk 26 Dec 04:00Z -> 27 Dec 22:00Z (forming): max high 70.65 (27 Dec 19:00Z) < TP 70.90;
+  min low 68.506 (the fill candle itself) > SL 68.30. Under the ORIGINAL 67.30 stop (standing
+  until the 26 Dec 20:25Z trail) the window low was never close either. No both-touch candle.
+  Bracket untouched -> KEPT PENDING. Closest approaches: TP missed by 0.25 (0.35%) at 19:00Z;
+  the trailed SL came within 0.261 (0.38%) at the 27 Dec 13:00Z low 68.561.
+- TRAIL-TIME CORRECTION (append-only; the old line stands): the 2026-12-27T09:55Z note above
+  says the SL trail 67.30 -> 68.30 happened '26 Dec 20:45Z'. Venue truth (audit 4.2, allOrders):
+  new SL leg 2946406531 placed 2026-12-26T20:25:14.269Z, old 67.30 leg 2945264683 CANCELED
+  2026-12-26T20:25:16.400Z. The trail time is 20:25Z, ~20 minutes earlier than the old note.
+  The venue timestamp is the truth; the old line is not rewritten.
+- Falsification check: 'an hourly close below 67.18' never printed (lowest completed close in
+  the window 68.795). '70.93 rejected a third time with a lower high below 69.95': the third
+  test (26 Dec 18:00Z high 70.42) was followed by closes under 69.95 - that half fired and was
+  already graded half-true on 26 Dec; the tape then answered it with a FOURTH test at 70.65
+  (27 Dec 19:00Z), a higher high than 70.42, closes 70.304/70.145/70.311 reclaiming 69.95.
+  The last two completed closes 69.947/69.887 (and forming 69.833) sit back under 69.95 by
+  0.003-0.12 - the ladder is intact (higher lows 68.506 -> 68.561 -> 69.600 -> 69.740) but
+  the top is being pressed, not broken. The discretionary line from the 09:55Z read (hourly
+  close below 68.50 exits at market) has NOT triggered: lowest completed close 68.881.
+- Forecast vs tape (graphpoints.csv): fill ~4h early (04:07 vs forecast 08:00Z); 26 Dec 14:00Z
+  leg close (69.860 vs 69.6); 26 Dec 20:00Z leg missed (69.729 vs 70.4); TP-by-27-Dec-04:00Z
+  missed (close 69.249 vs 70.9) - but the path's SHAPE (flush -> base -> return to the top) is
+  occurring ~15h late, with 70.65 now 0.35% from the target.
+- Mark: last print 69.833 = +1.65% from 68.70 (+8.24 USDT on 7.27); venue mark 22:20Z 70.188
+  = +2.17% (+10.82 USDT, audit 3). New MFE +2.84% (68.70 -> 70.65). Remaining reward 1.067
+  (1.53%), remaining risk 1.533 (2.20%) -> R:R from here 0.70. The 26 Dec trail is what keeps
+  the dollar risk small: 7.27 x 1.533 = 11.15 USDT open from mark, but only 2.91 USDT from
+  the entry.
+- MANAGEMENT: no venue action this run (stage 0 read-only; non-goal). Bracket stands.
+  Sample-size note: HYPEUSDT own record n=4 before this ticket (WIN+6.22% 28 Nov, WIN+6.27%
+  20 Dec, LOSS-3.43% 21 Nov, LOSS-4.83% 28 Nov; +4.23% gross) - a small bucket, an anecdote.
+
+2026-12-27T23:37Z  DIRECTOR DECISION (run 2026-12-27T2220Z, signed): KEEP — the weakest keep.
+The number that decided it: 1.10 ATR to the stop (0.939% / 1.101 ATR, ATR14(1h) 0.5877, mark
+68.947 at 23:26Z) — the tightest live cushion; the position round-tripped uPnL +10.818 -> +2.108
+as HYPE fell 70.19 -> 68.99. Falsifier 1h close < 67.18 never printed; discretionary 68.50-close
+line not triggered. DO NOT ADD. A 68.50 close (discretionary) or the 68.3 stop exits. Levels
+UNCHANGED (68.7 / 70.9 / 68.3); stop 68.3 resting (orderId 2946406531). Cross-liq computed
+negative (venue liquidationPrice 0 correct) — the stop, not liq, is the risk (risk_review §2).
+No venue action by this desk.

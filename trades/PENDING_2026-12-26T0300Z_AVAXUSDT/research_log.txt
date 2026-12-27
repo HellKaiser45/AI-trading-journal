@@ -88,3 +88,54 @@ harmonise them with the rest of the book). No trail: the day's low is 5.682, ATR
 0.031, and a stop under today's higher low would sit inside one ATR of a 0.1M/day book
 whose wicks are not tradeable. Discretionary line if it ever gets there: an hourly close
 below 5.648 exits at market, ahead of the MARK_PRICE stop.
+
+2026-12-27T22:22Z  CLASS 1  VENUE AUDIT (read-only run 2026-12-27T2220Z, fetched 22:20-22:22Z; signed calls SUCCEED): FILLED-AND-BRACKETED (resized) - position LONG 35 AVAXUSDT entry 5.79, mark 5.77858707, uPnL -0.39945255 USDT, 10x cross, liquidationPrice returned 0 (positionRisk); entry orderId 1689143389 BUY LIMIT 5.7900 qty 69 read back via GET /fapi/v3/order: PLACED 2026-12-24T10:21:54.681Z, maker FILLED 69 @5.7900 2026-12-26T03:56:00.150Z (trade id 7279244, commission 0) - this pins the backfill's 're-placement moment NOT in the record' to 2026-12-24T10:21:54.681Z; 34 units closed MARKET orderId 1692304843 (avax_halve_34) avg 5.7355 2026-12-26T20:24:46.950Z, realized -1.853 minus commission 0.0780028 = -1.9310028 USDT net; original 69-qty legs 1691456673 (TP 6.06) / 1691456674 (SL 5.63), placed 2026-12-26T03:56:00.231Z, CANCELED 20:25:04.500Z / 20:25:06.050Z; current legs qty 35 both NEW: TP orderId 1692305023 SELL TAKE_PROFIT_MARKET 6.0600 MARK_PRICE priceProtect=true (2026-12-26T20:24:59.874Z), SL orderId 1692305053 SELL STOP_MARKET 5.6300 MARK_PRICE priceProtect=true (20:25:02.680Z), both reduceOnly (openOrders); levels match trade.toml 5.79/6.06/5.63; 24h high 5.8360 low 5.6940 (ticker closeTime 22:16:26.700Z) - bracket untouched; full audit docs/runs/2026-12-27T2220Z/venue_audit.md.
+
+2026-12-27T22:28Z  STAGE 0 READ (run 2026-12-27T2220Z, memory desk). Aster fapi 1h klines,
+GET https://fapi.asterdex.com/fapi/v1/klines?symbol=AVAXUSDT&interval=1h&startTime=1798254000000
+fetched 22:28:02Z, 44 candles from the 26 Dec 03:00Z fill/place_at candle; outcome_candles.csv
+refreshed (21:00Z and 22:00Z rows added). The 22:00Z row is a FORMING bar at fetch - its close
+5.7400 is the last print, not a final close; close-based checks below use completed bars only.
+- Fill re-confirmed per record-format: LIMIT 5.79 first touched in the 26 Dec 03:00Z candle
+  (low 5.773); venue maker fill 03:56:00.150Z @5.79 (audit 4.3). The fill candle counts SL
+  only: low 5.773 > 5.63, no stop; TP 6.06 not printed in it (high 5.851).
+- Walk 26 Dec 03:00Z -> 27 Dec 22:00Z (forming): max high since fill 5.836 (27 Dec 18:00Z)
+  < TP 6.06; min low 5.682 (26 Dec 10:00Z) > SL 5.63. No both-touch candle. Bracket untouched
+  -> KEPT PENDING. The reconstructed thesis's invalidation (hourly close below 5.648) never
+  printed: lowest completed close 5.698 (26 Dec 09:00Z). The discretionary line is the same
+  5.648 close - not triggered.
+- Resize graded as written: the ticket carries no size field. The 69 -> 35 resize (34 units
+  closed MARKET 26 Dec 20:24:46.950Z avg 5.7355, realized -1.853 minus commission 0.0780028
+  = -1.9310028 USDT net) is venue history already journaled in the backfill and confirmed to
+  the digit by the audit; the remaining 35-unit ticket is graded on its own unchanged levels.
+  The audit also pins the backfill's missing re-placement moment: entry orderId 1689143389
+  PLACED 2026-12-24T10:21:54.681Z - inside the reconstruction window the backfill named.
+  TIME CORRECTION (append-only; old lines stand): the backfill's '20:45Z half-close' phrasing
+  is corrected by the venue's 20:24:46.950Z fill time (and the original 69-qty legs canceled
+  20:25:04.500Z / 20:25:06.050Z); this line is the correction, the old line is not rewritten.
+- Forecast vs tape (graphpoints.csv): the ladder appended at the 27 Dec 10:00Z backfill
+  (5.80 -> 5.875 by 16:00Z -> 5.92 by 20:00Z -> 5.945 by 22:00Z -> 6.06 TP by 28 Dec 08:00Z)
+  is BEHIND SCHEDULE, not refuted: actual closes 11:00Z 5.788, 16:00Z 5.756, 20:00Z 5.757,
+  forming 22:00Z 5.740 vs forecast 5.80/5.875/5.92/5.945 - the tape stalled in 5.74-5.84 and
+  the last two completed hours (5.757/5.744) plus the forming bar are back under the 5.79
+  fill. The 5.836 high (18:00Z) is the best print since fill and it rejected. The horizon
+  still runs to 28 Dec 08:00Z; the base is intact (higher lows 5.694 -> 5.704 -> 5.736 ->
+  5.740). A stall is not a refutation; the 5.648 close line is what would refute it.
+- Mark: last print 5.7400 = -0.86% from 5.79 (-1.75 USDT on 35); venue mark 22:20Z 5.77858707
+  = -0.20% (-0.399 USDT, audit 3). Remaining reward 0.320 (5.57%), remaining risk 0.110
+  (1.92%) -> R:R from here 2.91, the best of the three positional legs.
+- MANAGEMENT: no venue action this run (stage 0 read-only; non-goal). Bracket stays 6.06/5.63,
+  MARK_PRICE + priceProtect (the safer wick setting; do not harmonise with the rest of the
+  book). Book note: thinnest venue of the legs (~46k USDT 24h quote volume, audit 5) - exits
+  stay resting orders. Sample-size note: AVAXUSDT own record n=3 before this ticket
+  (LOSS-4.05% 29 Nov, bare EXPIRED 18 Oct, bare EXPIRED 24 Dec) - an anecdote, and the
+  pattern is 'bids too deep', the same pattern as TAO.
+
+2026-12-27T23:37Z  DIRECTOR DECISION (run 2026-12-27T2220Z, signed): KEEP. The number that
+decided it: 0.88 ATR to the stop (0.670% / 0.878 ATR, ATR14(1h) 0.0433, mark 5.668 at 23:26Z)
+— the closest live position to its exit; the 5.648 close line is LIVE (invalidation 1h close <
+5.648 never printed, mark 0.35% above it). Behind schedule, not refuted; horizon 28 Dec 08:00Z;
+higher-low ladder intact. A 5.648 close exits at market ahead of the 5.63 stop. DO NOT ADD.
+Levels UNCHANGED (5.79 / 6.06 / 5.63); legs resting MARK_PRICE + priceProtect (TP 1692305023 /
+SL 1692305053). Cross-liq computed negative (venue liquidationPrice 0 correct). Already halved
+69 -> 35 (-1.931 realized, booked). No venue action by this desk (risk_review §2).

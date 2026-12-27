@@ -48,3 +48,76 @@ Venue: Aster futures, GET https://fapi.asterdex.com/fapi/v3/exchangeInfo (2026-1
 - Side check: LONG, so TP 190.00 > entry 181.20 > SL 178.40 — TP and SL on the correct sides.
 - Order types supported include LIMIT / STOP_MARKET / TAKE_PROFIT_MARKET (bracket supported).
 - Signed venue calls are NOT available to this run (no API key; signature check fails). The ticket is written and given, NOT placed — no entry, TP or SL order was sent to the venue.
+
+2026-12-27T22:22Z  CLASS 1  VENUE AUDIT (read-only run 2026-12-27T2220Z, fetched 22:20-22:22Z; signed Aster fapi v3 calls SUCCEED this run - the previous cycle's 'SIGNED CALLS UNAVAILABLE' does not reproduce): ABSENT - the 181.2 ticket was NEVER placed: positionAmt 0.0000 (positionRisk), openOrders TAOUSDT = [], userTrades last 24h = [], allOrders last 24h shows ONLY the prior 179.7 ticket's three legs all CANCELED 2026-12-27T18:59:26.150Z (entry orderId 610295155 BUY LIMIT 179.700 qty 2.8 placed 10:07:31.320Z; SL orderId 610295308 STOP_MARKET 174.300; TP orderId 610295344 TAKE_PROFIT_MARKET 189.500) - no order at 181.2/190.0/178.4 exists and no TAO fill in 24h; ticker last 184.020 +0.360% 24h high 189.350 low 179.580 (closeTime 22:09:43.350Z); 1m klines since place_at 21:50Z through 22:22Z: low 183.25 high 184.20 last 184.02 - price never came within 2.05 points (1.13%) of the 181.2 bid (venue fact, not a grade); ticket remains written-not-placed, placement is the director's call; full audit docs/runs/2026-12-27T2220Z/venue_audit.md.
+
+2026-12-27T22:28Z  STAGE 0 READ (run 2026-12-27T2220Z, memory desk). Aster fapi 1h klines,
+GET https://fapi.asterdex.com/fapi/v1/klines?symbol=TAOUSDT&interval=1h&startTime=1798405200000
+fetched 22:28:02Z, 2 candles from the 27 Dec 21:00Z candle overlapping place_at 21:50Z;
+outcome_candles.csv CREATED (this folder had none). The 22:00Z row is a FORMING bar at fetch
+(close 183.840 = last print, not a final close).
+- Walk per record-format: LIMIT 181.2 never touched - 21:00Z candle low 182.670 and 22:00Z
+  (forming) low 183.510 are both above the bid. No fill, so no SL/TP grade is possible.
+  Closest approach since place_at on the audit's 1m tape: 183.25 (2.05 pts / 1.13% above the
+  bid). The 21:00Z candle's FINAL close is 183.460, not the 182.670 read at 21:49Z while the
+  bar was forming - the graphpoints.csv history row stands as the read taken; this line
+  records the final print.
+- Forecast check: the path (drift 182.67 -> 181.2 by 28 Dec 00:00Z, then climb to 190 by
+  28 Dec 12:00Z) is ~40 minutes old and its drift leg has NOT started - the tape went the
+  other way first (21:00Z final close 183.46, forming 22:00Z 183.84; 185.48 high in the
+  21:00Z bar). NOT refuted: the drift window still has ~1.5h to run, and the idea's
+  invalidation (1h close below 179.5) is 4+ points away - lowest completed close in the
+  window 183.46. The 179.58 retest low and the 180.8-181.5 zone the bid sits in are
+  untouched. KEPT PENDING.
+- Venue absence is NOT an expiry reason (manual: a folder expires because the forecast was
+  refuted, not because it is old or unplaced). The audit confirms the 181.2 bid was never
+  placed (openOrders [], userTrades [], no such order in allOrders) and that SIGNED CALLS
+  WORK this run - the prior cycle's placement blocker does not reproduce.
+- PLACE / NOT-PLACE, flagged for the director (this desk places nothing):
+  FOR placing as written: the forecast still stands; signed calls work; the bid is the
+  record's own fix for the 4 near-misses (3 TAO + AVAX 24 Dec, all bids too deep) - priced
+  ABOVE the 179.58 retest low, in the zone the tape respected; maker entry, R:R 3.14; an
+  unplaced ticket cannot fill and teaches the record nothing except another absence.
+  AGAINST / risks to price: the tape is ~1.46% above the bid and rising - if the drift to
+  181.2 does not come by 28 Dec 00:00Z the ticket's TIMING is falsified even though the idea
+  survives down to 179.5; the book is already net long (HYPE + AVAX) with the BTC short the
+  only hedge; the USDT wallet is negative (-45.34) with 566.55 available (audit D6) - margin
+  treatment is a venue fact the director must check before sizing; if placed, the bracket
+  legs must rest IMMEDIATELY (the record's named failures: BTC 15m33s and HYPE 5h09m53s
+  naked windows; AVAX's auto-spawned legs at 81ms are the standard).
+  Memory-desk recommendation: PLACE AS WRITTEN (181.2 / 190.0 / 178.4, bracket resting at
+  placement), subject to the director's margin check. Note: trade.toml carries no expire_at;
+  the 28 Dec 00:00Z fill row is a forecast, not an automatic pull deadline - if the drift
+  misses, the next stage 0 grades the timing miss against the tape and the premise on its
+  own 179.5 line. The decision and the size are the director's.
+
+2026-12-27T23:37Z  STAGE 4/5 DIRECTOR-SIGNED UPDATE (run 2026-12-27T2220Z, strategy desk writing
+the director's decision; model Qwen (Alibaba Group), checkpoint not exposed). PAPER FILL +
+VENUE DIVERGENCE recorded; the ticket LEVELS ARE NOT AMENDED (thesis contract: no post-fill
+amendment). Sources: risk_review.md §3 (P2/P4 23:26Z), learning_pass.md §4, scorecard.md §6.
+- PAPER FILL per record-format grading rules (a LIMIT fills at its limit price when price touches
+  it): the 181.2 bid was TRADED THROUGH on the 23:00Z bar — 10 x 1m bars <= 181.2 since 23:11Z,
+  venue mark 179.99 at 23:26Z (risk_review P2/P4). fill_price = 181.2 added to trade.toml [entry].
+  The position is now a FILLED paper ticket (PENDING with fill_price present), graded from 181.2.
+- VENUE DIVERGENCE (named, not smoothed): the venue is FLAT — the bid was NEVER PLACED (prior
+  cycle's signature failure; venue_audit 22:22Z confirmed positionAmt 0, openOrders [], no such
+  order ever existed). So the record carries a PAPER fill at 181.2 while the venue holds no
+  position. This cycle the director accepted the risk manager's option (c) DO NOT PLACE NOW:
+  mark 179.99 sits only 0.27% (0.49 pts) above the 179.5 falsifier with the 23:00Z bar closing
+  00:00Z — buying the falsifier test itself is not a setup. The mandate permits absence.
+- SL 178.4 STANDS AS WRITTEN for the paper ticket (no post-fill amendment). It is the twice-
+  rejected sub-ATR cushion (0.44 ATR below the 179.5 falsifier on fresh ATR 2.4771); the record
+  keeps it as written so the paper grade answers the defect honestly rather than rewriting it.
+- 00:00Z RE-EVALUATION INSTRUCTION (recorded for the next stage 0): when the 23:00Z bar closes
+  at 00:00Z — IF it closes >= 179.5, a venue placement may be considered ONLY as a NEW recorded
+  decision with SL 174.70 (1.0 ATR below the verified 177.18 floor = 26 Dec 17:00Z 1h low,
+  R:R 1.35 from 181.2); the as-written 178.4 cushion is 0.44 ATR, the twice-rejected defect.
+  IF it closes < 179.5, the premise is REFUTED — next stage 0 closes the paper ticket at market
+  (EXPIRED±%) naming the 23:00Z close as the refuting print.
+- DISAGREEMENT NAMED: stage 0 book_review (22:28Z) said PLACE AS WRITTEN — that read predates
+  the cushion finding; stage 3 (learning_pass §4) + scorecard (§6) named the 0.44-0.53 ATR
+  cushion the record rejected twice; the risk manager priced (a) as-written R:R 3.14 / 0.44 ATR,
+  (b1) 177.02 sweep trap at the 177.18 floor, (b2) 174.70 R:R 1.35, (c) skip — the director
+  followed (c). The two reads of this run disagree and both are carried; the director chose.
+- No level change, no venue placement, no signed call by this desk. The paper ticket's bracket
+  (TP 190.0 / SL 178.4) is unchanged; the next stage 0 grades it against the 00:00Z close.

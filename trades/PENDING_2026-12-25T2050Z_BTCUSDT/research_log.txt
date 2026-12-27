@@ -104,3 +104,53 @@ as yesterday's read. What the new session added: a 27 Dec high 49,914 and a high
 - Note: the folder named in the line above
   (trades/PENDING_2026-12-26T2025Z_TAOUSDT) was expired and re-priced by this run; the
   live TAO folder is PENDING_2026-12-27T1000Z_TAOUSDT. Earlier lines are not rewritten.
+
+2026-12-27T22:22Z  CLASS 1  VENUE AUDIT (read-only run 2026-12-27T2220Z, fetched 22:20-22:22Z; signed Aster fapi v3 calls SUCCEED this run): FILLED-AND-BRACKETED - position SHORT 0.010 BTCUSDT entry 49900.0 (entry orderId 35587827053 SELL LIMIT placed 2026-12-25T21:05:33.678Z, maker fill 2026-12-25T21:38:24.200Z @49900, trade id 152822254, commission 0), mark 49861.91454710, uPnL +0.38085452 USDT, 5x cross, liq 127989.74474169 (positionRisk); TP orderId 35589290072 BUY LIMIT 48300 reduceOnly qty 0.010 CONTRACT_PRICE and SL orderId 35589290073 BUY STOP_MARKET 50720 reduceOnly qty 0.010 CONTRACT_PRICE, both NEW/resting since 2026-12-25T21:53:57.175Z (openOrders); levels match trade.toml 49900/48300/50720 exactly; 24h high 50409.2 low 48931.7 (ticker/24hr closeTime 22:19:55.550Z) - bracket untouched; gaps named: venue entry placement 21:05:33Z vs place_at 20:53:32Z (+12m), fill-to-bracket window 21:38:24->21:53:57Z (15m33s) unprotected; full audit docs/runs/2026-12-27T2220Z/venue_audit.md.
+
+2026-12-27T22:28Z  STAGE 0 READ (run 2026-12-27T2220Z, memory desk). Aster fapi 1h klines,
+GET https://fapi.asterdex.com/fapi/v1/klines?symbol=BTCUSDT&interval=1h&startTime=1798228800000
+fetched 22:28:02Z, 51 candles from the 25 Dec 20:00Z placement candle; outcome_candles.csv
+refreshed (21:00Z and 22:00Z rows added). The 22:00Z row is a FORMING bar at fetch - its close
+49,593.3 is the last print, not a final close; close-based checks below use completed bars only.
+- Fill re-confirmed per record-format: LIMIT 49,900 first touched in the 25 Dec 21:00Z candle
+  (high 50,060.0); venue maker fill 21:38:24.200Z @49,900 (audit 4.1). The fill candle counts
+  SL only: high 50,060.0 < 50,720, no stop; TP not printed in it either (low 49,373.1).
+- Walk 25 Dec 21:00Z -> 27 Dec 22:00Z (forming): max high 50,409.2 (27 Dec 17:00Z) < SL 50,720;
+  min low 48,647.3 (26 Dec 10:00Z) > TP 48,300. No candle touches both. Bracket untouched ->
+  KEPT PENDING.
+- Falsification check, named prints: the primary line 'an hourly close above 50,666.6' has NOT
+  printed - highest completed hourly close 50,183.7 (27 Dec 18:00Z). The secondary line 'a
+  reclaim of 49,900 that holds' fired a SECOND time: 27 Dec 17:00/18:00/19:00 closes
+  50,159.4 / 50,183.7 / 50,180.1 (three consecutive hours above 49,900 and 50,000), then the
+  20:00Z candle traded 49,660.0 and closed 49,744.1 - the reclaim failed inside one hour, the
+  same shape as the 25-26 Dec reclaim the 2026-12-26T20:20Z read graded 'half-falsified then
+  re-confirmed'. 21:00Z closed 49,638.4; the forming 22:00Z bar tagged 49,906.2 and is back at
+  49,593.3. The premise is wounded twice, not refuted: the 50,666.6 / 51,057 supply shelf has
+  not been reclaimed on a close and the stop level is untouched.
+- Structure note for the director: the 25 Dec swing high 50,267.4 was TAKEN OUT at 17:00Z
+  (50,409.2) - a higher high against the short, so the prior read's 'trail only once a lower
+  high forms' condition now points the other way. 50,409.2 sits 0.51% under the 50,666.6
+  falsification print and 0.61% under the 50,720 SL. What kills this ticket: a completed
+  hourly close above 50,666.6, or a third 49,900 reclaim that holds. Neither has printed.
+  If the forming 22:00Z bar closes above 49,900 that is the start of the third reclaim -
+  next stage 0 must check it first.
+- Forecast vs tape (graphpoints.csv): fill came ~9h EARLY (25 Dec 21:38 vs forecast 26 Dec
+  06:00Z); the 26 Dec 12:00Z leg landed (close 49,229.9 vs 49,300 forecast); the 18:00Z leg
+  missed (49,609.6 vs 48,800); the TP-by-27-Dec-00:00Z leg missed outright (close 49,211.6 vs
+  48,300; TP never printed, closest approach 48,647.3, 0.72% above it). Direction right for a
+  day, distance and timing wrong after: MFE +2.51% (49,900 -> 48,647.3) was banked by nobody.
+- Mark: last print 49,593.3 = +0.61% from the 49,900 fill (+3.07 USDT on 0.010); venue mark
+  22:20Z 49,861.91 = +0.08% (+0.38 USDT, audit 3). Remaining reward 1,293.3 pts (2.61%),
+  remaining risk 1,126.7 pts (2.27%) -> R:R from here 1.15.
+- MANAGEMENT: no venue action this run (stage 0 read-only; non-goal). Bracket stands as
+  written. Sample-size note: BTCUSDT own record n=5 (1W/4L, -4.74% gross) before this ticket;
+  this is the 6th - still a small bucket, an anecdote, not a bucket to size by.
+
+2026-12-27T23:37Z  DIRECTOR DECISION (run 2026-12-27T2220Z, signed): KEEP. The number that
+decided it: the third 49900 reclaim FAILED ON THE CLOSE — 22:00Z completed close 49547.7 <
+49900 (the 22:16Z wick 49906.2 did not hold); falsifier 1h close > 50666.6 not printed. A
+winning short whose falsifier just failed, in a risk-off tape, is not a cut. Remaining R:R from
+the 23:26Z mark 49039.7 is 0.44 (the cost of having been right early); optional trail toward the
+50183.7 reclaim high is management, not a cut. Levels UNCHANGED (49900 / 48300 / 50720); stop
+50720 resting (orderId 35589290073). This leg is the macro bet the new ZEC short is sized against
+(risk_review §2/§4). No venue action by this desk.

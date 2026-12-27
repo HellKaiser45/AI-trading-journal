@@ -20,4 +20,12 @@ digraph decision {
   forecast [label="FORECAST PATH (graphpoints.csv)\nDrift 182.67 -> 181.20 over 27 Dec 22:00Z - 28 Dec 00:00Z (fill in the 00:00Z row), then\na climb to 190.00 by 28 Dec 12:00Z. Drawn orange from the 21:00Z now line in\nchart_prediction.svg. Entry yellow, TP green, SL red, support 179.6-180.0 light green,\nresistance 189.35-190.57 light red, invalidation 179.5 dashed grey.\nR:R 3.14, place_at 2026-12-27T21:50:00Z."];
 
   read -> research -> learning -> ticket -> venue -> forecast;
+
+  // ==== STAGE 4/5 DIRECTOR-SIGNED UPDATE (run 2026-12-27T2220Z, ~2026-12-27T23:37Z) ====
+  // Model Qwen (Alibaba Group), checkpoint not exposed; strategy desk writing the director's
+  // signed decision. Levels NOT amended (thesis contract). Sources: risk_review §3, learning_pass
+  // §4, scorecard §6.
+  s4_update [label="PAPER FILL + VENUE DIVERGENCE (levels unchanged)\nPAPER FILL per record-format (LIMIT fills on touch): the 181.2 bid was traded through on the\n  23:00Z bar — 10 x 1m bars <= 181.2 since 23:11Z, venue mark 179.99 at 23:26Z. fill_price 181.2\n  added to trade.toml [entry]; the paper ticket is now graded from 181.2.\nVENUE DIVERGENCE: the venue is FLAT — the bid was NEVER PLACED (prior-cycle signature failure;\n  venue_audit 22:22Z positionAmt 0 / openOrders []). Record carries a paper fill; venue holds none.\nThis cycle the director accepted risk option (c) DO NOT PLACE NOW: mark 179.99 is 0.27% (0.49 pts)\n  above the 179.5 falsifier with the 23:00Z bar closing 00:00Z — buying the falsifier test is not\n  a setup; the mandate permits absence.\nSL 178.4 STANDS AS WRITTEN for the paper ticket (no post-fill amendment) — the twice-rejected\n  0.44 ATR cushion, kept so the paper grade answers the defect honestly.\n00:00Z RE-EVALUATION: if the 23:00Z bar closes >= 179.5, a venue placement may be considered ONLY\n  as a NEW decision with SL 174.70 (1.0 ATR below the verified 177.18 floor, R:R 1.35); if it\n  closes < 179.5 the premise is refuted — next stage 0 closes the paper ticket at market\n  (EXPIRED±%) naming the 23:00Z close.\nDISAGREEMENT NAMED: stage 0 book_review (22:28Z) said PLACE AS WRITTEN (pre-cushion-finding);\n  stage 3 + scorecard named the cushion; risk priced (a) 3.14 R:R / 0.44 ATR, (b1) 177.02 sweep\n  trap at the 177.18 floor, (b2) 174.70 R:R 1.35, (c) skip — director followed (c).", shape=box];
+
+  forecast -> s4_update;
 }
