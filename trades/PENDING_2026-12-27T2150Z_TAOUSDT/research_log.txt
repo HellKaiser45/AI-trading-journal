@@ -1,0 +1,50 @@
+THESIS — TAOUSDT LONG (cycle 002)
+Expect a pullback into the 180.8-181.5 zone (the 26 Dec breakout shelf, above the 179.58 retest low) to fill a resting bid, then a continuation of the 26 Dec base breakout back to the 190.00 supply high. Invalidation (idea dead): a 1h close below 179.50 — the breakout returns inside the base and the 26 Dec spike is a failed spike. Stop 178.40 sits below both the 179.58 retest low and the 179.50 invalidation.
+Chart data source / timeframe: Aster futures fapi 1h klines for TAOUSDT, read 2026-12-27T21:49Z (public /fapi/v1/klines), 1h bars 2026-12-25T22:00Z -> 2026-12-27T21:00Z (last bar still forming, close 182.67). Cross-checked off the venue endpoint.
+
+DATA CHECKED
+- news: none scheduled inside the ticket that touches TAO specifically; nearest macro print is the 30 Dec 19:00Z FOMC minutes (meeting of 8-9 Dec, +25bp to 4.00-4.25% on 9 Dec, 12-0). No token unlock in the window. (Class 2)
+- prices: 1h/4h/1d klines — 26 Dec expansion to 190.57 (largest 4h volume since 4 Dec), 27 Dec retest low 179.58 on the 26 Dec shelf 179.77, second push 189.35 (13:00Z) rejected, last 182.67 on two red hours. 24h range 179.58-189.35, 86.6 pctile of the 30d range. Funding +0.005%/4h (23rd pctile of its own norm), basis -10.2 bp (perp discount), bid/ask ~5.5 bps, 24h quote volume ~1.5M. (Class 1)
+- other assets: BTC 49.5k mid-range, Crowd pricing ~40% odds BTC above 50k on 30 Dec (Polymarket strike ladder). (Class 1/4)
+- forums: none fetched.
+- tokenomics: Bittensor burns ~1,000 TAO/day from subnet pools since 16 Dec; net issuance cut 3,600 -> 2,600/day; >11,000 burned by 27 Dec. (Class 5)
+
+LINKS
+- https://fapi.asterdex.com/fapi/v1/klines?symbol=TAOUSDT&interval=1h (Class 1, price geometry)
+- https://fapi.asterdex.com/fapi/v3/exchangeInfo (Class 1, venue filters)
+- https://www.federalreserve.gov/newsevents/2026-december.htm (Class 2, FOMC minutes 30 Dec 19:00Z)
+- https://coinmarketcap.com/ (cmc-ai/bittensor) and https://shizzyunchained.com/subnet-news/2026-12-27 (Class 5, TAO burn)
+- https://www.sharpe.ai/open-interest and /funding-rates (Class 1, cross-venue OI and funding, proxt)
+- https://gamma-api.polymarket.com (Class 4, BTC strike ladder / Fed odds)
+
+NOT FOUND / NOT REACHED (carried from this run's research)
+- Aster publishes no per-symbol historical open interest, no long/short ratio, no liquidation feed, no allForceOrders; every Aster OI delta here is third-party (Sharpe) and every LSR is a Binance proxy.
+- No order-book depth/heatmap numbers fetched; no Farside ETF-flow table; CME FedWatch not reachable (JS).
+
+--- STAGE 3 LEARNING PASS (appended 2026-12-27T21:49Z) ---
+
+Read: this journal's own past recap.md / review.md on TAO and on the same geometry, and the stats over all 108 folders in trades/.
+
+1) TWO TAO LIMITS AT ~179.7 WENT UNFILLED. Precisely, three consecutive TAOUSDT LONG LIMITs were pulled unfilled while their own targets were reached:
+   - EXPIRED_2026-12-26T1600Z_TAOUSDT: bid 175.5, TP 190.0, SL 168.3 — never filled (lowest print 177.18, 0.96% above the bid); TP 190.0 printed at 190.57 within ~3h of placement.
+   - EXPIRED_2026-12-26T2025Z_TAOUSDT: bid 178.2, TP 189.5, SL 174.3 — never filled (lowest print 179.58, 0.77% too deep); market then ran to 184.94.
+   - EXPIRED_2026-12-27T1000Z_TAOUSDT: bid 179.7, TP 189.5, SL 174.3 — never filled (lowest print 183.70, ~4 points away); high 189.35 came within 0.15 of the TP without the entry ever filling.
+   Sample: 3 TAO tickets (an anecdote, not a bucket), all unfilled, 0 P&L, and all three with the read right and the entry priced for a pullback that did not come. The consistent signature: a passive bid 0.8-1.4% under the market in a leg that is still expanding (volume + coin OI rising) misses because the expansion happens first. Carded with AVAX 24 Dec (bid 5.79, low 5.868, 1.35% too deep) that is 4 near-misses on the same geometry in ~72h.
+
+2) LIMIT vs STOP entries, graded by this record (all 108 folders, trade.toml entry type x outcome):
+   - LIMIT: 69 tickets -> 66 resolved (3 PENDING). Of the 66: 14 WIN, 31 LOSS, 5 EXPIRED+/-% (filled then closed at market), 16 bare EXPIRED (never filled, pulled). Fill rate 50/66 = 76%; win rate among the 50 fills = 14/50 = 28%; 16/66 = 24% never filled at all. Sample size 66 — a real bucket, not an anecdote.
+   - STOP_MARKET: 37 tickets -> 37 resolved: 12 WIN, 9 LOSS, 5 EXPIRED+/-% (triggered then closed at market), 11 bare EXPIRED (never triggered). Fill rate 26/37 = 70%; win rate among the 26 fills = 12/26 = 46%. Sample size 37.
+   - MARKET: 2 tickets, both WIN (an anecdote, n=2).
+   Read: on this record the stop-entry bucket has graded materially better than the limit bucket (46% vs 28% win rate among fills), at the cost of taker fees+slippage that the ticket's R:R does not show, and both buckets miss ~1 in 4-5 times. Limit entries are not "cheaper" in the record when the missed-fill selection (the market running without you) is counted.
+
+3) What the record changes for THIS ticket: the desk's own note is the lesson applied — place the bid ABOVE the retest low (179.58) this time, not under it. Two TAO bids at ~179.7 and a third at 175.5 all sat below the level the retracement actually respected. A limit at 181.2 (1.6 points over the 179.58 low, inside the 180.8-181.5 zone) is the first TAO bid in this book placed where the tape, not the fib, says the retrace turned. It still keeps the ticket a maker order (no taker cost), and the R:R (3.14) is high enough that a stop-entry substitute is not obviously better on this geometry. Kept as LIMIT, priced higher.
+
+--- STAGE 4 VENUE CHECK (appended 2026-12-27T21:49Z) ---
+Venue: Aster futures, GET https://fapi.asterdex.com/fapi/v3/exchangeInfo (2026-12-27T21:48Z), symbol TAOUSDT, status TRADING, PERPETUAL.
+- tickSize 0.010 (pricePrecision 3): entry 181.20, TP 190.00, SL 178.40 all sit on the 0.01 tick.
+- LOT_SIZE minQty 0.0010, stepSize 0.0010; MARKET_LOT_SIZE minQty 0.0010.
+- MIN_NOTIONAL 5 USDT: one full position at ~181.2 needs qty >= 0.0276 TAO to clear 5 USDT (record trade.toml has no size field).
+- PERCENT_PRICE multiplierUp 1.05 / multiplierDown 0.95 vs mark: entry -1.5%, TP +3.3% (under 190.57 spike high), SL -2.9% — all inside the band.
+- Side check: LONG, so TP 190.00 > entry 181.20 > SL 178.40 — TP and SL on the correct sides.
+- Order types supported include LIMIT / STOP_MARKET / TAKE_PROFIT_MARKET (bracket supported).
+- Signed venue calls are NOT available to this run (no API key; signature check fails). The ticket is written and given, NOT placed — no entry, TP or SL order was sent to the venue.

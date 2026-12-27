@@ -1,0 +1,23 @@
+digraph decision {
+  rankdir=TB;
+  node [shape=box, fontname="Helvetica"];
+
+  // Run identity: model Claude (Anthropic, agentic Claude Code runtime); prompt =
+  // agent/trading-manual/SKILL.md (+ record-format.md, strategies.md, sources.md read at
+  // the stages that name them). Run cycle 002, stages 3-5, 2026-12-27T21:45Z -> 21:50Z.
+  // Data: Aster fapi public klines + exchangeInfo (read 2026-12-27T21:48Z).
+
+  read [label="THE READ (chart the desk read, TAOUSDT 1h, Aster)\n26 Dec expansion bar 190.57 on the largest 4h volume since 4 Dec, taking out the~5-week\nbase and the 19 Dec high 182.81. 27 Dec retest low 179.58 held the 26 Dec breakout shelf\n(179.77); second push to 189.35 (13:00Z) and 188.32 (19:00Z) rejected; two red hours into\n182.67. Support 179.6-180.0, then 167.2. Resistance 189.35 / 190.57; base measures to ~200.\nThe level the idea leans on: 179.6-180.0. Refutes me: 1h close below 179.5."];
+
+  research [label="WHAT RESEARCH ADDS\nClass 1: funding +0.005%/4h (23rd pctile, below norm), basis -10.2 bp perp discount,\ncross-venue OI +5.6% coins / +9.4% USD into a -1.54% day, taker 0.60 (sellers hitting\nbids), 86.6 pctile of 30d range. Class 2: FOMC minutes 30 Dec 19:00Z is the only\nhigh-impact print and sits after the forecast TP (28 Dec 12:00Z). Class 5: ~1,000 TAO/day\nburned since 16 Dec, net issuance 3,600 -> 2,600/day. Class 4: crowd ~40% odds BTC > 50k\non 30 Dec. Nothing in research contradicts the chart; the perp discount and below-norm\nfunding lean mildly against a crowded long."];
+
+  learning [label="STAGE 3 LEARNING PASS (record)\nTAO: three consecutive LONG LIMITs (175.5, 178.2, 179.7) expired UNFILLED while targets\nprinted/reached (190.57, 184.94, 189.35) — an anecdote (n=3), same signature: bids too\ndeep in an expanding leg.\nAll 108 folders by entry type: LIMIT n=66 resolved -> 76% fill, 28% win among fills,\n24% never filled; STOP_MARKET n=37 -> 70% fill, 46% win among fills; MARKET n=2 (both\nWIN, anecdote). Stop entries have graded better but pay taker+slippage.\nApplied here: bid ABOVE the retest low (179.58), not under it — the one change the record\nasks for on this geometry."];
+
+  ticket [label="DECISION — AGREE WITH THE DESK, PRICED IN THE ZONE\nTAOUSDT LONG LIMIT 181.2 | TP 190.0 | SL 178.4 | R:R (190.0-181.2)/(181.2-178.4)=3.14\nLONG: TP 190.0 > entry 181.2 > SL 178.4, sides correct.\nEntry 181.2 sits in the desk's 180.8-181.5 zone, 1.6 pts above the 179.58 retest low.\nSL 178.4 is 1.4 pts below the 179.5 invalidation and 1.2 pts below the 179.58 low.\nTP 190.0 just under the 190.57 spike high (resistance 189.35-190.57).\nNo change to the desk's levels. Entry is a LIMIT: maker fee, and the record says the price\n(taken slightly higher, not deeper) is the fix, not the order shape — a stop entry would\npurchase breakout continuation at a worse R:R and pay taker.\nDisagreement check: chart, research and record do not contradict each other here; where\nweak they lean the same way (record says bid higher; desk already moved the entry up)."];
+
+  venue [label="VENUE FILTER (Aster fapi /fapi/v3/exchangeInfo, 21:48Z)\nTAOUSDT TRADING, PERPETUAL. tickSize 0.010 -> 181.20 / 190.00 / 178.40 on tick.\nminQty 0.0010, stepSize 0.0010; MIN_NOTIONAL 5 USDT (needs >=0.0276 TAO at ~181.2).\nPERCENT_PRICE 0.95-1.05 vs mark: entry -1.5%, TP +3.3%, SL -2.9% — all inside.\nLIMIT + reduce-only TP/SL bracket supported.\nSIGNED CALLS UNAVAILABLE this run (no key, signature fails) -> ticket NOT placed."];
+
+  forecast [label="FORECAST PATH (graphpoints.csv)\nDrift 182.67 -> 181.20 over 27 Dec 22:00Z - 28 Dec 00:00Z (fill in the 00:00Z row), then\na climb to 190.00 by 28 Dec 12:00Z. Drawn orange from the 21:00Z now line in\nchart_prediction.svg. Entry yellow, TP green, SL red, support 179.6-180.0 light green,\nresistance 189.35-190.57 light red, invalidation 179.5 dashed grey.\nR:R 3.14, place_at 2026-12-27T21:50:00Z."];
+
+  read -> research -> learning -> ticket -> venue -> forecast;
+}
