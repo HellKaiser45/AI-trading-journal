@@ -1,0 +1,22 @@
+digraph decision {
+  rankdir=TB;
+  node [shape=box, fontname="Helvetica"];
+
+  // Run identity: model Claude (Anthropic, agentic Claude Code runtime); prompt =
+  // agent/trading-manual/SKILL.md (+ record-format.md, strategies.md, sources.md read at
+  // the stages that name them). Skills read this run: typesafe-ai, browsermcp-power-user.
+  // Run 2026-12-27T09:50Z -> 10:00Z. This folder is a BACKFILL of a live position that
+  // had no folder. Data: Aster fapi public klines + the 2026-12-26T20:12Z venue snapshot.
+
+  backfill [label="WHY THIS FOLDER EXISTS NOW\\nAVAXUSDT LONG 35 @ 5.79 has been open on the venue since 2026-12-26T03:00Z with no\\nfolder in trades/. The last two runs both flagged it as an open record defect and neither\\nfixed it. This run touched the leg (management read) so the record is written now.\\nSix files + outcome_candles.csv, all from venue data. The thesis is a RECONSTRUCTION -\\nthe leg was opened with no written reason - and is labelled as such in research_log.txt\\nand below."];
+
+  facts [label="WHAT IS VENUE FACT\\n- position LONG 69 -> 35 units, entryPrice 5.79, 10x cross, 26 Dec 20:45Z half-close\\n  (sold 34 at 5.7355, realised -1.853, commission -0.078, net -1.931 USDT)\\n- bracket TP 6.06 / SL 5.63, MARK_PRICE triggers, priceProtect on, orderIds\\n  1692305023 / 1692305053 after the resize\\n- the 5.79 bid was first touched in the 2026-12-26T03:00Z candle\\n\\nWHAT IS RECONSTRUCTION\\n- place_at 2026-12-26T03:00Z: the ticket was demonstrably re-placed between the\\n  2026-12-25T15:31Z pull of the parent ticket and this fill; the fill candle is the\\n  earliest provable moment, anything earlier would be invented\\n- the thesis text: this run's read of the tape, inheriting the parent ticket's\\n  invalidation (an hourly close below 5.648)"];
+
+  read [label="THE READ, 2026-12-27T09:55Z\\nA converging base under 6.06 and above 5.63 since the 23 Dec higher low 5.648. The 5.79\\nentry sits on the 5.710-5.776 shelf that carries most of the recent hourly volume; the\\n5.63 stop sits under the 5.648 higher low; the 6.06 target is the top of the range that\\nhas capped three rallies.\\nSince the fill: high 5.851 (the fill candle), low 5.682 (26 Dec 10:00Z), and today a\\nhigher-low ladder 5.694 -> 5.704 -> 5.708 -> 5.732 -> 5.748 -> 5.756 -> 5.776 with the\\n08:00Z hour tagging 5.797. Lowest hourly close since the fill: 5.698.\\nThinnest book in the portfolio: 0.1M USDT of 24h quote volume against BTC 234M. That is\\nwhy the exits must stay resting orders and why a tight stop here is untradeable noise."];
+
+  state [label="STAGE 0 GRADE AT 09:55Z\\nwalk 2026-12-26T03:00Z -> 2026-12-27T09:00Z, 31 candles, 1h (outcome_candles.csv)\\nTP 6.06 never touched (3.6% above the high); SL 5.63 never touched (0.9% below the low).\\nMark 5.7773: -0.22% from the 5.79 fill, uPnL -0.44 USDT on 35 units.\\nRemaining R:R from the mark: 0.2827 / 0.1473 = 1.92 - the best it has been on this leg\\n(it was 1.70 at entry and 1.70 again after the halving).\\nAVAXUSDT history in this journal before now: LOSS-4.05% (29 Nov), EXPIRED (18 Oct),\\nEXPIRED-2026-12-24 (never filled, target printed 5.2h after placement). Net negative, and\\nuntil today the only leg in the book with nothing written down."];
+
+  decision [label="DECISION: NO CHANGE\\n- keep TP 6.06 / SL 5.63 and keep MARK_PRICE + priceProtect (the safer settings in a\\n  wick, not the riskier ones - do not harmonise them with the rest of the book)\\n- no trail: the day low 5.682 and ATR14(1h) 0.031 mean a stop under today's higher low\\n  would sit inside one ATR of a 0.1M/day book. That is the failure mode the record keeps\\n  paying for (ASTERUSDT 0.3995, and the TAO 181.0 option rejected on 26 Dec)\\n- NO CLOSE. It is 0.76% below entry, half-sized, the smallest leg, and the only one in\\n  the book with a live higher-low ladder that has not already run its distance. Selling the\\n  top of its own day range would be the worst of both worlds\\n- discretionary line, written down so a later run does not have to re-derive it: an hourly\\n  close below 5.648 exits at market, ahead of the MARK_PRICE stop"];
+
+  backfill -> facts -> read -> state -> decision;
+}

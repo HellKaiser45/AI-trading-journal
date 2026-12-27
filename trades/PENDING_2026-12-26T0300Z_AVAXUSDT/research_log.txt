@@ -1,0 +1,90 @@
+BACKFILL 2026-12-27T10:00Z (agent: Claude, Anthropic; pipeline agent/trading-manual/SKILL.md;
+TypeSafe skills read this run: typesafe-ai, browsermcp-power-user).
+SYMBOL AVAXUSDT. This folder is a BACKFILL, not a fresh ticket. The position has been open
+on the venue since 2026-12-26T03:00Z and had no folder in trades/ - it was flagged as an
+open record defect by the last two runs (EXPIRED_2026-12-26T1600Z_TAOUSDT research_log,
+2026-12-26T20:20Z, "a position the record cannot see is a position the record cannot
+learn from"). This run touched the leg, so the record is written now, from venue data.
+Data source + timeframe: Aster fapi klines, 1h (chart interval 1h), 168 bars,
+2026-12-20T10:00Z -> 2026-12-27T09:00Z, fetched 2026-12-27T09:55Z from
+https://fapi.asterdex.com/fapi/v1/klines?symbol=AVAXUSDT&interval=1h&limit=170
+
+WHAT IS VENUE FACT AND WHAT IS RECONSTRUCTION
+- venue fact (read-only account snapshot 2026-12-26T20:12Z): position LONG 69 -> halved to
+  35 units at 20:45Z, entryPrice 5.79, 10x cross, TP 6.06 / SL 5.63 as MARK_PRICE
+  triggers with priceProtect on (orderIds 1692305023 / 1692305053 after the resize).
+- venue fact (fills in the same snapshot): the half-close sold 34 at avg 5.7355,
+  cumQuote 195.007, REALIZED_PNL -1.853 and COMMISSION -0.078 = -1.931 USDT net.
+- venue fact (klines): the 5.79 bid was first touched in the 2026-12-26T03:00Z candle.
+- RECONSTRUCTION: the moment the ticket was placed a second time is NOT in the record.
+  The parent ticket (EXPIRED_2026-12-24T0935Z_AVAXUSDT, same 5.79 / 6.06 / 5.63 geometry)
+  was placed 2026-12-24T09:46:29Z and pulled 2026-12-25T15:31:54Z; the position exists, so
+  the bid was re-placed somewhere between those two moments and the 03:00Z fill. place_at
+  is set to the fill candle 2026-12-26T03:00:00Z, which is the earliest moment the record
+  can prove. Anything earlier would be invented.
+- RECONSTRUCTION: the written THESIS below is this run's read of the venue tape plus the
+  parent folder's read, not a reason that existed when the order was placed. The leg was
+  opened with no written reason. That is the defect this file repairs and it is stated in
+  the file rather than smoothed over.
+
+THESIS (as reconstructed 2026-12-27T09:55Z)
+AVAX has been building a converging base under 6.06 and above 5.63 since the 23 Dec higher
+low 5.648. The 5.79 bid sits on the 5.710-5.776 shelf that held most of the recent hourly
+volume, the stop 5.63 sits under the 5.648 higher low that the whole base rests on, and
+the target 6.06 is the top of the range that has capped three rallies. INVALIDATION: an
+hourly close below 5.648 (the 23 Dec 16:00Z higher low) - the line the parent ticket named
+and the line this one inherits.
+
+2026-12-27T09:55Z  CLASS 1  Positioning and price geometry - the venue's own klines
+- Aster AVAX 24h ticker 09:55Z: last 5.777, +1.40% 24h, high 5.800, low 5.682, quote
+  volume 0.1M USDT. This is by far the thinnest book of the six legs (BTC 234M, SOL 41M,
+  ZEC 7.6M, HYPE 7.3M, TAO 1.9M) - a position of ~200 USDT notional in a 100k/day market,
+  so the exit has to be a resting order (it is) rather than a market order.
+- funding lastFundingRate +0.0100% (next 16:00Z), mark 5.7773.
+- Since the fill (26 Dec 03:00Z): high 5.851 (the fill candle), low 5.682 (26 Dec 10:00Z).
+  Today's ladder of higher lows: 5.694 (03:00Z) -> 5.704 -> 5.708 -> 5.732 -> 5.748 ->
+  5.756 -> 5.776 (09:00Z), with the 08:00Z hour tagging 5.797.
+- Lowest hourly close since the fill 5.698 - the 5.648 invalidation has never been close.
+- ATR14(1h) 0.0311 = 0.54% of 5.777.
+- Aster AVAX tick 0.0010, stepSize 1, MIN_NOTIONAL 5: 6.06 / 5.63 legal for a 35-unit clip.
+- SIZE (venue record, not a trade.toml field): 35 units after the 26 Dec 20:45Z half-close,
+  ~202 USDT notional, 10x cross, ~40 USDT initial margin. The leg was originally 69 units
+  and was halved because it was the only losing leg in a book that was already net long.
+
+2026-12-27T09:55Z  CLASS 1  The 26 Dec half-close, graded honestly
+The trim sold 34 units at 5.7355 for a net -1.931 USDT. On the same tape it removed half
+the leg's dollar risk (11.04 -> 5.60 USDT to the stop) and half its notional from a book
+that became net long with every new ticket. Whether it was right cannot be settled yet:
+the price is now 5.777, i.e. 0.72% above the trim price, so the remainder is slightly
+better off than the part that was sold. Recorded as observation, not as a verdict.
+
+2026-12-27T09:55Z  CLASS 2  Scheduled catalysts: 27 Dec 2026 is the Sunday of a US
+holiday weekend. No AVAX-specific unlock, upgrade or listing was found by the last two
+runs' searches and none was looked for beyond the venue tape in this book-review run.
+Logged as not found rather than guessed.
+2026-12-27T09:55Z  CLASS 3 / 4 / 5: no wire, prediction market or on-chain read was
+fetched for AVAX in this run. Not found.
+
+2026-12-27T09:55Z  CLASS 6  Learning pass - what this symbol has already cost the record
+- LOSS-4.05%_2026-11-29T0932Z_AVAXUSDT (stopped out)
+- EXPIRED_2026-10-18T1730Z_AVAXUSDT (never filled)
+- EXPIRED_2026-12-24T0935Z_AVAXUSDT (never filled; the target printed 5.2h after placement
+  while the bid sat 1.35% too deep - the first of the three near-misses this journal's
+  current TAO ticket is priced against)
+AVAXUSDT is therefore net negative in this journal and the only leg in the book with no
+written reason until now. Sample of three: an anecdote. The pattern is "bids too deep",
+the same pattern as TAO.
+
+2026-12-27T10:00Z  STAGE 0 READ (this run)
+Walk from the fill candle 2026-12-26T03:00Z to 2026-12-27T09:00Z, 31 candles, 1h,
+outcome_candles.csv written. High 5.851, low 5.682. TP 6.06 never touched (3.6% above the
+high), SL 5.63 never touched (0.9% below the low). Mark 5.7773 = -0.22% from the 5.79
+fill, uPnL -0.44 USDT on 35 units (the -1.93 USDT realised on the half is already booked).
+Remaining R:R from the mark: reward 0.2827 / risk 0.1473 = 1.92 - the best it has been on
+this leg.
+MANAGEMENT: NO CHANGE. The bracket stays at 6.06 / 5.63, the triggers stay MARK_PRICE with
+priceProtect on (they are the safer setting in a wick, not the riskier one; do not
+harmonise them with the rest of the book). No trail: the day's low is 5.682, ATR(1h) is
+0.031, and a stop under today's higher low would sit inside one ATR of a 0.1M/day book
+whose wicks are not tradeable. Discretionary line if it ever gets there: an hourly close
+below 5.648 exits at market, ahead of the MARK_PRICE stop.

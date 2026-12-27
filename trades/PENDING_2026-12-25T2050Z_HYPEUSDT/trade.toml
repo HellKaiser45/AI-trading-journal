@@ -10,7 +10,7 @@ fill_price = 68.7
 
 [exit]
 tp       = 70.9
-sl       = 67.3
+sl       = 68.3
 
 [schedule]
 place_at  = 2026-12-25T20:53:27Z

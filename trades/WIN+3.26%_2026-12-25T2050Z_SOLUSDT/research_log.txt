@@ -50,3 +50,27 @@ https://www.coinglass.com/
 https://www.sharpe.ai/market-brief
 https://www.financialjuice.com/home
 https://cryptopanic.com/
+
+2026-12-26T20:20Z  STAGE 0 READ (run 2026-12-26T2025Z), Aster fapi 1h klines, 25 candles
+from the 20:00Z placement candle, outcome_candles.csv rewritten.
+Fill located at 25 Dec 22:00Z. Since the fill: max high 61.83, min low 59.53.
+- SL 62.70 never touched (1.39% above the window high). TP 59.45 NOT TOUCHED - the
+  window low 59.53 missed it by 0.13%. Bracket untouched -> KEPT PENDING.
+- MFE (61.45 -> 59.53) = +3.12%. Mark at 20:20Z 60.13 = +2.15%.
+- Remaining reward to TP 1.14%, remaining risk to SL 4.27% -> R:R from here 0.27, the
+  worst in the book. The trade has banked 2.15% and needs only 1.2% more, while the
+  standing stop still carries 4.3% of risk.
+- The read's own falsification line - 'an hourly close above 62.64, or a reclaim of
+  62.24 that holds for two hours' - has NOT printed. The highest hourly close since
+  the fill is 61.38. The vwap168 59.44 target the thesis names is untouched. The read
+  stands; what has changed is only the payoff.
+- MANAGEMENT: TRAIL THE STOP 62.70 -> 61.90, just above the 25 Dec 23:00 swing high
+  61.83 (Aster) - the last high of the sequence that this short sold. Open risk falls
+  from 8.13 x (62.70 - 60.13) = 20.9 USDT to 8.13 x (61.90 - 60.13) = 14.4 USDT, and the
+  dollar risk to the original stop was 10.2 USDT from the entry. TP 59.45 UNCHANGED.
+- Why 61.90 and not a breakeven stop at 61.55: 61.90 is a level the tape actually made,
+  and a break of it means the lower-high sequence is over. 61.55 is a round number in
+  the middle of the 25 Dec range where nothing traded, and it would be swept by noise
+  on the way to a trade that was still right.
+- Do not take the 2.15% off at market. The premise (a failed third test of 62.2-62.64)
+  has not been refuted and the target 59.45 is a named level 1.2% away.

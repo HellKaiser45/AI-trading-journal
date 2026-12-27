@@ -58,3 +58,49 @@ https://www.coinglass.com/
 https://www.sharpe.ai/market-brief
 https://www.financialjuice.com/home
 https://cryptopanic.com/
+
+2026-12-26T20:20Z  STAGE 0 READ (run 2026-12-26T2025Z), Aster fapi 1h klines, 25 candles
+from the 20:00Z placement candle, outcome_candles.csv rewritten.
+Fill located at 25 Dec 21:00Z. Since the fill: max high 50,267.4, min low 48,647.3.
+- SL 50,720 never touched (0.90% above the window high). TP 48,300 never touched
+  (0.72% below the window low). Bracket untouched -> KEPT PENDING.
+- MFE (49,900 -> 48,647.3) = +2.51%. Mark at 20:20Z 49,373.9 = +1.05%.
+- Remaining reward to TP 2.14%, remaining risk to SL 2.73% -> R:R from here 0.78.
+- The read's own falsification line was 'an hourly close above 50,666.6, or a reclaim
+  of 49,900 that holds.' The 50,666.6 level was never approached (max 50,267.4), but
+  the price did reclaim 49,900 for four consecutive hourly closes (25 Dec 23:00 through
+  26 Dec 02:00, the highest close 50,013) before rolling back to 48,647.3 and now back
+  to 49,373.9. So the read was half-falsified and then re-confirmed - it is a position
+  that has already been wrong once and is still in profit.
+- MANAGEMENT: LEAVE ALONE. The dollar risk is 0.01 x (50,720 - 49,373.9) = 13.46 USDT
+  (1.7% of ~769 equity) against a reward of 0.01 x (49,373.9 - 48,300) = 10.74 USDT.
+  A stop above the 50,267.4 swing high would lock roughly 4 USDT and would sit 1.8%
+  above mark, inside a contracting range whose highs are falling 50,267 -> 50,143 ->
+  49,734 while the lows rise 48,647 -> 49,240 -> 49,318. That range has not resolved
+  and a tightened stop would be swept by the resolution rather than paid by it.
+- Unrelated to this folder, logged here because it is the same tape: the four live
+  winners all have thin remaining R:R now (SOL 0.27, HYPE 0.55, BTC 0.78, ZEC 1.20)
+  because every one of them is in profit and three of four have printed their best
+  excursion. Full management read in
+  trades/PENDING_2026-12-26T2025Z_TAOUSDT/decision_tree.dot.
+
+2026-12-27T09:55Z  STAGE 0 READ (run 2026-12-27T1000Z), Aster fapi 1h klines, 38 candles
+from the 25 Dec 20:00Z placement candle, outcome_candles.csv rewritten.
+Since the fill (25 Dec 21:00Z): max high 50,267.4, min low 48,647.3 - the same two prints
+as yesterday's read. What the new session added: a 27 Dec high 49,914 and a higher low
+48,932 (26 Dec 22:00Z).
+- SL 50,720 never touched. TP 48,300 never touched. Bracket untouched -> KEPT PENDING.
+- Mark at 09:55Z 49,660: +0.48% from the 49,900 fill, uPnL +2.40 USDT (0.010 BTC).
+- Remaining reward to TP 1,360 points, remaining risk to SL 1,060 -> R:R 1.28, UP from
+  0.78 at the last read, because the price came back down to the entry. This is the only
+  one of the four positional legs that has improved its own geometry without being
+  touched.
+- MANAGEMENT: NO CHANGE. ATR14(1h) 259 points (0.52%). The only levels above are the
+  27 Dec high 49,914 and the 25 Dec high 50,267. A stop parked 1 ATR above 49,914
+  (50,173) would buy ~4 USDT and would sit UNDER the 50,267 falsification print, so a
+  sweep of the two-day high takes it out for free. The standing 50,720 is 1.76 ATR above
+  that print, which is where the read's own rule puts it. Trail only once a lower high
+  forms.
+- Note: the folder named in the line above
+  (trades/PENDING_2026-12-26T2025Z_TAOUSDT) was expired and re-priced by this run; the
+  live TAO folder is PENDING_2026-12-27T1000Z_TAOUSDT. Earlier lines are not rewritten.

@@ -1,0 +1,150 @@
+RUN 2026-12-26T20:20Z (agent: Claude, Anthropic; pipeline agent/trading-manual/SKILL.md;
+TypeSafe skills read this run: typesafe-ai, browsermcp-power-user).
+SYMBOL TAOUSDT. No user screenshot this run: the reading was made on the venue's own
+1h/4h/1d klines (Aster fapi) with Binance fapi as the cross-check. chart.svg is a candle
+replica of the Aster 1h series.
+Data source + timeframe: Aster fapi klines, 1h (chart interval 1h), 168 bars,
+2026-12-19T20:00Z -> 2026-12-26T19:00Z, fetched 2026-12-26T20:20Z from
+https://fapi.asterdex.com/fapi/v1/klines?symbol=TAOUSDT&interval=1h&limit=169
+
+THESIS
+TAO broke a six-week ceiling and then some: the 26 Dec daily took out the 19 Dec high
+182.81 and ran to 190.57, 0.17% through the 27 Nov high 190.25 that is the top of the
+25 Nov - 2 Dec supply shelf (188.25-190.25). It is now retracing inside the six-hour
+afternoon shelf 177.18-179.52 that the breakout hour launched from. Bid that shelf:
+the entry 178.2 is the 61.8% retrace of the 170.57 -> 190.57 leg (178.21). Stop 174.3
+sits 1.0 x ATR14(1h) under the shelf floor 177.18 and under the midday shelf low
+175.21. Target 189.5 is just under the 190.25 supply top and today's 190.57.
+INVALIDATION: an hourly close below 177.18 (the shelf floor the breakout hour left).
+
+2026-12-26T20:20Z  CLASS 1  Positioning and price geometry - the venue's own klines
+- Aster TAO 1h, 26 Dec: 04:00Z low 170.57 (the day low) held; the afternoon built a
+  six-hour shelf, lows 176.20 (13:00) 177.19 (14:00) 177.61 (15:00) 177.24 (16:00)
+  177.18 (17:00); the 18:00Z bar O 177.40 H 182.20 L 177.22 C 181.47 (459 contracts)
+  launched the breakout hour 19:00Z O 181.99 H 190.57 L 181.05 C 188.66 on 923.2
+  contracts, the largest hourly bar of the day (the prior six hours ran 173-706).
+  The 20:00Z hour is giving it back: O 189.00 H 189.01 L 184.75, last 184.75-185.12
+  at 20:20Z on 497 contracts.
+- Aster 24h ticker 20:20Z: last 185.12, +9.50% on the day, open 169.06 = the 24h low,
+  high 190.57. Quote volume 1.12M USDT.
+- ATR14(1h) measured on the last 14 Aster bars = 2.91 points (1.57% of 185), and it is
+  still being pulled up by the 19:00Z and 18:00Z bars; the pre-spike reading was 2.60.
+- Aster 1d: 27 Nov H 190.25 C 186.96; 28 Nov H 189.36; 1 Dec H 188.31; 2 Dec H 186.34.
+  The 188.25-190.25 band is the Nov 27 - Dec 2 supply and it capped every rally for six
+  weeks. 19 Dec H 182.81 was taken out today. 26 Dec daily so far O 173.87 H 190.57
+  L 170.57 C 184.75 - it closes in the top 74% of its range but 3.1% under its high.
+- Retrace arithmetic on the day's leg: 38.2% 182.93, 50% 180.57, 61.8% 178.21,
+  78.6% 174.85.
+- Cross-check: Binance futures 1h the same window agrees to within 0.16% (Binance
+  printed the day high 190.88 against Aster's 190.57). No disagreement in the level
+  set; the entry/TP/SL are all Aster prices. Aster TAO tick 0.01 and MIN_NOTIONAL 5
+  accept all three.
+- Regime, 20:20Z: BTC 49,374 (Aster) after a 25 Dec high 50,267 and a 26 Dec low
+  48,647; SOL 60.13; ZEC 804.24; HYPE 69.63; AVAX 5.738. Majors flat to lower, TAO the
+  outlier at +9.5%.
+LINK https://fapi.asterdex.com/fapi/v1/klines?symbol=TAOUSDT&interval=1h&limit=169
+
+2026-12-26T20:20Z  CLASS 1  What the book is carrying, and what it implies for this ticket
+Five live legs, all crypto beta, and they are nearly dollar-neutral without TAO:
+longs ZEC 507.10 + HYPE 506.70 + AVAX 395.92 = 1,409.72 against shorts BTC 493.64 +
+SOL 489.02 = 982.66, i.e. net long 427 USDT. A fresh TAO leg at ~500 notional takes
+that net long to ~927 USDT, about 1.2x equity. Logged as a known tilt, not a blocker:
+TAO's own move today (+9.5%) is idiosyncratic against a flat major tape, so the leg is
+not the same bet as the other five.
+Available balance 230.50 USDT with 100.00 of it reserved by the STALE TAO bid that this
+run cancels; the cancel frees it and a 2.80 TAO clip at 178.2 (~499 USDT notional, 5x)
+needs ~100 of margin, which fits.
+
+2026-12-26T20:20Z  CLASS 1  THE STALE TICKET, graded on the venue's own candles
+The 16:02Z ticket (LONG LIMIT 175.5, TP 190.0, SL 168.3) was walked over the 5 Aster
+candles from 16:00Z: lows 177.24 (16:00) 177.18 (17:00) 177.22 (18:00) 181.05 (19:00)
+184.75 (20:00). The lowest print since placement is 177.18, which is 0.96% ABOVE the
+175.5 bid - the order never filled. The high since placement is 190.57, which is above
+the 190.00 target. The order was never touched and its own TP already printed: pulled.
+A terminal PENDING -> EXPIRED folder, no percentage.
+
+2026-12-26T20:20Z  CLASS 6  Execution defect carried over from the previous run
+The previous run attached a TEMPORARY reduce-only TAKE_PROFIT_MARKET @ 190.0
+(orderId 608725727) because the venue rejects a reduce-only limit TP against a zero
+position. That order is NOT in the book any more - the venue snapshot shows only the
+entry 608724158 and the SL 608724470 for TAOUSDT. So the resting ticket had a stop and
+no target. Whichever TP workaround is used must be re-checked in the same read that
+checks the position; a resting order with no exit is a silent hole in the bracket.
+
+2026-12-26T20:20Z  CLASS 3  Learning pass (evidence with sample size attached)
+- LIMIT fills: 13 unfilled of 60 tickets. The four LIMIT tickets placed 25 Dec at
+  0.4-1.3% from spot all filled inside 9 hours. AVAXUSDT's bid 2.5% under spot never
+  filled in 29.7h while its TP printed in 5.2h (EXPIRED_2026-12-24T0935Z_AVAXUSDT).
+  This run's own predecessor is the 14th: a bid 1.6% under spot, unfilled after 4h
+  while its TP printed. The bucket says the binding constraint today is direction, not
+  depth - but it also says a bid deeper than ~2.5% is a coin flip on participation.
+  The entry here is 3.7% under the last print, on a coin already confirming the
+  pullback (190.57 -> 184.75 in 20 minutes). Sample is small; the depth is the price
+  paid for a stop that is outside the structure.
+- Stops inside the level they are meant to be outside: ASTERUSDT SHORT LIMIT 0.3995
+  LOSS-2.00% (the 0.4075 stop sat inside the 0.4073-0.4102 invalidation shelf, one
+  wick took it) and this journal's own TAO decision at 16:00Z, where the requirement
+  "stop at least 1 x ATR(1h) outside the level" came back CONTRADICTED on the first
+  candidate set and had to be re-asked. That is why 174.3 and not 176.9.
+- STOP_MARKET entries into a level just attacked: BNBUSDT 448.0 LOSS-2.34% and
+  ETHUSDT 1592.5 LOSS-3.11%, both on 24-25 Dec, both in a bucket of two. That is why
+  this ticket is a resting LIMIT and not a stop entry above 190.57.
+- Shorts into a rising tape: five consecutive losses (BNBUSDT 448.0, ETHUSDT 1592.5,
+  NVDAUSDT 134.0, ASTERUSDT 0.3995, ZECUSDT 630.0), each filled at the top of its own
+  sweep. A TAO SHORT LIMIT 190.6 / SL 195.5 / TP 178.5 (R:R 2.47) was priced and
+  rejected on exactly this record: it would be the sixth short into a tape where the
+  coin just closed the day in the top quarter of its range.
+- Correlated tickets are one bet: BTCUSDT 46,900 and BNBUSDT 448.0 shorts died in the
+  same 24 Dec 05:00Z bar. Noted above under the book's net-long tilt.
+- TAOUSDT has one previous ticket in the record, opened and expired today. No closed
+  TAO ticket exists, so the symbol has no self-history to grade against.
+
+2026-12-26T20:20Z  CLASS 2  Scheduled catalysts: 26 December 2026 is a US-holiday
+Saturday. No TAO unlock, listing or exchange notice was found for 26-28 Dec in the
+previous run's search (tree.news, Hacker News, DefiLlama unlocks) and no new one was
+looked for this run beyond the venue tape; the absence is part of the read - this
+ticket is priced on flow and geometry alone. The weekly candle closes in ~3.5 hours
+(00:00Z 27 Dec), which is the one scheduled thing inside the ticket's life.
+2026-12-26T20:20Z  CLASS 4 / CLASS 5: not refetched for TAO this run (no Polymarket,
+Kalshi, dTAO-net-inflow or on-chain read was located by the previous run either).
+Logged as not found, same as the 16:00Z run.
+
+2026-12-26T20:20Z  DECISION (typesafe jev_decide, 2026-12-26T20:19Z)
+Question: after the stale 175.5 bid and the printed 190 target, what action and what
+replacement ticket. Candidates and probabilities: pull-only-no-new-TAO-ticket 0.47,
+LONG LIMIT 178.4 0.27, LONG LIMIT 181.0 0.15, SHORT LIMIT 190.6 0.07,
+LONG LIMIT 181.0 with the wide 173.0 stop 0.00, keep the stale bid 0.00.
+Three requirements were stated: (0) the stop sits at least 1 x ATR(1h) outside the
+level that falsifies the read; (1) R:R >= 1.6 to a level the tape has named; (2) the
+entry is within ~4% of spot. The tool flagged LONG LIMIT 181.0 as CONTRADICTED on (0)
+- its 175.9 stop sat 0.2 under the 177.18 shelf floor, i.e. inside one ATR - which is
+the same contradiction the previous run recorded and had to re-ask. The 178.4 geometry
+came back supported on all three. Confidence 0.40 = a genuinely uncertain call, and
+the highest-scoring option was to do nothing at all.
+Followed the geometry option, not the do-nothing option: this run must leave a ticket.
+The ticket is the same read as the 16:02Z one, re-priced to where the market now is,
+with the stop moved outside the level instead of inside it. It is NOT a chase: the
+entry is below the market, not above it.
+
+2026-12-26T20:25Z  MONITORING PLAN
+- while resting: the read dies on an hourly close below 177.18 (shelf floor); that
+  pulls the bid rather than waiting for the 174.3 stop.
+- the fill mode this ticket accepts: a bid 3.7% under spot may simply miss, exactly as
+  the last three TAO/AVAX bids did. Non-participation is the expected failure, not loss.
+- on fill: write fill_price 178.2 into trade.toml; the venue rejects a reduce-only
+  limit TP against a zero position, so attach the TP as an algo order and verify it is
+  still in the book on the next read (see the CLASS 6 note above); keep the reduce-only
+  STOP_MARKET at 174.3.
+- once filled: 174.3 is the hard end (-2.19% from entry), 189.5 the target (+6.34%),
+  R:R 2.90, graded on 1h candles. A TP printed in the fill candle is ignored by the
+  grading rule; only the SL counts in that candle.
+- weekly candle closes 00:00Z 27 Dec, inside the ticket's life.
+
+2026-12-26T20:20Z  OPEN RECORD DEFECT, not fixed by this run: the book holds
+AVAXUSDT LONG 69 @ 5.79 (10x, TP 6.06 / SL 5.63, MARK_PRICE triggers with priceProtect)
+and there is NO PENDING folder for it in trades/ - the leg has no written reason, no
+forecast and nothing for a later run to grade. It is the same bracket as
+EXPIRED_2026-12-24T0935Z_AVAXUSDT, which was pulled on 25 Dec and has since filled.
+This run's AVAX read is logged in this file and in decision_tree.dot of this folder.
+A folder should be opened for the leg, or the leg closed - a position the record
+cannot see is a position the record cannot learn from.

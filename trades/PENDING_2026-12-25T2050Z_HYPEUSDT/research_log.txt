@@ -50,3 +50,51 @@ https://www.coinglass.com/
 https://www.sharpe.ai/market-brief
 https://www.financialjuice.com/home
 https://cryptopanic.com/
+
+2026-12-26T20:20Z  STAGE 0 READ (run 2026-12-26T2025Z), Aster fapi 1h klines, 25 candles
+from the 20:00Z placement candle, outcome_candles.csv rewritten.
+Fill located at 26 Dec 04:00Z. Since the fill: max high 70.42, min low 68.506.
+- SL 67.30 never touched (1.78% below the window low). TP 70.90 NOT TOUCHED - the
+  window high 70.42 missed it by 0.68%, and the 26 Dec high on the venue 24h ticker
+  was 70.522. Bracket untouched -> KEPT PENDING.
+- MFE (68.70 -> 70.42) = +2.50%. Mark at 20:20Z 69.625 = +1.35%.
+- Remaining reward to TP 1.83%, remaining risk to SL 3.34% -> R:R from here 0.55.
+- The read's own falsification lines: 'an hourly close below 67.18 (vwap168)' has NOT
+  printed; the second - '70.93 rejected a third time with a lower high below 69.95' -
+  is half true: the 26 Dec high 70.42 fell short of 70.93 for a third time, and the
+  hourly closes since (69.13, 69.15, 69.04, 69.27, 68.98, 69.51, 69.27, 69.27, 69.86,
+  69.90, 69.96, 70.08, 70.06, 70.24, 70.01) have now reclaimed 69.95 and are holding
+  above it. So the ladder is intact and the double top is still untested.
+- MANAGEMENT: TRAIL THE STOP 67.30 -> 68.30, just under the 68.506 higher low made
+  after the fill - the low the whole 'higher low every day since 22 Dec' read stands
+  on. Open risk falls from 7.27 x (67.30 - 69.625) = 16.9 USDT to 7.27 x (69.625 -
+  68.30) = 9.6 USDT, and the dollar risk from the entry falls from 10.2 USDT to 2.9.
+  TP 70.90 UNCHANGED.
+- Why trail this one and not BTC or ZEC: 0.55 of remaining R:R against 0.78 and 1.20,
+  and the 70.90 target is 0.6% from a level (70.93) that has already rejected twice.
+  A third rejection pays nothing if the stop is still 3.3% away.
+
+2026-12-27T09:55Z  STAGE 0 READ (run 2026-12-27T1000Z), Aster fapi 1h klines, 38 candles
+from the 25 Dec 20:00Z placement candle, outcome_candles.csv rewritten.
+Since the fill (26 Dec 04:00Z): max high 70.42, min low 68.506 - unchanged. What the new
+session added: a 27 Dec low 68.742, i.e. a HIGHER LOW against the 68.506 the trailed stop
+was set under.
+- Trailed SL 68.30 never touched (0.35% below the session low). TP 70.90 never touched
+  (0.68% above the window high). Bracket intact -> KEPT PENDING.
+- Mark at 09:55Z 68.97: +0.39% from the 68.70 fill, uPnL +1.98 USDT (7.27 HYPE). The leg
+  was +2.50% MFE at 70.42 and has given almost all of it back: the hourly highs since
+  read 70.243, 70.144, 69.991, 69.781, 69.666, 69.550, 69.528, 69.372, 69.308, 69.394,
+  69.519, 69.442, 69.122, 69.296, 69.375, 69.344 - a lower-high sequence on falling
+  volume.
+- Remaining reward to TP 1.93, remaining risk to SL 0.67 -> R:R 2.87, the best of the
+  four positional legs. The trail did its job.
+- MANAGEMENT: NO CHANGE. Written down honestly: 68.30 is only 0.51 x ATR14(1h) (0.406)
+  under the 68.506 low, so it is inside a sweep's reach, and widening it to a true 1-ATR
+  stop (68.10) would cost 1.9 USDT of extra open risk and cut R:R to 2.2. Hold it, and
+  use the read's own floor as the discretionary line: an hourly close below 68.50 exits
+  at market rather than waiting for 68.30.
+- RECORD FIX: this folder's trade.toml still read sl = 67.3 while the venue stop has been
+  68.30 since the 26 Dec 20:45Z trail (the trail was never written back). Edited to 68.30
+  in this run so the file mirrors the live bracket - otherwise a stop-out at 68.30 would
+  have graded as 'SL never touched'. The original 67.3 is in the 2026-12-26T20:20Z line
+  above and in decision_tree.dot.

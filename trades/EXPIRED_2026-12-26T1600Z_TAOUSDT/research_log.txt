@@ -196,3 +196,42 @@ replaced by a reduce-only LIMIT SELL @ 190.0 (maker) covering 2.849 TAO - but on
 the price band allows it (mark >= ~181). A maker LIMIT at 190.0 is preferred over the
 market-on-touch TP because it earns the maker fee instead of paying taker. Do not touch
 any other position or order while doing so.
+
+2026-12-26T20:20Z  STAGE 0 READ (run 2026-12-26T2025Z), Aster fapi 1h klines, the venue's
+own candles, 5 bars walked from the 16:00Z placement candle:
+- 16:00 O 178.35 H 179.04 L 177.24 C 178.24
+- 17:00 O 178.07 H 178.65 L 177.18 C 177.80  <- lowest print of the window
+- 18:00 O 177.40 H 182.20 L 177.22 C 181.47  (459.2 contracts)
+- 19:00 O 181.99 H 190.57 L 181.05 C 188.66  (923.2 contracts, the largest hour of the
+  day, 4-5x the six before it)
+- 20:00 O 189.00 H 189.01 L 184.75 C 184.75  (in progress at 20:20Z)
+ENTRY NOT TOUCHED: the window low 177.18 is 0.96% ABOVE the 175.5 bid. executedQty 0.
+OWN TP ALREADY PRINTED: the window high 190.57 is 0.30% above the 190.00 target.
+Per the stage 0 rule - the order was never touched and its own TP already printed, pull
+it - the entry 608724158 and the orphan reduce-only SL 608724470 at 168.3 come out and
+this folder goes PENDING -> EXPIRED, carrying no percentage.
+
+2026-12-26T20:20Z  THE BRACKET WAS INCOMPLETE AND THAT IS PART OF THIS REVIEW
+The venue snapshot at 20:15Z lists only two TAOUSDT orders: the entry and the SL. The
+temporary reduce-only TAKE_PROFIT_MARKET @ 190.0 (608725727) that the 16:03Z entry in
+this file says was placed is NOT in the book any more. For four hours this ticket
+rested with a stop and no target. Had the entry filled at 18:30Z the position would
+have been long into a 190.57 print with no upside exit. A resting bracket is three
+orders; the check is three orders.
+
+2026-12-26T20:20Z  WHY THE READ WAS RIGHT AND THE TICKET STILL PAID NOTHING
+The forecast path in graphpoints.csv had TAO drifting down through 178.00 -> 177.40 ->
+176.90 -> 176.30 -> 175.80 into a 175.50 fill and then climbing to 190.00 by 27 Dec
+18:00Z. The market went 178.24 -> 177.80 -> 181.47 -> 188.66 and printed 190.57 at
+19:00Z, 2h58m after placement - the endpoint of the forecast, delivered 23 hours early
+and from the other side of the bid. Direction right, level right, TARGET right,
+sequence wrong. For a resting LIMIT the sequence is the ticket.
+
+2026-12-26T20:20Z  REPLACEMENT (see PENDING_2026-12-26T2025Z_TAOUSDT)
+The same read, re-priced to where the market now is: LONG LIMIT 178.2 (the 61.8%
+retrace of the finished 170.57 -> 190.57 leg and the floor of the six-hour shelf
+177.18-179.52) / TP 189.5 / SL 174.3, R:R 2.90. The stop is 1.0 x ATR14(1h) outside the
+177.18 shelf floor rather than inside it - the contradiction the 16:00Z decision
+recorded on its own first candidate set. Full reasoning in that folder's
+research_log.txt and decision_tree.dot; the AVAX read and the four winners' management
+are logged there too.

@@ -61,3 +61,46 @@ https://www.coinglass.com/
 https://www.sharpe.ai/market-brief
 https://www.financialjuice.com/home
 https://cryptopanic.com/news/zcash/
+
+2026-12-26T20:20Z  STAGE 0 READ (run 2026-12-26T2025Z), Aster fapi 1h klines, 25 candles
+from the 20:00Z placement candle, outcome_candles.csv rewritten.
+Fill located at 26 Dec 04:00Z (the 792.96-796.28 shelf was bid and taken). Since the
+fill: max high 816.48, min low 789.15.
+- TP 844 never touched (3.37% above the window high). SL 771 never touched (2.30% below
+  the window low). Bracket untouched -> KEPT PENDING.
+- MFE (793 -> 816.48) = +2.96%. Mark at 20:20Z 804.24 = +1.42%.
+- Remaining reward to TP 4.94%, remaining risk to SL 4.13% -> R:R from here 1.20, the
+  only one of the four live winners still worth its standing risk.
+- The read's own falsification line - 'an hourly close below 772.6 (vwap48), or a
+  failure of the 826.84 double top followed by a lower high' - has NOT printed. The
+  shelf did take a 4.6-point undercut (789.15 against the 792.96 shelf floor) but the
+  hourly closes held and the recovery is intact.
+- Note for the next read: the 836.22 high in the window is a PRE-FILL print (25 Dec
+  23:00Z). The post-fill high is 816.48. Do not credit the ticket with 836.
+- MANAGEMENT: LEAVE ALONE. R:R 1.20 with the target at a named level (826.84 double
+  top -> 844.4) and the stop 2.8% under the entry is still a ticket worth holding.
+  Trailing to the 789.15 low would put the stop 1.9% under a coin with ATR14(1h) 12.84
+  = 1.60%, i.e. inside 1.2 ATR - the failure mode the record keeps repeating.
+
+2026-12-27T09:55Z  STAGE 0 READ (run 2026-12-27T1000Z), Aster fapi 1h klines, 38 candles
+from the 25 Dec 20:00Z placement candle, outcome_candles.csv rewritten.
+Since the fill (26 Dec 04:00Z): max high 818.96 (27 Dec 08:00Z), min low 789.15 (26 Dec
+morning). TP 844 never touched (2.96% above the high); SL 771 never touched. Bracket
+untouched -> KEPT PENDING, but the STOP IS TRAILED - see below.
+- Mark at 09:55Z 808.09: +1.90% from the 793 fill, uPnL +9.51 USDT (0.630 ZEC).
+- Remaining reward to TP 35.91, remaining risk to SL 37.09 -> R:R 0.97. It has fallen
+  THROUGH 1.0 since the last read (1.20) because the leg is up and the target is fixed.
+- The 27 Dec 09:00Z hour rejected 816.48 and closed 808.56 on 0.62M USDT - the largest
+  hourly volume of the day and the first distribution bar since the fill.
+- Higher-low ladder since the fill: 789.15 -> 793.63 (26 Dec 22:00Z) -> 797.84 / 798.00 /
+  798.72 / 799.11 (the 26 Dec 21:00 - 27 Dec 03:00 shelf, four tests) -> 804.69 ->
+  806.79 -> 805.92 -> 807.84 -> 807.60.
+- MANAGEMENT: TRAIL SL 771 -> 790.5. 790.5 is 1.0 x ATR14(1h) 7.12 below the 797.84-
+  799.11 shelf floor. Effect: the loss at the stop falls from 0.630 x (793 - 771) = 13.86
+  USDT to 0.630 x (793 - 790.5) = 1.58 USDT (a scratch), and remaining R:R rises
+  0.97 -> 2.04. TP 844 UNCHANGED.
+- Rejected: trailing to the most recent higher low 805.92 minus 1 ATR (798.8). It would
+  lock +3.65 USDT but sits INSIDE the 797.84-799.11 shelf - the 'stop inside the level'
+  defect this folder's own first read warned about.
+- trade.toml still carries sl = 771 = the live venue stop, so the file needs no edit
+  until the trail is executed; when it is, the next run writes 790.5 into it.
