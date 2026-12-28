@@ -42,6 +42,16 @@ zero venue writes.** Execution is Mark's.
 - `../../../trades/LOSS-3.21%_2026-12-28T0941Z_ZECUSDT/` — closed this run (9 files).
 - `artifacts/pm_trade_candidates.md` (outer artifacts root) — the shortlist Eric asked for.
 
+## Self-check (typed verification against the fetched payloads)
+
+Six completion claims were checked against the raw kline / OI / ticker / depth payloads
+(`jev_verify`, jev-1.14.0): **5 auto-verified** (ZEC stop-out and −3.21%; BTC OI-down/price-up;
+R:R 2.17; the venue turnover table; BTC 24h stats and 1% depth). **1 flagged for review:** the TAO
+fill (supports 0.58 / contradicts 0.34). The candle evidence is unambiguous — the 15m 21:15Z bar
+printed 177.23 through a 176.60 sell limit — but a *fill* is a venue fact, and this desk had no
+account read. It stays flagged: **Mark must confirm the TAO fill and both protective legs on the
+venue's own answer.** The record grades it on the venue's public candles and says so.
+
 ## Honest limits of this run
 
 No venue account read: the ZEC stop-out and the TAO fill are graded on the venue's own public
