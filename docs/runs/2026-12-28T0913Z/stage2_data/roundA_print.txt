@@ -1,0 +1,671 @@
+{
+ "tickers": {
+  "ZECUSDT": {
+   "last": "781.9000",
+   "chgPct": "-3.498",
+   "high": "835.5700",
+   "low": "766.4400",
+   "closeTime": "28 09:50Z",
+   "qvol": "11652987.3700"
+  },
+  "SOLUSDT": {
+   "last": "58.7400",
+   "chgPct": "-2.716",
+   "high": "61.3200",
+   "low": "58.0300",
+   "closeTime": "28 09:50Z",
+   "qvol": "89792975.6200"
+  }
+ },
+ "venue_filters": {
+  "SOLUSDT": {
+   "status": "TRADING",
+   "tick": "0.0100",
+   "step": "0.01",
+   "minQty": "0.01",
+   "minNotional": "5",
+   "percentPrice": {
+    "multiplierDown": "0.9700",
+    "multiplierUp": "1.0300",
+    "ltMultiplierDown": "0",
+    "multiplierDecimal": "4",
+    "filterType": "PERCENT_PRICE",
+    "ltMultiplierUp": "0"
+   },
+   "onboard": 1630998000000
+  },
+  "ZECUSDT": {
+   "status": "TRADING",
+   "tick": "0.0100",
+   "step": "0.001",
+   "minQty": "0.001",
+   "minNotional": "5",
+   "percentPrice": {
+    "multiplierDown": "0.9500",
+    "multiplierUp": "1.0500",
+    "ltMultiplierDown": "0.9500",
+    "multiplierDecimal": "4",
+    "filterType": "PERCENT_PRICE",
+    "ltMultiplierUp": "1.0500"
+   },
+   "onboard": 1759302000000
+  }
+ },
+ "funding": {
+  "aster": {
+   "ZECUSDT": {
+    "last": "0.00010000",
+    "mark": "781.90000000",
+    "index": "781.99803739",
+    "next": "28 16:00Z",
+    "hist30": {
+     "n": 30,
+     "pin_count_0.0001": 27,
+     "min": 5.162e-05,
+     "max": 0.0001,
+     "last3": [
+      [
+       "27 16:00Z",
+       "0.00010000"
+      ],
+      [
+       "28 00:00Z",
+       "0.00010000"
+      ],
+      [
+       "28 08:00Z",
+       "0.00010000"
+      ]
+     ]
+    }
+   },
+   "SOLUSDT": {
+    "last": "-0.00011170",
+    "mark": "58.74000000",
+    "index": "58.77023118",
+    "next": "28 16:00Z",
+    "hist30": {
+     "n": 30,
+     "pin_count_0.0001": 13,
+     "min": -5.052e-05,
+     "max": 0.0001,
+     "last3": [
+      [
+       "27 16:00Z",
+       "0.00003140"
+      ],
+      [
+       "28 00:00Z",
+       "-0.00000896"
+      ],
+      [
+       "28 08:00Z",
+       "-0.00005052"
+      ]
+     ]
+    }
+   },
+   "BTCUSDT": {
+    "last": "-0.00001121",
+    "mark": "48332.50239492",
+    "index": "48369.88913043",
+    "next": "28 16:00Z"
+   }
+  },
+  "binance": {
+   "ZECUSDT": {
+    "last": "0.00010000",
+    "mark": "781.93527870",
+    "next": "28 16:00Z",
+    "hist30_pin": 24,
+    "min": -1.799e-05,
+    "max": 0.0001,
+    "last3": [
+     [
+      "27 16:00Z",
+      "0.00010000"
+     ],
+     [
+      "28 00:00Z",
+      "0.00010000"
+     ],
+     [
+      "28 08:00Z",
+      "0.00010000"
+     ]
+    ]
+   },
+   "SOLUSDT": {
+    "last": "-0.00011290",
+    "mark": "58.75000000",
+    "next": "28 16:00Z",
+    "hist30_pin": 9,
+    "min": -7.202e-05,
+    "max": 0.0001,
+    "last3": [
+     [
+      "27 16:00Z",
+      "0.00003122"
+     ],
+     [
+      "28 00:00Z",
+      "-0.00001007"
+     ],
+     [
+      "28 08:00Z",
+      "-0.00007202"
+     ]
+    ]
+   }
+  },
+  "bybit": {
+   "ZECUSDT": {
+    "last": "0.0001",
+    "next": "28 16:00Z",
+    "mark": "781.80",
+    "hist_last3": [
+     [
+      "28 08:00Z",
+      "0.0001"
+     ],
+     [
+      "28 00:00Z",
+      "0.0000069"
+     ],
+     [
+      "27 16:00Z",
+      "0.0000587"
+     ]
+    ]
+   },
+   "SOLUSDT": {
+    "last": "-0.0001293",
+    "next": "28 16:00Z",
+    "mark": "58.750",
+    "hist_last3": [
+     [
+      "28 08:00Z",
+      "-0.00002156"
+     ],
+     [
+      "28 00:00Z",
+      "0.00002396"
+     ],
+     [
+      "27 16:00Z",
+      "0.00000829"
+     ]
+    ]
+   }
+  },
+  "okx": {
+   "ZECUSDT": {
+    "last": "0.0001000000000000",
+    "next": "29 00:00Z",
+    "hist_last3": [
+     [
+      "28 08:00Z",
+      "0.0001"
+     ],
+     [
+      "28 00:00Z",
+      "0.0000046859809508"
+     ],
+     [
+      "27 16:00Z",
+      "-0.0001341949400168"
+     ]
+    ]
+   },
+   "SOLUSDT": {
+    "last": "-0.0000524094225841",
+    "next": "29 00:00Z",
+    "hist_last3": [
+     [
+      "28 08:00Z",
+      "-0.0000203800223619"
+     ],
+     [
+      "28 00:00Z",
+      "0.0000663938703853"
+     ],
+     [
+      "27 16:00Z",
+      "0.0000000522913712"
+     ]
+    ]
+   }
+  },
+  "gate": {
+   "ZECUSDT": {
+    "last": "0.0001",
+    "cap": "0.02",
+    "interval_h": 28800
+   },
+   "SOLUSDT": {
+    "last": "-0.0000845",
+    "cap": "0.0075",
+    "interval_h": 28800
+   }
+  },
+  "bitget": {
+   "ZECUSDT": {
+    "symbol": "ZECUSDT",
+    "fundingRate": "0.0001",
+    "fundingRateInterval": "8",
+    "nextUpdate": "1798473600000",
+    "minFundingRate": "-0.02",
+    "maxFundingRate": "0.02"
+   },
+   "SOLUSDT": {
+    "symbol": "SOLUSDT",
+    "fundingRate": "-0.000073",
+    "fundingRateInterval": "8",
+    "nextUpdate": "1798473600000",
+    "minFundingRate": "-0.00375",
+    "maxFundingRate": "0.00375"
+   }
+  },
+  "mexc": {
+   "ZECUSDT": {
+    "fundingRate": null,
+    "maxFunding": null,
+    "minFunding": null
+   },
+   "SOLUSDT": {
+    "fundingRate": null,
+    "maxFunding": null,
+    "minFunding": null
+   }
+  },
+  "hyperliquid": {
+   "SOL": {
+    "funding_h": "-0.0000069202",
+    "oi_coin": "4851478.0200000005",
+    "mark": "58.757",
+    "premium": "-0.0005612722"
+   },
+   "ZEC": {
+    "funding_h": "0.0000125",
+    "oi_coin": "354755.72",
+    "mark": "781.978",
+    "premium": "0.0002333827"
+   }
+  }
+ },
+ "oi": {
+  "ZECUSDT": {
+   "aster_coin": "4805.423",
+   "aster_time": "28 09:49Z",
+   "binance": {
+    "now_coin": 508046.391,
+    "now_usd": 396931564.82439,
+    "asof": "28 09:00Z",
+    "chg_12h_pct": -1.87,
+    "chg_24h_pct": -1.75,
+    "chg_72h_pct": -4.95,
+    "peak": [
+     "25 13:00Z",
+     535638.09
+    ],
+    "trough": [
+     "28 02:00Z",
+     504171.334
+    ],
+    "series_last8": [
+     [
+      "28 02:00Z",
+      504171.334
+     ],
+     [
+      "28 03:00Z",
+      505976.969
+     ],
+     [
+      "28 04:00Z",
+      506016.354
+     ],
+     [
+      "28 05:00Z",
+      507637.66
+     ],
+     [
+      "28 06:00Z",
+      506885.257
+     ],
+     [
+      "28 07:00Z",
+      508439.555
+     ],
+     [
+      "28 08:00Z",
+      507807.648
+     ],
+     [
+      "28 09:00Z",
+      508046.391
+     ]
+    ]
+   },
+   "binance_now": {
+    "coin": "508165.473",
+    "time": "28 09:50Z"
+   },
+   "bybit": {
+    "now": 128241.34,
+    "asof": "28 09:00Z",
+    "chg24_pct": -14.63,
+    "first": [
+     "26 10:00Z",
+     147220.76999999
+    ]
+   },
+   "okx": {
+    "oi_coin": "18436734",
+    "oi_usd": "144092294.577",
+    "asof": "28 09:50Z"
+   }
+  },
+  "SOLUSDT": {
+   "aster_coin": "1540961.42",
+   "aster_time": "28 09:47Z",
+   "binance": {
+    "now_coin": 9698403.0,
+    "now_usd": 568423399.83,
+    "asof": "28 09:00Z",
+    "chg_12h_pct": -0.75,
+    "chg_24h_pct": -0.9,
+    "chg_72h_pct": -0.83,
+    "peak": [
+     "25 15:00Z",
+     9871723.14
+    ],
+    "trough": [
+     "27 23:00Z",
+     9667603.44
+    ],
+    "series_last8": [
+     [
+      "28 02:00Z",
+      9740654.03
+     ],
+     [
+      "28 03:00Z",
+      9706620.64
+     ],
+     [
+      "28 04:00Z",
+      9712116.2
+     ],
+     [
+      "28 05:00Z",
+      9688323.79
+     ],
+     [
+      "28 06:00Z",
+      9709643.17
+     ],
+     [
+      "28 07:00Z",
+      9738346.9
+     ],
+     [
+      "28 08:00Z",
+      9722459.42
+     ],
+     [
+      "28 09:00Z",
+      9698403.0
+     ]
+    ]
+   },
+   "binance_now": {
+    "coin": "9738682.41",
+    "time": "28 09:50Z"
+   },
+   "bybit": {
+    "now": 5027833.09999999,
+    "asof": "28 09:00Z",
+    "chg24_pct": -1.66,
+    "first": [
+     "26 10:00Z",
+     5088870.7
+    ]
+   },
+   "okx": {
+    "oi_coin": "2867043.01000000207",
+    "oi_usd": "168410106.4074001215918",
+    "asof": "28 09:50Z"
+   }
+  }
+ },
+ "binance_ratios": {
+  "ZECUSDT": {
+   "topPos": {
+    "now": "1.5879",
+    "asof": "28 09:00Z",
+    "24h_ago": "1.5216",
+    "first_asof": "27 10:00Z",
+    "longPct_now": "0.6136"
+   },
+   "globalAcct": {
+    "now": "0.8546",
+    "asof": "28 09:00Z",
+    "24h_ago": "0.7590",
+    "first_asof": "27 10:00Z"
+   },
+   "taker": {
+    "now": "1.2379",
+    "asof": "28 08:00Z",
+    "24h_ago": "0.6646",
+    "first_asof": "27 09:00Z"
+   }
+  },
+  "SOLUSDT": {
+   "topPos": {
+    "now": "1.8623",
+    "asof": "28 09:00Z",
+    "24h_ago": "2.1151",
+    "first_asof": "27 10:00Z",
+    "longPct_now": "0.6506"
+   },
+   "globalAcct": {
+    "now": "3.1911",
+    "asof": "28 09:00Z",
+    "24h_ago": "2.8212",
+    "first_asof": "27 10:00Z"
+   },
+   "taker": {
+    "now": "1.0721",
+    "asof": "28 08:00Z",
+    "24h_ago": "0.6909",
+    "first_asof": "27 09:00Z"
+   }
+  }
+ },
+ "vwap": {
+  "aster_ZECUSDT": {
+   "last_completed": [
+    "28 08:59Z",
+    781.01
+   ],
+   "n_bars": 199,
+   "12h": 790.08,
+   "24h": 799.55,
+   "48h": 802.24,
+   "72h": 804.19,
+   "5d": 779.21,
+   "7d": 754.69,
+   "sess_Dec26": 802.47,
+   "sess_Dec27": 801.01,
+   "sess_Dec28": 784.32,
+   "week_anchor_Dec21": 754.1
+  },
+  "aster_SOLUSDT": {
+   "last_completed": [
+    "28 08:59Z",
+    58.62
+   ],
+   "n_bars": 199,
+   "12h": 59.29,
+   "24h": 59.82,
+   "48h": 59.88,
+   "72h": 60.29,
+   "5d": 60.16,
+   "7d": 59.51,
+   "sess_Dec26": 59.95,
+   "sess_Dec27": 59.84,
+   "sess_Dec28": 59.01,
+   "week_anchor_Dec21": 59.48
+  },
+  "binance_ZECUSDT": {
+   "last_completed": [
+    "28 08:59Z",
+    781.21
+   ],
+   "n_bars": 199,
+   "12h": 788.55,
+   "24h": 799.76,
+   "48h": 802.09,
+   "72h": 804.34,
+   "5d": 774.91,
+   "7d": 744.8,
+   "sess_Dec26": 802.2,
+   "sess_Dec27": 801.0,
+   "sess_Dec28": 783.98,
+   "week_anchor_Dec21": 742.7
+  },
+  "binance_SOLUSDT": {
+   "last_completed": [
+    "28 08:59Z",
+    58.62
+   ],
+   "n_bars": 199,
+   "12h": 59.29,
+   "24h": 59.83,
+   "48h": 59.9,
+   "72h": 60.37,
+   "5d": 60.29,
+   "7d": 59.65,
+   "sess_Dec26": 59.95,
+   "sess_Dec27": 59.85,
+   "sess_Dec28": 58.98,
+   "week_anchor_Dec21": 59.61
+  }
+ },
+ "correlation": {
+  "ZECUSDT_BTC_72h": {
+   "r": 0.719,
+   "beta": 1.251
+  },
+  "ZECUSDT_BTC_today_24h": {
+   "r": 0.716,
+   "beta": 1.469
+  },
+  "ZECUSDT_BTC_48h": {
+   "r": 0.74,
+   "beta": 1.317
+  },
+  "SOLUSDT_BTC_72h": {
+   "r": 0.884,
+   "beta": 0.879
+  },
+  "SOLUSDT_BTC_today_24h": {
+   "r": 0.906,
+   "beta": 0.932
+  },
+  "SOLUSDT_BTC_48h": {
+   "r": 0.896,
+   "beta": 0.892
+  },
+  "ZEC_SOL_72h": {
+   "r": 0.779,
+   "beta": 1.364
+  },
+  "ZEC_SOL_today_24h": {
+   "r": 0.796,
+   "beta": 1.587
+  }
+ },
+ "deribit": {
+  "btc_option_expiries_in_window_28Dec0945Z_31Dec00Z": [
+   "29 08:00Z",
+   "30 08:00Z"
+  ],
+  "next_after": [
+   "31 08:00Z",
+   "01 08:00Z",
+   "08 08:00Z"
+  ],
+  "dvol_last": 64.24,
+  "dvol_72h_min": 58.72,
+  "dvol_72h_max": 64.8,
+  "sol_options_count": 0
+ },
+ "polymarket": {
+  "dec28": {
+   "title": "Bitcoin above ___ on December 28?",
+   "markets": {
+    "Will the price of Bitcoin be above $36,000 on December 28?": {
+     "prices": [
+      "0.9995",
+      "0.0005"
+     ],
+     "vol": "258",
+     "liquidity": "48643.92156",
+     "endDate": "2026-12-28T17:00:00Z"
+    },
+    "Will the price of Bitcoin be above $38,000 on December 28?": {
+     "prices": [
+      "0.9995",
+      "0.0005"
+     ],
+     "vol": "18883.090922",
+     "liquidity": "51450.47177",
+     "endDate": "2026-12-28T17:00:00Z"
+    },
+    "Will the price of Bitcoin be above $40,000 on December 28?": {
+     "prices": [
+      "0.999",
+      "0.001"
+     ],
+     "vol": "36033.358171",
+     "liquidity": "35505.68834",
+     "endDate": "2026-12-28T17:00:00Z"
+    },
+    "Will the price of Bitcoin be above $42,000 on December 28?": {
+     "prices": [
+      "0.9985",
+      "0.0015"
+     ],
+     "vol": "21946.333315",
+     "liquidity": "32471.360324",
+     "endDate": "2026-12-28T17:00:00Z"
+    },
+    "Will the price of Bitcoin be above $44,000 on December 28?": {
+     "prices": [
+      "0.9955",
+      "0.0045"
+     ],
+     "vol": "49995.490843",
+     "liquidity": "48780.64262",
+     "endDate": "2026-12-28T17:00:00Z"
+    },
+    "Will the price of Bitcoin be above $46,000 on December 28?": {
+     "prices": [
+      "0.9705",
+      "0.0295"
+     ],
+     "vol": "66211.199162",
+     "liquidity": "35858.084767027",
+     "endDate": "2026-12-28T17:00:00Z"
+    },
+    "Will the price of Bitcoin be above $48,000 on December 28?": {
+     "prices": [
+      "0.655",
+      "0.345"
+     ],
+     "vol": "77895.559866",
+     "liquidity": "31471.93858832",
+     "endDate": "20
+...FULL SUMMARY -> roundA_summary.json

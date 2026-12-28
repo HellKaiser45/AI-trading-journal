@@ -1,0 +1,16 @@
+symbol   = "ZECUSDT"
+side     = "SHORT"
+
+[entry]
+type     = "LIMIT"
+interval = "1h"
+chart_interval = "1h"
+price    = 786.80
+
+[exit]
+tp       = 742.94
+sl       = 812.00
+
+[schedule]
+place_at  = 2026-12-28T10:41:18Z
+expire_at = 2026-12-29T22:00:00Z
