@@ -1,0 +1,16 @@
+symbol   = "TAOUSDT"
+side     = "SHORT"
+
+[entry]
+type     = "LIMIT"
+interval = "1h"
+chart_interval = "1h"
+price    = 176.60
+
+[exit]
+tp       = 167.16
+sl       = 183.50
+
+[schedule]
+place_at  = 2026-12-28T16:03:51Z
+expire_at = 2026-12-30T03:00:00Z

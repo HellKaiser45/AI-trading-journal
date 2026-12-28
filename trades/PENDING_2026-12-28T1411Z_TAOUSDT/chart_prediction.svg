@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" font-family="monospace" font-size="12">
+<rect width="1000" height="560" fill="white"/>
+<line x1="70" y1="512.9" x2="970" y2="512.9" stroke="#eee"/>
+<text x="62" y="516.9" text-anchor="end" fill="#666">165</text>
+<line x1="70" y1="420.8" x2="970" y2="420.8" stroke="#eee"/>
+<text x="62" y="424.8" text-anchor="end" fill="#666">170</text>
+<line x1="70" y1="328.6" x2="970" y2="328.6" stroke="#eee"/>
+<text x="62" y="332.6" text-anchor="end" fill="#666">175</text>
+<line x1="70" y1="236.5" x2="970" y2="236.5" stroke="#eee"/>
+<text x="62" y="240.5" text-anchor="end" fill="#666">180</text>
+<line x1="70" y1="144.3" x2="970" y2="144.3" stroke="#eee"/>
+<text x="62" y="148.3" text-anchor="end" fill="#666">185</text>
+<line x1="70" y1="52.2" x2="970" y2="52.2" stroke="#eee"/>
+<text x="62" y="56.2" text-anchor="end" fill="#666">190</text>
+<rect x="70" y="410.3" width="900" height="62.9" fill="#d6f5d6" opacity="0.7"/>
+<rect x="70" y="229.1" width="900" height="50.5" fill="#f5d6d6" opacity="0.7"/>
+<line x1="724.3" y1="40" x2="724.3" y2="510" stroke="#999" stroke-dasharray="2,3"/>
+<text x="727.3" y="52" fill="#999">now 16:03Z</text>
+<path d="M 70.0 364.8 L 80.7 406.4 L 91.4 373.6 L 102.1 393.0 L 112.9 398.5 L 123.6 382.3 L 134.3 361.8 L 145.0 354.1 L 155.7 317.6 L 166.4 300.3 L 177.1 252.3 L 187.9 278.9 L 198.6 264.3 L 209.3 268.9 L 220.0 277.0 L 230.7 209.4 L 241.4 76.9 L 252.1 114.3 L 262.9 156.9 L 273.6 109.9 L 284.3 139.2 L 295.0 149.3 L 305.7 183.9 L 316.4 196.3 L 327.1 206.8 L 337.9 219.2 L 348.6 230.0 L 359.3 225.2 L 370.0 187.5 L 380.7 179.3 L 391.4 145.4 L 402.1 148.9 L 412.9 122.8 L 423.6 101.2 L 434.3 111.7 L 445.0 139.2 L 455.7 154.6 L 466.4 130.3 L 477.1 144.3 L 487.9 116.5 L 498.6 102.7 L 509.3 153.0 L 520.0 172.7 L 530.7 205.3 L 541.4 203.3 L 552.1 214.4 L 562.9 234.3 L 573.6 240.9 L 584.3 235.0 L 595.0 254.7 L 605.7 262.1 L 616.4 275.9 L 627.1 304.5 L 637.9 295.5 L 648.6 315.4 L 659.3 320.9 L 670.0 307.8 L 680.7 306.9 L 691.4 305.0 L 702.1 323.8 L 712.9 310.6 L 723.6 304.7" fill="none" stroke="#1f77b4" stroke-width="2"/>
+<path d="M 723.6 304.7 L 734.3 299.1 L 745.0 312.0 L 755.7 321.3 L 766.4 326.8 L 777.1 336.0 L 787.9 352.6 L 798.6 369.2 L 809.3 380.2 L 820.0 393.1 L 830.7 385.8 L 841.4 402.4 L 852.1 410.3 L 862.9 404.2 L 873.6 418.9 L 884.3 431.9 L 895.0 424.5 L 905.7 441.1 L 916.4 454.0 L 927.1 446.6 L 937.9 463.2 L 948.6 473.1 L 959.3 466.9 L 970.0 473.1" fill="none" stroke="#ff7f0e" stroke-width="2"/>
+<path d="M 852.1 410.3 L 862.9 404.2 L 873.6 418.9 L 884.3 431.9 L 895.0 424.5 L 905.7 441.1 L 916.4 454.0 L 927.1 446.6 L 937.9 463.2 L 948.6 473.1 L 959.3 466.9 L 970.0 473.1" fill="none" stroke="#d627c8" stroke-width="2"/>
+<line x1="70" y1="299.1" x2="970" y2="299.1" stroke="#e6b800" stroke-width="1.5"/>
+<text x="966" y="295.1" text-anchor="end" fill="#e6b800">ENTRY 176.6</text>
+<line x1="70" y1="473.1" x2="970" y2="473.1" stroke="#2ca02c" stroke-width="1.5"/>
+<text x="966" y="469.1" text-anchor="end" fill="#2ca02c">TP 167.16</text>
+<line x1="70" y1="172.0" x2="970" y2="172.0" stroke="#d62728" stroke-width="1.5"/>
+<text x="966" y="168.0" text-anchor="end" fill="#d62728">SL 183.5</text>
+<line x1="70" y1="279.6" x2="970" y2="279.6" stroke="#7f7f7f" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="966" y="275.6" text-anchor="end" fill="#7f7f7f">invalidation 177.66</text>
+<text x="70" y="26" fill="#000" font-size="14">TAOUSDT 1h — history blue / forecast orange-magenta — SHORT LIMIT 4 @ 176.6 TP 167.16 SL 183.5</text>
+<text x="70" y="548" fill="#666">run 2026-12-28T1411Z · director-signed · place_at 2026-12-28T16:03:51+00:00 · expire 2026-12-30T03:00Z</text>
+</svg>

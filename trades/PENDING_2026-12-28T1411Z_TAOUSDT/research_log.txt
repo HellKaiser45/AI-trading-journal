@@ -1,0 +1,356 @@
+RESEARCH LOG — trades/IDEA_2026-12-28T1411Z_TAOUSDT (sleeve-trend, stage 1b)
+Folder opened 2026-12-28T15:24Z by the trend sleeve, run 2026-12-28T1411Z (stage 1b, the focused
+second round). Append-only: never rewrite an earlier line; add a new one with a timestamp.
+This folder exists because TAOUSDT is the ONE name on the venue that passes, simultaneously: the
+amended depth gate, a completed higher-timeframe structure in the trade's direction, a fresh rest
+with a level defended more than twice, a band-passable sweep-proof stop, AND genuine independence
+from the book's live macro bet. Everything else the second round found is cut below with its number.
+
+CHART PROVENANCE
+- chart.svg  = replica of the chart the sleeve READ WITH ITS OWN VISION at 15:16-15:17Z:
+  TAOUSDT, Aster futures fapi.asterdex.com, 1h candles, 48 bars (2026-12-26T16:00Z -> 2026-12-28T14:00Z
+  forming at the B2 fetch), rendered 15:16:37Z by stage1b_data_trend/render_b.py from
+  /fapi/v3/klines fetched 14:56:00-14:57:10Z (round B2). Source PNG of the read:
+  docs/runs/2026-12-28T1411Z/stage1b_data_trend/views_b/TAOUSDT_1h.png. No user image exists this run.
+- chart2.svg = the 4h read (42 bars, 2026-12-21T16:00Z -> 2026-12-28T12:00Z forming), rendered
+  15:16:37Z, view views_b/TAOUSDT_4h.png, read at 15:16-15:17Z.
+- graphpoints.csv  = 61 fetched 1h closes (UTC, bar openTime); the last row 2026-12-28T15:00:00Z =
+  175.98 is the bar FORMING at the 15:18:05-15:18:35Z cross-check fetch (its close is the last print,
+  not a final close). The 14:00Z row (175.26) is COMPLETED per that fetch.
+- graphpoints2.csv = 42 fetched 4h closes; last row 2026-12-28T12:00:00Z = 175.98 (forming).
+- Cross-check (own-vision levels vs a FRESH endpoint; my calls 15:18:05-15:19:16Z,
+  stage1b_data_trend/cross_b8.py + fetch_log_b.txt; the stamps quoted are the payloads' OWN:
+  TAO ticker closeTime 1798470293000 = 15:18:13Z, TAO premiumIndex time 15:18:35Z, BTC ticker
+  closeTime 15:18:35Z, HYPE ticker closeTime 15:19:12Z, ZEC ticker closeTime 15:18:46Z):
+  TAO 14:00Z bar COMPLETED O176.52 H176.57 L175.16 C175.26; 15:00Z bar FORMING O175.12 H176.51
+  L175.12 C175.99 (takerBuy 70%); last 175.98 / mark 176.013 / index 176.155; funding +0.0050%/8h
+  next 16:00Z. The levels read off the images (double top 189.35/190.57; six 4h lower highs ending
+  180.40 -> 177.66; lower lows 179.11 -> 174.00; base 175.11-177.66 with the ceiling refused at
+  176.85/177.66/176.64/177.66/176.57 and the floor tagged at 175.24/175.20/175.11/175.16) match the
+  fetched candles to the tick; the 15:14Z 1m print 176.51 is a SIXTH refusal of the ceiling zone.
+  Window high 190.57 / low 174.00 match the fresh 24hr ticker (H 188.32 is the post-spike high; the
+  24h high on the ticker is 188.32 because the 190.57 print is >24h old — noted, not smoothed).
+  No misread axis, no invented number.
+
+FINDINGS
+
+[2026-12-28T14:55:18Z] CLASS 1 — position/geometry. Full Aster 24hr sweep (649 symbols -> 520
+TRADING non-RWA USDT perps), venue clock anchor serverTime 1798469718518 = 14:55:18.518Z.
+https://fapi.asterdex.com/fapi/v3/ticker/24hr (stage1b_data_trend/ticker24hr_all_b1.json). The tape
+is still risk-off: BTC -2.46% (48578), ETH -3.35%, SOL -2.27%, XRP -4.84%, HYPE -1.33%, DOGE -2.68%,
+ZEC -2.55%, BNB -2.43%. THIS ROUND'S GATE IS THE ACCEPTED AMENDMENT (declared in the open by the
+director for stage 1b): the R4-style 1000-level TRUE cumulative quote depth >= $0.5M within 1% on the
+exit side, INSTEAD of the charter's 20M 24h-quote-volume floor. qvol is reported, not used as a gate.
+
+[2026-12-28T14:56:00Z -> 14:57:10Z] CLASS 1 — klines 4h(60)/1d(30)/1h(72)/5m(60) for a 71-symbol
+union built on STRUCTURE and MOTION, not volume (top-45 up-movers, liquid names in the upper half of
+the 24h range, |chg|>=8% both ways, the round-1 watch tier): 280 payloads, 4 failures (new listings
+with no 1d history). Raw: stage1b_data_trend/k_*_{4h,1d,1h,5m}.json; ledger fetch_log_b.txt.
+
+[2026-12-28T14:57:30Z] CLASS 1 — (a) LONG AXIS, mechanical pre-screen (scan_b3.py; it decides
+nothing): a COMPLETED 4h higher-high + higher-low with the structure intact and the 1d agreeing
+exists ONLY on names with 24h qvol <= $1.39M — BEL 1.39M (and stretched +2.42x ATR1d), UNI 0.32M,
+LTC 0.46M, MRVL 0.41M (an EQUITY perp, outside this sleeve's universe), ARC/ARX/BLESS/HOLO/OKB/SKY/
+SQQQ <= $0.2M (SQQQ = inverse-Nasdaq perp, also out). NO LIQUID name on the venue has printed a
+higher-timeframe reversal. HYPE's named trigger (a 4h CLOSE above 69.777) has NOT printed: the last
+4h close above it was 2026-12-27T16:00Z (before the ladder broke); the forming 4h bar (closes
+16:00Z) has high 69.167 and close-so-far 68.442-68.733 = needs +1.335 (+1.9%). Re-confirmed at
+15:19:12Z (HYPE last 68.657, forming 4h high still 69.167).
+
+[2026-12-28T14:57:30Z] CLASS 1 — (b) EXHAUSTION AXIS (setup 1): four names flag
+|stretch| >= 1.5x ATR(1d) at a range extreme — BAN +3.26 (pos20 1.00, last 4h bar 3.56x ATR4h =
+VERTICAL), BANK +2.69 (0.96, 2.88x = vertical), HOME +2.01 (0.91), MAGMA +5.36 (0.89). All are
+UP-movers; all fail the amended depth gate (B4: BAN $12.4k, BANK $20.4k, HOME $49.6k, MAGMA $24.1k
+within 1% = 2.5-9.9% of the $0.5M gate); BAN/BANK also print vertical candles (charter refusal 2)
+and MAGMA has printed NO lower high (the move has not exhausted = setup 1's break condition) and is
+band-killed for a sweep-proof stop (stop above the 0.70227 parabola high vs the +/-10% cap 0.70447
+at the 15:01Z mark = 0.3% headroom). No genuine exhaustion fade exists.
+
+[2026-12-28T14:57:30Z] CLASS 1 — (c) WICK-CATCH AXIS (setup 6): the 04:00-07:00Z flush is 8h stale.
+Every "live" 15-minute move in the scan is a BOUNCE off a low that printed 10-300 minutes earlier
+(BTW low 10m before the scan with a +2.76% lift; SKYAI low 65m; BEL a +6.20% pump; MAGMA +2.79%),
+or an up-move on a name already +14-60% on the day. Setup 6's trigger is the cascade and its rule is
+"never chase the spike once it has turned" — the spikes turned an hour or more ago. The two names
+with a live downside leg (SKYAI -24.3%, BTW -21.3%) are at range position 0.14/0.11 with 1h ATR
+11.9%/6.4% and their 1% depth is $10.6k/$8.5k = 1.7-2.1% of the gate. No wick catch.
+
+[2026-12-28T14:57:30Z] CLASS 1 — (d) LOW-BETA AXIS: |r vs BTC, 1h returns, 48h| < 0.45 on 57 of the
+71 names — but of those, only TAOUSDT (r 0.25, r72 0.27, beta72 0.58, r vs ZEC 0.22) passes the
+amended depth gate. ASTER (0.44) is band-killed and excluded by the brief; MAGMA (0.09), SKYAI
+(0.02), BTW (-0.02), BEL (-0.07), TRUST (0.20), AIOT (0.01), RIVER (0.09), XMR (0.19), LTC (0.39),
+STRK (0.19), LIT (0.33) all FAIL the gate. The depth-passing names that are NOT low-beta are the
+same-bet family: XRP 0.89, BNB 0.90, DOGE 0.83, HYPE 0.64, NEAR 0.54 (band-killed: a sweep-proof
+stop above its 2.26 pivot high = +6% vs the +/-2% cap 2.174), UNI 0.54, ENA 0.50, SOL 0.89, ETH 0.91.
+
+[2026-12-28T15:01:00Z -> 15:03:36Z] CLASS 1 — (B4) THE AMENDMENT PRICED: 1000-level true cumulative
+quote depth, both sides, at 0.25/0.5/1/2% (stage1b_data_trend/depth_b4.json). PASS both sides:
+BTC $25.98M/$29.92M, ETH $17.40M/$12.61M, SOL $4.63M/$5.05M, XRP $2.17M/$2.12M, HYPE $2.60M/$2.73M,
+DOGE $0.95M/$0.69M, ZEC $3.08M/$2.96M, BNB $1.08M/$1.18M, TAO $0.625M/$0.688M, NEAR $0.631M/$0.539M,
+ENA $0.650M/$0.684M, UNI $0.880M/$0.829M. FAIL (thinner side within 1%): SKYAI $10,596 (2.1% of the
+gate), BTW $8,485 (1.7%), BEL $7,676 (1.5%), TRUST $5,710 (1.1%), AIOT $5,521 (1.1%), BAN $12,447
+(2.5%), BANK $20,413 (4.1%), MAGMA $24,051 (4.8%), RIVER $48,889 (9.8%), HOME $49,626 (9.9%), LIT
+$99,878 (20.0%), XMR $131,805 (26.4%), ASTER $152,474 (30.5%), AVAX $160,628 (32.1%), STRK $225,228
+(45.0%), LTC $266,697 (53.3%), LINK $280,382 (56.1%), PUMP $297,697 (59.5%), 1000PEPE $330,273
+(66.1%). The amendment therefore admits exactly eight names the 20M floor excluded (HYPE, DOGE, ZEC,
+BNB, TAO, NEAR, ENA, UNI) and kills every idiosyncratic mover the exhaustion/cascade axes flagged.
+
+[2026-12-28T15:10:46Z / 15:11:27Z / 15:12:09Z] CLASS 1 — (B6) SETUP-6 WALL FILTER ON TAO: three
+1000-level snapshots ~40s apart (stage1b_data_trend/wallsnap{1,2,3}_TAOUSDT.json). The same ~1,100
+TAO (~$194k) level WALKS with the mark on both sides — ask 176.06 -> 176.60 -> 176.72, bid 175.31 ->
+175.63 -> 175.73 — and the ~936 TAO (~$166k) levels walk too (176.94 -> 177.29 -> 178.27; 174.29 ->
+174.53 -> 174.86). Per strategies.md setup 6 that is a two-sided quoting DISPLAY, not an absorbing
+wall: size that reappears one level away as price approaches. The cumulative gate number is STABLE
+across the three snapshots (bid1% $627,768 -> $628,080 -> $619,225; ask1% $688,248 -> $688,037 ->
+$685,512), so the amendment AS DECLARED passes TAO on the snapshot metric; but ~80% of the 1% ask
+depth is four walking levels, so a "persistent-size" reading of exit depth is ~$190k = 38% of the
+gate. Named, not hidden. Calibration for THIS book: the record's ticket sizes are ~$490-790 notional
+(ZEC 1.000 @ 786.80; BTC illustrative 0.010 @ 48800); at ~$800 notional the residual non-display
+depth is ~240x the ticket, so the display finding does not bind the ticket — it binds the gate as a
+rule for larger sizes, and that is a finding for the director, stated in the stage-1b doc.
+
+[2026-12-28T15:08:19Z -> 15:10:37Z] CLASS 1 — (B6) open interest + crowding:
+https://fapi.asterdex.com/fapi/v3/openInterest — TAO OI 3,186.77 = $561,605 notional, OI/qvol 0.51x
+(NOT a crowded thin book; contrast ASTER 14.0x in round 1); ENA $340,588, 0.20x; BTC $270.05M, 0.48x;
+ZEC $3.74M, 0.31x. TAO funding +0.0050%/8h (the neutral pin; longs pay) = a short carries no
+funding headwind, contrast SOL -0.0136%/8h where shorts pay. Low OI also means little forced-selling
+fuel below 174.00 — named as a target-side risk.
+
+[2026-12-28T15:16:37Z] CLASS 1 — OWN-VISION READ of views_b/TAOUSDT_4h.png and views_b/TAOUSDT_1h.png
+(no script, no OCR, no pixel sampling). 4h: a 21-25 Dec coil at 165-172 with the 23 Dec wick to
+157.6; the 26 Dec 08:00-16:00Z expansion to 190.57 on the window's largest volume bar; a DOUBLE TOP
+190.57 / 189.35 (27 Dec 12:00Z, long upper wick); then SIX consecutive 4h lower highs 189.35 ->
+188.32 -> 187.36 -> 182.90 -> 180.40 -> 177.66 and lower lows 183.70 -> 179.11 -> 174.00; the last
+two 4h bars are small dojis against the impulse bars and their volume is the smallest since 25 Dec =
+the move is RESTING, not vertical. 1h: the breakdown stair 187.3 -> 174.00 (07:00Z bar, long lower
+wick, the volume climax of the right half); then a 7h low-volume base 175.11-177.66 whose ceiling was
+refused five times (176.85 / 177.66 / 176.64 / 177.66 / 176.57) and whose floor was tagged four
+times (175.24 / 175.20 / 175.11 / 175.16); the 14:00Z bar is red back at the floor. ENA read
+(views_b/ENAUSDT_1h.png + _4h.png): a clean 4h LH+LL from the 27 Dec 16:00Z top 0.13307, bounce
+tagged 0.12312 (the broken 0.1233-0.1246 shelf) at 13:00-14:00Z and refused, base forming at
+0.120-0.123 — a viable short-the-refused-retest BUT r(BTC) 0.50 / r(ZEC) 0.57 = the same-bet family,
+so it is the runner-up, not the independent candidate.
+
+[2026-12-28T15:18:05Z -> 15:19:16Z] CLASS 1 — cross-check at the proposal moment (cross_b8.py;
+payloads' own stamps quoted above in CHART PROVENANCE). TAO last 175.98, mark 176.013; the 15:00Z
+forming bar lifted to 176.51 (15:14Z 1m) and is at 175.99 = a SIXTH refusal of the ceiling zone;
+depth1000 cum1% $630,497 bid / $692,173 ask (gate PASS, 1.26x/1.38x); the walking display persists
+(ask 176.50 x 1,106.57 = $195,309; bid 175.64 x 1,098.62 = $192,961). BTC last 48526.7 (15:18:35Z),
+14:00Z bar COMPLETED C 48515.6, 13:00Z bar H 48920.0 C 48600.2 -> the book's market-wide falsifier
+(BTC reclaim of 49900 that holds / close > 50666.6) is NOT fired and neither is the round-1 BTC
+ticket's own falsifier (a completed 1h close above 48920.0). ZEC last 785.23 (15:18:46Z) vs the live
+short's 786.80 fill = the book's macro leg is working (+0.20% on last). HYPE last 68.657 (15:19:12Z),
+forming 4h high 69.167 -> the long-axis trigger is still unprinted.
+
+[2026-12-28T15:21Z] CLASS 2 — scheduled catalysts. DefiLlama https://defillama.com/unlocks read live
+15:21-15:22Z (page stamped "As of Dec 28, 2026"): the next-7-day scheduled unlocks are MemeCore
+$20.49m Jan 1, XDC $19.9m Jan 1, Falcon Finance $4.15m Dec 29, SUI $3.92m+$3.56m Jan 1; the next-24h
+table is B2 Buzz, Falcon Finance, Walrus, Layer3, Aster ($873,846 = 0.089% of float, ~29 Dec 22:00Z),
+Renzo. NO TAO unlock in the window. Consistent with the record's own Class 2 check on this symbol
+(LOSS-1.55%_2026-12-27T2150Z_TAOUSDT/research_log.txt, 27 Dec: "no token unlock in the window;
+nearest macro print is the 30 Dec 19:00Z FOMC minutes"), which is outside a <=36h ticket placed
+28 Dec ~15:25Z (expires ~30 Dec 03:00Z). NOTED FOR STAGE 2/4: the ASTER cliff unlock (~29 Dec 22:00Z)
+lands INSIDE a <=36h horizon — irrelevant to TAO, one more reason ASTER stays out.
+
+[2026-12-28T15:22Z] CLASS 3 — wires. Tree News https://tree.news/coin/tao read live 15:20-15:22Z:
+"STORIES - 24H: 0" — TAO has NO news in the last 24 hours, so the current unwind (190.57 -> 174.00 ->
+base) has no fresh information driver; the last TAO item is the 27 Dec 13:21:58Z ecosystem digest.
+The macro cluster has CHANGED since round 1 and is now TWO-SIDED: escalation — "CUBA SEVERS
+DIPLOMATIC TIES WITH US: RODRIGUEZ" and "TRUMP - OUR STRIKE ON CUBA WAS COMPLETELY SUCCESSFUL..."
+(live on the feed 15:20Z) — coexists with conditional de-escalation — "IRAN'S STATE TV CITING
+SECURITY OFFICIAL: NEGOTIATIONS WILL BEGIN AND THE STRAIT OF HORMUZ WILL BE REOPENED IF IRAN'S SEVEN
+CONDITIONS ARE MET". Round 1's squeeze cluster (Iran talks + Hormuz conditional reopening + Cuba
+"ready to talk") is therefore partly inverted: an escalation wire now supports the risk-off leg while
+the conditional Iran/Hormuz wire remains the squeeze trigger against every short in the book, this
+ticket included. Stage 2 must re-read the wires fresh; this sleeve read only what its own candidate
+needed.
+
+[2026-12-28T15:22Z] CLASS 5 — structural thesis, and the thesis's MAIN RISK. The burn is live and
+accelerating: @opentensor 27 Dec 13:21:58Z (Tree News) "Bittensor Ecosystem Highlights :: December
+21-27, 2026 — This week, Bittensor passed 10,000 TAO burned, less than ten days after the burn went
+live"; the record's 27 Dec note (same folder's research_log) has burns of ~1,000 TAO/day from subnet
+pools since 16 Dec, net issuance cut 3,600 -> 2,600/day. Coinbase TAO staking went live ~1 week ago
+(a dated catalyst now spent; charter refusal 7 cuts any LONG built on it). The 26 Dec expansion
+(167 -> 190.57 on the largest 4h volume since 4 Dec) was burn/ecosystem-driven, so this short FADES A
+CONTINUOUS STRUCTURAL BID. That is the strongest honest counter-argument and it is named here, not
+smoothed: if the burn-driven bid re-asserts, the base is accumulation and the offer fills into a
+breakout (the SOL 18 Dec shape — the shelf reloaded one candle after the fill).
+
+[2026-12-28T15:23Z] CLASS 1 — the record on this symbol (learning pass, mandatory read): TAOUSDT
+n=4, 0W/1L/3 bare EXPIRED, ALL FOUR LONGS — EXPIRED_2026-12-26T1600Z / 2025Z / 2026-12-27T1000Z
+(deep bids that missed while the move ran) and LOSS-1.55%_2026-12-27T2150Z (LONG LIMIT 181.20,
+TP 190.00, SL 178.40; filled 23:11Z, stopped 04:20Z when BTC rolled; the counterfactual wider stop
+174.70 also died at the 07:00Z low 174.00, -3.59%). The filled ticket's lesson: the entry fix worked
+(the bid filled), the DIRECTION failed with BTC's roll. A TAO SHORT is untried on this record — no
+support and no veto; n=4 is an anecdote with a sign, and the sign is about longs. The record's
+stop-location lesson applies with full force here: the level that swept that long (178.40) sits
+INSIDE this ticket's stop zone, which is exactly why the stop must clear the 182.90 envelope.
+
+[2026-12-28T15:23Z] CLASS 1 — INDEPENDENCE ARITHMETIC (scan_b3.py over the B2 1h payloads):
+r(TAO,BTC) 0.25 (48h) / 0.27 (72h), beta(TAO~BTC) 0.58, r(TAO,ZEC) 0.22 on 1h returns. Observed
+divergence, not just measured: over the 08:00-13:00Z BTC relief bounce (+1.5%, 48196.7 -> 48920.0)
+TAO went 176.80 -> 176.28 (-0.3%) and its 13:00Z lift to 177.66 was refused — it did not participate
+in the macro bounce. Stop-event ordering (why this is not the ZEC bet again): the round-1 BTC
+ticket's stop 49350 dies first; the live ZEC stop 812.00 (+3.20% over its 786.80 fill) dies at
+BTC ~49670-49713 at beta 1.40; this ticket's stop 183.50 needs TAO +3.9% from a 176.60 fill, which at
+beta 0.58 implies BTC ~+6.7% ~ 51,800 — ABOVE the fund's own macro falsifier (close > 50666.6). The
+three stops are three different events, ordered. CAVEAT STATED: r^2 = 0.06, so the beta-implied BTC
+level is an estimate, not precision; the honest claim is "the stop event is not the same event", not
+"a hedge".
+
+ABSENCES (logged, carried to stage 2)
+- /futures/data/v1/openInterestHist is NOT served by Aster (round 1, logged FAIL 14:30:41Z): no
+  on-venue OI history, so covering-vs-new-shorts on TAO is unreadable here; Sharpe open-interest is
+  a stage-2 browser read.
+- No liquidation heatmap read this round (Sharpe/CoinGlass) — the interior target ladder
+  174.00 -> 170.57 -> 167.16 -> 166.05 has no liquidation-fuel map; TAO's OI/qvol 0.51x says little
+  fuel either way.
+- No cross-venue funding comparison this round (strategy 5 is not established by one venue's rate);
+  TAO's +0.0050%/8h is the neutral pin on Aster, unverified elsewhere.
+- Tree News free tier = 5s delay and no filings/court-case tier; the wire read above is the free
+  feed at 15:20-15:22Z.
+- The burn figure (10,000 TAO by 27 Dec) is the ecosystem's own digest, not an on-chain audit.
+- [2026-12-28T15:27Z] ADDENDUM to the B2 absence: of the 280 kline payloads, 4 failed — all four are
+  the union member 我踏马来了USDT (a meme-name up-mover), whose symbol cannot be ASCII-encoded into the
+  kline URL (fetch_log_b.txt, 14:57:10Z, 'ascii' codec error). It is a <$0.1M-qvol name that would
+  fail the amended depth gate by three orders of magnitude; its absence changes nothing in this
+  folder. Logged because an absence unlogged is an absence hidden.
+
+THESIS (charter schema; entry/stop/target ILLUSTRATIVE — side, type, price and place_at are stage 4's)
+{ "sleeve": "sleeve-trend", "instrument": "TAOUSDT", "side": "short",
+  "setup": "4h lower-high/lower-low unwind of the 26 Dec burn-driven spike (double top 190.57/189.35; six consecutive 4h lower highs 189.35->188.32->187.36->182.90->180.40->177.66; lower lows 183.70->179.11->174.00; 1d two red closes 181.80/175.26) resting in a 7h low-volume base 175.11-177.66 whose ceiling has been refused six times (176.85/177.66/176.64/177.66/176.57/176.51) and whose floor has been tagged four times; enter on the next lift into the ceiling zone, near-market, not on the print; target the spike's origin",
+  "entry": 176.60, "stop": 183.50, "target": 167.16,
+  "why": "The move has started (4h LH+LL, 1d agreeing) and is still going (last 4h bar 0.46x ATR4h, stretch -0.26x ATR1d, not vertical, not chased). The rest is real and repeatedly refused: a 7h low-volume base whose ceiling zone has been tagged six times in eight hours and refused each time, with the retrace holding above the prior lower low 174.00. A limit offer at 176.60 is +0.33% of the 15:18:35Z mark 176.013, inside the record's <=1% band that fills 95.2% (n=21 placement-mark) and wins 35.0% among fills for shorts; the tape has lifted into that zone six times, the last at 15:14Z. The stop at 183.50 sits above the demonstrated sweep envelope (the 28 Dec 00:00Z print 182.90, above the last 4h lower high 180.40 and above the 178.40 level that swept this record's own TAO long) = 1.6x ATR1h above the last 4h lower high, and it is inside the venue's +/-5% PERCENT_PRICE band (cap 184.81 at the 15:18:35Z mark 176.013) at placement AND at spawn (a fill at 176.60 puts the cap at 185.43) - the band test that killed SOL, ETH, ASTER, BNB and HYPE this cycle. Depth passes the accepted amendment: $630,497 bid / $692,173 ask within 1% at 15:18Z, stable across three snapshots 40s apart. The bet is independent of the book's live macro leg: r(TAO,BTC) 0.25/0.27, r(TAO,ZEC) 0.22, and TAO did not participate in the 08:00-13:00Z BTC bounce (176.80 -> 176.28 while BTC +1.5%); the stop dies at BTC ~51,800 at beta 0.58, above the fund's own macro falsifier, whereas the live ZEC stop dies at BTC ~49,700. Funding +0.0050%/8h (longs pay) = no carry headwind; OI/qvol 0.51x = not a crowded book.",
+  "wrong_if": "a completed 1h close above 177.66 that holds (the twice-tagged base ceiling, refused six times) - inside the stop, so the sleeve exits on the reason before the venue exits on the price; stronger, a completed 4h close above 180.40 (the last 4h lower high = the LH+LL structure dead); market-wide, the book's shared falsifier, a BTC reclaim of 49900 that holds or a close above 50666.6",
+  "expires": "2026-12-30T03:00:00Z" }
+
+ENTRY-TYPE TENSION, stated for stage 4 (the record's priced choice): a near-market LIMIT at
+176.40-176.80 is maker (0.00% on Aster per the record's stage-4 math) and sits in the <=1% band that
+fills 95.2% (n=21) with 35.0% win-among-fills for shorts; the alternative STOP_MARKET below the base
+floor 175.10 is a PRE-break trigger on a floor still being pressed (the record's honest stop shape,
+ZEC 24 Nov WIN+4.54%) but pays taker 0.04% plus this cycle's observed stop-side slip 0.046-0.158% and
+requires a new leg down through an 8h-held low. The record's reconciled shape on a resting base is
+the near-market offer with the sweep-proof stop; the deep offer at the broken shelf 179.11-180.40
+(+1.4-2.5%) is the miss band (>1% fills 33%, n=3; >1.5% 36-40%, n=10-11) and is NOT proposed.
+
+R:R, illustrative: at 176.60 / 183.50 / 167.16 = 1.37; to the first interior shelf 170.57 (the 26 Dec
+1d low) = 0.87. The record's surviving shape is a wide envelope with a modest R:R (ZEC 6 Dec WIN
++8.90% at R:R 1.13; SOL 25 Dec WIN +3.26% at 1.60); a tighter stop at 181.50 (above the last 4h lower
+high but INSIDE the 182.90 envelope) would give 1.23/2.05 and is the defect the record prices most
+expensively (ZEC 23 Nov, SOL 18 Dec) - named here so stage 4 can choose with the arithmetic, not so
+the sleeve can pretend the choice is free.
+
+WHAT STAGE 2 MUST VERIFY
+1. The burn, fresh: is the ~1,000 TAO/day subnet burn still live and accelerating (the thesis's main
+   risk is fading a continuous structural bid)? On-chain or the ecosystem digest, re-read.
+2. The wires, fresh: the two-sided cluster (Cuba escalation vs conditional Iran/Hormuz
+   de-escalation) - the squeeze trigger against this ticket and against the ZEC leg.
+3. Calendar inside 28 Dec ~15:25Z -> 30 Dec ~03:00Z: no TAO unlock on DefiLlama at 15:21Z and none in
+   the record's 27 Dec check; re-verify, plus any Bittensor governance/subnet event dated in-window.
+4. OI history off-venue (Sharpe): covering vs new shorts on TAO; Aster serves no openInterestHist.
+5. Liquidation heatmap below 174.00 (Sharpe/CoinGlass) for the target ladder 170.57 -> 167.16.
+6. The band at placement AND at spawn for the final bracket on the OTOCO mechanism the live ZEC leg
+   used: the ZEC STOP_MARKET 812 works at +3.2% on a +/-5% symbol with priceProtect; this stop is
+   +4.25% at the 15:18Z mark, so headroom is thinner - a stop at 183.50 needs mark >= 174.76 at
+   placement (stop/1.05) and the spawn cap after a 176.60 fill is 185.43.
+7. The walking display: re-read the book at placement; if the ~$194k walking levels have pulled and
+   the 1% ask depth has fallen below $0.5M, the amendment's gate fails at placement and the ticket
+   does not go.
+
+=== STAGE 4 APPEND — run 2026-12-28T1411Z, DIRECTOR-SIGNED DECISION ===
+[2026-12-28T16:03:51Z] SIGNED TICKET: TAOUSDT SHORT LIMIT 4 @ 176.60 | TP 167.16 | SL 183.50 | 5x cross.
+place_at 2026-12-28T16:03:51Z; expire_at 2026-12-30T03:00:00Z. Risk ALLOWED 4 TAO (risk_review.md §3,
+16:05Z): stop risk 27.60 USDT = 3.52% of equity 784.09; combined ZEC+TAO 52.80 = 6.73%; margin util
+38.1%, available 485.35. The director chaired trend/event/relative/research/risk and signed; full
+reasoning + disagreements + level basis + size/tail + falsifier + venue handoff in decision_tree.dot
+(s4_ticket..s4_book). The honest answer to the operator's '2 more' is ONE: TAO is the one genuine
+independent edge (r 0.25 BTC / 0.22 ZEC); BTC is DO-NOT-ALLOW (±2% down-band TP veto verified at 5
+instants + same-bet concentration, the 23 Dec one-bar kill) and its IDEA folder is DELETED, the pass
+recorded in stage1_candidates_trend.md + risk_review.md §4. Event ZERO, relative ZERO. ZEC KEPT.
+PLACEMENT CONDITION (risk §3.5): mark <= 175.96 at submission (TP in the ±5% down-band); SL needs
+mark >= 174.76. Walking-display gate: 1% ask depth >= $0.5M at placement or the ticket does not go.
+
+=== STAGE 5 APPEND — run 2026-12-28T1411Z (director) ===
+[2026-12-28T16:04Z] chart_prediction.svg drawn from graphpoints.csv + trade.toml per record-format
+colours (history blue; forecast orange/magenta from the now line at place_at; entry yellow 176.60;
+TP green 167.16; SL red 183.50; support 167.16-170.57 light green; resistance 177.66-180.40 light
+red; invalidation 177.66 dashed grey). Draw/transform step only — no image read by code, no OCR, no
+pixel sampling. 61 history + 24 forecast rows. BTC IDEA_2026-12-28T1411Z_BTCUSDT DELETED (not proposed).
+Folder renames IDEA -> PENDING_2026-12-28T1411Z_TAOUSDT as the LAST write — PENDING complete (6 files).
+No venue call of any kind here; placement is the execution desk's next step (risk ALLOWED), with the
+same-run venue read-back + folder + git commit (three witnesses, the phantom-1052Z control).
+
+=== EXECUTION APPEND — run 2026-12-28T1411Z, EXECUTION DESK (placed + verified) ===
+[2026-12-28T16:13Z] PLACED + VERIFIED — the director-signed ticket UNCHANGED. TAOUSDT SHORT LIMIT
+4 @ 176.60 | TP 167.16 | SL 183.50 | 5x cross. strategyId 40104507, clientStrategyId
+TAO-20261228T1411Z, OTOCO, WORKING, failureCode 0. Venue updateTime 1798474347750 =
+2026-12-28T16:12:27.750Z (placement moment). Entry orderId 612572941 (clientOrderId
+TAO-1411Z-ENTRY-17660), SELL LIMIT 176.600, qty 4, GTC, BOTH, NEW, executedQty 0, time
+1798474347779 = 16:12:27.779Z, chain hash
+0x7697b1846fe5e095242112f99013f3c50c6ef92a5f79756e68071c74b7bfc2f9, stpMode EXPIRE_MAKER.
+TP sub2 PENDING orderId 0 (venue clientOrderId 5aBT2gobTnkUw8nnwkxnEX), BUY TAKE_PROFIT_MARKET
+stopPrice 167.160, closePosition true, reduceOnly true, MARK_PRICE, priceProtect true,
+spawn-on-fill wiring firstDrivenId1/FILLED/PLACE_ORDER + mutual-cancel
+secondDrivenId3/FILLED/CANCEL_ORDER. SL sub3 PENDING orderId 0 (venue clientOrderId
+7TuMxmvF414AjPZHBebToK), BUY STOP_MARKET stopPrice 183.500, same protection,
+secondDrivenId2/FILLED/CANCEL_ORDER; triggerTime 0. Legs PENDING BY DESIGN — spawn only on
+entry fill; the entry did NOT fill this run (executedQty 0 at every read; TAOUSDT positionAmt
+0.0000, leverage 5, cross). trade.toml UNCHANGED, no fill_price.
+
+[2026-12-28T16:13Z] METHOD (CLASS 1 venue mechanics): place_strategy_order OTOCO with the REUSED
+-1102-correct schema (sentinel "0" drivers on entry, closePosition BOOLEAN true, priceProtect
+STRING "true", MARK_PRICE, mutual-cancel OCO wiring). THREE -1102 field iterations this cycle
+(each placed NOTHING; parameter validation precedes placement, openOrders TAOUSDT [] confirmed):
+(1) "Mandatory parameter 'reduceOnly' ... malformed" — closePosition exit legs must NOT carry
+reduceOnly (trading skill: closePosition = no quantity/reduceOnly; remove it); (2) "Mandatory
+parameter 'quantity' ... malformed" — every sub-order needs quantity PRESENT, so exit legs carry
+quantity "0" and ALL numerics (price/stopPrice/quantity) must be STRINGS; (3) -1106 "Parameter
+'workingType' sent when not required" — the plain LIMIT entry must NOT carry workingType/
+priceProtect. Accepted on the 4th call. place_bracket_order wrapper NOT used (known -1102
+secondDrivenId defect). Pre-checks (read-only, shell 16:06:49Z -> 16:10:05Z): get_positions
+ZECUSDT -1.000 @786.8 live, TAOUSDT 0.0000 flat; get_open_orders TAOUSDT []; premiumIndex mark
+176.030 (16:06:52Z) then watched; exchangeInfo TRADING tick 0.010 / step 0.0010 / minNotional 5 /
+PERCENT_PRICE +/-5% / triggerProtect 0.0500; commission maker 0 / taker 0.0004; set_leverage 5 ->
+{leverage:5, maxNotionalValue:20000000}; set_margin_mode CROSSED -> -4046 "No need to change
+margin type." (already cross — confirmation, not error).
+
+[2026-12-28T16:13Z] BAND CHECK AT PLACEMENT (risk §3.5, the binding condition): the first mark
+read 176.03 (16:06:52Z) was just OUT (TP needs mark <= 175.96). WAITED for a dip — did NOT force
+out-of-band. Mark dipped into [174.76, 175.96] at 16:09:49Z (175.9226), 16:09:53Z (175.9080),
+16:10:05Z (175.8193); the -1102 iteration window drove it back out (176.03 at 16:11:10Z); it
+re-entered at 16:11:49Z (175.8224) and the PLACEMENT-TIME reference mark was 175.91711515
+(16:12:23Z, pre-place premiumIndex), 175.90582879 post-place (16:12:32Z). At 175.9171 the +/-5%
+band is [167.12, 184.71]: TP 167.16 -4.86% IN, SL 183.50 +4.31% IN, entry 176.60 +0.39% IN —
+all three legs band-compliant at placement. TAOUSDT PERCENT_PRICE +/-5%.
+
+[2026-12-28T16:13Z] WALKING-DISPLAY GATE (risk §3.6): depth(1000) TAOUSDT read at 16:09:53Z
+(lastUpdateId 732224920160): 1% cumulative ASK depth (asks <= 175.908*1.01 = 177.6671) =
+3939.308 TAO = $695,365.36 >= $0.5M — GATE PASS at placement. (Also $684,373 at the earlier
+16:07Z snapshot.) No gate failure.
+
+[2026-12-28T16:13Z] VERIFICATION (venue's own answer, same read cycle): shell ~16:12:32Z
+(after the 16:12:27.750Z placement) get_strategy_open_order(OTOCO,40104507) -> WORKING, bookTime
+1798474347777 = 16:12:27.777Z; entry 612572941 NEW resting @176.600 qty 4 executedQty 0
+(avgPrice 0); TP/SL PENDING with the correct spawn-on-fill + mutual-cancel wiring (as above).
+get_open_orders(main,TAOUSDT) -> EXACTLY ONE order (the entry 612572941). get_order 612572941 ->
+NEW, time 1798474347779, chain hash 0x7697b184...7bfc2f9, stpMode EXPIRE_MAKER. get_positions
+TAOUSDT positionAmt 0.0000 (leverage 5, cross) — entry unfilled, position flat.
+
+[2026-12-28T16:13Z] CARRIED OBLIGATION (risk_review §4): API spawn-on-fill remains to be
+verified on the fill. WHEN this entry fills, the SAME read must show BOTH TP and SL spawned
+(status NEW, real orderIds != 0) in get_strategy_open_order + get_open_orders. If a leg fails
+to spawn: immediate manual protective leg at the SIGNED level (TP_MARKET 167.16 / STOP_MARKET
+183.50, closePosition, MARK_PRICE, priceProtect), verify resting; if that fails, CLOSE at
+market and record the mechanism failure. No naked position. Non-goals honoured: TAOUSDT only,
+no level amendments, no transfers, no setting changes beyond the authorized leverage/margin
+confirmation, no other folder touched.
+
+LINKS (execution appended)
+- venue: POST /fapi/v3/placeStrategyOrder (strategyId 40104507, failureCode 0, updateTime
+  1798474347750); GET /fapi/v3/strategyOpenOrder?strategyType=OTOCO&strategyId=40104507;
+  GET /fapi/v3/openOrders?symbol=TAOUSDT; GET /fapi/v3/order?orderId=612572941;
+  GET /fapi/v3/positionRisk?symbol=TAOUSDT; GET /fapi/v3/premiumIndex?symbol=TAOUSDT;
+  GET /fapi/v3/depth?symbol=TAOUSDT&limit=1000; GET /fapi/v3/exchangeInfo?symbol=TAOUSDT;
+  GET /fapi/v3/commissionRate?symbol=TAOUSDT; POST /fapi/v3/leverage; POST /fapi/v3/marginType
+  (-4046) (all 2026-12-28 16:06-16:12Z, account main)
+- raw venue payloads + per-call UTC ledger: artifacts/stage6_exec_scratch/run_2026-12-28T1411Z/
+- trades/PENDING_2026-12-28T0941Z_ZECUSDT/decision_tree.dot (s5_exec schema reused; s4_venue handoff)
