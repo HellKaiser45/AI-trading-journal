@@ -621,3 +621,73 @@ pass with the numbers in docs/runs/2026-12-28T0913Z/stage1_candidates.md stage-4
 s4_dissent_two_trades/s4_book). Folder renamed IDEA -> PENDING_2026-12-28T0941Z_ZECUSDT as the LAST
 write — PENDING complete, 6 files. No venue call of any kind; placement is the execution desk's next
 step (place_strategy_order, -1102-correct schema, post-fill spawn verification per risk_review §4).
+
+=== EXECUTION APPEND — run 2026-12-28T0913Z, EXECUTION DESK (placed + verified) ===
+[2026-12-28T10:52Z] PLACED + VERIFIED — the director-signed ticket UNCHANGED. ZECUSDT SHORT LIMIT
+1.000 @ 786.80 | TP 742.94 | SL 812.00 | 5x cross. strategyId 40104027, clientStrategyId
+ZEC-20261228T0941Z, OTOCO, WORKING, failureCode 0. Venue updateTime 1798454993300 =
+2026-12-28T10:49:53.300Z (placement moment). Entry orderId 3047520692 (clientOrderId
+ZEC-0941Z-ENTRY-78680), SELL LIMIT 786.8000, qty 1.000, GTC, BOTH, NEW, executedQty 0, time
+1798454993323 = 10:49:53.323Z, chain hash
+0x1eb1a5adf1cf7871adb13158b991708408b4cdfc7b59696b6d8005b19b74f011, stpMode EXPIRE_MAKER.
+TP sub2 PENDING orderId 0 (venue clientOrderId EJFtoxP42WErMfZQHhgxN7), BUY TAKE_PROFIT_MARKET
+stopPrice 742.9400, closePosition true, MARK_PRICE, priceProtect true, spawn-on-fill wiring
+firstDrivenId1/FILLED/PLACE_ORDER + mutual-cancel secondDrivenId3/FILLED/CANCEL_ORDER. SL sub3
+PENDING orderId 0 (venue clientOrderId z5MIbeOevmn9zvfXC1e3YN), BUY STOP_MARKET stopPrice 812,
+same protection, secondDrivenId2/FILLED/CANCEL_ORDER. Legs PENDING BY DESIGN — they spawn only
+on entry fill; the entry did NOT fill this run (executedQty 0 at every read; positionAmt 0.000).
+trade.toml UNCHANGED, no fill_price. Full receipt + wiring in decision_tree.dot s5_exec.
+
+[2026-12-28T10:52Z] METHOD (CLASS 1 venue mechanics): place_strategy_order with the REUSED
+-1102-correct schema from EXPIRED_2026-12-27T2239Z s5_exec (sentinel "0" drivers on entry,
+closePosition BOOLEAN true, priceProtect STRING "true", MARK_PRICE, mutual-cancel OCO wiring).
+Accepted on the FIRST call — zero -1102 iterations this cycle (last cycle needed 6). The
+place_bracket_order wrapper was NOT used (known -1102 secondDrivenId defect). Pre-checks
+(read-only, shell bracket 10:48:26.815Z -> 10:49:39.740Z): get_positions flat (positionAmt 0.000,
+leverage 5, cross); get_open_orders [] (the 09:35:20.600Z cancel holds); premiumIndex mark
+777.11053217 (10:48:26.001Z) then 777.01342031 (10:49:39.000Z pre-place); bookTicker bid 777.08 /
+ask 777.21 (10:49:39.700Z) — entry passive above the ask; exchangeInfo TRADING tick 0.0100 /
+step 0.001 / minNotional 5 / PERCENT_PRICE +/-5% / triggerProtect 0.0500; commission maker 0 /
+taker 0.000400; set_leverage 5 -> {leverage:5, maxNotionalValue:20000000}; set_margin_mode
+CROSSED -> -4046 "No need to change margin type." (already cross — confirmation, not error).
+
+[2026-12-28T10:52Z] BAND CHECK AT MY MARK (named, per the placement standard): at the pre-place
+mark 777.01342031 the +/-5% band is [738.1627, 815.8641]: entry 786.80 +1.26% IN, SL 812.00
++4.50% IN, TP 742.94 -4.39% IN — all three legs band-compliant at placement. Risk had verified
++0.87/+4.10/-4.75% at mark 780.00 (10:26Z); the mark drifted 780.00 -> 777.01 between risk's read
+and placement. OBSERVATION: the entry is now +1.26% vs mark — just outside the <=1% near-market
+fill band the ticket was priced in. The level is director-signed and was placed UNCHANGED; fill
+probability is the record's to grade, not the execution desk's to amend. Post-place verification
+mark 777.00444483 (premiumIndex 10:50:02.000Z).
+
+[2026-12-28T10:52Z] VERIFICATION (venue's own answer, same read cycle): shell 10:50:02.073Z
+(~8.8s post-place) get_strategy_open_order(OTOCO,40104027) -> WORKING, entry NEW resting
+@786.8000 qty 1 executedQty 0, TP/SL PENDING with the correct spawn-on-fill + mutual-cancel
+wiring; get_open_orders(main,ZECUSDT) -> EXACTLY ONE order (the entry 3047520692). Tape 1m bars
+10:46-10:50Z 776.10-777.44 (~1.3% below entry, no fill imminent). RE-VERIFIED end-of-run shell
+10:51:16.147Z (~83s post-place): openOrders still exactly the one entry NEW executedQty 0;
+positions positionAmt 0.000 (mark 776.67104060). Entry resting, unfilled; legs PENDING by design.
+
+[2026-12-28T10:52Z] CARRIED OBLIGATION (risk_review §4): API spawn-on-fill remains UNTESTED on a
+live fill — THIS entry is the first test candidate. WHEN it fills, the SAME read must show BOTH
+TP and SL spawned (status NEW, real orderIds != 0) in get_strategy_open_order + get_open_orders.
+If a leg fails to spawn: immediate manual protective leg at the SIGNED level (742.94 TP_MARKET /
+812.00 STOP_MARKET, closePosition, MARK_PRICE, priceProtect), verify resting; if that fails,
+CLOSE at market and record the mechanism failure. No naked position. That verification belongs
+to the fill event / next stage 0. Non-goals honoured: ZECUSDT only, no level amendments, no
+transfers, no setting changes beyond the authorized leverage/margin confirmation, no other
+folder touched.
+
+LINKS (execution appended)
+- venue: POST /fapi/v3/placeStrategyOrder (strategyId 40104027, failureCode 0, updateTime
+  1798454993300); GET /fapi/v3/strategyOpenOrder?strategyType=OTOCO&strategyId=40104027;
+  GET /fapi/v3/openOrders?symbol=ZECUSDT; GET /fapi/v3/positionRisk?symbol=ZECUSDT;
+  GET /fapi/v3/premiumIndex?symbol=ZECUSDT; GET /fapi/v3/ticker/bookTicker?symbol=ZECUSDT;
+  GET /fapi/v3/exchangeInfo; GET /fapi/v3/commissionRate?symbol=ZECUSDT;
+  POST /fapi/v3/leverage; POST /fapi/v3/marginType (-4046); GET /fapi/v3/klines 1m
+  (all 2026-12-28 10:48-10:51Z, account main alias AuoCfWoCmYAuSg)
+- raw venue payloads: artifacts/stage6_exec_scratch/run_2026-12-28T0913Z/
+  {place_strategy_order_response.json, strategy_open_order_40104027.json,
+  open_orders_ZECUSDT_post_place.json}
+- trades/EXPIRED_2026-12-27T2239Z_ZECUSDT/decision_tree.dot (s5_exec schema reused; s6_exec_cancel)
+- docs/runs/2026-12-28T0913Z/risk_review.md §4 (verification standard)

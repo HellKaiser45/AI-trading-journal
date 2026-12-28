@@ -75,4 +75,93 @@ digraph ZEC_IDEA_2026_12_28T0941Z {
   s4_ticket -> s4_horizon;
   s4_falsifier -> s4_forecast;
   s4_ticket -> s4_book;
+
+  // ================= EXECUTION DESK — PLACED + VERIFIED (run 2026-12-28T0913Z) =================
+  // Written 2026-12-28T10:52Z (shell clock). Model: Qwen (Alibaba Group); exact checkpoint not
+  // exposed to this run. Prompt: execution-desk system prompt (owner of the action and the
+  // receipt). The director-signed stage-4 ticket was placed UNCHANGED via place_strategy_order
+  // (the -1102-correct schema from EXPIRED_2026-12-27T2239Z s5_exec, REUSED — not re-discovered;
+  // accepted on the FIRST call this cycle, zero -1102 iterations). No level was changed;
+  // trade.toml carries NO fill_price (entry unfilled at every read this run). Non-goals honoured:
+  // ZECUSDT only, no transfers, no setting changes beyond the authorized leverage/margin
+  // confirmation, no other folder touched, no place_bracket_order wrapper (known -1102 defect).
+  //
+  // PRE-CHECKS (venue's own answers, read-only, shell bracket 10:48:26.815Z -> 10:49:39.740Z):
+  //   get_positions(main,ZECUSDT): positionAmt 0.000, entryPrice 0.0, leverage 5, marginType
+  //     cross, markPrice 777.11053217, updateTime 1798397968280 = 27 Dec 18:59:28.280Z (the flat
+  //     record predates placement). FLAT.
+  //   get_open_orders(main,ZECUSDT) = [] — the 09:35:20.600Z cancel of the prior entry
+  //     (3045943463 / strategy 40103034) holds; nothing resting before placement.
+  //   premiumIndex 10:48:26.001Z: mark 777.11053217 / index 777.36910171; fresh pre-place
+  //     10:49:39.000Z: mark 777.01342031 / index 777.26195921. bookTicker 10:49:39.700Z:
+  //     bid 777.08 / ask 777.21 — the 786.80 SELL LIMIT rests PASSIVE above the ask.
+  //   PERCENT_PRICE +/-5% (exchangeInfo multiplierUp 1.0500 / multiplierDown 0.9500) at MY
+  //     pre-place mark 777.01342031 -> band [738.1627, 815.8641]: entry 786.80 +1.26% IN;
+  //     SL 812.00 +4.50% IN; TP 742.94 -4.39% IN. ALL THREE legs band-compliant at placement.
+  //     (Risk verified +0.87/+4.10/-4.75% at mark 780.00, 10:26Z; the mark drifted 780.00 ->
+  //     777.01 between risk's read and placement — named below, levels NOT amended.)
+  //   exchangeInfo ZECUSDT: status TRADING, tick 0.0100 (786.80/812.00/742.94 on tick),
+  //     step 0.001 (1.000), minQty 0.001, minNotional 5 (786.80 >= 5), triggerProtect 0.0500,
+  //     MAX_NUM_ORDERS 200 / MAX_NUM_ALGO_ORDERS 10, GTC supported.
+  //   get_commission_rate(main,ZECUSDT): maker 0 / taker 0.000400 (as expected).
+  //   set_leverage(main,ZECUSDT,5) -> {leverage:5, maxNotionalValue:20000000} (idempotent).
+  //   set_margin_mode(main,ZECUSDT,CROSSED) -> HTTP 400 {"code":-4046,"msg":"No need to change
+  //     margin type."} — already cross; confirmation, not error.
+  //
+  // PLACEMENT RECEIPT (POST /fapi/v3/placeStrategyOrder, weight 50, account main alias AuoCfWoCmYAuSg):
+  //   strategyId 40104027 | clientStrategyId ZEC-20261228T0941Z | OTOCO | WORKING | failureCode 0
+  //   venue updateTime 1798454993300 = 2026-12-28T10:49:53.300Z (placement moment)
+  //   Schema sent (the reused s5_exec schema, validated clean on the first call): OTOCO 3 subs,
+  //   securityType USDT_FUTURES, strategySubId "1"/"2"/"3"; entry firstDrivenId "0" +
+  //   secondDrivenId "0" sentinels; exits firstDrivenId "1"/firstDrivenOn FILLED/firstTrigger
+  //   PLACE_ORDER (spawn on entry fill); closePosition BOOLEAN true (no quantity on exits);
+  //   priceProtect STRING "true"; workingType MARK_PRICE; mutual-cancel OCO secondDrivenId
+  //   TP->"3" / SL->"2", secondDrivenOn FILLED, secondTrigger CANCEL_ORDER; positionSide BOTH.
+  //   ENTRY sub1: orderId 3047520692, clientOrderId ZEC-0941Z-ENTRY-78680, SELL LIMIT 786.8000,
+  //     qty 1.000 (venue echoes "1"), GTC, BOTH, status NEW, executedQty 0, avgPrice 0,
+  //     time 1798454993323 = 10:49:53.323Z, updateTime 1798454993300,
+  //     chain hash 0x1eb1a5adf1cf7871adb13158b991708408b4cdfc7b59696b6d8005b19b74f011,
+  //     stpMode EXPIRE_MAKER.
+  //   TP sub2: status PENDING (orderId 0 — spawns ONLY on entry fill), BUY TAKE_PROFIT_MARKET
+  //     stopPrice 742.9400, closePosition true, reduceOnly true, MARK_PRICE, priceProtect true,
+  //     venue clientOrderId EJFtoxP42WErMfZQHhgxN7; wiring firstDrivenId1/FILLED/PLACE_ORDER +
+  //     secondDrivenId3/FILLED/CANCEL_ORDER; triggerTime 0.
+  //   SL sub3: status PENDING, BUY STOP_MARKET stopPrice 812, closePosition true, reduceOnly true,
+  //     MARK_PRICE, priceProtect true, venue clientOrderId z5MIbeOevmn9zvfXC1e3YN; wiring
+  //     firstDrivenId1/FILLED/PLACE_ORDER + secondDrivenId2/FILLED/CANCEL_ORDER; triggerTime 0.
+  //   Mark at placement: 777.01342031 (pre-place premiumIndex 10:49:39.000Z); post-place
+  //     verification mark 777.00444483 (premiumIndex time 1798455002000 = 10:50:02.000Z, ~8.7s
+  //     post-place). Entry 786.80 = +1.26% vs the placement mark.
+  //
+  // VERIFIED — SAME READ CYCLE (shell 10:50:02.073Z, ~8.8s post-place):
+  //   get_strategy_open_order(OTOCO,40104027) -> WORKING, bookTime 1798454993321 = 10:49:53.321Z;
+  //     entry NEW resting @786.8000 qty 1 executedQty 0; TP/SL PENDING spawn-on-fill with the
+  //     correct wiring (as above).
+  //   get_open_orders(main,ZECUSDT) -> EXACTLY ONE order: 3047520692 NEW (the entry). Nothing else.
+  //   Tape at verification: 1m bars 10:46-10:50Z trading 776.10-777.44 — ~1.3% BELOW the entry;
+  //     no fill imminent.
+  //   RE-VERIFIED end-of-run (shell 10:51:16.147Z, ~83s post-place): get_open_orders still exactly
+  //     the one entry NEW executedQty 0; get_positions positionAmt 0.000 (mark 776.67104060).
+  //     The entry did NOT fill during this run; trade.toml stays UNCHANGED, no fill_price.
+  //
+  // CARRIED OBLIGATION (risk_review §4, named not smoothed): the API spawn-on-fill is UNTESTED on
+  //   a live fill (the 27 Dec entry never filled; the AVAX 81ms auto-spawn was web-UI). THIS entry
+  //   is the first test candidate. WHEN it fills, the SAME-read standard applies:
+  //   get_strategy_open_order + get_open_orders must show BOTH TP and SL spawned — status NEW,
+  //   real orderIds != 0 (not PENDING orderId 0). If a leg fails to spawn: immediately place the
+  //   missing protective leg manually at the SIGNED level (TP_MARKET 742.94 / STOP_MARKET 812.00,
+  //   closePosition, MARK_PRICE, priceProtect) and verify it resting; if that fails, CLOSE at
+  //   market and record the mechanism failure. Do not leave a naked position. That verification
+  //   belongs to the fill event / next stage 0.
+  //
+  // OBSERVATION FOR THE RECORD (named, not smoothed): the entry is +1.26% vs MY placement mark
+  //   777.01 — just OUTSIDE the <=1% near-market fill band the ticket was priced in (risk verified
+  //   +0.87% at mark 780.00, 10:26Z). The mark drifted down ~3 USDT between risk's read and
+  //   placement; the level is director-signed and was placed UNCHANGED. Fill probability is the
+  //   record's to grade at expiry, not the execution desk's to amend. All three legs remain inside
+  //   the +/-5% PERCENT_PRICE band at the placement mark, so the bracket is band-clean as placed.
+
+  s5_exec [label="EXECUTION DESK — PLACED + VERIFIED (run 2026-12-28T0913Z)\nZECUSDT SHORT LIMIT 1.000 @ 786.80 | TP 742.94 | SL 812.00 | 5x cross\nstrategyId 40104027 (OTOCO, WORKING, failureCode 0)\nclientStrategyId ZEC-20261228T0941Z\nentry orderId 3047520692 NEW resting @786.8000 (executedQty 0, unfilled)\nTP/SL legs PENDING — auto-spawn on fill (UNTESTED API mechanism; first live test candidate),\nMARK_PRICE+priceProtect, closePosition=true, mutual-cancel OCO wired.\nPlaced 10:49:53.300Z via place_strategy_order (reused s5_exec schema, FIRST call, no -1102),\nverified same read 10:50:02.073Z, re-verified 10:51:16.147Z (still resting, flat).\nMark at placement 777.01; entry +1.26%, SL +4.50%, TP -4.39% — all inside +/-5% band.\nPre-checks: flat, openOrders [], leverage 5 confirmed, cross (-4046 no-need), maker 0/taker 0.0004.\ntrade.toml UNCHANGED, no fill_price. Band drift 780->777 named, levels NOT amended.\nChain hash 0x1eb1a5adf1cf7871adb13158b991708408b4cdfc7b59696b6d8005b19b74f011.", shape=box];
+
+  s4_venue -> s5_exec [label="placed + verified"];
 }
