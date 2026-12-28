@@ -1,0 +1,257 @@
+STAGE 2 CLOSE-OUT (D1) — TAOUSDT KEPT TICKET — PER-CALL UTC LEDGER — run 2026-12-28T1411Z
+Written by the research desk, 2026-12-28T17:00Z. Every call below is FRESH (TTL=0 / maxAgeHours=0 /
+no cache). NOTHING was reused from the 27 Dec ecosystem digest, the 1411Z stage-2 BTC digest, the
+1103Z or 0913Z cycles. Where a figure is quoted from a page that is itself dated earlier than my
+read, the page's own stamp is given next to it and the staleness is named.
+
+CLOCK ANCHORS (taken first)
+called 2026-12-28T16:19:42.609Z  runtime `date -u`                     -> 2026-12-28T16:19:42.609Z
+called 2026-12-28T16:19:42Z       GET fapi.asterdex.com/fapi/v3/time     -> serverTime 1798474782226
+                                  = 2026-12-28T16:19:42.226Z   (runtime and venue agree to 0.4s)
+called 2026-12-28T16:24:29.816Z   BROWSER eval on sharpe.ai              -> tz "Europe/Paris",
+                                  utc "2026-12-28T16:24:29.816Z"  => Chrome renders CET = UTC+1.
+                                  Re-confirmed 16:34:28.739Z on coinglass.com and 16:35:22.472Z /
+                                  16:56:03.103Z on tree.news. Every wall-clock string a page prints
+                                  without a "UTC" label is CET and is converted by -1h in my writes.
+called 2026-12-28T16:54:47Z       GET fapi.asterdex.com/fapi/v3/time     -> serverTime 1798476887472
+                                  = 2026-12-28T16:54:47.472Z   (close-out anchor)
+
+=== CLASS 1 — POSITIONING AND PRICE GEOMETRY (on-venue, Aster = the ticket's venue) ===
+called 2026-12-28T16:20:26.144Z   GET /fapi/v3/time                       -> time.json
+called 2026-12-28T16:20:26.510Z   GET /fapi/v3/klines?symbol=TAOUSDT&interval=1m&startTime=1798471800000&limit=200
+                                  -> klines_TAOUSDT_1m.json  50 rows, 15:30:00Z -> 16:19:00Z
+called 2026-12-28T16:20:26.767Z   GET /fapi/v3/klines?symbol=TAOUSDT&interval=1h&limit=30
+                                  -> klines_TAOUSDT_1h.json
+called 2026-12-28T16:20:27.026Z   GET /fapi/v3/klines?symbol=TAOUSDT&interval=4h&limit=20
+                                  -> klines_TAOUSDT_4h.json
+called 2026-12-28T16:20:27.280Z   GET /fapi/v3/premiumIndex?symbol=TAOUSDT
+                                  stamp time 1798474827000 = 16:20:27Z; mark 174.87344563
+                                  index 175.07304774 estSettle 176.30806936
+                                  lastFundingRate 0.00003722 nextFundingTime 1798488000000 = 20:00:00Z
+called 2026-12-28T16:20:27.538Z   GET /fapi/v3/ticker/24hr?symbol=TAOUSDT
+                                  stamp closeTime 1798474985595... = 16:20:17.200Z; last 174.780
+                                  -6.349% hi 188.320 lo 174.000 qvol $1,072,061.730 count 2,126
+called 2026-12-28T16:20:27.790Z   GET /fapi/v3/ticker/bookTicker?symbol=TAOUSDT
+                                  stamp time 16:20:27.550Z; bid 174.810 x0.859 / ask 174.930 x0.858
+called 2026-12-28T16:20:28.043Z   GET /fapi/v3/openInterest?symbol=TAOUSDT
+                                  stamp time 1798474735538 = 16:18:55.538Z; OI 3,190.3012 TAO
+                                  = $557,898.96 at the 16:20:27Z mark
+called 2026-12-28T16:20:28.298Z   GET /fapi/v3/depth?symbol=TAOUSDT&limit=1000
+                                  lastUpdateId 732237589659, E 1798474828184 = 16:20:28.184Z
+called 2026-12-28T16:20:28.548Z   GET /fapi/v3/premiumIndex?symbol=BTCUSDT   -> mark 48335.10644203
+                                  stamp 16:20:28Z; funding +0.000968%/interval
+called 2026-12-28T16:20:28.803Z   GET /fapi/v3/premiumIndex?symbol=ZECUSDT   -> mark 785.41670980
+                                  stamp 16:20:28Z; funding +0.01%/interval
+called 2026-12-28T16:21:29Z       python3 analyze_venue.py -> analysis_venue_tao.json (derived, no fetch)
+called 2026-12-28T16:36:55.037Z   GET /fapi/v3/klines?symbol=TAOUSDT&interval=1m&startTime=1798470000000&endTime=1798473700000&limit=100
+                                  -> klines_TAOUSDT_1m_1500_1601.json  62 rows, 15:00:00Z-16:01:00Z
+                                  (fetched to locate the 15:28-15:37Z lift above 176.60/177.66)
+called 2026-12-28T16:54:47.585Z   GET /fapi/v3/time                        -> time_close.json 16:54:47.472Z
+called 2026-12-28T16:54:47.848Z   GET /fapi/v3/premiumIndex?symbol=TAOUSDT -> premiumIndex_TAOUSDT_close.json
+                                  stamp 16:54:47Z; mark 175.71816731 index 175.71138656
+                                  estSettle 175.62735953 lastFundingRate 0.00001846 next 20:00:00Z
+called 2026-12-28T16:54:48.228Z   GET /fapi/v3/klines?symbol=TAOUSDT&interval=1m&startTime=1798474800000&limit=60
+                                  -> klines_TAOUSDT_1m_close.json  35 rows, 16:20:00Z-16:54:00Z
+called 2026-12-28T16:54:48.483Z   GET /fapi/v3/depth?symbol=TAOUSDT&limit=1000 -> depth1000_TAOUSDT_close.json
+called 2026-12-28T16:54:48.734Z   GET /fapi/v3/openInterest?symbol=TAOUSDT -> openInterest_TAOUSDT_close.json
+                                  stamp time 1798476498102 = 16:48:18.102Z; OI 3,185.1172 TAO
+
+=== CLASS 1 — CROSS-VENUE OI, FUNDING, POSITIONING (items 3 and the funding half of the absences) ===
+called 2026-12-28T16:23:08.078Z   GET fapi.binance.com/fapi/v1/premiumIndex?symbol=TAOUSDT
+                                  stamp time 1798474987000 = 16:23:07Z; mark 175.18 index 175.24397841
+                                  lastFundingRate 0.00005000 nextFundingTime 1798488000000 = 20:00:00Z
+called 2026-12-28T16:23:08.334Z   GET fapi.binance.com/futures/data/openInterestHist?symbol=TAOUSDT&period=15m&limit=96
+                                  96 rows 2026-12-27T16:30:00Z -> 2026-12-28T16:15:00Z, 200 OK
+                                  *** THIS CLOSES THE ROUND-1 ABSENCE: Aster serves no
+                                  openInterestHist, Binance does, and it lists TAOUSDT. ***
+called 2026-12-28T16:23:08.591Z   GET fapi.binance.com/futures/data/globalLongShortAccountRatio?symbol=TAOUSDT&period=15m&limit=48
+called 2026-12-28T16:23:08.848Z   GET fapi.binance.com/futures/data/topLongShortPositionRatio?symbol=TAOUSDT&period=15m&limit=48
+called 2026-12-28T16:23:09.105Z   GET fapi.binance.com/futures/data/takerlongshortRatio?symbol=TAOUSDT&period=15m&limit=48
+called 2026-12-28T16:23:09.360Z   GET fapi.binance.com/fapi/v1/openInterest?symbol=TAOUSDT -> 211,131.249 TAO
+called 2026-12-28T16:23:09.613Z   GET fapi.binance.com/fapi/v1/ticker/24hr?symbol=TAOUSDT
+                                  stamp closeTime 1798474985595 = 16:23:05.595Z; last 175.18 -6.165%
+                                  hi 188.78 lo 173.85 open 186.69 qvol $107,715,901.46 count 806,472
+called 2026-12-28T16:23:09.882Z   GET api.bybit.com/v5/market/tickers?category=linear&symbol=TAOUSDT
+                                  stamp time 1798474989769 = 16:23:09.769Z; last/mark 175.15 index 175.34
+                                  prevPrice24h 186.67 price24hPcnt -0.061713 hi 189.11 lo 173.93
+                                  openInterest 171,595.739 ($30,054,993.69) turnover24h $22,764,369.23
+                                  fundingRate 0.00001177 fundingIntervalHour "4" nextFundingTime 20:00:00Z
+called 2026-12-28T16:23:10.072Z   GET api.bybit.com/v5/market/open-interest?category=linear&symbol=TAOUSDT&intervalTime=15min&limit=96
+                                  96 rows; Bybit returns NEWEST FIRST (sorted ascending in my analysis)
+called 2026-12-28T16:23:10.351Z   GET okx.com/api/v5/public/funding-rate?instId=TAO-USDT-SWAP
+                                  fundingRate 0.0001000000000000 method "current_period"
+                                  fundingTime 1798502400000 = 2026-12-29T00:00:00Z, next 08:00:00Z (8h interval)
+called 2026-12-28T16:23:10.644Z   GET okx.com/api/v5/rubik/stat/contracts/open-interest-volume?ccy=TAO&period=1H
+                                  720 rows back to 2026-11-28T17:00Z; ctVal confirmed separately
+called 2026-12-28T16:23:11.568Z   GET api.gateio.ws/api/v4/futures/usdt/contracts/TAO_USDT
+                                  mark_price 175 index_price 175.27 last_price 175
+                                  funding_rate -0.000168 funding_interval 14400 (=4h)
+                                  position_size 5,499,800 contracts
+called 2026-12-28T16:23:12.710Z   GET api.gateio.ws/api/v4/futures/usdt/contract_stats?contract=TAO_USDT&limit=48&interval=15m
+                                  48 rows 2026-12-28T04:30:00Z -> 16:15:00Z, includes per-interval
+                                  long_liq_usd / short_liq_usd / lsr_taker / top_lsr_size / users
+called 2026-12-28T16:23:12.993Z   GET api.bitget.com/api/v2/mix/market/current-fund-rate?symbol=TAOUSDT&productType=USDT-FUTURES
+                                  stamp requestTime 1798474992870 = 16:23:12.870Z; fundingRate 0.00005
+                                  fundingRateInterval "4" nextUpdate 1798488000000 = 20:00:00Z
+called 2026-12-28T16:23:13.261Z   GET api.bitget.com/api/v2/mix/market/open-interest?symbol=TAOUSDT&productType=USDT-FUTURES
+                                  stamp 1798474993136 = 16:23:13.136Z; size 96,784.85 TAO
+called 2026-12-28T16:23:13.532Z   GET fapi.asterdex.com/fapi/v1/fundingInfo
+                                  *** TAOUSDT fundingIntervalHours = 4 (not 8). ZECUSDT 8, BTCUSDT 8. ***
+called 2026-12-28T16:24:13.387Z   GET fapi.binance.com/fapi/v1/fundingInfo -> TAOUSDT fundingIntervalHours 4,
+                                  adjustedFundingRateCap 0.02, floor -0.02
+called 2026-12-28T16:24:13.694Z   GET okx.com/api/v5/public/instruments?instType=SWAP&instId=TAO-USDT-SWAP
+                                  -> ctVal 0.01 TAO, ctValCcy TAO, lotSz 1 (used to convert OKX OI)
+called 2026-12-28T16:24:13.945Z   GET fapi.binance.com/fapi/v1/fundingRate?symbol=TAOUSDT&limit=12
+                                  12 settled prints 2026-12-26T20:00Z -> 2026-12-28T16:00Z with markPrice
+called 2026-12-28T16:24:14.266Z   GET fapi.asterdex.com/fapi/v3/klines?symbol=TAOUSDT&interval=15m&limit=96
+called 2026-12-28T16:26:37Z       python3 analyze_xvenue.py -> analysis_xvenue_tao.json (derived)
+called 2026-12-28T16:36:55.294Z   GET fapi.binance.com/fapi/v1/klines?symbol=TAOUSDT&interval=1m&startTime=1798473600000&limit=60
+                                  37 rows 16:00:00Z-16:36:00Z (cross-venue tape test for a >=176.60 print)
+called 2026-12-28T16:36:55.547Z   GET fapi.binance.com/fapi/v1/klines?symbol=TAOUSDT&interval=1h&limit=12
+
+=== CLASS 1 — OFF-VENUE OI / LIQUIDATION MAPS (browser; items 3, 4) ===
+called 2026-12-28T16:24:29.816Z   BROWSER https://www.sharpe.ai/open-interest  (market-wide; tz anchor)
+called 2026-12-28T16:31Z          BROWSER https://www.sharpe.ai/futures/tao/open-interest
+                                  -> raw_browser_reads.md [A]. Page stamp "Data last updated
+                                  2026-12-28 16:00 UTC" = FRESH.
+called 2026-12-28T16:32Z          BROWSER https://www.sharpe.ai/liquidation-heatmap
+                                  -> raw_browser_reads.md [B] (20 most liquidated coins; TAO absent)
+called 2026-12-28T16:33Z          BROWSER https://www.sharpe.ai/futures/tao/liquidations   -> [C]
+                                  page stamp "Data last updated 2026-12-27 14:00 UTC" = ~27h STALE
+called 2026-12-28T16:33Z          BROWSER https://www.sharpe.ai/futures/tao/funding-rate   -> [D]
+                                  page stamp "Data last updated 2026-12-27 13:00 UTC" = ~27h STALE
+called 2026-12-28T16:34Z          BROWSER https://www.sharpe.ai/futures/tao/cvd            -> [E]
+                                  page stamp "Data last updated 2026-12-27 00:00 UTC" = STALE
+called 2026-12-28T16:33Z          BROWSER https://www.coinglass.com/LiquidityHeatmap/TAO   -> [G] (free)
+called 2026-12-28T16:33Z          BROWSER https://www.coinglass.com/LiquidationHeatMap/TAO -> [F]
+                                  *** "Sign in to view the liquidation heatmap" — LOGIN-WALLED,
+                                  ABSENCE LOGGED, not bypassed. ***
+called 2026-12-28T16:34:28.739Z   BROWSER https://www.coinglass.com/liquidation-levels/TAO -> [H]
+                                  (free, LIVE panel; browser UTC stamp captured in the same call)
+called 2026-12-28T16:38:20.779Z   curl https://www.coinperps.com/bittensor-liquidation-heatmap
+                                  -> coinperps_tao_liqheatmap.html; page's own stamp "Updated
+                                  28 Dec 2026, 15:58 UTC" = ~40 min old at my read -> [I]
+
+=== CLASS 5 — THE BURN (item 1, the thesis's main named risk) ===
+called 2026-12-28T16:26Z          SEARCH scope=web freshness=week "Bittensor TAO subnet burn 1000
+                                  TAO per day cumulative burned December 2026" -> 15 results, 9 dated
+called 2026-12-28T16:28:03.402Z   curl https://www.ainvest.com/news/bittensors-tao-burn-is-a-tax-on-
+                                  subnet-pools-not-a-buyback-2612 -> 0 BYTES (FAIL, logged)
+called 2026-12-28T16:28:03.478Z   curl https://coinstats.app/ai/a/latest-news-for-bittensor
+                                  -> news_cointats_bittensor.html 148,102 bytes; page stamp
+                                  "Updated 28 Dec, 2026 01:52 UTC" -> [Q]
+called 2026-12-28T16:28:03.549Z   curl https://cryptobriefing.com/bittensor-tao-burn-quantum-signatures/
+                                  -> 170,056 bytes (dated 2026-12-16; the burn's launch report)
+called 2026-12-28T16:28:03.688Z   curl https://coinranking.com/news/bittensor-burns-about-1000-tao-day-
+                                  cutting-daily-supply -> 100,476 bytes -> [R]
+called 2026-12-28T16:32:19.841Z   curl https://taostats.io/ -> taostats_home.html 1,195,430 bytes
+                                  (marketing shell; NO burn figure)
+called 2026-12-28T16:35:39.570Z   curl https://taostats.io/tokenomics -> taostats_tokenomics.html
+                                  803,473 bytes -> [M]; page epoch 1798475863 = 16:37:43Z;
+                                  ZERO occurrences of "burn"
+called 2026-12-28T16:35:39.815Z   curl https://taostats.io/data -> 766,677 bytes (no burn field)
+called 2026-12-28T16:38:20.538Z   curl https://bittensor.ai/explorer/stats -> 5,265 bytes = JS SHELL ONLY
+                                  *** scripted access to bittensor.ai is a client-rendered shell;
+                                  the real read was made in the browser, next line. ***
+called 2026-12-28T16:41Z-16:52Z   BROWSER https://bittensor.ai/explorer/stats (and ?metric=issuance)
+                                  -> [L]. LIVE ON-CHAIN, block-stamped: latest finalized block
+                                  9,822,559 · 2026-12-28 16:26 UTC; total issuance 11,880,210 τ;
+                                  supply breakdown; and the "Net new TAO per day" TABLE (opened via
+                                  "View as table", ref e299, at 16:52Z) plus its verbatim
+                                  measurement definition (opened via "How this is measured", e303).
+called 2026-12-28T16:38:20.941Z   curl https://bittensorhalving.com/ -> 42,559 bytes (client-side,
+                                  all values "--"; NO usable figure, logged as an absence)
+called 2026-12-28T16:51:48.563Z   curl https://www.subnetatlas.com/today -> subnetatlas_today.html
+                                  205,917 bytes; page's own stamp "Live network read · 15:13 UTC"
+                                  -> raw_subnetatlas_today_text.txt and [N]
+called 2026-12-28T16:51:48.912Z   curl https://wutao.app/insights -> 68,243 bytes (client shell, no data)
+called 2026-12-28T16:44:50.222Z   curl -L ainvest retry -> 0 BYTES (FAIL again, logged)
+called 2026-12-28T16:44:48.857Z   curl -L https://cryptonews.net/news/bittensor/ -> HTTP 404 page (FAIL)
+called 2026-12-28T16:44:50.177Z   curl -L blockchainreporter.net "Why Is Bittensor Up Today? TAO Burn
+                                  And Musk Reply" -> 404 "page seems to exist in a parallel
+                                  blockchain" (FAIL, logged)
+
+=== CLASS 3 — WIRES (item 2) ===
+called 2026-12-28T16:35:22.472Z   BROWSER https://tree.news/coin/tao -> [J]
+                                  *** "STORIES · 24H  0" *** latest item = the 27 Dec ecosystem digest
+called 2026-12-28T16:56:03.103Z   BROWSER https://tree.news/coin/tao (second, independent read)
+                                  -> [J]; "STORIES · 24H  0" again; perp panel 176.06 -4.94%,
+                                  24H HIGH 188.78 LOW 173.85 VOLUME $107.3M; 335 stories/24h
+called 2026-12-28T16:35:51.424Z   BROWSER https://tree.news/ (main feed) -> [K]
+called 2026-12-28T16:37:04.885Z   BROWSER https://tree.news/ (re-read)  -> [K]
+called 2026-12-28T16:38:38.780Z   BROWSER https://tree.news/ (scrolled; feed is virtualised and
+                                  jumped to 18 Dec items — logged as a limitation of the free feed)
+called 2026-12-28T16:54:57.603Z   BROWSER https://cryptopanic.com/news/bittensor/ -> [P]
+                                  *** news list: "Can't retrieve data. Possible maintenance."
+                                  one resource HTTP 429. Ticker panel DID load. ABSENCE LOGGED. ***
+called 2026-12-28T16:55:52.821Z   BROWSER https://cryptopanic.com/news/bittensor/ (second read)
+                                  -> [P]; story list still empty; ticker $175.800001 -5.22953%
+called 2026-12-28T16:32:19.541Z   curl https://cryptopanic.com/news/tao/ -> 0 bytes (FAIL)
+called 2026-12-28T16:32:19.581Z   curl https://cryptopanic.com/api/v1/posts/?currencies=TAO&public=true
+                                  -> Cloudflare "Attention Required!" challenge page (BLOCKED, logged)
+called 2026-12-28T16:43:47.891Z   curl https://www.cnbc.com/2026/12/28/oil-futures-stabilize-after-
+                                  spike-following-us-strike-on-cuba.html -> news_cnbc_oil_cuba.html
+                                  752,043 bytes; page stamp "Published Mon, Dec 28 2026 6:17 AM EST
+                                  Updated 5 Hours Ago" = 11:17Z published
+called 2026-12-28T16:46:18.600Z   curl energy-now.com Iran/Hormuz -> 114 bytes (FAIL)
+called 2026-12-28T16:46:18.893Z   curl aroundprague.com Iran rejects talks -> 319 bytes (FAIL)
+called 2026-12-28T16:46:20.932Z   curl https://english.news.cn/20261228/3c8af997552e42ddb26d1859e84d884a/c.html
+                                  -> news_xinhua_iran_yearend.html 24,237 bytes (Xinhua yearend on Iran)
+called 2026-12-28T16:47Z          SEARCH scope=news freshness=day "Iran Strait of Hormuz reopen seven
+                                  conditions negotiations latest" -> 12 results, 10 dated (US News/
+                                  Reuters 16h, EA WorldView 2h, EnergyNow 5h, Around Prague 30m,
+                                  WANA 8h, Informat.ro 3h, SBS 4h, EnergyNow "TRUMP REJECTS PEACE
+                                  PLAN" 21h, Xinhua 28 Dec)
+called 2026-12-28T16:47Z          SEARCH scope=news freshness=day "US strike Cuba latest news December
+                                  28 2026 oil markets risk" -> 12 results, 12 dated (CNBC 5h,
+                                  Economic Times liveblog 28 Dec, The National 16h, CNBC/MSN,
+                                  Reuters/MSN, Times Now 47m, USA Today live, WSJ/MSN, Livemint,
+                                  FXStreet 16:10Z, FXStreet gold 15:50Z)
+called 2026-12-28T16:57Z          web.fetch of CNBC / US News / Around Prague article bodies -> all
+                                  returned len 0 or 404 through the fetch proxy; the CNBC body was
+                                  read from the curl'd HTML instead (logged as a proxy limitation)
+
+=== CLASS 2 — CALENDAR IN-WINDOW (item 5) ===
+called 2026-12-28T16:24:14.370Z   GET api.llama.fi/emissions/bittensor -> "Route not found" (FAIL, logged)
+called 2026-12-28T16:24:14.867Z   GET api.llama.fi/protocol/bittensor -> 636 bytes, no unlock block
+called 2026-12-28T16:32:20.076Z   curl https://defillama.com/unlocks -> defillama_unlocks.html
+                                  1,142,221 bytes; embedded __NEXT_DATA__ payload parsed at 16:53Z.
+                                  Payload's own stamps: generatedAtSec 1798470254 = 2026-12-28T15:04:14Z;
+                                  pageClockSec 1798476327 = 2026-12-28T16:12:07Z;
+                                  Bittensor supplyGeneratedAtSec 1798470254 = 15:04:14Z;
+                                  TAO tokenPrice timestamp 1798470276 = 15:04:36Z ($175.6492136)
+called 2026-12-28T16:38:21.008Z   curl https://tokenomist.ai/bittensor -> 5,089 bytes = JS shell,
+                                  NO unlock table (FAIL, logged)
+called 2026-12-28T16:51:47.764Z   curl https://taostats.io/feature-voting -> [O]  *** product
+                                  feature-request board, NOT chain governance; no dated event ***
+called 2026-12-28T16:53:23Z       python3 analyze_calendar.py -> analysis_calendar_tao.json
+called 2026-12-28T16:57Z          SEARCH scope=web freshness=week for a dated Bittensor governance /
+                                  BIP / subnet-registration event in-window -> nothing dated in
+                                  28 Dec 16:20Z -> 30 Dec 03:00Z (10 results, 8 undated). ABSENCE LOGGED.
+
+=== CLASS 4 — IMPLIED CROWD PROBABILITIES ===
+called 2026-12-28T16:57:00.646Z   GET gamma-api.polymarket.com/events?limit=100&active=true&closed=false
+                                  -> {"error":"gzip_required", ...} (limit>50 needs gzip; noted)
+called 2026-12-28T16:57:00.794Z   GET gamma-api.polymarket.com/public-search?q=Bittensor
+                                  -> totalResults 0  *** NO Polymarket market on Bittensor ***
+called 2026-12-28T16:57:00.987Z   GET gamma-api.polymarket.com/public-search?q=TAO
+                                  -> only a Counter-Strike match ("tao toma"); no TAO market
+called 2026-12-28T16:57:19.984Z   GET gamma-api.polymarket.com/public-search?q=Hormuz -> 5 events,
+                                  25 markets with prices and volumes
+called 2026-12-28T16:57:20.193Z   GET gamma-api.polymarket.com/public-search?q=Iran -> 5 events
+called 2026-12-28T16:57:20.371Z   GET gamma-api.polymarket.com/public-search?q=Cuba -> 5 events
+                                  NOTE: Kalshi was NOT queried this pass — logged as an absence.
+
+=== ITEM 6 — BAND, BOOK, TAPE, FALSIFIER, FILL (venue reads above; derivation below) ===
+called 2026-12-28T16:21:29Z       analysis_venue_tao.json: 1m tape 16:00-16:19Z, 1h/4h completed-bar
+                                  falsifier test, depth-1000 cumulative 1% both sides, walking-display
+                                  concentration, +/-5% band arithmetic at the fresh mark
+called 2026-12-28T16:54:48Z       close-out venue batch (above) + in-shell recomputation of the
+                                  depth concentration, the band, and the 1m tape 16:20-16:54Z
+
+=== ZERO VENUE WRITES ===
+Every Aster call above is a public market-data GET (/fapi/v3/time, /klines, /premiumIndex,
+/ticker/24hr, /ticker/bookTicker, /openInterest, /depth, /fapi/v1/fundingInfo). No signed endpoint,
+no order, no amendment, no cancel, no leverage/margin call, no transfer, no setting change. No
+placement or cancel on any venue. No level in trade.toml was touched. The ZEC folder and all
+terminal folders were not opened for write.
