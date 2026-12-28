@@ -1,0 +1,182 @@
+RUN 2026-12-28T2212Z — PM desk (Arthur, CIO). Mandate from Eric (CEO): find the best crypto trade
+opportunity now, scan volume/momentum, shortlist 3-5 liquid names, define concrete tickets, be honest
+about weak setups. No account access this run: every venue call below is a PUBLIC market-data GET.
+Execution goes through Mark.
+
+DATA SOURCE / TIMEFRAME OF THE CHART
+- No user image this run. The chart is drawn from the venue's own klines:
+  https://fapi.asterdex.com/fapi/v1/klines?symbol=BTCUSDT&interval=1h&limit=76 (fetched 22:12Z),
+  mirrored byte-for-byte as docs/runs/2026-12-28T2212Z/btc_1h_aster.csv. chart_interval = 1h.
+- Venue = Aster USDT-perpetual (fapi.asterdex.com). Clock anchor: /fapi/v1/time serverTime
+  1798495967735 = 2026-12-28T22:12:47.735Z vs shell 22:13Z.
+
+THESIS
+BTC's 15-hour recovery off the 47,659.2 flush is a short-covering bounce, not new demand: it has
+stalled at 48,900 (21:15Z high 48,899.9 rejected) under the 48,900-49,245 shelf that price broke
+this morning, on falling volume and FALLING open interest. Sell the retest of the broken shelf at
+49,000, stop 49,600 above the falsifier, target 47,700 just above the flush low.
+INVALIDATION: a completed 1h close ABOVE 49,245.4 (the last close before the breakdown) that holds
+— that puts price back inside the 26-27 Dec range and kills the breakdown-retest read. The stop
+49,600 sits 355 pts (0.72%, ~0.9x ATR1h) above that print, so the thesis and the stop die together.
+
+[2026-12-28T22:03Z] CLASS 1 — BOOK REVIEW FIRST (stage 0, before any new idea)
+- ZECUSDT PENDING_2026-12-28T0941Z: SL 812.00 TOUCHED. Aster 1h 20:00Z O796.92 H819.04 L796.83
+  C811.84; the 15m 20:15Z bar printed 819.04. Fill was 13:22:11Z @786.80. Booked -3.21%.
+  Folder renamed LOSS-3.21%_2026-12-28T0941Z_ZECUSDT, review.md + recap.md written.
+  https://fapi.asterdex.com/fapi/v1/klines?symbol=ZECUSDT&interval=1h&limit=15 (+15m)
+- TAOUSDT PENDING_2026-12-28T1411Z: ENTRY FILLED. SELL LIMIT 176.60 touched inside the 15m 21:15Z
+  bar (H177.23); 1h 21:00Z H177.23 L175.44 — fill candle touched neither TP 167.16 nor SL 183.50.
+  fill_price = 176.60 ADDED, kept PENDING. The 16:00-16:15Z 1m bars printed ZERO volume (flat
+  176.03), which closes the prior run's "was there an earlier wick over 176.60" counterfactual: no.
+  Position +0.51% at mark 175.7368, funding -0.00008768 (the short is paid to hold).
+  CARRIED OBLIGATION for the execution desk: spawn-on-fill must show BOTH legs NEW with real
+  orderIds on that fill read, else a manual protective leg at 167.16 / 183.50, else close at market.
+  This desk has no account access and could NOT verify it.
+
+[2026-12-28T22:05Z] CLASS 1 — LIQUIDITY SCREEN (this is what killed most of the shortlist)
+Aster 24h quote volume, /fapi/v1/ticker/24hr?symbol=X (one GET per symbol, 22:05Z):
+  BTC $530.59M | ETH $327.45M | SOL $85.20M | XRP $24.92M | HYPE $16.16M | DOGE $14.32M |
+  ZEC $12.74M | BNB $6.48M | NEAR $1.15M | TAO $0.91M | LINK $0.81M | XMR $0.64M |
+  LTC $0.51M | UNI $0.34M | SUI $0.33M | AAVE $0.28M | ADA $0.22M | AVAX $0.13M | BCH $0.07M.
+The venue's tradeable universe is the top eight. LTC (-5.90% 24h, the weakest major) and LINK
+(-4.26%, 4h RSI 27) are the best-looking CHARTS on the board and are NOT tradeable here at fund
+size — $0.5M and $0.8M of daily turnover. Logged as rejected on liquidity, not on direction.
+BTC depth at 22:12Z (/fapi/v1/depth?symbol=BTCUSDT&limit=100): best 48,663.3 / 48,663.4,
+spread 0.0002%, 1% depth bid $3.96M / ask $4.87M — far above the 0.5M gate the book uses.
+
+[2026-12-28T22:06Z] CLASS 1 — SCAN, 24h / 4h / 12h CHANGE + ATR + VOLUME RATIO (Aster 1h klines)
+BTC -1.86% 24h, +0.37% 4h, ATR1h 0.80%, 24h range position 43% (hi 49,906.2 lo 47,659.2)
+ETH -1.95%, +0.95% 4h, ATR 0.85%, pos 46% | SOL -1.43%, pos 48% | XRP -4.00%, pos 20%
+DOGE -2.86%, pos 12% | HYPE -2.24%, pos 27% | ZEC -0.31%, +3.18% 12h, pos 68%, ATR1h 1.47%
+LTC -5.00%, pos 14% | LINK -3.88%, pos 10% | SUI -3.57%, pos 14% | AAVE -2.41%, 1h volR 3.53
+4h context (limit 84 = 14 days): BTC 14d hi 50,666.6 lo 42,488.7, 7d +8.0%, RSI14 41,
+EMA20 48,856 / EMA50 48,121 (price BETWEEN them = neutral), ATR4h 1.39%.
+ZEC 7d +31.5% (the only liquid name with a positive week), 14d hi 844.4 lo 588.71, RSI 49.
+Daily lower highs in BTC: 50,666.6 (25 Dec) -> 50,409.2 (27 Dec 17:00Z) -> 49,906.2 (27 Dec 22:00Z).
+
+[2026-12-28T22:09Z] CLASS 1 — THE GEOMETRY THIS TICKET RESTS ON (Aster 1h, 76 bars)
+- 26 Dec floor: lows 48,647.3 (10:00Z), 48,711.6 (04:00Z), 48,768.4 (09:00Z), 48,896.6 (06:00Z).
+  26 Dec 03:00Z closed 49,003.8 and 04:00Z opened 48,988.9 — the 49,000 round number is the shelf.
+- 27 Dec 23:00Z: O49,547.7 H49,627.7 L48,896.6 C49,245.4 on 1,254.7 contracts (the largest 1h
+  volume of the breakdown). That close, 49,245.4, is the last print inside the old range.
+- 28 Dec 07:00Z: L47,659.2 on 1,324.1 contracts — the flush, ~5x the 200-400/hr baseline.
+- Recovery 08:00Z-22:00Z: higher lows 47,894.6 -> 48,072.2 -> 48,090.0 -> 48,176.8 -> 48,370.0
+  -> 48,408.7 -> 48,514.3 -> 48,593.4 -> 48,611.9, but volume decays 717 -> 382 -> 180 -> 358 ->
+  234 -> 731 -> 493 -> 378 -> 440 -> 137 -> 136 -> 180 -> 313 -> 257 -> 45 (forming).
+- 28 Dec 21:15Z (15m): H48,899.9 then rejected to 48,615.9. 22:12Z book 48,663.3/48,663.4.
+  Price is retesting the broken 48,650-48,900 floor FROM BELOW. That is the entry.
+
+[2026-12-28T22:10Z] CLASS 1 — POSITIONING (Binance futures public data)
+https://fapi.binance.com/futures/data/openInterestHist?symbol=BTCUSDT&period=1h&limit=24
+  contract OI 118,575 (27 Dec 23:00Z, px 49,245) -> 117,036 (06:00Z, px 48,381) -> 118,948
+  (15:00Z, px 48,534) -> 117,838 (22:00Z, px 48,683). The evening leg 18:00Z->22:00Z: price
+  48,446 -> 48,683 (+0.49%) while OI 118,255 -> 117,838 (-0.35%). PRICE UP, OI DOWN = covering.
+  USD OI flat at $5.70-5.77B all session. The book's own 25 Dec BTC recap lesson applies:
+  "flat coin-OI through a spike says covering happened, not that it is finished."
+https://fapi.binance.com/futures/data/topLongShortPositionRatio?symbol=BTCUSDT&period=1h&limit=14
+  top-trader position ratio 1.7827 (09:00Z) -> 1.8805 (22:00Z): top accounts ADDING longs into
+  the bounce. Crowded on the side this ticket fades.
+https://fapi.binance.com/futures/data/takerlongshortRatio?symbol=BTCUSDT&period=1h&limit=14
+  taker buy/sell 0.71 (18:00Z), 1.40 (19:00Z), 1.01 (20:00Z), 1.28 (21:00Z) — mild, not a sweep.
+Aster premiumIndex 22:03Z: BTC mark 48,687.99 vs index (premium -0.041%), funding +0.0039%
+  (neutral, no long-crowding in funding), next funding 1798502400000 = 29 Dec 00:00Z.
+  Perp trades BELOW index across the board (-0.01% to -0.11% on all 15 names checked) = the
+  selling is in perps, spot is not leading the bounce.
+ZEC comparison (same endpoints): OI 396.9M (09:00Z) -> 415.0M (14:00Z) = +4.5% NEW positions on
+  the reclaim, then 406.0M at 22:00Z. ZEC's move today had real new money; BTC's did not.
+
+[2026-12-28T22:08Z] CLASS 3 — UNSCHEDULED CATALYSTS (why the tape is risk-off)
+- US military strikes on Cuba, 28 Dec: risk appetite hit, Nasdaq -0.37%, S&P -0.16%.
+  https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/stock-market-live-updates-dow-jones-nasdaq-sp-500-ai-trade-nvidia-china-chip-curbs-cuba-strike-december-28-2026/liveblog/137112103.cms
+  https://www.briefs.co/news/u-s-struck-cuba-polymarket-bet-returned-934
+- "Bitcoin Falls After Coinbase Hack, Pushing Crypto Toward Historic Loss" — Barron's, 28 Dec
+  (~16:00Z, 6h before this run); the hack itself was Christmas Day. Schaeffer's: "Coinbase Stock
+  Dinged by Christmas Day Hack, Bitcoin Drop". internationalfinance.com: hackers exploited a
+  Coinbase platform bug amid $10B of crypto thefts in 2026.
+- Crypto Briefing 27 Dec: "Bitcoin falls below $48,000 as $200 million in crypto positions are
+  liquidated" (12h) — https://cryptobriefing.com/bitcoin-falls-below-48000-liquidations
+- Context: BTC -46% YTD 2026, ETH -47% YTD (24/7 Wall St, 28 Dec). This is a bear-market tape;
+  the 7-day +8% bounce is a recovery inside it, not a new uptrend.
+- ZEC idiosyncratic driver (the reason ZEC is NOT the short): Anthropic post-quantum research
+  notes -> privacy-coin bid. The Block: "Zcash surges 25%... after Anthropic publishes
+  post-quantum research notes"; CoinDesk: "Bitcoin rallies to top $48,000 after Anthropic
+  publishes Claude's crypto notes on quantum threat"; NewsBreak 25 Dec: "ZEC Surges 15% to Lead
+  Crypto as Santa Rally Sparks Short Squeeze". ZEC +39% YTD vs BTC -46%.
+
+[2026-12-28T22:14Z] CLASS 2 — SCHEDULED CATALYSTS INSIDE THE TICKET'S LIFE
+- FOMC minutes of the 8-9 Dec 2026 meeting: Wed 30 Dec, 14:00 ET = 19:00Z (3-week rule from the
+  December meeting listed on https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,
+  corroborated by this journal's 2026-12-28T0941Z run note). PARTIAL VERIFICATION: the Fed page
+  render fetched this run did not expose the minutes line itself; logged as a gap, not as a fact
+  read off the page. The ticket's expire_at 2026-12-30T12:00:00Z is set BEFORE that print.
+- No token unlock, expiry or listing relevant to BTCUSDT inside the window was found.
+- Year-end: 28-31 Dec is thin holiday liquidity; the 45-313 contract hourly prints this evening
+  vs 200-500 this morning are that thinness. It cuts both ways: thin books wick.
+
+[2026-12-28T22:14Z] CLASS 4 — IMPLIED CROWD PROBABILITIES: NOT OBTAINED
+Polymarket gamma API (tag_slug=crypto) returned a truncated payload this run and no BTC price
+level market was read; CoinGlass liquidation heatmap and Sharpe positioning/liquidation pages
+need a real browser and were not opened this run. LOGGED AS A GAP: this ticket has no
+liquidation-map or prediction-market cross-check. It rests on klines + OI + funding only.
+
+[2026-12-28T22:11Z] CLASS 5 — STRUCTURAL / ON-CHAIN: NOT CHECKED
+No ETF-flow (Farside), stablecoin-supply or exchange-reserve read this run. Not needed for a
+24-48h technical ticket, but logged so the next reader knows it is absent, not assumed.
+
+[2026-12-28T22:11Z] STAGE 3 — LEARNING PASS (the record, with sample sizes)
+Book totals: 29 WIN (+153.70 pct-units), 44 LOSS (-114.68), 10 EXPIRED-with-% (+8.22),
+28 bare EXPIRED (never filled). Net +47.24 gross pct-units. Win rate on filled trades 39.5%,
+average win +5.30%, average loss -2.61% — the edge is the payoff ratio, not the hit rate.
+- 28 of 111 folders never filled. Bids placed too deep are the book's biggest leak. The 27 Dec
+  TAO recap fixed it ("bid ABOVE the retest low") and that bid filled. This ticket's 49,000 is
+  +0.69% from the 48,663 book, i.e. 0.86x ATR1h away — near-market, not a deep wall anchor.
+- WIN+3.21%_2026-12-25T2050Z_BTCUSDT recap: "a stop above the falsification print survives the
+  wounds that a tight stop would have taken"; "the endpoint is the forecast, the path is usually
+  wrong". Applied: SL 49,600 is above the 49,245.4 falsifier, and the forecast draws the bounce
+  FIRST, then the fade, instead of a straight line down.
+- LOSS-0.58%_2026-12-25T2050Z_HYPEUSDT recap: "price the target at the shelf the tape can reach,
+  not at the top it keeps rejecting". Applied: TP 47,700 is 41 pts ABOVE the 47,659.2 flush low,
+  not below it.
+- LOSS-3.21%_2026-12-28T0941Z_ZECUSDT recap (written this run): the falsifier sat 1.7% BELOW the
+  stop, so the thesis died and the trade still paid the full stop. Applied here: falsifier
+  49,245.4 and stop 49,600 are 0.72% apart, not 1.7%.
+- LOSS-1.55%_2026-12-27T2150Z_TAOUSDT recap: a high-beta alt long died with BTC's roll; weigh the
+  book's net exposure before adding correlated risk. The book is currently ONE high-beta short
+  (TAO). This ticket ADDS correlated risk-off exposure in the lowest-beta instrument available.
+  That is concentration on the same view, not a hedge — declared in decision_tree.dot.
+- BTCUSDT in the record: n=6 before today, 2W/4L, -1.53% gross. An anecdote, not a bucket to size by.
+
+CANDIDATES REJECTED, AND WHY (each one is a decision, not an omission)
+- LTCUSDT SHORT (best chart on the board: -5.90% 24h, 4h RSI 28, 19% of the 14d range, volR 1.37):
+  REJECTED on venue liquidity ($0.51M/24h) and on funding -0.0171% (shorts already pay to hold =
+  crowded). Chasing a -6% day at the lows with the crowd.
+- LINKUSDT SHORT (7.452, 4h RSI 27, sitting on the 7d low 7.399, 31,797 contracts on the 07:00Z
+  flush): REJECTED on liquidity ($0.81M/24h). The 07:00Z capitulation volume also argues the
+  easy part of the move is done.
+- ZECUSDT LONG (766.44 retested the 24 Dec breakout shelf 766.40 to the cent and held; OI +4.5%
+  on the reclaim; 7d +31.5%): the strongest BULL case available and it is real. REJECTED because
+  the 819.04 spike already failed twice (819.04, then 816.00) and price is back at 804, because
+  a long here is a bet against the macro read the book is already expressing, and because the
+  honest R:R from a 794 pullback entry with a 771 stop and an 828 target is only 1.48.
+- ZECUSDT SHORT (fade the failed 819 spike, stop 838 above the 836 double top, target 768):
+  R:R 2.04 but it fights a +31.5% week with EXPANDING open interest, and the book just took a
+  -3.21% loss shorting this exact symbol. Not taking the same side twice in one session on a
+  worse thesis.
+- ETHUSDT SHORT: same trade as BTC with worse structure (lower highs 1624.75 -> 1619.4 -> 1566.8)
+  and 62% of BTC's venue turnover. One expression of a view, not two.
+- XRP / DOGE / HYPE SHORT: all lagging the bounce (XRP +1.4% off the low vs BTC +2.2%, DOGE +0.6%),
+  i.e. the weakest names, but all are at 12-27% of their 24h range with 4h RSI 23-33. Selling the
+  low of the day in the weakest name is the trade the record's ZEC lesson warns about.
+- NO TRADE / STAY FLAT: genuinely defensible — BTC sits between its 4h EMA20 (48,856) and EMA50
+  (48,121) with RSI 41, the book already carries the risk-off view via TAO, and FOMC minutes land
+  Wednesday. It was the runner-up. What beat it: a named, checkable level (the broken 49,000
+  shelf), a falsifier 0.72% from the stop, R:R 2.17, and $4.87M of ask-side depth within 1%.
+
+LINKS
+- docs/runs/2026-12-28T2212Z/btc_1h_aster.csv (raw kline mirror, 76 bars)
+- docs/runs/2026-12-28T2212Z/draw_chart.py (the script that drew chart.svg / chart_prediction.svg)
+- docs/runs/2026-12-28T2212Z/pm_run_note.md (this run's note)
+- artifacts/pm_trade_candidates.md (the shortlist Eric asked for)
+- venue GETs, all public, 22:03-22:13Z: /fapi/v1/{time,klines,depth,ticker/24hr,premiumIndex,
+  openInterest,exchangeInfo} on fapi.asterdex.com; /futures/data/{openInterestHist,
+  topLongShortPositionRatio,takerlongshortRatio} on fapi.binance.com; api.coingecko.com markets.

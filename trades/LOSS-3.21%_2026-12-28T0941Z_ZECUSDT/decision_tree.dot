@@ -229,4 +229,15 @@ digraph ZEC_IDEA_2026_12_28T0941Z {
   s0_keep_1103Z -> s0_filled_1411Z [label="next stage 0 read (14:12Z): entry FILLED 13:22:11Z"];
   s5_exec -> s0_filled_1411Z [label="carried obligation (risk_review §4) tested and satisfied"];
   s6_wiring_audit_1103Z -> s0_filled_1411Z [label="legs that rested PENDING spawned NEW on fill"];
+
+  // ---- run 2026-12-28T2203Z, PM desk (stage 0 book review) ----
+  // Prompt identity: PM/CIO system prompt (Arthur, Podlet) + agent/trading-manual/SKILL.md
+  // + record-format.md + strategies.md + sources.md. Model: claude (this run).
+  // Data: Aster public market-data GETs only (klines 1h/15m, premiumIndex), 22:03Z.
+  // No account access in this run: grading is on the venue's own candles; the venue
+  // fill of the stop is the execution desk's read-back to confirm.
+
+  s0_loss_2203Z [label="STAGE 0 BOOK REVIEW (run 2026-12-28T2203Z, PM desk) — LOSS-3.21%\nSL 812.00 TOUCHED: 1h 20:00Z O796.92 H819.04 L796.83 C811.84\n  (15m 20:15Z bar printed 819.04). TP 742.94 never approached (post-fill min 780.00).\nFill 13:22:11Z @786.80 (1h 13:00Z candle, counted SL only, touched neither).\nWindow walked 10:00Z -> 22:00Z forming. Booked (786.80-812.00)/786.80 = -3.2036%.\nFalsifier 798.40 sits 1.7% BELOW the stop: the 20:00Z bar killed both in one hour on\n  1873 contracts vs 200-480/hr baseline — the level was consumed, not defended.\nVERDICT: terminal LOSS. review.md + recap.md written, outcome_candles.csv refreshed,\n  folder renamed LOSS-3.21%_2026-12-28T0941Z_ZECUSDT. trade.toml unchanged.", shape=box];
+
+  s0_filled_1411Z -> s0_loss_2203Z [label="20:00Z candle: 819.04 wick through the 812.00 stop"];
 }

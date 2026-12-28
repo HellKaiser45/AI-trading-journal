@@ -1,0 +1,8 @@
+time,open,high,low,close,note
+2026-12-28T16:00:00Z,176.0300,176.0300,174.7700,175.8000,completed; POST-PLACE (place_at 16:03:51Z), order resting, no touch
+2026-12-28T17:00:00Z,175.6000,175.6000,174.4000,175.2000,completed; resting, no touch
+2026-12-28T18:00:00Z,175.1900,175.1900,173.8800,173.8800,completed; resting, no touch
+2026-12-28T19:00:00Z,174.3600,174.3600,172.5600,174.0900,completed; resting, no touch
+2026-12-28T20:00:00Z,174.7200,176.1600,174.7200,174.9600,completed; resting, no touch (H176.16 < 176.60)
+2026-12-28T21:00:00Z,175.6800,177.2300,175.4400,176.1700,completed; FILL 21:15Z @176.60 (15m 21:15Z bar H177.23); fill candle touched neither TP nor SL
+2026-12-28T22:00:00Z,175.9200,175.9200,175.6800,175.6800,FORMING at fetch 2026-12-28T22:03Z; position open, bracket untouched

@@ -1065,3 +1065,24 @@ topLongShortPositionRatio,takerlongshortRatio} | api.bybit.com/v5/market/{ticker
 okx.com/api/v5/{public/funding-rate,public/instruments,rubik/stat/contracts/open-interest-volume} |
 api.gateio.ws/api/v4/futures/usdt/{contracts/TAO_USDT,contract_stats} |
 api.bitget.com/api/v2/mix/market/{current-fund-rate,open-interest} (all 16:19:42-16:57:20Z)
+
+[2026-12-28T22:06Z] STAGE 0 BOOK REVIEW (run 2026-12-28T2203Z, PM desk) — VERDICT: ENTRY FILLED
+21:15Z @176.60 — ticket stays PENDING as an open position, bracket untouched.
+Source: Aster public klines TAOUSDT 1h (limit 10), 15m (limit 16) and 1m
+(startTime 16:00Z, limit 25), premiumIndex, fetched 22:03-22:05Z; no account access
+(read-only market data; the venue fill is the execution desk's read-back to confirm).
+Resting window 16:03:51Z -> 21:15Z: hourly highs 176.03 / 175.60 / 175.19 / 174.36 / 176.16,
+never above the 176.60 limit. D6 counterfactual CLOSED: Aster 1m 16:00-16:15Z printed no
+trades at all (volume 0.000 on every bar, flat 176.03) — no wick over 176.60 existed before
+the 16:16Z resumption, so the fill is the FIRST touch and the fill price is the limit.
+FILL: 15m bar 21:15Z H177.23 > 176.60 -> SELL LIMIT filled inside 21:15-21:30Z at 176.60;
+1h 21:00Z candle O175.68 H177.23 L175.44 C176.17, filled at the limit, fill candle touched
+neither TP 167.16 nor SL 183.50. Post-fill 22:00Z forming: O175.92 L175.68 C175.68.
+Mark 175.73683659, index 175.92746175, funding -0.00008768 (short is PAID to hold).
+Position: SHORT from 176.60, +0.51% at mark 175.74; TP needs -5.35%, SL needs +3.91%,
+expire_at 2026-12-30T03:00Z (~29h). trade.toml: fill_price = 176.60 ADDED, no level
+amended. outcome_candles.csv created (7 rows, Aster 1h from 16:00Z).
+CARRIED OBLIGATION for the execution desk: the entry was resting under spawn-on-fill —
+on the fill BOTH legs must show NEW with real orderIds in the same read, else manual
+protective leg at 167.16 TP / 183.50 SL, else close at market. This desk has no account
+access and could NOT verify it.

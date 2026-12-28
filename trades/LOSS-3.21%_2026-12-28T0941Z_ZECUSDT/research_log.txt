@@ -1020,3 +1020,22 @@ LINKS (execution stage-0 appended)
   (ZECUSDT since 10:41Z), /fapi/v3/balance, /fapi/v3/premiumIndex, /fapi/v3/ticker/24hr,
   /fapi/v3/klines (ZEC 1h+1m, BTC 1h)
 - decision_tree.dot s0_filled_1411Z (this run)
+
+[2026-12-28T22:04Z] STAGE 0 BOOK REVIEW (run 2026-12-28T2203Z, PM desk) — VERDICT: LOSS-3.21%.
+Source: Aster public klines, ZECUSDT 1h (limit 15) + 15m (limit 14) + premiumIndex, fetched
+22:03Z, no account access (read-only market data; the venue fill of the stop is the
+execution desk's to confirm, grading here is on the venue's own candles).
+SL 812.00 TOUCHED: 1h 20:00Z candle O796.92 H819.04 L796.83 C811.84; the 15m bar
+20:15Z printed the high 819.04. TP 742.94 nowhere near (post-fill min low 780.00, 13:00Z
+fill candle). Fill 13:22:11Z @786.80 (unchanged from the 14:14Z read). Window walked:
+10:00Z (candle overlapping place_at 10:41:18Z) -> 22:00Z forming.
+Path: 777.59/776.62/782.10/789.36 (FILL)/786.48/787.90/795.12/790.41/793.50/796.56/
+811.84 (SL)/802.38; 22:00Z forming 801.52, mark 802.32, funding +0.0001.
+The falsifier (completed 1h close >798.40 that holds) did NOT print before the stop: max
+completed close was 796.56 (19:00Z) and the 20:00Z bar took out both 798.40 and the 812
+stop in one hour, on 1873 contracts vs a 200-480/hr afternoon baseline. Falsifier sat 1.7%
+BELOW the stop, so it gave no protection — lesson written into recap.md.
+Booked: (786.80-812.00)/786.80 = -3.2036% -> LOSS-3.21%, 25.20 USDT/unit.
+Writes: outcome_candles.csv (13 rows, Aster 1h), review.md, recap.md; folder renamed
+PENDING_2026-12-28T0941Z_ZECUSDT -> LOSS-3.21%_2026-12-28T0941Z_ZECUSDT. trade.toml
+UNCHANGED. No other folder touched.

@@ -1,0 +1,45 @@
+digraph decision {
+  rankdir=TB;
+  node [fontname="DejaVu Sans", fontsize=10];
+
+  // ---- run identity ----
+  // Run 2026-12-28T2212Z, PM desk (Arthur, CIO of Podlet), mandate from Eric (CEO).
+  // Prompt identity: PM/CIO system prompt + agent/trading-manual/SKILL.md + record-format.md
+  //   + strategies.md + sources.md, read in that order before any market call.
+  // Model: Claude (this run). Skills read: trading-manual (repo). No user chart image.
+  // Instrument of the reading: fetched Aster 1h klines (76 bars), drawn by
+  //   docs/runs/2026-12-28T2212Z/draw_chart.py. No image was read by code.
+  // ZERO venue writes: no account access this run. Every venue call a public market-data GET.
+  // Execution is Mark's; this folder is a proposal, not a placement.
+
+  mandate [label="ERIC (CEO): find the best crypto trade now.\nScan volume/momentum -> shortlist 3-5 liquid -> concrete tickets.\n'No trade' is a valid answer. No account access; Mark executes.", shape=box];
+
+  s0 [label="STAGE 0 BOOK REVIEW (22:03-22:06Z)\nZEC 0941Z SHORT: SL 812.00 touched (1h 20:00Z H819.04, 15m 20:15Z).\n  Fill 13:22:11Z @786.80 -> LOSS-3.21%. review.md + recap.md written, folder renamed.\nTAO 1411Z SHORT: entry 176.60 FILLED inside 15m 21:15Z (H177.23).\n  fill_price added, KEPT PENDING, +0.51% at mark 175.74, funding -0.0088% (short paid).\n  1m 16:00-16:15Z zero volume -> closes the prior run's earlier-wick counterfactual.\n  CARRIED: spawn-on-fill legs must be verified by the execution desk on that fill.", shape=box];
+
+  scan [label="STAGE 1 SCAN (22:05-22:09Z)\nAster 24h quote volume is the binding filter:\nBTC $530.6M / ETH $327.5M / SOL $85.2M / XRP $24.9M / HYPE $16.2M /\nDOGE $14.3M / ZEC $12.7M / BNB $6.5M ... then LTC $0.51M, LINK $0.81M, XMR $0.64M.\nThe best CHARTS (LTC -5.9%, LINK -4.3%, both 4h RSI <30) are untradeable here.", shape=box];
+
+  tape [label="STAGE 2 TAPE (Class 3)\nRisk-off: US strikes on Cuba (28 Dec), Coinbase Christmas-Day hack headline,\n$200M liquidated in 12h (27 Dec), BTC -46% YTD / ETH -47% YTD.\nBTC daily lower highs: 50,666.6 -> 50,409.2 -> 49,906.2.\nZEC is the exception: Anthropic post-quantum notes -> privacy bid, +31.5% on the week.", shape=box];
+
+  geometry [label="CLASS 1 GEOMETRY (the claim)\n26 Dec floor 48,647-48,900; 26 Dec 03:00Z closed 49,003.8.\n27 Dec 23:00Z broke it on 1,254.7 contracts, last close inside the range 49,245.4.\n28 Dec 07:00Z flush L47,659.2 on 1,324.1 contracts (~5x baseline).\nRecovery 08:00Z-22:00Z: higher lows, but volume decays 717->137->136->45.\n21:15Z 15m H48,899.9 REJECTED. Book 22:12Z 48,663.3/48,663.4.\n=> price is retesting the broken floor FROM BELOW.", shape=box];
+
+  positioning [label="CLASS 1 POSITIONING (the edge)\nBinance contract OI 18:00Z 118,255 -> 22:00Z 117,838 (-0.35%)\n  while price 48,446 -> 48,683 (+0.49%): PRICE UP, OI DOWN = SHORT COVERING.\nUSD OI flat $5.70-5.77B all session.\nTop-trader position ratio 1.7827 -> 1.8805: top accounts adding LONGS into the bounce.\nAster funding +0.0039% (neutral), mark BELOW index -0.041% (perps lead the selling).\nContrast ZEC: OI +4.5% on its reclaim = new money. BTC's bounce has none.", shape=box];
+
+  learning [label="STAGE 3 LEARNING PASS (sample sizes attached)\nBook: 29W (+153.70) / 44L (-114.68) / 10 EXPIRED% (+8.22) / 28 never filled.\nNet +47.24 gross pct-units; win rate 39.5%, avg win +5.30%, avg loss -2.61%.\n(1) 28/111 folders never filled -> do NOT place a deep bid. 49,000 is +0.69% away.\n(2) BTC 25 Dec WIN: stop ABOVE the falsification print survives the wounds.\n(3) HYPE 25 Dec LOSS: target the shelf the tape can reach -> TP 47,700, ABOVE the 47,659 low.\n(4) ZEC today LOSS: falsifier 1.7% below the stop gave no protection -> here they are 0.72% apart.\n(5) TAO 27 Dec LOSS: weigh book beta before adding correlated risk.\nBTCUSDT n=6, 2W/4L, -1.53% gross. Anecdote, not a sizing bucket.", shape=box];
+
+  rejected [label="REJECTED (each a decision)\nLTC short: best chart, $0.51M venue turnover, funding -0.0171% (crowded short). NO.\nLINK short: $0.81M turnover; 31,797-contract capitulation already printed at 07:00Z. NO.\nZEC long: real bull case (766.44 held the 766.40 breakout shelf to the cent, OI +4.5%),\n  but 819.04/816.00 double rejection, R:R only 1.48, and it fights the book's macro leg. NO.\nZEC short: R:R 2.04 but fights +31.5% week with EXPANDING OI, same side as today's loss. NO.\nETH short: same trade, worse structure, 62% of BTC's turnover. One expression, not two.\nXRP/DOGE/HYPE short: weakest names but at 12-27% of the day's range, RSI 23-33 = selling the low.", shape=box];
+
+  flat [label="RUNNER-UP: NO TRADE / STAY FLAT\nBTC between 4h EMA20 48,856 and EMA50 48,121, RSI 41 = neutral.\nBook already carries the risk-off view (TAO short). FOMC minutes Wed 19:00Z.\nThin holiday book (45-313 contracts/hr this evening). Defensible. Not chosen.", shape=box];
+
+  conflict [label="WHERE THE EVIDENCE DISAGREES (declared, not hidden)\n- The 4h EMA50 (48,121) is BELOW price and the week is +8%: the recovery trend is up.\n- Intraday higher lows since 07:00Z are a base, and bases break upward as often as down.\n- Top traders adding longs (1.88) can be right; crowding is not a timing signal.\n- The book is ALREADY short TAO. This ticket ADDS correlated risk-off, it does not hedge.\n  If the bounce continues, BOTH legs lose together. Declared as concentration on one view.\nFOLLOWED: the OI/volume evidence (covering, not demand) + the named broken shelf.\nWHY: it is the only read here with a checkable level, a falsifier 0.72% from the stop,\n  and $4.87M of ask depth within 1%. The trend argument has no level attached to it.", shape=box];
+
+  ticket [label="STAGE 4 TICKET\nBTCUSDT SHORT LIMIT 49,000.0 | TP 47,700.0 | SL 49,600.0\ninterval 1h, chart_interval 1h. place_at 2026-12-28T22:15:56Z.\nexpire_at 2026-12-30T12:00:00Z (before FOMC minutes Wed 30 Dec 19:00Z).\nEntry: the 49,000 round number + 26 Dec 03:00Z close 49,003.8 + above the 48,899.9 rejection.\n  +0.69% from the 48,663 book = 0.86x ATR1h. LIMIT = maker fee, no taker slippage on entry.\nFalsifier: completed 1h close ABOVE 49,245.4 that holds. SL 49,600 is 355 pts (0.72%,\n  ~0.9x ATR1h) above it — thesis and stop die together (today's ZEC lesson).\nTP 47,700 is 41 pts ABOVE the 47,659.2 flush low — the shelf the tape can reach (HYPE lesson).\nRisk 600 (1.22%) / reward 1,300 (2.65%) -> R:R 2.17 gross.\nVenue check: BTCUSDT TRADING on Aster, tick 0.1, 1% depth bid $3.96M / ask $4.87M,\n  spread 0.0002%. TP below entry, SL above entry, one entry / one TP / one SL / one venue.\nNo size field in the record: one full position. Sizing is Mark's.", shape=diamond];
+
+  forecast [label="STAGE 5 FORECAST (graphpoints.csv, 16 rows)\nBounce FIRST: 48,780 (23:00Z) -> 48,950 (00:00Z) -> 49,000 fill (29 Dec 01:00Z),\nthen 48,860 / 48,700 / 48,540 / 48,420 / 48,300 / 48,150 / 48,020 / 47,900 / 47,820 /\n47,760 / 47,700 TP (29 Dec 12:00Z).\nHonesty note from the record: the ENDPOINT is the forecast, the path's timing is usually\nwrong. The fill may come earlier or not at all; 28 of 111 folders never filled.", shape=box];
+
+  mandate -> s0 -> scan -> tape -> geometry -> positioning -> learning -> rejected -> flat -> conflict -> ticket -> forecast;
+  scan -> rejected [label="liquidity filter kills the best charts"];
+  positioning -> ticket [label="covering bounce, not demand"];
+  geometry -> ticket [label="named level 49,000 / falsifier 49,245.4"];
+  learning -> ticket [label="stop above falsifier, target at the shelf, bid near market"];
+  flat -> ticket [label="beaten by a checkable level + 2.17 R:R"];
+}
