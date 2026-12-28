@@ -154,3 +154,37 @@ the 23:26Z mark 49039.7 is 0.44 (the cost of having been right early); optional 
 50183.7 reclaim high is management, not a cut. Levels UNCHANGED (49900 / 48300 / 50720); stop
 50720 resting (orderId 35589290073). This leg is the macro bet the new ZEC short is sized against
 (risk_review §2/§4). No venue action by this desk.
+
+2026-12-28T09:20Z  STAGE 0 READ (run 2026-12-28T0913Z, memory desk). TERMINAL: WIN+3.21%.
+Aster fapi 1h klines fetched 09:17:47Z (62 bars, 25 Dec 20:00Z -> 28 Dec 09:00Z forming),
+outcome_candles.csv refreshed; 1m detail fetched 09:17:49Z. Venue clock: BTC ticker/24hr
+closeTime 1798449453750 = 2026-12-28T09:17:33.750Z (run-start director-verified print
+1798449220400 = 09:13:40Z; spot exchangeInfo serverTime stale, not used).
+- TP FILLED on the venue: orderId 35589290072 BUY LIMIT 48300, status FILLED, executedQty
+  0.010, avgPrice 48300.0000, updateTime 1798430971150 = 2026-12-28T04:09:31.150Z (get_order
+  09:17:54Z). Trade id 152918482, maker=true, commission 0, realizedPnl +16.00000000 USDT
+  (userTrades 09:17:55Z; income tranId 90031152918482). Candle touch: 28 Dec 04:00Z 1h bar
+  low 48225.4; first 1m bar <= 48300 is 04:09Z (O 48468.9 H 48468.9 L 48267.0 C 48404.8) —
+  fill minute = touch minute. No earlier bar touched 48300 (02:00Z low 48426.0, 03:00Z 48415.1).
+- SL leg 35589290073 (BUY STOP_MARKET 50720): status EXPIRED, executedQty 0, reduceOnly=TRUE,
+  updateTime 1798430971150 — the SAME millisecond as the TP fill. The venue auto-expired the
+  reduce-only stop when the position closed. openOrders BTCUSDT = [] (09:17:52Z). NO orphan
+  leg, NO cancel needed: the brief's leftover-non-reduce-only-BUY-STOP concern is refuted by
+  the receipt (reduceOnly=true + EXPIRED). Position BTCUSDT flat (positionRisk 09:17:52Z).
+- Walk per record-format: fill candle 25 Dec 21:00Z counts SL only (high 50060.0 < 50720).
+  Max high of the whole walk 50409.2 (27 Dec 17:00Z) < SL 50720; TP first touched 28 Dec
+  04:00Z; no both-touch candle. Grade = (49900-48300)/49900 = +3.2064% -> WIN+3.21% gross,
+  fill to TP level. Venue net +16.00 USDT (maker both legs, zero commission); funding received
+  at the 28 Dec 00:00Z settle +0.01575829 USDT (income tranId 897193629762319660).
+- Falsifiers never fired: highest completed hourly close 50183.7 (27 Dec 18:00Z) < 50666.6;
+  the third 49900 reclaim failed on the 27 Dec 22:00Z close 49547.7 (director's 23:37Z KEEP
+  number) and price then delivered the TP ~4.5h later. Post-exit the tape ran to 47659.2
+  (28 Dec 07:45Z 1m low) — 1.33% below the exit; the forecast ended at TP, the market gave more.
+- Forecast vs tape: fill ~9h early; 26 Dec 12:00Z leg landed (49229.9 vs 49300); 18:00Z leg
+  missed (49609.6 vs 48800); TP-by-27-Dec-00:00Z missed by ~28h (actual 28 Dec 04:09Z).
+  Direction right, timing late, distance delivered. Full reflection in recap.md.
+- Own record after this ticket: BTCUSDT n=6, 2W/4L, -1.53% gross — still an anecdote.
+Folder renamed PENDING -> WIN+3.21%_2026-12-25T2050Z_BTCUSDT; review.md + recap.md written.
+No venue write by this desk (non-goal). Links: GET /fapi/v3/order?symbol=BTCUSDT&orderId=35589290072
+and 35589290073; GET /fapi/v3/userTrades?symbol=BTCUSDT; GET /fapi/v3/openOrders?symbol=BTCUSDT;
+GET /fapi/v3/klines?symbol=BTCUSDT&interval=1h/1m; GET /fapi/v3/income (all 2026-12-28T09:17-09:20Z).

@@ -139,3 +139,45 @@ higher-low ladder intact. A 5.648 close exits at market ahead of the 5.63 stop. 
 Levels UNCHANGED (5.79 / 6.06 / 5.63); legs resting MARK_PRICE + priceProtect (TP 1692305023 /
 SL 1692305053). Cross-liq computed negative (venue liquidationPrice 0 correct). Already halved
 69 -> 35 (-1.931 realized, booked). No venue action by this desk (risk_review §2).
+
+2026-12-28T09:20Z  STAGE 0 READ (run 2026-12-28T0913Z, memory desk). TERMINAL: LOSS-2.76%.
+Aster fapi 1h klines fetched 09:17:48Z (55 bars, 26 Dec 03:00Z -> 28 Dec 09:00Z forming),
+outcome_candles.csv refreshed; 1m detail fetched 09:20:42Z. Venue clock: AVAX ticker/24hr
+closeTime 1798448746350 = 2026-12-28T09:05:46.350Z (stalest of the five at fetch; last 5.5360).
+- SL FILLED on the venue: orderId 1692305053 SELL STOP_MARKET 5.63 (MARK_PRICE, priceProtect=true,
+  reduceOnly=true), triggered 2026-12-28T02:51:30.200Z. 2 taker fills: 1 @ 5.6240 + 34 @ 5.6210,
+  qty 35, quote 196.7380, VWAP 5.621086, realizedPnl -5.91200, commission 0.07869520,
+  NET -5.99069520 USDT (userTrades 09:17:55Z; income tranIds 902907281137/138). Candle touch:
+  28 Dec 02:00Z 1h bar low 5.621; first 1m CONTRACT touch of 5.63 is 02:46Z (low 5.6300 exactly);
+  the MARK_PRICE trigger fired 02:51:30.200Z (fill-minute 1m bar O 5.628 H 5.628 L 5.621 C 5.621).
+  The ~5-min contract-touch -> mark-trigger gap is the workingType=MARK_PRICE setting doing what
+  it says; recorded as fact, not smoothed.
+- TP leg 1692305023 (SELL TAKE_PROFIT_MARKET 6.06): status EXPIRED, executedQty 0,
+  reduceOnly=TRUE, updateTime 1798426290200 = the SAME millisecond as the SL fill. Venue
+  auto-expired the resting TP when the position closed. openOrders AVAXUSDT = [] (09:17:53Z).
+  NO orphan leg. Position AVAXUSDT flat (positionRisk 09:17:52Z).
+- Walk per record-format: fill candle 26 Dec 03:00Z counts SL only (low 5.773 > 5.63). Max high
+  since fill 5.836 (27 Dec 18:00Z) < TP 6.06 — TP never touched. SL first touched 28 Dec 02:00Z;
+  no both-touch candle. Grade = (5.63-5.79)/5.79 = -2.7634% -> LOSS-2.76% gross, fill to SL
+  LEVEL per the rules. Venue actual exit VWAP 5.621086 = -2.9173% from fill; net with taker fees
+  -5.9907 USDT on the 35-unit remainder. Both numbers recorded, not conflated.
+- The 5.648 close line (invalidation + discretionary market-close line): first completed hourly
+  close below it = 28 Dec 02:00Z close 5.635, printed 03:00Z — AFTER the 02:51:30 stop exit.
+  The 01:00Z close 5.667 was still above. The discretionary line never got ahead of the bracket;
+  the stop did the exit. The premise WAS being refuted in the same bar; the bracket was faster.
+- Horizon: 28 Dec 08:00Z passed with close 5.544. The forecast ladder (5.970@00:00Z, 5.995@02,
+  6.020@04, 6.040@06, 6.060@08) missed at EVERY row (actual 5.704/5.667/5.635/5.615/5.612/
+  5.583/5.540/5.544). The 27 Dec 22:28Z 'behind schedule, not refuted' read was answered by the
+  tape: the base broke. The terminal event is the SL touch, not the passed horizon — a folder
+  never expires for being old.
+- Whole-position history: 69 units filled 5.79 (26 Dec 03:56Z); 34 closed MARKET 5.7355
+  (26 Dec 20:24:46.950Z, net -1.9310028, already booked); 35 closed at the stop (net -5.9906952).
+  Total leg net -7.9216980 USDT, plus funding paid while held (28 Dec 00:00Z settle -0.01997466,
+  income tranId 897193630139804460).
+- Own record after this ticket: AVAXUSDT n=4, 0W/2L/2 bare EXPIRED, -6.81% gross — an anecdote;
+  the 'bids too deep' pattern (24 Dec parent) and the no-written-reason origin defect are the
+  lessons, in recap.md.
+Folder renamed PENDING -> LOSS-2.76%_2026-12-26T0300Z_AVAXUSDT; review.md + recap.md written.
+No venue write by this desk (non-goal). Links: GET /fapi/v3/order?symbol=AVAXUSDT&orderId=1692305023;
+GET /fapi/v3/userTrades?symbol=AVAXUSDT; GET /fapi/v3/openOrders?symbol=AVAXUSDT;
+GET /fapi/v3/klines?symbol=AVAXUSDT&interval=1h/1m; GET /fapi/v3/income (2026-12-28T09:17-09:20Z).

@@ -150,3 +150,40 @@ line not triggered. DO NOT ADD. A 68.50 close (discretionary) or the 68.3 stop e
 UNCHANGED (68.7 / 70.9 / 68.3); stop 68.3 resting (orderId 2946406531). Cross-liq computed
 negative (venue liquidationPrice 0 correct) — the stop, not liq, is the risk (risk_review §2).
 No venue action by this desk.
+
+2026-12-28T09:20Z  STAGE 0 READ (run 2026-12-28T0913Z, memory desk). TERMINAL: LOSS-0.58%.
+Aster fapi 1h klines fetched 09:17:47Z (62 bars, 25 Dec 20:00Z -> 28 Dec 09:00Z forming),
+outcome_candles.csv refreshed; 1m detail fetched 09:20:42Z. Venue clock: HYPE ticker/24hr
+closeTime 1798449458900 = 2026-12-28T09:17:38.900Z.
+- SL FILLED on the venue: orderId 2946406531 SELL STOP_MARKET 68.3 (CONTRACT_PRICE,
+  priceProtect=false, reduceOnly=true), triggered 2026-12-28T05:17:55.150Z. 10 taker fills
+  68.30000 -> 68.25200, total qty 7.27, quote 496.31244, VWAP 68.268561, realizedPnl
+  -3.13656, commission 0.19852494, NET -3.33508494 USDT (userTrades 09:17:55Z; income
+  tranIds 9437024501483-92). Candle touch: 28 Dec 05:00Z 1h bar low 68.168; first 1m bar
+  <= 68.3 is 05:17Z (O 68.547 H 68.556 L 68.252 C 68.298) — fill minute = touch minute.
+- TP leg 2945264682 (SELL LIMIT 70.9): status EXPIRED, executedQty 0, reduceOnly=TRUE,
+  updateTime 1798435075150 = the SAME millisecond as the SL fill. Venue auto-expired the
+  resting TP when the position closed. openOrders HYPEUSDT = [] (09:17:53Z). NO orphan leg.
+  Position HYPEUSDT flat (positionRisk 09:17:52Z).
+- Walk per record-format: fill candle 26 Dec 04:00Z counts SL only (low 68.506 > both the
+  then-standing 67.30 and the trailed 68.30). Max high of the walk 70.65 (27 Dec 19:00Z)
+  < TP 70.90 — TP never touched, missed by 0.25 / 0.35%. SL first touched 28 Dec 05:00Z;
+  no both-touch candle. Grade = (68.3-68.7)/68.7 = -0.5822% -> LOSS-0.58% gross, fill to SL
+  LEVEL per the rules. Venue actual exit VWAP 68.268561 = -0.6280% from fill; slippage 0.0314
+  (0.046%) below the stop; net with taker fees -3.335 USDT. Both numbers recorded, not conflated.
+- The discretionary 68.50-close line never got ahead of the stop: last completed close before
+  the trigger was 68.742 (04:00Z); the 05:00Z close 68.442 printed at 06:00Z, AFTER the
+  05:17:55 exit. Falsifier 'hourly close below 67.18' never printed even post-exit (07:00Z
+  low 67.194, close 67.909).
+- TRAIL COUNTERFACTUAL (the 26 Dec 20:25Z trail 67.30 -> 68.30): the original 67.30 stop would
+  have been touched at 07:00Z (low 67.194) = -2.04%. The trail converted a -2.04% loss into
+  -0.58% and exited ~2h earlier. The trail did its job; it is the thing to repeat.
+- Forecast vs tape: fill ~4h early; TP-by-27-Dec-04:00Z missed; the flush->base->return-to-top
+  shape occurred ~15h late (70.65 at 27 Dec 19:00Z), rejected 0.25 short of TP, then rolled over
+  with the market. MFE +2.84% round-tripped. The higher-low ladder broke overnight
+  (68.561 -> 68.168 -> 67.194). Full reflection in recap.md.
+- Own record after this ticket: HYPEUSDT n=5, 2W/3L, +3.65% gross — an anecdote.
+Folder renamed PENDING -> LOSS-0.58%_2026-12-25T2050Z_HYPEUSDT; review.md + recap.md written.
+No venue write by this desk (non-goal). Links: GET /fapi/v3/order?symbol=HYPEUSDT&orderId=2945264682;
+GET /fapi/v3/userTrades?symbol=HYPEUSDT; GET /fapi/v3/openOrders?symbol=HYPEUSDT;
+GET /fapi/v3/klines?symbol=HYPEUSDT&interval=1h/1m; GET /fapi/v3/income (2026-12-28T09:17-09:20Z).

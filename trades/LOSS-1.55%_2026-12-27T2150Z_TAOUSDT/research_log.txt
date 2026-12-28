@@ -121,3 +121,50 @@ amendment). Sources: risk_review.md §3 (P2/P4 23:26Z), learning_pass.md §4, sc
   followed (c). The two reads of this run disagree and both are carried; the director chose.
 - No level change, no venue placement, no signed call by this desk. The paper ticket's bracket
   (TP 190.0 / SL 178.4) is unchanged; the next stage 0 grades it against the 00:00Z close.
+
+2026-12-28T09:20Z  STAGE 0 READ (run 2026-12-28T0913Z, memory desk). TERMINAL: LOSS-1.55% (PAPER).
+Aster fapi 1h klines fetched 09:17:48Z (13 bars, 27 Dec 21:00Z -> 28 Dec 09:00Z forming),
+outcome_candles.csv refreshed; 1m detail fetched 09:17:49Z (617 bars since 23:00Z). Venue clock:
+TAO ticker/24hr closeTime 1798449140650 = 2026-12-28T09:12:20.650Z (last 175.440, -4.105%).
+- THE GATE (director-signed s4_update, applied with the pre-committed print): the 23:00Z bar
+  close (prints 00:00Z) = 181.80 (1h kline O 182.06 H 182.70 L 179.11 C 181.80; cross-checked
+  by aggregating the 60 x 1m bars of that hour — exact match). 181.80 >= 179.5 -> the premise
+  was NOT refuted at the gate moment; the >=179.5 branch fires: a venue placement could be
+  considered ONLY as a NEW stage-4 decision with SL 174.70 (R:R 1.35). The <179.5 expiry branch
+  did NOT fire. GATE DELAY NAMED: the gate was due 00:00Z; this run started 09:13Z (fetches
+  09:17-09:20Z) — ~9h13m late. The pre-committed 00:00Z print (181.80) is used as the gate
+  moment, not any later price.
+- PAPER WALK per record-format (fill_price 181.2, paper fill on the 23:00Z bar): first 1m touch
+  of 181.2 = 23:11Z (low 180.58); 33 x 1m bars <= 181.2 in that hour. The fill candle counts SL
+  only: 23:00Z low 179.11 > 178.4 — no stop in the fill candle; TP 190 not printed in it either
+  (high 182.70). After the fill: TP 190.0 NEVER touched (max high 182.90, 00:00Z bar; zero 1m
+  bars >= 190). SL 178.4 first touched 28 Dec 04:20Z 1m bar (O 178.56 H 178.56 L 178.36
+  C 178.44), inside the 04:00Z 1h bar (low 177.69, close 179.01). No both-touch candle.
+  Grade = (178.4-181.2)/181.2 = -1.5453% -> LOSS-1.55%, paper exit at the SL level 178.4,
+  28 Dec 04:20Z (1m touch) / 04:00Z bar.
+- GATE x GRADING INTERACTION: the gate kept the paper ticket alive at 00:00Z (close 181.80 >=
+  179.5); the as-written SL then took it out at 04:20Z, before any new stage-4 decision existed
+  (this run is the first desk since the gate). The ticket is terminal by its OWN BRACKET, not by
+  the gate's expiry branch. The >=179.5 branch's pre-committed option (new venue ticket, SL
+  174.70 ONLY) is MOOT — no live paper ticket remains, so there is nothing to flag for stage 4.
+  The idea's own invalidation (1h close < 179.5) first printed on the SAME 04:00Z bar (close
+  179.01, prints 05:00Z), after the SL touch — the stop and the premise-death are one event.
+- COUNTERFACTUAL (record, not grade): the pre-committed alternative SL 174.70 would ALSO have
+  been taken — 07:00Z bar low 174.00 — at (174.70-181.2)/181.2 = -3.59%. The wider cushion would
+  have lost MORE, not saved the ticket; the premise (breakout continuation to 190) was wrong
+  overnight as BTC rolled -3%. TAO last 175.44 sits below both stops. On THIS ticket the tight
+  cushion lost less — one instance, not a rule; the direction failure dominated the cushion debate.
+- VENUE re-confirmed FLAT this run: positionAmt 0.0000 (positionRisk 09:17:52Z), openOrders []
+  (09:17:53Z), userTrades [] since 27 Dec 22:00Z (09:17:55Z). The bid was never placed; this is
+  a paper grade only. No venue action, no execution flag for TAO.
+- Forecast vs tape: the drift leg landed (fill 23:11Z vs the 00:00Z forecast row, ~49 min early);
+  the climb leg failed outright — max post-fill high 182.90 vs the 190 target; the 190@28-Dec-12:00Z
+  endpoint was unreachable at exit (last 175.44). Direction wrong after the fill. Full reflection
+  in recap.md.
+- Own record after this ticket: TAOUSDT n=4, 0W/1L/3 bare EXPIRED — the first TAO fill in the
+  journal, and it lost. The 'bids too deep' miss pattern was fixed (the bid filled); the direction
+  then failed. An anecdote, n=4.
+Folder renamed PENDING -> LOSS-1.55%_2026-12-27T2150Z_TAOUSDT; review.md + recap.md written.
+No venue write by this desk (non-goal). Links: GET /fapi/v3/klines?symbol=TAOUSDT&interval=1h/1m;
+GET /fapi/v3/positionRisk?symbol=TAOUSDT; GET /fapi/v3/openOrders?symbol=TAOUSDT;
+GET /fapi/v3/userTrades?symbol=TAOUSDT; GET /fapi/v3/ticker/24hr?symbol=TAOUSDT (2026-12-28T09:17-09:20Z).

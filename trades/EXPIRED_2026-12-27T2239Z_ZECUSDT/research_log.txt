@@ -705,3 +705,66 @@ priceProtect=false (pre-existing manual legs, NOT amended — non-goal). TAO ven
 (positionAmt 0.0000, openOrders [], mark 181.76 at 23:51Z) — director decision DO NOT PLACE TAO
 this run honoured; no TAO order placed. Links: GET /fapi/v3/openOrders?symbol={BTC,HYPE,AVAX,TAO}USDT;
 GET /fapi/v3/positionRisk?symbol=TAOUSDT.
+
+=== STAGE 0 APPEND — run 2026-12-28T0913Z, memory desk (miss-condition judgment delegated by s4_falsifier) ===
+Written 2026-12-28T09:20Z. TERMINAL: bare EXPIRED (order never filled, pulled by judgment; no %).
+Aster fapi 1h klines fetched 09:17:48Z (11 bars, 27 Dec 23:00Z -> 28 Dec 09:00Z forming),
+outcome_candles.csv CREATED (this folder had none); 1m detail fetched 09:17:49Z (588 bars since
+23:30Z). Venue clock: ZEC ticker/24hr closeTime 1798449466950 = 2026-12-28T09:17:46.950Z
+(last 779.3700, -4.182%, 24h low 766.4400).
+
+[2026-12-28T09:17:54Z] CLASS 1 — VENUE STATE (read-only). Entry orderId 3045943463 (SELL LIMIT
+810, qty 0.500, GTC): status NEW, executedQty 0, avgPrice 0 — UNFILLED (get_order). openOrders
+ZECUSDT = exactly that one entry (09:17:53Z); its updateTime reads 1798441202650 = 07:00:02.650Z
+with status still NEW / executedQty 0 — a timestamp update with NO fill (userTrades [] confirms);
+the cause of the updateTime advance is not diagnosed here.
+get_strategy_open_order(OTOCO, 40103034): strategyStatus WORKING, failureCode absent/0; entry
+sub1 NEW; TP sub2 + SL sub3 PENDING with orderId 0 — spawn-on-fill by design, NOT missing legs
+(the entry never filled, so nothing was due to spawn). userTrades ZECUSDT since 23:00Z = [];
+positionRisk ZEC flat. Links: GET /fapi/v3/order?symbol=ZECUSDT&orderId=3045943463;
+GET /fapi/v3/strategyOpenOrder?strategyType=OTOCO&strategyId=40103034;
+GET /fapi/v3/openOrders?symbol=ZECUSDT; GET /fapi/v3/userTrades?symbol=ZECUSDT.
+
+[2026-12-28T09:20Z] MISS-CONDITION JUDGMENT (the delegation from s4_falsifier: 'if 787.14 breaks
+BEFORE any bounce to 810 the offer misses while the move runs — next stage 0 EXPIRES the resting
+order naming the break'). Walked the 1m tape since the 23:33Z break:
+- 787.14 broke 23:33Z (1m low 785.55, O 790.00 C 788.15) BEFORE any bounce to 810. NO 1m bar
+  >= 810 anywhere since placement (max high since the break = 799.44 at 01:06Z, 1.31% below the
+  offer; the 22:16Z bounce to 811.68 predates the ticket).
+- The break was RECLAIMED 23:34-23:36Z (1m closes 787.76 / 790.11 / 792.00) — as of last cycle
+  the move had NOT run; that is why the judgment was deferred, correctly.
+- Since then the reclaim FAILED: max bounce 799.44 (01:06Z) / 798.40 (03:00Z bar high) — never
+  near the 808-814 supply, let alone 810. The 02:00Z hourly close 786.01 printed BELOW the floor;
+  05:00Z close 784.39; then the move RAN: 06:00Z low 773.28, 07:00Z low 766.44 (1m 07:48Z) =
+  2.63% below the floor, 5.38% below the offer, through the thin 770-787 book the forecast named.
+  SIX hourly closes below 787.14 since 02:00Z (02:00Z 786.01, then 05:00Z-09:00Z five in a row:
+  784.39/778.77/775.68/781.01/780.07 forming); the 03:00Z/04:00Z relief bounces (closes
+  797.00/788.16, highs 798.40/796.94) stayed far below 810. Last 779.37.
+- The forecast's bounce-to-810-by-02:00Z leg NEVER occurred; its break-by-07:00Z leg occurred
+  EARLY (02:00Z close). This is the priced miss (the 14 Dec / 28 Oct pattern stage 3 named and
+  the director priced in s4_dissent): the offer misses while the move runs. CONDITION SATISFIED
+  -> EXPIRE the resting order, bare EXPIRED, naming the 23:33Z break of 787.14 (785.55) and the
+  run to 766.44 (07:48Z).
+- NOT a falsifier-stop: the primary falsifier (1h close above 836.22) never printed; the direction
+  was RIGHT (price 30.63 below the offer at expiry; a fill would be +3.78% open at 779.37). The
+  miss is the ENTRY SEQUENCE, not the read — 'a miss is mandate-permitted absence' (s4_dissent).
+- Freshness lessons applied (record, n=3 anecdote): 18 Dec LOSS-4.76% (a resting stop fills on ANY
+  later break inside invalidated structure), 16 Dec EXPIRED (price-event cancel), 14 Dec EXPIRED
+  (deep offer missed while the move ran 5x the TP distance). The offer now rests 3.9% above market;
+  a later bounce to 810 would fill it inside possibly-reclaimed structure — the stale-trigger risk.
+
+[2026-12-28T09:20Z] EXECUTION FLAG (this desk cancels NOTHING — non-goal): cancel entry orderId
+3045943463 / strategyId 40103034 (clientStrategyId ZEC-20261227T2239Z, OTOCO WORKING). TP/SL
+sub-orders are PENDING (orderId 0); cancelling the entry should dissolve the OTOCO. Execution desk
+to verify post-cancel: openOrders ZECUSDT = [] and strategy no longer WORKING
+(get_strategy_history_order). Flagged in docs/runs/2026-12-28T0913Z/book_review.md.
+
+[2026-12-28T09:20Z] Forecast vs tape + record: bounce leg missed (max 799.44 vs 810); break leg
+early (02:00Z close 786.01 vs forecast 07:00Z); acceleration leg printed (07:48Z 766.44 vs forecast
+09:00Z 770.0 — close); TP 743.80 by 29 Dec 08:00Z NOT yet printed at expiry (last 779.37, 4.6%
+above target) — the endpoint forecast is still live in the market but the ticket is dead by its own
+miss condition. ZEC SHORT bucket after this: n=11, 4W/2L/1 EXPIRED+1.14%/4 bare EXPIRED. ZEC's own
+deep offers (>1.5% above spot) now 0/3 while the market fell without us (28 Oct +1.15%, 14 Dec
++2.62%, 27 Dec +1.66%) — n=3, an anecdote, uniform sign. Full reflection in recap.md.
+Folder renamed PENDING -> EXPIRED_2026-12-27T2239Z_ZECUSDT; review.md + recap.md written.
+No venue write by this desk. trade.toml UNCHANGED (no fill_price — the entry never filled).
