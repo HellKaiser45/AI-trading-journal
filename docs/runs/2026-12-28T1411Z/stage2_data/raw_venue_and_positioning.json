@@ -1,0 +1,197 @@
+{
+  "_note": "STAGE 2 raw payloads, run 2026-12-28T1411Z. All values are verbatim from the API responses named in fetch_log.txt. captured_utc is the wall clock of the fetching runtime.",
+
+  "aster_btcusdt_premiumIndex": {
+    "captured_utc": "2026-12-28T14:54:58.903Z",
+    "url": "https://fapi.asterdex.com/fapi/v3/premiumIndex?symbol=BTCUSDT",
+    "payload": {"symbol":"BTCUSDT","markPrice":"48451.47140942","indexPrice":"48474.62021739","estimatedSettlePrice":"48527.32336926","lastFundingRate":"0.00003047","interestRate":"0.00010000","nextFundingTime":1798473600000,"time":1798469699000},
+    "payload_stamp_utc": "2026-12-28T14:54:59Z",
+    "nextFundingTime_utc": "2026-12-28T16:00:00Z"
+  },
+  "aster_btcusdt_premiumIndex_reread": {
+    "captured_utc": "2026-12-28T15:20:09.010Z",
+    "payload": {"symbol":"BTCUSDT","markPrice":"48542.40000000","indexPrice":"48564.21152174","estimatedSettlePrice":"48512.82022591","lastFundingRate":"0.00003436","interestRate":"0.00010000","nextFundingTime":1798473600000,"time":1798471209001}
+  },
+  "aster_btcusdt_premiumIndex_1511": {
+    "captured_utc": "2026-12-28T15:11:52.098Z",
+    "payload": {"symbol":"BTCUSDT","markPrice":"48585.50000000","indexPrice":"48603.10500000","lastFundingRate":"0.00003060","nextFundingTime":1798473600000,"time":"2026-12-28T15:11:52.000Z"}
+  },
+  "aster_btcusdt_premiumIndex_1516": {
+    "captured_utc": "2026-12-28T15:16:40.495Z",
+    "payload": {"symbol":"BTCUSDT","markPrice":"48518.10094203","indexPrice":"48535.96695652","estimatedSettlePrice":"48511.32784662","lastFundingRate":"0.00003443","interestRate":"0.00010000","nextFundingTime":1798473600000,"time":1798471000000}
+  },
+  "aster_btcusdt_ticker24hr": {
+    "captured_utc": "2026-12-28T14:54:58.903Z",
+    "payload": {"symbol":"BTCUSDT","priceChange":"-1457.8","priceChangePercent":"-2.921","weightedAvgPrice":"48873.5","lastPrice":"48447.4","lastQty":"0.002","openPrice":"49905.2","highPrice":"50409.2","lowPrice":"47659.2","volume":"11618.082","quoteVolume":"567816343.68","openTime":1798383240000,"closeTime":1798469694200,"count":53397},
+    "note_weightedAvgPrice": "the venue's own 24h VWAP field"
+  },
+  "aster_btcusdt_ticker24hr_reread": {
+    "captured_utc": "2026-12-28T15:20:09.010Z",
+    "payload": {"symbol":"BTCUSDT","priceChange":"-1314.3","priceChangePercent":"-2.636","weightedAvgPrice":"48859.8","lastPrice":"48542.4","openPrice":"49856.7","highPrice":"50409.2","lowPrice":"47659.2","volume":"11605.116","quoteVolume":"567023187.63","closeTime":1798471205650,"count":53946}
+  },
+  "aster_btcusdt_bookTicker": {
+    "captured_utc": "2026-12-28T14:54:58.903Z",
+    "payload": {"symbol":"BTCUSDT","bidPrice":"48446.6","bidQty":"0.002","askPrice":"48446.7","askQty":"3.340","time":1798469699450,"lastUpdateId":732124536884}
+  },
+  "aster_btcusdt_bookTicker_reread": {
+    "captured_utc": "2026-12-28T15:20:09.010Z",
+    "payload": {"symbol":"BTCUSDT","bidPrice":"48554.3","bidQty":"3.037","askPrice":"48554.4","askQty":"0.797","time":1798471209600}
+  },
+  "aster_btcusdt_openInterest": {
+    "captured_utc": "2026-12-28T14:54:58.903Z",
+    "payload": {"symbol":"BTCUSDT","openInterest":"5540.764","time":1798469435297},
+    "reread_1513": {"captured_utc":"2026-12-28T15:13:39.578Z","payload":{"symbol":"BTCUSDT","openInterest":"5553.167","time":1798470637211},"usd_at_48585_5": 269803395}
+  },
+  "aster_zecusdt_premiumIndex": {
+    "captured_utc": "2026-12-28T15:20:09.010Z",
+    "payload": {"symbol":"ZECUSDT","markPrice":"785.95649054","indexPrice":"785.94996279","estimatedSettlePrice":"785.42382322","lastFundingRate":"0.00010000","interestRate":"0.00010000","nextFundingTime":1798473600000,"time":1798471209001}
+  },
+  "aster_zecusdt_premiumIndex_1511": {
+    "captured_utc": "2026-12-28T15:11:52.098Z",
+    "payload": {"symbol":"ZECUSDT","markPrice":"788.16000000","indexPrice":"788.32831882","lastFundingRate":"0.00010000","time":"2026-12-28T15:11:52.000Z"}
+  },
+  "aster_zecusdt_ticker24hr_1511": {
+    "captured_utc": "2026-12-28T15:11:52.098Z",
+    "payload": {"last":"788.1600","priceChangePercent":"-2.500","high":"835.5700","low":"766.4400","weightedAvgPrice":"793.1737","quoteVolume":11921490,"closeTime":"2026-12-28T15:11:50.150Z"}
+  },
+  "aster_zecusdt_openInterest_1513": {
+    "captured_utc": "2026-12-28T15:13:39.578Z",
+    "payload": {"symbol":"ZECUSDT","openInterest":"4745.805","time":1798470588544},
+    "usd_at_788_16": 3740454
+  },
+  "aster_exchangeInfo_filters": {
+    "captured_utc": "2026-12-28T14:54:58.903Z",
+    "url": "https://fapi.asterdex.com/fapi/v3/exchangeInfo",
+    "BTCUSDT": {"status":"TRADING","contractType":"PERPETUAL","pricePrecision":1,"quantityPrecision":3,
+      "PRICE_FILTER":{"minPrice":"1","maxPrice":"1000000","tickSize":"0.1"},
+      "LOT_SIZE":{"stepSize":"0.001","minQty":"0.001","maxQty":"1000"},
+      "MARKET_LOT_SIZE":{"stepSize":"0.001","minQty":"0.001","maxQty":"120"},
+      "MIN_NOTIONAL":{"notional":"5"},
+      "PERCENT_PRICE":{"multiplierUp":"1.0200","multiplierDown":"0.9800","multiplierDecimal":"4","ltMultiplierUp":"0","ltMultiplierDown":"0"},
+      "MAX_NUM_ORDERS":200,"MAX_NUM_ALGO_ORDERS":10,
+      "orderTypes":["LIMIT","MARKET","STOP","STOP_MARKET","TAKE_PROFIT","TAKE_PROFIT_MARKET","TRAILING_STOP_MARKET"],
+      "timeInForce":["GTC","IOC","GTX","HIDDEN"],
+      "maintMarginPercent":"2.5000","requiredMarginPercent":"5.0000","triggerProtect":"0.0200","liquidationFee":"0.025000","marketTakeBound":"0.02","imn":"16000.00","twapMinNotional":"1000"},
+    "ZECUSDT": {"status":"TRADING","pricePrecision":4,"quantityPrecision":3,
+      "PRICE_FILTER":{"minPrice":"0.0100","maxPrice":"10000","tickSize":"0.0100"},
+      "LOT_SIZE":{"stepSize":"0.001","minQty":"0.001","maxQty":"6000"},
+      "MIN_NOTIONAL":{"notional":"5"},
+      "PERCENT_PRICE":{"multiplierUp":"1.0500","multiplierDown":"0.9500","ltMultiplierUp":"1.0500","ltMultiplierDown":"0.9500"},
+      "maintMarginPercent":"10.0000","requiredMarginPercent":"20.0000","triggerProtect":"0.0500","marketTakeBound":"0.05","imn":"4000.00"}
+  },
+
+  "cross_venue_funding_btcusdt": {
+    "captured_utc": "2026-12-28T14:54:58.903Z",
+    "_reading": "positive = longs pay shorts, so a SHORT RECEIVES. All rates are per 8h interval unless noted.",
+    "Aster":     {"rate_pct_per_8h": 0.003047, "raw": "0.00003047", "next_settle_utc": "2026-12-28T16:00:00Z", "source": "fapi.asterdex.com/fapi/v3/premiumIndex"},
+    "Binance":   {"rate_pct_per_8h": 0.004866, "raw": "0.00004866", "next_settle_utc": "2026-12-28T16:00:00Z", "source": "fapi.binance.com/fapi/v1/premiumIndex"},
+    "Bybit":     {"rate_pct_per_8h": 0.002383, "raw": "0.00002383", "fundingIntervalHour": 8, "fundingCap": "0.00333", "source": "api.bybit.com/v5/market/tickers"},
+    "OKX":       {"rate_pct_per_8h": 0.002015, "raw": "0.0000201504204636", "settFundingRate_prev": "0.0000355983202000", "premium": "-0.0004537626202728", "maxFundingRate": "0.00375", "minFundingRate": "-0.00375", "source": "okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP"},
+    "Gate":      {"rate_pct_per_8h": 0.003680, "raw": "0.0000368", "funding_rate_indicative": "0.0000368", "funding_interval_sec": 28800, "funding_cap_ratio": "0.75", "source": "api.gateio.ws/api/v4/futures/usdt/contracts/BTC_USDT"},
+    "Bitget":    {"rate_pct_per_8h": -0.002900, "raw": "-0.000029", "fundingRateInterval": "8", "minFundingRate": "-0.003", "maxFundingRate": "0.003", "source": "api.bitget.com/api/v2/mix/market/current-fund-rate"},
+    "Sharpe_aggregate_and_venue_map": {
+      "captured_utc": "2026-12-28T15:10:00Z (browser read)",
+      "url": "https://www.sharpe.ai/funding-rates",
+      "BTC_OI_all_venues": "$21.27B",
+      "BTC_avg_8h": "+0.0069%",
+      "BTC_next_settle": "51m (= 16:00Z)",
+      "venue_8h_equiv_pct": {"Binance":"+0.0050","Hyperliquid_1h":"+0.0100","OKX":"+0.0023","Bybit":"+0.0023","Gate.io":"+0.0042","Bitget":"-0.0028","KuCoin":"+0.0548","MEXC":"+0.0048","HTX":"-0.0037","BingX":"+0.0047","Deribit":"+0.0005","Aster":"+0.0031","Lighter_1h":"+0.0096","Kraken_1h":"+0.0091","WhiteBIT":"+0.0100","Bitunix":"+0.0014","Crypto.com_1h":"-0.0155","Bitfinex":"+0.0118","LBank":"+0.0049","Extended_1h":"+0.0104","Backpack_1h":"-0.0101","edgeX_4h":"+0.0100","Pacifica_1h":"+0.0100","Nado_1h":"+0.0030","Variational":"+0.0092","ApeX_1h":"+0.0100","GRVT":"+0.0100","tradeXYZ_1h":"null","Phemex":"+0.0076","LighterRobinhood_1h":"+0.0096","Arcus_1h":"+0.0100","OndoPerps_1h":"+0.0100","Antarctic":"+0.0100","PolymarketPerps_1h":"+0.0089","Kalshi":"+0.0054"},
+      "ZEC_row": {"OI":"$1.25B","avg_8h":"+0.0101%","Aster":"+0.0100%"}
+    }
+  },
+
+  "depth_aster": {
+    "captured_utc": "2026-12-28T15:13:39.578Z",
+    "url": "https://fapi.asterdex.com/fapi/v3/depth?symbol=BTCUSDT&limit=1000",
+    "BTCUSDT": {"mid_used": 48585.5, "bid1": ["48625.7","2.776"], "ask1": ["48625.8","3.089"], "spread": 0.1, "spread_pct": 0.0002,
+      "cum_quote_within_0.25pct": {"bid_usd": 11694763, "bid_levels": 232, "ask_usd": 5739278, "ask_levels": 138},
+      "cum_quote_within_0.50pct": {"bid_usd": 20475462, "bid_levels": 333, "ask_usd": 12725097, "ask_levels": 239},
+      "cum_quote_within_1.00pct": {"bid_usd": 30624395, "bid_levels": 457, "ask_usd": 27381478, "ask_levels": 365},
+      "cum_quote_within_2.00pct": {"bid_usd": 47399684, "bid_levels": 687, "ask_usd": 44360812, "ask_levels": 577}},
+    "BTCUSDT_resting_walls_over_1.5M_usd_in_47000_50000": [
+      ["BID",48068.6,4519506],["ASK",49184.3,4508479],["BID",48308.5,3281451],["ASK",48988.9,3237774],
+      ["ASK",48872.0,3162751],["ASK",49287.4,2207681],["BID",47989.2,2207503],["ASK",49388.3,2192001],
+      ["ASK",49586.7,2171501],["BID",47806.9,2150737],["BID",47893.2,2109552],["BID",47706.4,2104902],
+      ["ASK",48991.1,2078202],["ASK",49490.4,2022326],["BID",47613.7,2019916],["ASK",49188.2,1919225],
+      ["ASK",49089.4,1897060],["BID",48181.9,1886321],["BID",48085.3,1877635],["ASK",48796.0,1663602]],
+    "ZECUSDT": {"mid_used": 788.16, "bid1": ["788.6300","1.505"], "ask1": ["788.7000","1.305"], "spread": 0.07, "spread_pct": 0.0089,
+      "cum_quote_within_0.50pct": {"bid_usd": 1629118, "ask_usd": 1399480},
+      "cum_quote_within_1.00pct": {"bid_usd": 3163680, "bid_levels": 98, "ask_usd": 2740822, "ask_levels": 87}}
+  },
+
+  "klines_aster_btcusdt_1h": {
+    "captured_utc": "2026-12-28T15:16:40.495Z",
+    "url": "https://fapi.asterdex.com/fapi/v3/klines?symbol=BTCUSDT&interval=1h&limit=4",
+    "rows_openTime_o_h_l_c_vol": [
+      ["2026-12-28T12:00:00Z",48143.0,48350.0,48090.0,48300.3,233.907],
+      ["2026-12-28T13:00:00Z",48298.9,48920.0,48264.1,48600.2,731.466],
+      ["2026-12-28T14:00:00Z",48575.8,48640.0,48292.9,48515.6,492.921],
+      ["2026-12-28T15:00:00Z",48511.6,48659.9,48436.2,48542.8,83.935]
+    ],
+    "status": ["COMPLETE","COMPLETE","COMPLETE","FORMING at capture"]
+  },
+  "klines_aster_btcusdt_1h_at_1511": {
+    "captured_utc": "2026-12-28T15:11:52.098Z",
+    "rows_openTime_o_h_l_c_vol": [
+      ["2026-12-28T10:00:00Z",48306.0,48339.9,48129.0,48180.0,180],
+      ["2026-12-28T11:00:00Z",48179.9,48426.0,48072.2,48124.2,358],
+      ["2026-12-28T12:00:00Z",48143.0,48350.0,48090.0,48300.3,234],
+      ["2026-12-28T13:00:00Z",48298.9,48920.0,48264.1,48600.2,731],
+      ["2026-12-28T14:00:00Z",48575.8,48640.0,48292.9,48515.6,493],
+      ["2026-12-28T15:00:00Z",48511.6,48659.0,48436.2,48484.8,67]
+    ]
+  },
+  "klines_aster_zecusdt_1h_at_1511": {
+    "captured_utc": "2026-12-28T15:11:52.098Z",
+    "rows_openTime_o_h_l_c_vol": [
+      ["2026-12-28T10:00:00Z",780.86,781.56,775.91,777.59,249],
+      ["2026-12-28T11:00:00Z",777.87,784.50,774.50,776.62,481],
+      ["2026-12-28T12:00:00Z",776.26,783.90,775.32,782.10,430],
+      ["2026-12-28T13:00:00Z",782.41,797.40,780.00,789.36,1820],
+      ["2026-12-28T14:00:00Z",788.40,789.84,781.20,786.48,484],
+      ["2026-12-28T15:00:00Z",786.43,789.84,785.27,786.76,111]
+    ]
+  },
+
+  "deribit_btc_options": {
+    "captured_utc": "2026-12-28T15:15:37.692Z",
+    "url": "https://www.deribit.com/api/v2/public/get_book_summary_by_currency?currency=BTC&kind=option",
+    "instruments": 918,
+    "total_open_interest_contracts": 317549.70,
+    "put_oi": 139601.90,
+    "call_oi": 177947.80,
+    "put_call_oi_ratio": 0.785,
+    "absence": "expiration_timestamp absent from every row, so OI-by-expiry could not be aggregated",
+    "near_dated_strikes_oi_over_40_28_31DEC26": [
+      ["BTC-30DEC26-54000-C",300.5,0.0001],["BTC-29DEC26-47000-P",271.3,0.0019],["BTC-29DEC26-49500-P",179.2,0.0223],
+      ["BTC-30DEC26-48000-P",158.1,0.0115],["BTC-29DEC26-56000-C",133.7,0.0],["BTC-29DEC26-48000-P",125.5,0.0056],
+      ["BTC-29DEC26-51000-C",124.2,0.0001],["BTC-29DEC26-50000-P",123.9,0.0314],["BTC-29DEC26-48500-P",104.3,0.0092],
+      ["BTC-29DEC26-49000-P",92.9,0.0149],["BTC-30DEC26-55000-C",85.1,0.0001],["BTC-29DEC26-54000-C",82.4,0.0],
+      ["BTC-29DEC26-50000-C",76.7,0.0007],["BTC-29DEC26-49500-C",70.1,0.0019],["BTC-30DEC26-50000-C",68.2,0.0047],
+      ["BTC-30DEC26-43000-P",63.7,0.0007],["BTC-29DEC26-47500-P",60.8,0.0032],["BTC-30DEC26-49000-P",57.2,0.0212],
+      ["BTC-31DEC26-55000-C",55.8,0.0001],["BTC-29DEC26-53000-C",54.9,0.0],["BTC-29DEC26-50500-C",54.7,0.0003],
+      ["BTC-29DEC26-52000-C",52.1,0.0001],["BTC-29DEC26-49000-C",52.0,0.0048],["BTC-31DEC26-53000-C",46.0,0.0008]
+    ]
+  },
+  "deribit_btc_index": {
+    "captured_utc": "2026-12-28T15:16:05.360Z",
+    "payload": {"index_price": 48496.82, "estimated_delivery_price": 48496.82, "usIn": "1798470965395415"}
+  },
+  "deribit_dvol_hourly": {
+    "captured_utc": "2026-12-28T15:16:40.495Z",
+    "url": "https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=BTC&resolution=3600&start_timestamp=1798383600000&end_timestamp=1798471000000",
+    "row_format": "[timestamp_ms, open, high, low, close]",
+    "rows_captured": [
+      [1798383600000,62.67,62.67,61.90,61.93],[1798387200000,61.93,62.04,61.89,61.97],
+      [1798390800000,61.97,62.01,61.75,61.83],[1798394400000,61.83,62.22,61.83,62.07],
+      [1798398000000,62.07,62.26,61.98,62.11],[1798401600000,62.11,62.38,62.11,62.37],
+      [1798405200000,62.37,62.95,62.35,62.55],[1798408800000,62.55,62.63,62.20,62.38],
+      [1798412400000,62.38,62.85,62.33,62.51],[1798416000000,62.51,62.58,62.36,62.36],
+      [1798419600000,62.36,62.70,62.24,62.70],[1798423200000,62.70,63.67,62.67,63.67],
+      [1798426800000,63.68,64.18,63.19,63.85],[1798430400000,63.85,64.25,63.85,64.08],
+      [1798434000000,64.08,64.09,63.85,63.98],[1798437600000,63.98,64.09,63.83,63.85],
+      [1798441200000,63.85,64.80,63.70,"truncated in capture"]
+    ],
+    "absence": "the response body was truncated at 700 chars in the ledger copy, so the LATEST DVOL print (13:00Z-15:00Z) was NOT captured. Not invented; logged as an absence."
+  }
+}

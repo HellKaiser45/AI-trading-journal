@@ -1,0 +1,299 @@
+{
+  "_note": "STAGE 2 raw payloads — OI history, positioning ratios, VWAP shelves, liquidation maps. Verbatim from the APIs/pages named in fetch_log.txt. Aster serves NO openInterestHist (stage 1 logged the 404), so all coin-denominated OI history here is OFF-VENUE: Binance, Bybit, OKX APIs + the Sharpe browser read.",
+
+  "open_interest_history_binance_btcusdt_15m": {
+    "captured_utc": "2026-12-28T14:55:33.867Z",
+    "url": "https://fapi.binance.com/futures/data/openInterestHist?symbol=BTCUSDT&period=15m&limit=96",
+    "rows": 96, "span_utc": ["2026-12-27T15:00Z", "2026-12-28T14:45Z"],
+    "first_row": {"sumOpenInterest":"119363.25600000","sumOpenInterestValue":"5946530987.20856400","CMCCirculatingSupply":"20130467.91655096","timestamp":1798383600000},
+    "last_row":  {"sumOpenInterest":"118954.04100000","sumOpenInterestValue":"5774612024.94090000","CMCCirculatingSupply":"20130939.79155096","timestamp":1798469100000},
+    "series_utc_coins_usd_every_90min": [
+      ["12-27T15:00",119363.3,5946530987],["12-27T16:30",119705.7,5965201100],["12-27T18:00",119459.4,5993116420],
+      ["12-27T19:30",119629.0,6007389075],["12-27T21:00",118934.7,5918341412],["12-27T22:30",118205.3,5864420770],
+      ["12-28T00:00",117723.5,5798143189],["12-28T01:30",117618.7,5764267476],["12-28T03:00",117164.6,5683113558],
+      ["12-28T04:30",117275.9,5668517836],["12-28T06:00",117035.9,5663158100],["12-28T07:30",118316.9,5669929430],
+      ["12-28T09:00",118212.8,5697066187],["12-28T10:30",118692.5,5727768194],["12-28T12:00",118447.7,5701408634],
+      ["12-28T13:30",118745.7,5762469528],["12-28T14:15",118491.0,5758650848],["12-28T14:30",118598.3,5741189442],
+      ["12-28T14:45",118954.0,5774612025]
+    ],
+    "derived": {
+      "trough_utc": "2026-12-28T06:00Z", "trough_coins": 117035.9,
+      "peak_utc": "2026-12-27T19:30Z", "peak_coins": 119629.0,
+      "change_trough_to_1445Z_coins": 1918.1, "change_trough_to_1445Z_pct": 1.639,
+      "change_27dec1500Z_to_28dec1445Z_coins": -409.2, "change_27dec1500Z_to_28dec1445Z_pct": -0.343
+    }
+  },
+  "open_interest_history_binance_btcusdt_5m": {
+    "captured_utc": "2026-12-28T14:57:09.343Z",
+    "url": "https://fapi.binance.com/futures/data/openInterestHist?symbol=BTCUSDT&period=5m&limit=96",
+    "series_utc_coins_usd": [
+      ["12-28T07:00",117950.6,5706969204],["12-28T07:15",118246.9,5673158341],["12-28T07:30",118316.9,5669929430],
+      ["12-28T07:45",118484.4,5656351566],["12-28T08:00",118384.0,5680797743],["12-28T08:15",118479.9,5683363499],
+      ["12-28T08:30",118253.4,5670490347],["12-28T08:45",118224.5,5696256187],["12-28T09:00",118212.8,5697066187],
+      ["12-28T09:15",118338.5,5699183564],["12-28T09:30",118474.9,5725555963],["12-28T09:45",118614.8,5729559116],
+      ["12-28T10:00",118687.7,5733713185],["12-28T10:15",118659.8,5732121815],["12-28T10:30",118692.5,5727768194],
+      ["12-28T10:45",118298.6,5694955198],["12-28T11:00",118330.4,5701454980],["12-28T11:15",118672.6,5736053390],
+      ["12-28T11:30",118736.6,5735628269],["12-28T11:45",118800.2,5735062859],["12-28T12:00",118447.7,5701408634],
+      ["12-28T12:15",118413.8,5707516597],["12-28T12:30",118258.6,5695263702],["12-28T12:45",118286.5,5713704444],
+      ["12-28T13:00",118266.0,5712770344],["12-28T13:15",118356.9,5719850193],["12-28T13:30",118745.7,5762469528],
+      ["12-28T13:45",118592.1,5793284142],["12-28T14:00",118405.6,5755155762],["12-28T14:15",118491.0,5758650848],
+      ["12-28T14:30",118598.3,5741189442],["12-28T14:45",118954.0,5774612025],["12-28T14:50",118903.3,5764919100],
+      ["12-28T14:55",118868.7,5758878027]
+    ],
+    "derived": {
+      "13_00Z_bar_that_tagged_48920": {"oi_at_13_00Z": 118266.0, "oi_at_14_00Z": 118405.6, "delta_coins": 139.6, "delta_pct": 0.118,
+        "reading": "the 48,920 test was NOT accompanied by an OI surge"},
+      "oi_10_30Z_to_14_55Z_coins": 176.2, "oi_10_30Z_to_14_55Z_pct": 0.148,
+      "reading": "the OI rebuild happened 06:00Z->10:30Z (+1,656.6 BTC, +1.42%) and has been FLAT since (+0.15% over 4h25m)"
+    }
+  },
+  "open_interest_history_bybit_btcusdt_15m": {
+    "captured_utc": "2026-12-28T14:55:33.867Z",
+    "url": "https://api.bybit.com/v5/market/open-interest?category=linear&symbol=BTCUSDT&intervalTime=15min&limit=96",
+    "ordering_note": "Bybit returns NEWEST FIRST. Re-sorted ascending locally.",
+    "series_utc_coins": [
+      ["12-27T15:00",71885.8],["12-27T15:15",71945.5],["12-27T15:30",72093.2],["12-27T16:15",71829.6],
+      ["12-27T17:45",72320.4],["12-27T19:15",72134.1],["12-27T20:45",71373.6],["12-27T22:15",71108.3],
+      ["12-27T23:45",69424.8],["12-28T01:15",69270.2],["12-28T02:45",69537.9],["12-28T04:15",69256.5],
+      ["12-28T05:45",69446.6],["12-28T07:15",69309.0],["12-28T08:45",69294.3],["12-28T10:15",66969.9],
+      ["12-28T11:45",67665.8],["12-28T13:15",67381.2],["12-28T14:45",67434.6]
+    ],
+    "bybit_5m_around_the_09_00Z_step_down": [
+      ["12-28T07:00",69555.3],["12-28T07:15",69309.0],["12-28T07:30",69452.2],["12-28T07:45",69459.6],
+      ["12-28T08:00",69289.2],["12-28T08:15",69314.1],["12-28T08:30",69300.4],["12-28T08:45",69294.3],
+      ["12-28T09:00",66758.0],["12-28T09:15",66872.2],["12-28T09:30",66909.7],["12-28T09:45",66855.1],
+      ["12-28T10:00",66926.2],["12-28T10:15",66969.9],["12-28T10:30",67196.1],["12-28T10:45",67312.1],
+      ["12-28T11:00",67237.4],["12-28T11:15",67702.8],["12-28T11:30",67666.9],["12-28T11:45",67665.8],
+      ["12-28T12:00",67290.0],["12-28T12:15",67326.3],["12-28T12:30",67559.0],["12-28T12:45",67420.1],
+      ["12-28T13:00",67378.4],["12-28T13:15",67381.2],["12-28T13:30",67412.0],["12-28T13:45",67353.0],
+      ["12-28T14:00",67115.8],["12-28T14:15",67277.8],["12-28T14:30",67309.0],["12-28T14:45",67434.6],
+      ["12-28T14:50",67499.0],["12-28T14:55",67492.8]
+    ],
+    "derived": {
+      "single_08_45Z_to_09_00Z_step": {"from": 69294.3, "to": 66758.0, "delta_coins": -2536.3, "delta_pct": -3.66,
+        "reading": "one discrete 15-minute step-down, NOT a price-driven unwind: price was flat 48,196->48,312 across 09:00Z. Consistent with a large position close or a settlement/roll artefact, not a liquidation cascade."},
+      "change_27dec1500Z_to_28dec1455Z_pct": -6.11,
+      "change_10_15Z_trough_to_14_55Z_pct": 0.78
+    }
+  },
+  "open_interest_history_okx_btc_usd_millions_hourly": {
+    "captured_utc": "2026-12-28T14:55:33.867Z",
+    "url": "https://www.okx.com/api/v5/rubik/stat/contracts/open-interest-volume?ccy=BTC&period=1H",
+    "unit": "USD notional, $ millions, rounded",
+    "series_utc_to_musd": [
+      ["12-27T13:00",2438],["12-27T14:00",2448],["12-27T15:00",2460],["12-27T16:00",2468],["12-27T17:00",2465],
+      ["12-27T18:00",2484],["12-27T19:00",2487],["12-27T20:00",2467],["12-27T21:00",2447],["12-27T22:00",2430],
+      ["12-27T23:00",2392],["12-28T00:00",2394],["12-28T01:00",2374],["12-28T02:00",2377],["12-28T03:00",2393],
+      ["12-28T04:00",2386],["12-28T05:00",2393],["12-28T06:00",2396],["12-28T07:00",2375],["12-28T08:00",2387],
+      ["12-28T09:00",2403],["12-28T10:00",2404],["12-28T11:00",2392],["12-28T12:00",2406],["12-28T13:00",2395],
+      ["12-28T14:00",2390]
+    ],
+    "derived": {"peak_27dec19_00Z_musd": 2487, "latest_28dec14_00Z_musd": 2390, "change_pct": -3.90,
+      "since_28dec01_00Z_trough_pct": 0.67}
+  },
+  "sharpe_btc_oi_by_exchange": {
+    "captured_utc": "2026-12-28T15:10:00Z (browser read)",
+    "url": "https://www.sharpe.ai/futures/open-interest",
+    "page_stamp": "Data last updated 2026-12-28 15:00 UTC",
+    "binance_mark_price_shown": 48459.34,
+    "latest_by_venue": {"Binance":"$8.20B (37.2%)","Hyperliquid":"$2.47B (11.2%)","OKX":"$2.18B (9.9%)","Gate.io":"$2.04B (9.2%)","Bybit":"$1.89B (8.6%)","MEXC":"$1.46B (EXCLUDED from total, unverified)","WhiteBIT":"$1.21B (5.5%)","Bitget":"$914.63M (4.1%)","Deribit":"$769.51M (3.5%)","KuCoin":"$727.59M (3.3%)","Bitfinex":"$476.05M (2.2%)","Crypto.com":"$297.10M (1.3%)","Aster":"$275.88M (1.3%)","Kraken":"$136.92M (0.6%)","GRVT":"$122.33M (0.6%)","Lighter":"$104.01M (0.5%)","Variational":"$90.84M (0.4%)","HTX":"$83.38M (0.4%)","ApeX":"$35.47M (0.2%)","Backpack":"$10.00M","Pacifica":"$9.62M","Extended":"$6.50M"},
+    "tracked_total_by_utc_session": [
+      ["2026-12-19",20.30],["2026-12-20",19.52],["2026-12-21",19.99],["2026-12-22",20.62],["2026-12-23",20.68],
+      ["2026-12-24",21.51],["2026-12-25",22.35],["2026-12-26",22.06],["2026-12-27",22.08],["2026-12-28",21.27]
+    ],
+    "unit": "$B",
+    "derived": {"dec25_peak_B": 22.35, "dec27_B": 22.08, "dec28_B": 21.27,
+      "chg_dec27_to_dec28_B": -0.81, "chg_dec27_to_dec28_pct": -3.67,
+      "chg_from_dec25_peak_pct": -4.83},
+    "by_venue_dec27_to_dec28": {"Binance":"8.26->8.20 (-0.7%)","Hyperliquid":"2.53->2.47 (-2.4%)","OKX":"2.18->2.18 (flat)","Gate.io":"1.97->2.04 (+3.6%)","Bybit":"1.96->1.89 (-3.6%)","WhiteBIT":"1.13->1.21 (+7.1%)","Bitget":"0.917->0.915 (flat)","KuCoin":"0.719->0.728 (+1.1%)","Aster":"0.2759->0.27588 (flat)","Kraken":"0.1155->0.1369 (+18.5%)","GRVT":"0.1239->0.1223 (-1.2%)","Lighter":"0.1170->0.1040 (-11.1%)"}
+  },
+  "sharpe_open_interest_page_totals": {
+    "captured_utc": "2026-12-28T15:10:00Z (browser read)",
+    "url": "https://www.sharpe.ai/open-interest",
+    "period_shown": "Last 7 days",
+    "total_oi": "$62.29B", "total_oi_24h_pct": -2.29,
+    "crypto_oi": "$49.54B", "crypto_oi_24h_pct": -3.07,
+    "rwa_oi": "$12.75B", "rwa_oi_24h_pct": 0.87,
+    "venue_table_all_assets": [
+      ["Binance","$24.87B","39.92%",-0.29,3.15,"+$760.32M","$20.59B","$4.27B","17.18%",-1.56],
+      ["Hyperliquid","$10.95B","17.57%",0.30,5.71,"+$591.76M","$6.33B","$4.61B","42.14%",-2.23],
+      ["OKX","$5.69B","9.13%",0.04,4.38,"+$238.72M","$4.67B","$1.02B","17.94%",-0.92],
+      ["Gate.io","$4.74B","7.62%",-0.34,-0.55,"-$26.12M","$4.06B","$685.76M","14.45%",-2.45],
+      ["Bybit","$4.32B","6.94%",-0.25,0.23,"+$9.89M","$3.81B","$510.31M","11.81%",-0.19],
+      ["WhiteBIT","$3.46B","5.55%",0.22,8.10,"+$259.22M","$2.97B","$488.43M","14.12%",-1.68],
+      ["Bitget","$2.79B","4.48%",-0.01,3.58,"+$96.41M","$2.19B","$602.54M","21.61%",-0.46],
+      ["KuCoin","$1.68B","2.69%",0.22,13.27,"+$196.52M","$1.59B","$83.35M","4.97%",-0.60],
+      ["Aster","$802.45M","1.29%",-0.01,2.71,"+$21.16M","$680.21M","$122.24M","15.23%",-1.60],
+      ["Bitfinex","$617.70M","0.99%",0.02,6.18,"+$35.97M","$617.68M","$20.30K","0.00%",0.00],
+      ["Crypto.com","$582.79M","0.94%",0.03,6.78,"+$37.01M","$574.86M","$7.93M","1.36%",-0.04],
+      ["Variational","$482.01M","0.77%",0.03,7.59,"+$34.02M","$318.92M","$163.09M","33.83%",-3.05],
+      ["Lighter","$374.86M","0.60%",0.00,3.55,"+$12.86M","$268.55M","$106.31M","28.36%",-3.12],
+      ["Kraken","$348.26M","0.56%",0.03,10.38,"+$32.76M","$315.57M","$32.70M","9.39%",-0.59],
+      ["GRVT","$266.43M","0.43%",0.00,5.12,"+$12.98M","$260.20M","$6.22M","2.34%",0.05],
+      ["HTX","$191.00M","0.31%",0.01,7.44,"+$13.22M","$177.68M","$13.32M","6.98%",-0.69],
+      ["ApeX","$41.12M","0.07%",0.00,4.37,"+$1.72M","$39.05M","$2.07M","5.03%",0.48],
+      ["Extended","$34.99M","0.06%",0.01,29.92,"+$8.06M","$18.88M","$16.11M","46.04%",9.70],
+      ["Pacifica","$33.45M","0.05%",0.00,3.23,"+$1.05M","$30.95M","$2.50M","7.48%",0.28],
+      ["Backpack","$24.12M","0.04%",0.00,7.17,"+$1.61M","$24.12M","$0.00","0.00%",0.00]
+    ],
+    "columns": ["Venue","Open interest","Share","Share delta 7d","OI delta 7d %","OI added 7d","Crypto OI","RWA OI","RWA share","RWA share delta 7d"]
+  },
+  "sharpe_market_brief": {
+    "captured_utc": "2026-12-28T15:09:00Z (browser read)",
+    "url": "https://www.sharpe.ai/market-brief",
+    "period": "Last 24 hours",
+    "market_cap": "$1.75T", "market_cap_24h_pct": -5.61,
+    "open_interest": "$62.78B", "open_interest_24h_pct": -2.77,
+    "liquidations_24h": "$146.73M", "liquidations_24h_pct": 147.50,
+    "fear_and_greed": 13, "fear_and_greed_label": "Extreme Fear",
+    "btc_dominance": "55.20%", "altcoin_season": 40, "average_rsi": 46.3,
+    "stablecoin_supply": "$284.14B", "stablecoin_supply_7d_pct": 0.10,
+    "volume_24h": "$50.69B", "crypto_oi": "$49.32B", "rwa_oi": "$13.46B",
+    "long_short_liquidations_24h": {"longs": "$108.46M", "shorts": "$38.26M", "ratio_longs_to_shorts": 2.835},
+    "top_gainers_listed": ["VVV","OKB"],
+    "top_losers_listed": ["BTW","STRK","ZRO","PYTH","ARB","ENA","ONDO","FET","CRV","AERO"]
+  },
+  "sharpe_liquidation_heatmap_realized": {
+    "captured_utc": "2026-12-28T15:10:00Z (browser read)",
+    "url": "https://www.sharpe.ai/liquidation-heatmap",
+    "header_verbatim": "Last 24 hours in 4-hour UTC blocks - Binance, Bybit, and Deribit. Liquidations in USD for the 20 most liquidated coins: 6 4-hour UTC blocks, oldest first and the newest still filling, then 24-hour longs, shorts and total.",
+    "_critical_note": "THIS PAGE IS A *REALIZED*-LIQUIDATION-BY-COIN TABLE IN UTC BLOCKS. IT IS NOT A FORWARD PRICE-LEVEL HEATMAP. IT DOES NOT SERVE LIQUIDATION LEVELS BELOW 47659.2. Forward levels were taken from CoinGlass instead.",
+    "blocks_utc": ["27 Dec 16:00-20:00","27 Dec 20:00-24:00","28 Dec 00:00-04:00","28 Dec 04:00-08:00","28 Dec 08:00-12:00","28 Dec 12:00-16:00 (still filling)"],
+    "rows": {
+      "BTC":  {"blocks":["$4.41M","$10.09M","$8.31M","$19.50M","$3.76M","$5.90M"], "24h_longs":"$38.43M","24h_shorts":"$13.54M","24h_total":"$51.97M"},
+      "ETH":  {"blocks":["$2.76M","$6.26M","$3.47M","$13.29M","$2.30M","$2.66M"], "24h_longs":"$24.44M","24h_shorts":"$6.30M","24h_total":"$30.74M"},
+      "MAGMA":{"blocks":["$557.36K","$88.71K","$395.47K","$2.45M","$1.32M","$169.08K"], "24h_longs":"$702.55K","24h_shorts":"$4.28M","24h_total":"$4.98M"},
+      "ZEC":  {"blocks":["$1.05M","$663.13K","$381.03K","$1.70M","$291.48K","$375.66K"], "24h_longs":"$2.58M","24h_shorts":"$1.88M","24h_total":"$4.46M"},
+      "SOL":  {"blocks":["$391.08K","$815.21K","$319.40K","$2.00M","$78.92K","$217.39K"], "24h_longs":"$3.12M","24h_shorts":"$695.80K","24h_total":"$3.82M"},
+      "HOME": {"blocks":["$547.18K","$144.35K","$299.81K","$392.20K","$1.94M","$421.64K"], "24h_longs":"$701.28K","24h_shorts":"$3.04M","24h_total":"$3.74M"},
+      "XRP":  {"blocks":["$84.90K","$739.51K","$289.19K","$1.72M","$71.45K","$142.18K"], "24h_longs":"$2.91M","24h_shorts":"$132.87K","24h_total":"$3.04M"},
+      "DOGE": {"blocks":["$77.18K","$720.29K","$137.10K","$610.79K","$13.30K","$4.54K"], "24h_longs":"$1.46M","24h_shorts":"$98.35K","24h_total":"$1.56M"},
+      "NEAR": {"blocks":["$53.54K","$83.61K","$41.89K","$617.97K","$46.43K","$12.53K"], "24h_longs":"$756.05K","24h_shorts":"$99.91K","24h_total":"$855.97K"},
+      "BNB":  {"blocks":["$31.25K","$204.26K","$18.92K","$436.22K","$13.12K","$12.75K"], "24h_longs":"$673.40K","24h_shorts":"$43.11K","24h_total":"$716.51K"},
+      "PEPE": {"blocks":["$37.36K","$227.99K","$71.41K","$163.75K","$86.65K","$37.73K"], "24h_longs":"$518.15K","24h_shorts":"$106.70K","24h_total":"$624.86K"},
+      "SUI":  {"blocks":["$11.96K","$79.58K","$73.71K","$310.54K","$4.48K","$15.21K"], "24h_longs":"$476.39K","24h_shorts":"$19.10K","24h_total":"$495.49K"}
+    },
+    "derived_btc": {
+      "flush_climax_block": "28 Dec 04:00-08:00Z = $19.50M = 37.5% of the 24h total; the 47,659.2 low printed inside it at 07:00Z",
+      "since_the_climax_8h": "$9.66M ($3.76M + $5.90M, the latter still filling)",
+      "long_short_skew_24h": "longs $38.43M vs shorts $13.54M = 2.84x long-dominant",
+      "reading": "the long side has already been purged and the cascade has largely EXHAUSTED"
+    }
+  },
+  "binance_positioning_ratios": {
+    "captured_utc": "2026-12-28T14:56:01.526Z",
+    "globalLongShortAccountRatio_15m": {
+      "url": "https://fapi.binance.com/futures/data/globalLongShortAccountRatio?symbol=BTCUSDT&period=15m&limit=48",
+      "series_utc_ratio": [["12-28T03:00",1.4752],["12-28T04:00",1.5628],["12-28T05:00",1.5940],["12-28T06:00",1.6076],["12-28T07:00",1.6427],["12-28T08:00",1.6788],["12-28T09:00",1.6838],["12-28T10:00",1.6896],["12-28T11:00",1.6511],["12-28T12:00",1.6560],["12-28T13:00",1.6660],["12-28T14:00",1.7533],["12-28T14:30",1.7241],["12-28T14:45",1.7108]],
+      "last_row_raw": {"longAccount":"0.6311","shortAccount":"0.3689","longShortRatio":"1.7108","timestamp":1798469100000},
+      "first_row_raw": {"longAccount":"0.5960","shortAccount":"0.4040","longShortRatio":"1.4752","timestamp":1798426800000}
+    },
+    "globalLongShortAccountRatio_5m_late_session": [["12-28T13:00",1.6660,0.6249],["12-28T13:30",1.7956,0.6423],["12-28T14:00",1.7533,0.6368],["12-28T14:30",1.7241,0.6329],["12-28T14:50",1.7115,0.6312],["12-28T14:55",1.7152,0.6317]],
+    "topLongShortPositionRatio_15m": {
+      "series_utc_ratio": [["12-28T03:00",1.8205],["12-28T06:00",1.8371],["12-28T09:00",1.7827],["12-28T12:00",1.7710],["12-28T13:00",1.7828],["12-28T14:00",1.8579],["12-28T14:30",1.8628],["12-28T14:45",1.8533]],
+      "last_row_raw": {"longAccount":"0.6495","shortAccount":"0.3505","longShortRatio":"1.8533","timestamp":1798469100000}
+    },
+    "takerlongshortRatio_15m": {
+      "series_utc_buySellRatio": [["12-28T02:45",0.7525],["12-28T03:45",1.6940],["12-28T04:45",1.0908],["12-28T05:45",1.2786],["12-28T06:45",1.7416],["12-28T07:45",1.2471],["12-28T08:45",1.0789],["12-28T09:45",1.1636],["12-28T10:45",0.8670],["12-28T11:45",0.5678],["12-28T12:45",0.7767],["12-28T13:45",0.6380],["12-28T14:15",0.8558],["12-28T14:30",1.2104]],
+      "last_row_raw": {"buySellRatio":"1.2104","sellVol":"2620.6180","buyVol":"3171.8960","timestamp":1798468200000}
+    },
+    "derived": {
+      "retail_long_account_share_03_00Z_to_14_45Z": "59.60% -> 63.11%",
+      "top_trader_long_account_share": "64.55% -> 64.95%",
+      "taker_flow_10_45Z_to_13_45Z": "0.867, 0.568, 0.777, 0.638 = SELLERS dominant through the base and the 48,920 test",
+      "taker_flow_14_30Z": "1.2104 = buyers flipped dominant in the last printed 15m block"
+    }
+  },
+  "vwap_shelves_computed_locally": {
+    "captured_utc": "2026-12-28T14:56:01.526Z",
+    "method": "typical price (H+L+C)/3 weighted by base volume, from Aster /fapi/v3/klines. Two 1h windows given: over the last N COMPLETED bars, and over the last N bars INCLUDING the forming bar. The sleeve's stage-1 figures (24h 48901.7, 5d/7d 48935.2, computed 14:24Z) differ slightly because of the 32 extra minutes of tape and a different window boundary.",
+    "source_1h": {"url":"https://fapi.asterdex.com/fapi/v3/klines?symbol=BTCUSDT&interval=1h&limit=240","bars":240,"first_bar_open_utc":"2026-12-18T15:00:00Z"},
+    "source_5m": {"url":"https://fapi.asterdex.com/fapi/v3/klines?symbol=BTCUSDT&interval=5m&limit=288","bars":288},
+    "forming_bar_at_capture": {"open_utc":"2026-12-28T14:00:00Z","o":48575.8,"h":48640.0,"l":48292.9,"c":48414.9,"v":471.979},
+    "last_completed_bar": {"open_utc":"2026-12-28T13:00:00Z","o":48298.9,"h":48920.0,"l":48264.1,"c":48600.2,"v":731.466},
+    "vwap_24h_last24complete": 48939.028,
+    "vwap_24h_including_forming": 48886.405,
+    "vwap_48h": 49116.280,
+    "vwap_5d_120h": 48892.276,
+    "vwap_7d_168h": 47910.548,
+    "vwap_10d_239h": 47477.704,
+    "vwap_session_since_2026_12_28T00_00Z_5m_bars": 48406.723,
+    "vwap_all_288_5m_bars": 48869.031,
+    "venue_own_24h_weightedAvgPrice": {"at_14_54_54Z": 48873.5, "at_15_20_05Z": 48859.8},
+    "the_question_asked": "does ANY VWAP sit above the 49350 SL?",
+    "answer": {
+      "verdict": "NO",
+      "highest_vwap_of_any_window": {"window":"48h","value":49116.280,"distance_below_SL_49350": 233.72},
+      "shelves_above_price": [{"window":"48h","value":49116.280,"pct_above_14_54Z_mark_48451":1.373},{"window":"24h complete","value":48939.028,"pct_above":1.009},{"window":"5d/120h","value":48892.276,"pct_above":0.911},{"window":"venue 24h weightedAvgPrice","value":48873.5,"pct_above":0.872},{"window":"24h incl forming","value":48886.405,"pct_above":0.898}],
+      "shelves_below_price": [{"window":"session since 00:00Z (5m)","value":48406.723},{"window":"7d/168h","value":47910.548},{"window":"10d/239h","value":47477.704}],
+      "consequence": "the 23-Nov-style VWAP sweep mechanism is ABSENT at the 49,350 stop: no VWAP shelf sits above it. A rally to 49,350 would have to run through EVERY VWAP resistance on the chart, not get magnetised to one above the stop. The nearest overhead VWAP is the 48h at 49,116.3, still 233.7 below the stop."
+    }
+  },
+  "coinglass_liquidity_heatmap_btc_orderbook": {
+    "captured_utc": "2026-12-28T15:10:30.578Z (browser read)",
+    "url": "https://www.coinglass.com/LiquidityHeatmap/BTC",
+    "page_stamp_displayed": "Updated 16:10",
+    "clock_proof": "the same page's eval new Date().toISOString() returned 2026-12-28T15:10:30.578Z -> the page prints CET (+1h)",
+    "site_header": {"24h_volume":"$141,621,161,566","24h_volume_pct":75.70,"open_interest":"$96,388,367,914","open_interest_pct":-2.35,"liquidation_24h":"$305,959,945","liquidation_24h_pct":169.62,"long_short_24h":"49.92%/50.08%"},
+    "instrument": "BTCUSDT Perp, Binance, 1m, Live",
+    "last_price": 48450.2, "bid": 48450.0, "ask": 48460.0,
+    "bid_depth_1pct_below": {"usd":"$108.2M","btc":"2.2K"},
+    "ask_depth_1pct_above": {"usd":"$86.86M","btc":"1.8K"},
+    "imbalance_1pct": {"now":"+10.9% bids heavier","5min_ago":"-9.3%"},
+    "LARGEST_BID_WALL": {"price":47500,"usd":"$11.70M","from_price_pct":-1.96,"age":"up 7.9h"},
+    "LARGEST_ASK_WALL": {"price":49140,"usd":"$10.52M","from_price_pct":1.42,"age":"up 28m"},
+    "colour_range": "0 - $19.05M", "price_grid": 10, "depth_band": "+/-1%"
+  },
+  "coinglass_liquidation_heatmap_btc_FORWARD_LEVELS": {
+    "captured_utc": "2026-12-28T15:10:30.578Z (browser read)",
+    "url": "https://www.coinglass.com/LiquidationHeatMap/BTC",
+    "instrument": "Binance BTCUSDT, Model 1, 24 hour, from price 48,450",
+    "ABOVE_price_SHORT_liquidations_the_squeeze_fuel": [
+      {"price":49105,"usd":"$30.2M","from_price_pct":1.30,"note":"LARGEST SINGLE LEVEL ON THE WHOLE BOOK"},
+      {"price":49944,"usd":"$22.7M","from_price_pct":3.03},
+      {"price":50253,"usd":"$24.5M","from_price_pct":3.66},
+      {"price":50430,"usd":"$15.1M","from_price_pct":4.03}
+    ],
+    "BELOW_price_LONG_liquidations_the_target_ladder_fuel": [
+      {"price":48133,"usd":"$30.2M","from_price_pct":-0.71},
+      {"price":47780,"usd":"$16.1M","from_price_pct":-1.44},
+      {"price":47559,"usd":"$20.7M","from_price_pct":-1.89},
+      {"price":47250,"usd":"$7.7M","from_price_pct":-2.53}
+    ],
+    "market_overview": {"open_liquidation_levels_total":"$756.5M","longs_below_price":"$322.0M (43%)","shorts_above_price":"$434.5M (57%)","largest_single_level":"$30.2M","price_step":"44.16","column_period":"5m"},
+    "absence": "\"Liquidated in 24h\" and \"of which longs / shorts\" render \"Sign in\" -> behind login, NOT captured. Realized skew taken from Sharpe instead.",
+    "derived_vs_the_bracket": {
+      "SL_49350_vs_the_largest_short_liq_level_49105": {"gap_points": 245, "reading": "the single largest liquidation pool on the Binance BTC book sits 245 points BELOW the stop and only +1.30% above the 48,450 mark"},
+      "reclaim_high_48920_vs_49105": {"gap_points": 185, "reading": "the short-liq magnet sits 185 points ABOVE the demonstrated reclaim high"},
+      "TP1_47659_2_bracketed_by": ["$16.1M long-liq at 47,780 (above it)", "$20.7M long-liq at 47,559 (below it)", "CoinGlass largest resting BID wall $11.70M at 47,500, up 7.9h"],
+      "TP2_46894_4": "BELOW the lowest mapped long-liq level (47,250). No mapped fuel between 47,250 and 46,894.4 -> the second rung sits in a liquidity void on this map."
+    }
+  },
+  "coinglass_liquidation_heatmap_zec": {
+    "captured_utc": "2026-12-28T15:11:24.609Z (browser read)",
+    "url": "https://www.coinglass.com/LiquidationHeatMap/ZEC",
+    "result": "EMPTY. 'Key liquidation levels / From price / Market overview' all render an em dash.",
+    "verdict": "ABSENCE - CoinGlass serves no ZEC forward liquidation map."
+  },
+  "sharpe_positioning_risk": {
+    "captured_utc": "2026-12-28T15:11:00Z (browser read)",
+    "url": "https://www.sharpe.ai/positioning-risk",
+    "top_short_pressure_rows": [
+      ["BTW","Bitway",7.4,"High",null,"-65.8%","-0.7070%","-12.0%","96.7%","20d"],
+      ["MIRA","Mira",7.3,"High",5.3,"Moderate","+6.9%","-0.1600%","-19.8%","92.9%","13d"],
+      ["BARD","Lombard",7.2,"High",2.9,"Low","+9.4%","-0.1300%","+9.4%","-","47d"],
+      ["CVC","Civic",7.0,"High",null,"-8.6%","-0.0550%","-3.2%","-","37d"],
+      ["O","o1.exchange",7.0,"High",5.9,"Moderate","-58.3%","-0.3220%","-12.0%","98.5%","10d"],
+      ["INIT","Initia",6.9,"Moderate",null,"-25.9%","-0.8320%","-2.3%","-",""]
+    ],
+    "columns": ["Coin","Short pressure","Dump risk","7d % (daily)","Funding 72h (8h)","delta OI 24h %","Top-10 %","Signal age"],
+    "btc_zec_verdict": "NEITHER BTC NOR ZEC APPEARS in the top short-pressure list. Both have POSITIVE funding, so they do not qualify for a short-pressure score. No BTC- or ZEC-specific positioning-risk signal was served.",
+    "site_caveat_verbatim": "A missing derivatives input adds no risk, so a score missing one is a lower bound. Short pressure is persistent, hedge-like negative funding."
+  },
+  "binance_forceOrders_FAILURE": {
+    "captured_utc": "2026-12-28T14:57:09.343Z",
+    "url": "https://fapi.binance.com/fapi/v1/allForceOrders?symbol=BTCUSDT&limit=100",
+    "result": "body was HTML, JSON.parse threw SyntaxError: unexpected token '<'",
+    "verdict": "ABSENCE - Binance no longer serves the public liquidation tape to this client. Realized liquidation skew taken from Sharpe's 4h-block table instead."
+  }
+}

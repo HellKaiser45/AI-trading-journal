@@ -1,0 +1,331 @@
+{
+ "union": [
+  "1000PEPEUSDT",
+  "AIOTUSDT",
+  "ARCUSDT",
+  "ARXUSDT",
+  "ASMLUSDT",
+  "ASTERUSDT",
+  "ATOMUSDT",
+  "AVAXUSDT",
+  "AVGOUSDT",
+  "AXISUSDT",
+  "BANKUSDT",
+  "BANUSDT",
+  "BARDUSDT",
+  "BELUSDT",
+  "BLESSUSDT",
+  "BNBUSDT",
+  "BTCUSDT",
+  "BTWUSDT",
+  "CAPUSDT",
+  "CXMTUSDT",
+  "DKNGUSDT",
+  "DOGEUSDT",
+  "ELSAUSDT",
+  "ENAUSDT",
+  "ETHUSDT",
+  "FIDAUSDT",
+  "FRAXUSDT",
+  "HOLOUSDT",
+  "HOMEUSDT",
+  "HUSDT",
+  "HYPEUSDT",
+  "ICNTUSDT",
+  "INITUSDT",
+  "LIGHTUSDT",
+  "LINKUSDT",
+  "LITUSDT",
+  "LTCUSDT",
+  "MAGMAUSDT",
+  "MRVLUSDT",
+  "NEARUSDT",
+  "NVOUSDT",
+  "OKBUSDT",
+  "ONEUSDT",
+  "ONGUSDT",
+  "OPENUSDT",
+  "PARTIUSDT",
+  "PAYPUSDT",
+  "PREDICTUSDT",
+  "PROSUSDT",
+  "PUMPUSDT",
+  "RIVERUSDT",
+  "SKYAIUSDT",
+  "SKYUSDT",
+  "SOLUSDT",
+  "SOXSUSDT",
+  "SQDUSDT",
+  "SQQQUSDT",
+  "STBLUSDT",
+  "STRKUSDT",
+  "TAOUSDT",
+  "THEUSDT",
+  "TRUSTUSDT",
+  "TRUTHUSDT",
+  "UNIUSDT",
+  "VVVUSDT",
+  "WMTUSDT",
+  "XDPUSDT",
+  "XMRUSDT",
+  "XRPUSDT",
+  "ZECUSDT",
+  "\u6211\u8e0f\u9a6c\u6765\u4e86USDT"
+ ],
+ "tags": {
+  "BTCUSDT": [
+   "LIQ20",
+   "WATCH"
+  ],
+  "ETHUSDT": [
+   "LIQ20",
+   "WATCH"
+  ],
+  "SOLUSDT": [
+   "LIQ20",
+   "WATCH"
+  ],
+  "XRPUSDT": [
+   "LIQ20",
+   "WATCH"
+  ],
+  "HYPEUSDT": [
+   "LIQ20",
+   "WATCH"
+  ],
+  "SKYAIUSDT": [
+   "LIQ20",
+   "STRETCH-DN",
+   "WATCH"
+  ],
+  "DOGEUSDT": [
+   "LIQ20",
+   "WATCH"
+  ],
+  "ZECUSDT": [
+   "LIQ20",
+   "WATCH"
+  ],
+  "MAGMAUSDT": [
+   "LIQ20",
+   "UP",
+   "STRONG",
+   "STRETCH-UP",
+   "WATCH"
+  ],
+  "BNBUSDT": [
+   "LIQ20",
+   "WATCH"
+  ],
+  "ASTERUSDT": [
+   "LIQ20",
+   "WATCH"
+  ],
+  "BTWUSDT": [
+   "LIQ20",
+   "STRETCH-DN",
+   "WATCH"
+  ],
+  "TRUSTUSDT": [
+   "LIQ20",
+   "UP",
+   "STRONG",
+   "STRETCH-UP",
+   "WATCH"
+  ],
+  "LITUSDT": [
+   "LIQ20",
+   "WATCH"
+  ],
+  "RIVERUSDT": [
+   "LIQ20",
+   "UP",
+   "STRONG",
+   "STRETCH-UP",
+   "WATCH"
+  ],
+  "ENAUSDT": [
+   "LIQ20",
+   "WATCH"
+  ],
+  "BELUSDT": [
+   "LIQ20",
+   "UP",
+   "STRONG",
+   "STRETCH-UP",
+   "WATCH"
+  ],
+  "NEARUSDT": [
+   "LIQ20",
+   "WATCH"
+  ],
+  "HOMEUSDT": [
+   "LIQ20",
+   "UP",
+   "STRONG",
+   "STRETCH-UP"
+  ],
+  "TAOUSDT": [
+   "LIQ20",
+   "WATCH"
+  ],
+  "BANKUSDT": [
+   "UP"
+  ],
+  "BANUSDT": [
+   "UP",
+   "STRONG"
+  ],
+  "ICNTUSDT": [
+   "UP"
+  ],
+  "HUSDT": [
+   "UP"
+  ],
+  "ARCUSDT": [
+   "UP"
+  ],
+  "FRAXUSDT": [
+   "UP"
+  ],
+  "ARXUSDT": [
+   "UP"
+  ],
+  "AIOTUSDT": [
+   "UP",
+   "STRONG"
+  ],
+  "INITUSDT": [
+   "UP",
+   "STRONG"
+  ],
+  "TRUTHUSDT": [
+   "UP"
+  ],
+  "PREDICTUSDT": [
+   "UP",
+   "STRONG"
+  ],
+  "BLESSUSDT": [
+   "UP"
+  ],
+  "HOLOUSDT": [
+   "UP"
+  ],
+  "CAPUSDT": [
+   "UP"
+  ],
+  "\u6211\u8e0f\u9a6c\u6765\u4e86USDT": [
+   "UP"
+  ],
+  "AXISUSDT": [
+   "UP"
+  ],
+  "SQDUSDT": [
+   "UP"
+  ],
+  "THEUSDT": [
+   "UP"
+  ],
+  "ONGUSDT": [
+   "UP"
+  ],
+  "CXMTUSDT": [
+   "UP"
+  ],
+  "BARDUSDT": [
+   "UP"
+  ],
+  "OKBUSDT": [
+   "UP"
+  ],
+  "FIDAUSDT": [
+   "UP"
+  ],
+  "LIGHTUSDT": [
+   "UP"
+  ],
+  "PAYPUSDT": [
+   "UP"
+  ],
+  "ELSAUSDT": [
+   "UP"
+  ],
+  "SOXSUSDT": [
+   "UP"
+  ],
+  "SQQQUSDT": [
+   "UP"
+  ],
+  "VVVUSDT": [
+   "UP",
+   "STRONG"
+  ],
+  "STBLUSDT": [
+   "UP"
+  ],
+  "ONEUSDT": [
+   "UP"
+  ],
+  "ASMLUSDT": [
+   "UP"
+  ],
+  "PARTIUSDT": [
+   "UP"
+  ],
+  "WMTUSDT": [
+   "UP"
+  ],
+  "XDPUSDT": [
+   "UP"
+  ],
+  "DKNGUSDT": [
+   "UP"
+  ],
+  "SKYUSDT": [
+   "UP"
+  ],
+  "OPENUSDT": [
+   "UP"
+  ],
+  "PROSUSDT": [
+   "UP"
+  ],
+  "NVOUSDT": [
+   "UP"
+  ],
+  "MRVLUSDT": [
+   "STRONG"
+  ],
+  "AVGOUSDT": [
+   "STRONG"
+  ],
+  "LINKUSDT": [
+   "WATCH"
+  ],
+  "AVAXUSDT": [
+   "WATCH"
+  ],
+  "ATOMUSDT": [
+   "WATCH"
+  ],
+  "1000PEPEUSDT": [
+   "WATCH"
+  ],
+  "STRKUSDT": [
+   "WATCH"
+  ],
+  "UNIUSDT": [
+   "WATCH"
+  ],
+  "PUMPUSDT": [
+   "WATCH"
+  ],
+  "LTCUSDT": [
+   "WATCH"
+  ],
+  "XMRUSDT": [
+   "WATCH"
+  ]
+ }
+}
