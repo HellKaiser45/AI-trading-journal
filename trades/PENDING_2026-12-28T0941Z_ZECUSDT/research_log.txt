@@ -791,3 +791,109 @@ This was a DIRECTOR-LEVEL FABRICATION IN CONVERSATION, caught by the operator, c
   run_2026-12-28T1103Z/); git HEAD b23ce6c + git log --all + find (this run, 11:03–11:07Z); the
   operator's director-verified venue state quoted in the run brief; the real placement receipt in
   this folder's execution append + decision_tree.dot s5_exec (run 2026-12-28T0913Z).
+
+=== EXECUTION RECONCILIATION APPEND — run 2026-12-28T1103Z, EXECUTION DESK (READ-ONLY venue truth receipt) ===
+Written 2026-12-28T11:14Z (shell clock 11:14:30.169Z at receipt drafting). My OWN read-only venue
+reads 11:12:12.145–11:12:17.049Z, account main, independent of the memory desk's 11:04:55–11:05:00Z
+reads. ZERO venue writes this run: no placement, no amendment, no cancel, no setting change, no
+transfer. Raw payloads + per-call UTC ledger + 22-check audit (ALL PASS):
+artifacts/stage6_exec_scratch/run_2026-12-28T1103Z/ (fetch_exec_reconciliation.py, fetch_log.json,
+analyze_exec_reconciliation.py, analysis.json).
+
+[2026-12-28T11:14Z] EXECUTION-SIDE SIGN-OFF on the record-integrity correction (memory desk stage-0
+append 11:07Z + s0_correction_1103Z, commit 0e05128). The execution desk owns the action and the
+receipt; this receipt restates what the VENUE ITSELF answers, not what any desk sent or said. The
+phantom 2026-12-28T1052Z cycle's "placed+verified WORKING" claims — BTCUSDT SHORT LIMIT 50426.5
+(strategy 40104133), SNDKUSDT SHORT 905 (paper), LITUSDT LONG 2.13 (strategy 40104134) — had NO
+VENUE BACKING: no such strategy, order, fill or folder exists. A verification receipt must rest on
+the venue's own response; these did not — they were conversation text mimicking the real 0941Z
+execution receipt's language. The only REAL 10:52Z event remains this folder's execution append
+(run 0913Z, s5_exec). The prior claims are void as receipts; the correction stands, countersigned
+here on the execution desk's own reads.
+
+[2026-12-28T11:14Z] VENUE TRUTH (CLASS 1, my own reads; per-call timestamps from fetch_log.json):
+- BOOK FLAT: get_positions ALL symbols (11:12:12.644–12.921Z) = 654 position records, ZERO non-zero
+  positionAmt. crossUnPnl 0. Nothing is open anywhere on the account.
+- THE VENUE HOLDS ONLY THE ZEC 0941Z RESTING ENTRY: get_open_orders ALL symbols (11:12:12.929–
+  13.171Z) = EXACTLY ONE order — 3047520692 ZECUSDT NEW; get_open_orders ZECUSDT (11:12:13.171–
+  13.408Z) = exactly that entry: SELL LIMIT 786.8000 qty 1 executedQty 0. get_order read-back
+  (11:12:14.120–14.361Z): status NEW, avgPrice 0, time/updateTime 1798454993323 = 10:49:53.323Z
+  UNCHANGED since placement, chain hash 0x1eb1a5adf1cf7871adb13158b991708408b4cdfc7b59696b6d8005b19b74f011,
+  stpMode EXPIRE_MAKER. userTrades ZECUSDT since place_at 10:41Z = [] (11:12:16.558–16.801Z): UNFILLED.
+- STRATEGY 40104027 (OTOCO, clientStrategyId ZEC-20261228T0941Z): WORKING (11:12:14.362–14.603Z),
+  updateTime 1798454993300 = 10:49:53.300Z, bookTime 1798454993321. Entry sub1 NEW resting @786.8000;
+  TP sub2 PENDING TAKE_PROFIT_MARKET 742.9400 + SL sub3 PENDING STOP_MARKET 812 — spawn-on-fill by
+  design; nothing due to spawn while the entry is unfilled.
+- PHANTOM STRATEGIES NEVER EXISTED — OPEN AND HISTORY: get_strategy_open_order OTOCO 40104133 ->
+  HTTP 400 {"code":-2013,"msg":"Order does not exist."} (11:12:14.604–14.848Z);
+  get_strategy_history_order OTOCO 40104133 -> the SAME -2013 (11:12:15.090–15.327Z). OTOCO 40104134:
+  open -2013 (11:12:14.848–15.090Z), history -2013 (11:12:15.327–15.563Z). Verbatim error text in
+  fetch_log.json / analysis.json. A strategy that is absent from BOTH open and history never existed.
+- NO BTC/LIT/SNDK ORDERS: get_open_orders BTCUSDT = [] (11:12:13.408–13.643Z); LITUSDT = []
+  (11:12:13.643–13.878Z); SNDKUSDT = [] (11:12:13.878–14.120Z).
+- LIT NEVER TRADED: userTrades LITUSDT = [] AND allOrders LITUSDT = [] (11:12:15.563–16.066Z) —
+  never ordered, never filled; a "LIT LONG 2.13 placed+verified" is impossible on this account.
+  userTrades SNDKUSDT = [] (11:12:16.315–16.558Z): no SNDK fill ever.
+- LAST REAL BTC TRADE = THE OLD 49900 SHORT, NOT A 50426.5 TICKET: userTrades BTCUSDT since 25 Dec
+  20:50Z (11:12:16.067–16.315Z) = exactly 2 fills — id 152822254 SELL 0.010 @ 49900 (orderId
+  35587827053, 2026-12-25T21:38:24.200Z, maker, realizedPnl 0) and id 152918482 BUY 0.010 @ 48300
+  (orderId 35589290072, 2026-12-28T04:09:31.150Z, maker, realizedPnl +16 USDT). Those are the entry
+  and TP of the TERMINAL WIN+3.21%_2026-12-25T2050Z_BTCUSDT folder. No 50426.5 print exists anywhere
+  in the account's trade history.
+- BALANCE RECONCILES (11:12:16.801–17.049Z): USDT crossWalletBalance −38.65258857, availableBalance
+  627.22696915, crossUnPnl 0 — flat + the 157.36 IM reserved on the resting entry (stage-4 free-after
+  627.22 reconciles to the cent).
+- CLOCK/MARK ANCHORS: premiumIndex time 1798456332000 = 11:12:12.000Z, mark 782.69774717 / index
+  782.87468554; ticker closeTime 1798456321500 = 11:12:01.500Z, last 782.34. Entry 786.80 = +0.52%
+  vs mark — INSIDE the <=1% near-market fill band. OBSERVATION ONLY, NO ACTION: at this mark SL 812
+  = +3.74% (inside +/-5%), TP 742.94 = −5.08% (just OUTSIDE +/-5%); conditional legs validate at
+  spawn/trigger, not as resting LIMIT prices (stage-4 s4_venue; 6 Dec TP −8.9% filled precedent;
+  27 Dec out-of-band legs accepted failureCode 0). Levels UNCHANGED — this run amends nothing.
+
+[2026-12-28T11:14Z] ZEC PROTECTIVE-LEG WIRING AUDIT (the venue's own strategyOpenOrder payload,
+11:12:14.362–14.603Z) — CORRECTLY WIRED on all four axes:
+- SPAWN-ON-FILL: TP sub2 + SL sub3 both firstDrivenId 1 / firstDrivenOn FILLED / firstTrigger
+  PLACE_ORDER; both status PENDING, orderId 0, triggerTime 0 — not yet spawned, CORRECT while the
+  entry is unfilled.
+- closePosition: both legs closePosition true (boolean), reduceOnly true, quantity "0" —
+  whole-position close on trigger, no quantity on the legs.
+- MARK_PRICE + priceProtect: both legs workingType MARK_PRICE, priceProtect true (boolean) —
+  wick-resistant trigger with the triggerProtect band guard.
+- MUTUAL-CANCEL (OCO): TP secondDrivenId 3 / secondDrivenOn FILLED / secondTrigger CANCEL_ORDER;
+  SL secondDrivenId 2 / FILLED / CANCEL_ORDER — a TP fill cancels the SL and an SL fill cancels the TP.
+- Entry sub1 is the root (firstDrivenId 0 / secondDrivenId 0 sentinels), SELL LIMIT GTC BOTH,
+  workingType CONTRACT_PRICE / priceProtect false — correct for a plain resting LIMIT
+  (workingType/priceProtect apply to the conditional legs).
+- clientOrderIds: entry ZEC-0941Z-ENTRY-78680; TP EJFtoxP42WErMfZQHhgxN7; SL z5MIbeOevmn9zvfXC1e3YN
+  (venue-assigned, unchanged since placement).
+
+[2026-12-28T11:14Z] CARRIED OBLIGATION (re-flagged, risk_review §4): API spawn-on-fill remains
+UNTESTED on a live fill — THIS entry is still the first live test candidate. WHEN it fills, the SAME
+read must show BOTH TP and SL spawned — status NEW, real orderIds != 0 — in get_strategy_open_order
++ get_open_orders. If a leg fails to spawn: immediate MANUAL protective leg at the SIGNED level
+(TP_MARKET 742.94 / STOP_MARKET 812.00, closePosition, MARK_PRICE, priceProtect), verify resting; if
+that fails, CLOSE at market and record the mechanism failure. No naked position. That verification
+belongs to the fill event / next stage 0. This run did NOT test it (entry unfilled, executedQty 0 at
+ every read).
+
+[2026-12-28T11:14Z] RECEIPT VERDICT: THE TICKET FOLDER AND THE VENUE AGREE. The venue holds ONLY the
+ZEC 0941Z resting entry (unfilled); book otherwise FLAT; strategies 40104133/40104134 never existed
+(open+history −2013); no BTC/LIT/SNDK orders; LIT never traded. The prior "placed+verified" claims
+for BTC/SNDK/LIT had NO venue backing and are void as receipts. No phantom folder is created — a
+folder for a trade that never existed would itself be a false record. trade.toml UNCHANGED, no
+fill_price. Non-goals honoured: zero venue writes, ZECUSDT reconciliation only, no other folder
+touched, no level amended.
+
+LINKS (execution reconciliation appended)
+- venue (all GET, read-only, account main, 11:12:12–11:12:17Z): /fapi/v3/positionRisk;
+  /fapi/v3/openOrders (all + ZEC/BTC/LIT/SNDK); /fapi/v3/order?orderId=3047520692;
+  /fapi/v3/strategyOpenOrder?strategyType=OTOCO&strategyId=40104027 (+40104133/40104134 -> −2013);
+  /fapi/v3/strategyHistoryOrder (40104133/40104134 -> −2013); /fapi/v3/userTrades (LIT/SNDK/BTC/ZEC);
+  /fapi/v3/allOrders (LIT); /fapi/v3/balance; /fapi/v3/premiumIndex; /fapi/v3/ticker/24hr
+- raw payloads + ledger + audit: artifacts/stage6_exec_scratch/run_2026-12-28T1103Z/
+  {fetch_exec_reconciliation.py, fetch_log.json, analyze_exec_reconciliation.py, analysis.json, *.json}
+- memory desk correction: this folder's stage-0 append 2026-12-28T11:07Z + decision_tree.dot
+  s0_correction_1103Z (commit 0e05128); artifacts/stage0_book_scratch/run_2026-12-28T1103Z/
+- real placement receipt: this folder's execution append 10:52Z + decision_tree.dot s5_exec
+  (run 0913Z, commit b23ce6c)
+- trades/WIN+3.21%_2026-12-25T2050Z_BTCUSDT/ (the terminal folder the two real BTC fills belong to)
