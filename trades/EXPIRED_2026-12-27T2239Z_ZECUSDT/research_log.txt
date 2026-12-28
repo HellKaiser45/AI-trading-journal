@@ -768,3 +768,63 @@ deep offers (>1.5% above spot) now 0/3 while the market fell without us (28 Oct 
 +2.62%, 27 Dec +1.66%) — n=3, an anecdote, uniform sign. Full reflection in recap.md.
 Folder renamed PENDING -> EXPIRED_2026-12-27T2239Z_ZECUSDT; review.md + recap.md written.
 No venue write by this desk. trade.toml UNCHANGED (no fill_price — the entry never filled).
+
+=== EXECUTION APPEND — run 2026-12-28T0913Z, execution desk (cancel + verified) ===
+Written 2026-12-28T09:35Z (shell clock bracket 09:35:20.427Z -> 09:35:34.205Z). The director-signed
+stage-0 verdict (docs/runs/2026-12-28T0913Z/book_review.md, commit 0804579) expired this folder bare
+under the s4_falsifier MISS CONDITION: 787.14 broke 23:33Z (785.55) before any bounce to 810, no 1m
+bar >=810 since placement (max 799.44 at 01:06Z), the move ran to 766.44 (07:48Z). The director
+honours the falsifier; this desk pulled the resting entry and verified on the venue's own answer.
+Append-only: no level changed, trade.toml UNCHANGED (no fill_price — the entry never filled).
+
+[2026-12-28T09:35Z, pre-cancel read] CLASS 1 — VENUE STATE BEFORE THE CANCEL. get_open_orders(main,
+ZECUSDT) returned EXACTLY ONE order, matching the brief: orderId 3045943463, SELL LIMIT 810,
+origQty 0.500, clientOrderId ZEC-2239Z-ENTRY-810, status NEW, executedQty 0, avgPrice 0, GTC, BOTH,
+workingType CONTRACT_PRICE, time 1798415448226 (27 Dec 23:50:48.226Z), updateTime 1798441202650 =
+2026-12-28T07:00:02.650Z — the no-fill timestamp advance stage 0 named (cause still not diagnosed;
+executedQty 0 and the cancel receipt's cumQuote 0 confirm no fill ever). Nothing else resting, so
+no STOP condition; proceeded with the authorized cancel. Link: GET /fapi/v3/openOrders?symbol=ZECUSDT.
+
+[2026-12-28T09:35:20.600Z] CLASS 1 — CANCEL RECEIPT (the venue's own answer). DELETE /fapi/v3/order
+(account main, alias AuoCfWoCmYAuSg, symbol ZECUSDT, orderId 3045943463) -> status CANCELED,
+clientOrderId ZEC-2239Z-ENTRY-810, price 810, origQty 0.500, executedQty 0, cumQty 0, cumQuote 0,
+avgPrice 0.0000000, venue updateTime 1798450520600 = 2026-12-28T09:35:20.600Z (the cancel moment;
+shell pre-mark 09:35:20.427Z), cancelChainData hash
+0x2eac6ef091b66920e555d4eb2daf564248371aaa668c2dfcb80a0147f3981604, stpMode EXPIRE_MAKER.
+The ticket dies unfilled: bare EXPIRED, no %, no PnL, no fees.
+
+[2026-12-28T09:35:34.205Z shell post-mark] CLASS 1 — VERIFICATION, SAME READ CYCLE (all five reads):
+1. get_open_orders(main, ZECUSDT) = [] — nothing resting on the symbol.
+2. get_strategy_open_order(OTOCO, strategy_id=40103034) -> HTTP 400 {"code":-2013,"msg":"Order does
+   not exist."} (verbatim) — the strategy is no longer open; not WORKING-with-cancelled-entry.
+3. get_strategy_history_order(OTOCO, strategy_id=40103034) -> strategyStatus EXPIRED (dissolved),
+   clientStrategyId ZEC-20261227T2239Z, updateTime 1798450520600 = 09:35:20.600Z — the SAME
+   millisecond as the entry cancel; bookTime 1798415448225 = 27 Dec 23:50:48.225Z (placement).
+   sub1 entry CANCELED (orderId 3045943463, triggerTime 1798415448200). TP sub2
+   (clientOrderId Vg17GoDMAflQD6yXPheBIK, BUY TAKE_PROFIT_MARKET stopPrice 743.8000) and SL sub3
+   (eHrWYSyQhh970RA0AwXHv2, BUY STOP_MARKET stopPrice 848) remain listed PENDING with orderId 0
+   and triggerTime 0 INSIDE the terminal history record: they never spawned (entry unfilled), are
+   not venue orders, and openOrders [] is the venue's answer that nothing rests. Named, not
+   smoothed: the venue keeps the unspawned leg placeholders in the EXPIRED record. The entry
+   cancel dissolved the OTOCO exactly as the brief predicted — no improvisation needed.
+4. get_order(main, ZECUSDT, orderId 3045943463) read-back -> status CANCELED, executedQty 0,
+   updateTime 1798450520600, same cancelChainData hash — the receipt persists on the venue.
+5. get_positions(main, ZECUSDT) -> positionAmt 0.000, entryPrice 0.0, unRealizedProfit 0.00000000,
+   notional 0, liquidationPrice 0, leverage 5, marginType cross, markPrice 784.13392847,
+   updateTime 1798397968280 = 2026-12-27T18:59:28.280Z (the flat record predates placement; no
+   position ever opened). Mark at cancel 784.13: the 810 offer rested +3.30% above market — the
+   stale-trigger risk (18 Dec / 16 Dec lessons: a later bounce to 810 filling inside possibly-
+   reclaimed structure) is now removed. Fund FLAT on ZEC; stage 0's 09:17:52Z sweep had all
+   symbols flat.
+Links: DELETE /fapi/v3/order?symbol=ZECUSDT&orderId=3045943463;
+GET /fapi/v3/openOrders?symbol=ZECUSDT;
+GET /fapi/v3/strategyOpenOrder?strategyType=OTOCO&strategyId=40103034;
+GET /fapi/v3/strategyHistoryOrder?strategyType=OTOCO&strategyId=40103034;
+GET /fapi/v3/order?symbol=ZECUSDT&orderId=3045943463;
+GET /fapi/v3/positionRisk?symbol=ZECUSDT.
+
+[2026-12-28T09:35Z] NON-GOALS HONOURED: ZECUSDT only; no new orders, no transfers, no leverage/
+margin/setting changes, no amendments to any other folder. BTC/HYPE/AVAX/TAO legs auto-EXPIRED
+reduceOnly per stage 0 receipts — no action taken, none needed. DONE criteria met: cancel receipt
++ empty openOrders + dissolved strategy (EXPIRED in history, -2013 on open query) + flat ZEC
+position, all with venue timestamps, mirrored here and in decision_tree.dot (s6_exec_cancel).
