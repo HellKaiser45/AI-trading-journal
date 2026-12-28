@@ -354,3 +354,67 @@ LINKS (execution appended)
   (-4046) (all 2026-12-28 16:06-16:12Z, account main)
 - raw venue payloads + per-call UTC ledger: artifacts/stage6_exec_scratch/run_2026-12-28T1411Z/
 - trades/PENDING_2026-12-28T0941Z_ZECUSDT/decision_tree.dot (s5_exec schema reused; s4_venue handoff)
+
+=== SCOREKEEPER APPEND — run 2026-12-28T1411Z, PROCESS GRADE (written 2026-12-28T16:17Z) ===
+[2026-12-28T16:17Z] PROCESS: PASS WITH NAMED DEFECTS. OUTCOME: N/A — the entry 612572941 was
+resting unfilled (executedQty 0) at the last filed venue read (~16:12:32Z), trade.toml carries no
+fill_price, and no PnL is credited or debited. Graded on process only; the live ZEC position's
+outcome belongs to its own future grade. Full grade:
+docs/runs/2026-12-28T1411Z/scorekeeper_grade.md.
+
+[2026-12-28T16:17Z] THE THREE WITNESSES HELD, CHECKED AGAINST THE RAW PAYLOADS BY THE SCOREKEEPER
+(not from the desks' summaries): (1) venue read-back — place_strategy_order_response.json
+strategyId 40104507 OTOCO WORKING failureCode 0 updateTime 1798474347750 = 16:12:27.750Z;
+strategy_open_order_40104507.json sub1 entry 612572941 SELL LIMIT 176.600 qty 4 NEW executedQty 0,
+sub2 TP TAKE_PROFIT_MARKET 167.160 PENDING orderId 0 firstDrivenId 1/FILLED/PLACE_ORDER +
+secondDrivenId 3/FILLED/CANCEL_ORDER, sub3 SL STOP_MARKET 183.500 same wiring; openOrders TAOUSDT
+= EXACTLY that one order; get_order 612572941 NEW chain hash 0x7697b184...7bfc2f9; positionAmt
+0.0000. (2) folder mirror (decision_tree s5_exec + this append). (3) commit 05de225, and
+`git ls-remote origin refs/heads/main` = 05de225 — PUSHED BEFORE THE DIRECTOR REPLIES, the
+phantom-1052Z control honoured. Pipeline order 0-1-2-3-4-5-6 verified on the documents' own stamps
+(stage 0's venue read 14:12:51Z preceded the earliest stage-1 fetch at 14:18:42Z); nothing left in
+IDEA; the BTC IDEA is deleted with the pass priced in the committed record (s4_dissent / s4_book).
+The '2 more' was answered honestly: ONE independent ticket (r 0.25 BTC / 0.22 ZEC) plus a priced
+absence, with two sleeves returning computed zeros. The depth-gate amendment was declared in the
+open before any number used it (director accepted, dated note in charter_trend.md, weakness
+disclosed by the sleeve itself), and the band condition was respected: mark 176.03 at 16:06:52Z
+was OUT (TP needs <=175.96), the desk WAITED, and placed in-band at mark 175.9171 with the signed
+levels UNCHANGED. No fabrication, no silent strategy change, no naked position.
+
+[2026-12-28T16:17Z] DEFECTS BOOKED (named, not smoothed):
+- D1 MODERATE — stage 2 never verified THIS candidate. research_book.md contains no occurrence of
+  'TAO' or 'burn' (its subject was the BTC candidate, which was deleted). Stage 1b's handover items
+  1 (the ~1,000 TAO/day burn, the thesis's MAIN RISK), 4 (TAO coin-OI history off-venue), 5 (TAO
+  liquidation map below 174.00) and 6 (TAO cross-venue funding) were never discharged; the burn
+  reaches risk_review.md §3.6 only on stage 1b's own 27 Dec ecosystem digest. Declared as absences
+  in this folder, but not closed. Fill it before quoting the burn as fact again.
+- D3 RECORD HYGIENE — the run's stage documents (charter_trend.md with the amendment note,
+  stage1/1b candidates, research_book.md, learning_pass.md, risk_review.md, and the raw payload
+  dirs) were UNTRACKED at grade time. Under 'work not pushed did not happen' the evidence was not
+  in the pushed record; damage limited because s4_* mirrors the operative numbers. The scorekeeper
+  committed them UNMODIFIED with the grade.
+- D5 — the walking-display gate PASS ($695,365, lastUpdateId 732224920160) is stamped 16:09:53Z,
+  2m34s BEFORE the 16:12:27.750Z submission; risk §3.6 asked for a re-read AT placement. Verdict
+  holds (the 16:07Z read was $684,373 and stage 1b's three snapshots were stable).
+- D4 — this folder's execution append quotes 'TP 167.16 -4.86% IN' at the 175.9171 mark; the true
+  figure is -4.98% (headroom 0.039 = 0.022%). Correct in the next append; verdict unchanged.
+- D2 — stage 0b (trader registry) not evidenced this run (reference-only, declared).
+- D6 — risk_review quotes ZEC IM as 157.67218382 (§1, venue) and 157.46 (§3.3, notional/5); the
+  relative sleeve's header stamps (14:11-14:14Z) do not reconcile with its payload timestamps
+  (1798467522-1798467624 = 14:18:42-14:20:24Z). No verdict depends on either.
+
+[2026-12-28T16:17Z] COUNTERFACTUALS: (a) ANSWERED — place_at 16:03:51Z precedes the venue
+placement 16:12:27.750Z by 8m36s, so the record-format walk starts at the 16:00Z 1h candle; the
+filed 1m bars (~15:56-16:06, 175.92-176.16) and every mark 16:06:52-16:12:23Z (175.8193-176.030)
+stay below the 176.60 entry, so no touch is evidenced in the covered pre-placement window.
+(b) UNRESOLVED, one read closes it — no filed read covers a WICK above 176.60 in
+16:06:52-16:12:27Z; next stage 0 should read Aster 1m klines 16:00-16:13Z once, and if a print
+>=176.60 exists before 16:12:27.750Z the grader must NOT book the fill in the 16:00Z candle (the
+fill candle counts only the SL). (c) UNRESOLVED, not a market question — whether the burn is still
+live (D1).
+
+[2026-12-28T16:17Z] CARRIED OBLIGATION STANDS (unchanged, still LIVE): the entry is UNFILLED. On
+fill, the SAME read must show BOTH legs NEW with real orderIds != 0; if a leg fails to spawn,
+immediate manual protective leg at the signed levels (TP_MARKET 167.16 / STOP_MARKET 183.50,
+closePosition, MARK_PRICE, priceProtect), else CLOSE at market and record the mechanism failure.
+No naked position. expire_at 2026-12-30T03:00:00Z: unfilled -> pull, bare EXPIRED.
