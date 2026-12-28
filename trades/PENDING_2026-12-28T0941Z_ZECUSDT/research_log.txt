@@ -948,3 +948,75 @@ LINKS (scorekeeper grade appended)
 - raw prints read directly by the scorekeeper: artifacts/stage6_exec_scratch/run_2026-12-28T1103Z/
   {strategy_open_40104133.json, strategy_history_40104134.json, openOrders_main_all.json};
   artifacts/stage0_book_scratch/run_2026-12-28T1103Z/{myTrades_LITUSDT.json, allOrders_LITUSDT.json}
+
+=== STAGE 0 APPEND — run 2026-12-28T1411Z, EXECUTION DESK (book review — ENTRY FILLED) ===
+Written 2026-12-28T14:14Z. Venue reads 14:12:34-14:13:11Z, account main (alias AuoCfWoCmYAuSg),
+READ-ONLY — ZERO venue writes this run (no placement/amendment/cancel/setting/transfer). Raw
+payloads + per-call UTC ledger + analysis: artifacts/stage0_book_scratch/run_2026-12-28T1411Z/
+(fetch_log.json, klines_1h/1m_ZECUSDT.json, order_3047520692.json,
+strategy_open_order_40104027.json, open_orders_all_and_ZECUSDT.json, my_trades_ZECUSDT.json,
+positions_summary.json, balance_USDT.json, btc_snapshot.json, analyze.py, analysis.json).
+Run report: docs/runs/2026-12-28T1411Z/book_review.md. Journal HEAD at run start 23378c4.
+
+[2026-12-28T14:14Z] THE ENTRY FILLED — the ticket is now a LIVE POSITION, still PENDING.
+- get_order 3047520692 (14:12:51Z): status FILLED, executedQty 1, avgPrice 786.8000, cumQuote
+  786.8000000, updateTime 1798464131550 = 2026-12-28T13:22:11.550Z (the fill moment;
+  unchanged since placement 10:49:53.323Z up to the fill). SELL LIMIT 786.80, clientOrderId
+  ZEC-0941Z-ENTRY-78680, chain hash 0x1eb1a5ad...b74f011.
+- userTrades ZECUSDT since 10:41Z = exactly ONE fill (14:12:51Z): id 13635333, orderId
+  3047520692, SELL 1 @ 786.8000, quoteQty 786.80, maker TRUE, commission 0 USDT, realizedPnl 0,
+  time 1798464131550 = 13:22:11.550Z. First 1m bar touching the offer: 13:22Z (high 786.90).
+- get_positions ALL symbols (14:12:51Z) = 654 records, ONE non-zero: ZECUSDT positionAmt
+  -1.000, entryPrice 786.8, markPrice 789.33714792, unRealizedProfit -2.53714792,
+  liquidationPrice 1548.21023333, leverage 5, marginType cross, positionSide BOTH, notional
+  -789.33714792 (updateTime 13:22:11.606Z). Everything else FLAT.
+- Balance USDT (14:12:51Z): crossWalletBalance -38.65258857, crossUnPnl -2.53714792,
+  availableBalance 624.07595725 — the -2.537 matches the open short's mark PnL (789.337-786.8).
+- ZEC mark 789.33714792 / index 789.31952527 (premiumIndex time 14:12:51.000Z), ticker last
+  789.49 closeTime 14:12:34.300Z (24h -2.33%, high 835.57 low 766.44); funding 0.00010000
+  (+0.0100%/8h pin), next 16:00Z. Entry is -0.32% vs mark.
+
+[2026-12-28T14:14Z] CARRIED OBLIGATION (risk_review §4) — SATISFIED; both legs spawned NEW
+with real orderIds in the SAME read. NO manual protective leg; NO close at market; ZERO
+venue writes. strategyOpenOrder OTOCO 40104027 (14:12:51Z) WORKING, updateTime 1798464131550:
+- sub1 entry 3047520692 FILLED (avgPrice 786.8000).
+- sub2 TP: orderId 3047795408 (clientOrderId EJFtoxP42WErMfZQHhgxN7), TAKE_PROFIT_MARKET,
+  stopPrice 742.9400, status NEW, reduceOnly true, closePosition true, qty 0, MARK_PRICE,
+  priceProtect true, firstDrivenId 1/FILLED/PLACE_ORDER, mutual-cancel secondDrivenId 3.
+- sub3 SL: orderId 3047795409 (clientOrderId z5MIbeOevmn9zvfXC1e3YN), STOP_MARKET, stopPrice
+  812, status NEW, same protections, firstDrivenId 1/FILLED/PLACE_ORDER, secondDrivenId 2.
+- get_open_orders ALL symbols AND ZECUSDT (14:12:51Z) = EXACTLY these two legs (both NEW); the
+  entry is gone from open orders because it FILLED. triggerTime both 13:22:11.550Z.
+The API spawn-on-fill, previously UNTESTED on a live fill, WORKED.
+
+[2026-12-28T14:14Z] outcome_candles.csv WRITTEN (venue 1h OHLC, walk from the 10:00Z bar).
+10:00Z O780.86 H781.56 L775.91 C777.59; 11:00Z O777.87 H784.50 L774.50 C776.62; 12:00Z
+O776.26 H783.90 L775.32 C782.10; 13:00Z O782.41 H797.40 L780.00 C789.36 (completed; FILL
+13:22:11Z @786.80); 14:00Z O788.40 H789.84 L787.26 C789.36 (FORMING at fetch 14:13Z). 1m
+detail since place_at (211 bars 10:41-14:11Z): max high 797.40 (13:37Z, AFTER the fill), min
+low 774.50 (11:52Z, before fill); pre-fill max high 786.90 (fill minute).
+
+[2026-12-28T14:14Z] VERDICT: FILLED — ticket stays PENDING as an open position; bracket
+untouched (no 1m bar touched 812 or 742.94 since fill; fill candle 13:00Z touched neither).
+Falsifier (completed 1h close ABOVE 798.40 that holds): NOT printed — completed closes
+777.59/776.62/782.10/789.36, max completed high 797.40 (1.00 below 798.40). Miss condition
+(766.44 breaks and RUNS before fill): NOT fired — min low since place_at 774.50 (8.06 above
+766.44); now moot. Shared market-wide falsifier (BTC reclaim 49900 / close > 50666.6): NOT
+fired — BTC completed closes 48180.0/48124.2/48300.3/48600.2, latest 13:00Z 48600.2, max
+hourly high 48920.0. expire_at 2026-12-29T22:00Z not reached (~32h). trade.toml: fill_price
+= 786.80 ADDED (the real fill); NO level amended; trade.toml UNCHANGED otherwise.
+
+[2026-12-28T14:14Z] CANDIDATE-SEARCH SNAPSHOT (14:12-14:13Z). ZEC mark 789.33714792 / last
+789.49. BTC mark 48607.30 / index 48622.14 / last 48607.3 (24h -2.35%, high 50409.2 low
+47659.2); last completed 1h closes 48196.7/48312.6/48180.0/48124.2/48300.3/48600.2, forming
+14:00Z 48618.6 — shared falsifier (BTC 49900 reclaim / 50666.6 close) NOT fired.
+
+LINKS (execution stage-0 appended)
+- docs/runs/2026-12-28T1411Z/book_review.md (this run's committed receipt)
+- artifacts/stage0_book_scratch/run_2026-12-28T1411Z/ (raw payloads + fetch_log.json + analysis.json)
+- venue (all GET, read-only, account main, 14:12:34-14:13:11Z): /fapi/v3/positionRisk,
+  /fapi/v3/openOrders (all + ZECUSDT), /fapi/v3/order?orderId=3047520692,
+  /fapi/v3/strategyOpenOrder?strategyType=OTOCO&strategyId=40104027, /fapi/v3/userTrades
+  (ZECUSDT since 10:41Z), /fapi/v3/balance, /fapi/v3/premiumIndex, /fapi/v3/ticker/24hr,
+  /fapi/v3/klines (ZEC 1h+1m, BTC 1h)
+- decision_tree.dot s0_filled_1411Z (this run)

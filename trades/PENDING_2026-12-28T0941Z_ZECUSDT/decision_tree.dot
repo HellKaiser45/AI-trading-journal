@@ -215,4 +215,18 @@ digraph ZEC_IDEA_2026_12_28T0941Z {
 
   s0_correction_1103Z -> scorekeeper_grade_1103Z [label="scorekeeper grades the fabrication on process"];
   s6_recon_1103Z -> scorekeeper_grade_1103Z [label="countersigned venue proof behind the grade"];
+
+  // ================= EXECUTION DESK — STAGE 0 BOOK REVIEW (run 2026-12-28T1411Z) =================
+  // Written 2026-12-28T14:14Z. Model: Claude (Anthropic); exact checkpoint not exposed to this run.
+  // Prompt: execution-desk system prompt + agent/trading-manual/SKILL.md + record-format.md;
+  // skills read: venue-receipt, aster-api-account-v3, aster-api-trading-v3, aster-api-auth-v3.
+  // Venue reads 14:12:34-14:13:11Z, account main, READ-ONLY — ZERO venue writes this run.
+  // Raw payloads + per-call UTC ledger + analysis: artifacts/stage0_book_scratch/run_2026-12-28T1411Z/
+  // Run report: docs/runs/2026-12-28T1411Z/book_review.md. Journal HEAD at run start 23378c4.
+
+  s0_filled_1411Z [label="EXECUTION DESK — STAGE 0 BOOK REVIEW (run 2026-12-28T1411Z) — ENTRY FILLED\nVenue reads 14:12:34-14:13:11Z, account main; ZERO venue writes (read-only).\nENTRY ORDER 3047520692 = FILLED: SELL LIMIT 1.000 @786.80, executedQty 1, avgPrice 786.8000,\n  updateTime 1798464131550 = 2026-12-28T13:22:11.550Z. userTrades: id 13635333 SELL 1 @786.8\n  maker, commission 0, realizedPnl 0, time 13:22:11.550Z. First 1m bar touching 786.80: 13:22Z.\nPOSITION NOW OPEN: get_positions 654 records, ONE non-zero — ZECUSDT -1.000 @ 786.8,\n  mark 789.33714792, uPnL -2.53714792, liq 1548.21023333, 5x cross, notional -789.33714792.\nCARRIED OBLIGATION (risk_review §4) SATISFIED — API spawn-on-fill WORKED (first live test):\n  strategyOpenOrder OTOCO 40104027 WORKING, sub1 FILLED; sub2 TP NEW orderId 3047795408\n  (TAKE_PROFIT_MARKET stopPrice 742.9400, closePosition true, MARK_PRICE, priceProtect true);\n  sub3 SL NEW orderId 3047795409 (STOP_MARKET stopPrice 812, same protections); mutual-cancel\n  OCO + spawn-on-fill wiring intact; triggerTime both 13:22:11.550Z. openOrders ALL symbols\n  AND ZECUSDT = EXACTLY these two legs (both NEW), entry gone (filled). NO manual leg; NO close;\n  ZERO venue writes.\noutcome_candles.csv written (1h venue OHLC from 10:00Z): 10:00Z C777.59; 11:00Z C776.62;\n  12:00Z C782.10; 13:00Z O782.41 H797.40 L780.00 C789.36 (FILL 13:22Z @786.80);\n  14:00Z FORMING C789.36 (14:13Z). 1m since place_at (211 bars): max high 797.40 (13:37Z,\n  post-fill), min low 774.50 (11:52Z, pre-fill); pre-fill max high 786.90.\nVERDICT: FILLED — stays PENDING as open position; bracket untouched (no 1m bar touched 812\n  or 742.94 since fill; fill candle touched neither).\nFalsifier (completed 1h close >798.40 holds): NOT printed — completed closes 777.59/776.62/\n  782.10/789.36, max completed high 797.40 (1.00 below 798.40).\nMiss condition (766.44 breaks and RUNS before fill): NOT fired — min low 774.50 (8.06 above);\n  moot now. expire_at 2026-12-29T22:00Z not reached (~32h).\nShared falsifier (BTC 49900 reclaim / 50666.6 close): NOT fired — BTC completed closes\n  48180.0/48124.2/48300.3/48600.2 (latest 13:00Z 48600.2), max hourly high 48920.0.\nBalance USDT: crossWalletBalance -38.65258857, crossUnPnl -2.53714792, available 624.07595725\n  (-2.537 = open short's mark PnL). ZEC mark 789.33714792 / last 789.49; BTC mark 48607.30.\ntrade.toml: fill_price = 786.80 ADDED (real fill); NO level amended. Non-goals honoured.", shape=box];
+
+  s0_keep_1103Z -> s0_filled_1411Z [label="next stage 0 read (14:12Z): entry FILLED 13:22:11Z"];
+  s5_exec -> s0_filled_1411Z [label="carried obligation (risk_review §4) tested and satisfied"];
+  s6_wiring_audit_1103Z -> s0_filled_1411Z [label="legs that rested PENDING spawned NEW on fill"];
 }
