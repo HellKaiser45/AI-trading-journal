@@ -1,0 +1,40 @@
+digraph decision {
+  rankdir=TB;
+  node [fontname="DejaVu Sans", fontsize=10];
+
+  // Run 2026-12-29T1055Z, PM desk (Arthur, CIO of Podlet). Mandate: Eric — scan Aster perps, best trade now,
+  // account flat ~$2,110 free margin, carry first. Prompt: PM/CIO + trading-manual SKILL.md + record-format.md
+  // + strategies.md + sources.md. Skills: search-orchestrator, browsermcp-power-user. Model: Claude (this run).
+  // No user image; charts rendered from fetched Aster 1h klines and read by OWN VISION (see_image). No OCR.
+  // ZERO venue writes; public market-data GETs only. Execution = Mark (Fund-Head-of-trading). Proposal, not placement.
+
+  mandate [label="ERIC: best trade now, flat $2,110.\nPriority 1 CARRY (funding harvest), 2 directional R:R, 3 mispricing.\nCAKE $10K/day too small; ASTER funding dead; no wstETH.", shape=box];
+
+  s0 [label="STAGE 0 BOOK REVIEW (10:55-11:06Z)\nTAO 1411Z SHORT: falsifier fired 04:00Z (4 consecutive 1h closes >177.66, squeeze to 181.22);\n  closed at market 10:16:23Z @175.18286 (Mark, on Eric's go) -> EXPIRED+0.80%, net +5.33 USDT.\n  review.md + recap.md written, folder renamed.\nBTC 2212Z SHORT 49000: NEVER PLACED (Mark: flat, openOrders [], no 49000 in history).\n  Overnight retest 49282.8 happened without us, failed; entry stale, SL 49600 unplaceable at +/-2% band.\n  -> EXPIRED bare, superseded by the repriced BTC 1055Z ticket. review.md + recap.md written.\nAccount reconciled FLAT: availableBalance 2110.11 (USDF 2050.88 + USDT 59.64), IM 0, no orders.", shape=box];
+
+  scan [label="STAGE 1 CARRY SCAN (10:57Z, 551 TRADING COIN USDT perps)\nFunding extremes (qvol>=$1M): MAGMA +263% APR (short), BTW -6881% (long),\nSKYAI -197% (long), BEL -183% (long), ANT -33.8% (long).\nETH/SOL/DOGE/HYPE +10.9% = the neutral pin, not an edge.\nDEPTH GATE ($0.5M within 1%) KILLS the extremes:\nMAGMA 1% ask $1,250 (vertical +121%, no exhaustion); BTW $6-11k (-84%/9d freefall, -4.36% basis);\nSKYAI $14-23k (-56.65% new lows); BEL $9.8-14k (OI $109k).\nANT is the ONLY long-collects name >=$1M volume that PASSES depth ($1.32M/$1.35M).", shape=box];
+
+  carry [label="CLASS 1 — ANT CARRY (the mandate's priority 1)\npremiumIndex 11:05:40Z: funding -0.0305%/8h = -0.0915%/day = -33.4% APR, LONGS COLLECT.\nmark 155.43 / index 155.55 (premium -0.078%). OI $4.55M, OI/qvol 1.03x.\nHONEST: funding INTERMITTENT (settled history: negative 12-21..24, ZERO 12-25..27, negative 12-28..29).\nThe 33% APR is the CURRENT rate, not a steady annuity. Carry = current tailwind, ~$0.64/day on $697.", shape=box];
+
+  geometry [label="CLASS 1 — OWN-VISION CHART (1h 72 bars + 4h 42 bars)\n5-day consolidation 152-162 after the 12-23/24 rally 136.67->161.95 (stalled at 162).\n12-28 flush to 152.19 BOUGHT (recovery to 155.5); 12-28 14:00Z spike 158.85 on 10x volume.\nDaily higher lows since 12-22. Recent shelf 154.37 / 155.16-155.28; extreme flush low 152.19.\n=> RANGE long with carry + crowd-short squeeze, NOT a strong trend.\nEntry bid 155.00 (-0.28%, near-market, above 154.37 shelf). SL 151.80 < 152.19 flush low.\nTP 159.50 > 158.85 spike high, < 161.95 range high, < +/-3% spawn cap 159.65.", shape=box];
+
+  band [label="CLASS 1 — VENUE BAND (binding). FULL exchangeInfo live 11:06Z (authoritative):\nANT +/-3% (0.97-1.03), tick 0.01, step 0.010, minNotional 5, trigProtect 0.03.\nSingle-symbol ?symbol= endpoint returns GENERIC defaults for every symbol — NOT used.\nAt mark 155.43 band [150.77,160.09]; at fill 155.00 spawn [150.35,159.65].\nEntry 155.00 / TP 159.50 / SL 151.80 ALL in band at placement AND spawn.\nThe +/-3% band caps TP below 161.95 and compresses R:R to 1.41 — named.", shape=box];
+
+  catalyst [label="CLASS 3 — IDENTITY & WIRES. ANT = Anthropic PBC Cl A (Nasdaq IPO ~Nov 2026 $83,\nNasdaq-100 add ~12-18). EQUITY perp; cash session 14:30-21:00Z matters.\n12-28: 'Checkmate to Nvidia?' (bullish AI breakthrough) vs Citi/SpaceX 3x compute (cash-burn scrutiny)\nvs OpenAI IPO scrutiny. Risk-off macro (Cuba strikes). MIXED.\nNo dated mechanical buyer now (index add SPENT; 12-21 without it broke vertically).\nCLASS 2: FOMC minutes 30 Dec 19:00Z OUTSIDE window (expire 18:00Z). No in-window earnings/unlock verified.", shape=box];
+
+  learning [label="STAGE 3 — RECORD ON ANT (n=6, 4W/2L). BOTH losses are SHORT LIMITs (11-21, 12-21,\nswept by snap-back/cash-close magnet). ALL FOUR wins are LONGS on pullback retests\n(12-18 +7.14% R:R1.29 with negative funding present; 12-01 +7.17%; 11-30 +5.64%; 12-02 +4.10%).\nSIGN: longs on retests win, shorts get swept. This LONG + negative funding aligns with the winning sign.\nBook leak: 28/111 never filled -> near-market bid (155.00 = -0.28%).\nZEC lesson: falsifier 152.19 and SL 151.80 die together (0.39 apart). n=6 = anecdote, consistent sign.", shape=box];
+
+  conflict [label="WHERE EVIDENCE DISAGREES (declared)\n- The rally stalled at 162 five days ago; this is a RANGE, not a trend. Bases break down as often as up.\n- The index bid is SPENT; no dated buyer. The 12-21 session without it broke vertically.\n- Carry is intermittent (zero for 3 days last week); the dollar yield at fund size is small/uncertain.\n- Equity perp into risk-off macro (Cuba/Iran) + cash-burn scrutiny could gap down.\nFOLLOWED: the carry (mandate priority 1) + crowd-short squeeze fuel + the record's long sign + depth gate.\nWHY: it is the only clean carry on the venue, the depth passes, and the falsifier/stop are tightly coupled.\nThe trend argument has no dated catalyst attached; the carry + positioning is the checkable edge.", shape=box];
+
+  ticket [label="STAGE 4 TICKET\nANTUSDT LONG LIMIT 155.00 | TP 159.50 | SL 151.80\ninterval 1h, chart_interval 1h. place_at 2026-12-29T11:06:00Z. expire_at 2026-12-30T18:00:00Z (before FOMC 19:00Z).\nSIZE (here, not in toml): 4.5 ANT ~$697.5 notional, 5x cross, IM ~$139.5.\nStop risk $14.4 = 0.68% equity; reward $20.25 gross; R:R 1.41.\nCarry ~$0.64/day (~$0.83 over 31h, intermittent). EXPECTED RETURN if TP: ~+3.0% gross on notional ~+$21,\nnet ~+$20.7 after taker exit. Gap tail -10% = -$69.7 = 3.3% equity (tradeable tomorrow).\nFALSIFIER: completed 1h close BELOW 152.19 that holds (range floor broken); SL 151.80 just below it.\nVenue: TRADING, +/-3% band all legs in at placement+spawn, depth 1% $1.32M/$1.35M, one entry/TP/SL/venue.", shape=diamond];
+
+  forecast [label="STAGE 5 FORECAST (graphpoints.csv 16 rows)\nDip to 155.00 fill (29 Dec ~12:00Z), then grind up 155.8/156.3/156.9/157.4/157.9/158.2/158.5/158.8/\n159.0/159.2/159.4/159.50 TP (30 Dec ~12:00Z). Endpoint is the forecast; timing usually wrong (record).\nThe fill may come earlier or not at all; the carry accrues while the position is open.", shape=box];
+
+  handoff [label="HANDOFF TO MARK (fires on Eric's go): PLACE ANTUSDT LONG LIMIT 4.5 @155.00, OTOCO TP 159.50 / SL 151.80,\n5x cross, MARK_PRICE priceProtect, -1102-correct place_strategy_order schema (sentinel '0' drivers on entry,\nclosePosition BOOLEAN true, priceProtect STRING 'true', quantity STRING on every leg, plain LIMIT entry carries\nNO workingType/priceProtect). Band +/-3%: at placement mark ~155.4 all legs in; at fill 155.00 spawn cap 159.65\n(TP 159.50 in), floor 150.35 (SL 151.80 in). Post-fill verify BOTH legs NEW with real orderIds; no naked position.\nexpire_at 30 Dec 18:00Z: unfilled -> pull, bare EXPIRED. Independent of the BTC macro short (AI equity vs crypto).", shape=box];
+
+  mandate -> s0 -> scan -> carry -> geometry -> band -> catalyst -> learning -> conflict -> ticket -> forecast -> handoff;
+  scan -> ticket [label="only clean carry that passes depth"];
+  carry -> ticket [label="priority 1: longs collect 33% APR (intermittent)"];
+  learning -> ticket [label="record long sign + near-market bid + tight falsifier/stop"];
+  geometry -> ticket [label="range long: bid 155.00 / SL 151.80 / TP 159.50"];
+}

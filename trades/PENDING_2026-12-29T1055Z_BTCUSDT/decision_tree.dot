@@ -1,0 +1,37 @@
+digraph decision {
+  rankdir=TB;
+  node [fontname="DejaVu Sans", fontsize=10];
+
+  // Run 2026-12-29T1055Z, PM desk (Arthur, CIO of Podlet). Mandate: Eric — best trade now, flat ~$2,110,
+  // carry first then directional R:R. This is the DIRECTIONAL pick (priority 2), repriced successor to the
+  // never-placed EXPIRED_2026-12-28T2212Z_BTCUSDT. Prompt: PM/CIO + trading-manual SKILL.md + record-format.md
+  // + strategies.md + sources.md. Skills: search-orchestrator, browsermcp-power-user. Model: Claude (this run).
+  // No user image; charts from fetched Aster 1h klines read by OWN VISION (see_image). No OCR. ZERO venue writes.
+  // Execution = Mark (Fund-Head-of-trading). Proposal, not placement.
+
+  mandate [label="ERIC: best trade now, flat $2,110. Priority 1 carry, 2 directional R:R, 3 mispricing.\nBTC is the directional pick (funding ~neutral, not a carry). Deepest book on the venue ($409M/24h).", shape=box];
+
+  s0 [label="STAGE 0 (10:55-11:06Z): TAO 1411Z closed at market 10:16:23Z @175.18286 -> EXPIRED+0.80% (net +5.33).\nBTC 2212Z SHORT 49000 NEVER PLACED -> EXPIRED bare, superseded by THIS folder.\nOvernight the 49000-49245 shelf retest HAPPENED (49282.8 wick, 01:00Z) and FAILED without us.\nAccount FLAT: availableBalance 2110.11, IM 0, no orders. Book is flat -> this BTC short is the only macro leg\n(no concentration; the TAO short is closed).", shape=box];
+
+  geometry [label="CLASS 1 — OWN-VISION GEOMETRY (1h 72 + 4h 42 bars)\nDaily lower highs 50666.6 -> 50409.2 -> 49906.2 -> 49282.8.\n27 Dec 23:00Z broke the 49000-49245 shelf (C49245.4 last close inside, 1254.7 contracts).\n28 Dec 07:00Z flush L47659.2 (~5x volume). Recovery on DECAYING volume.\n29 Dec 01:00Z retest wick 49282.8 FAILED (highest close 49171.3 < 49245.4 falsifier).\nRolled to 48270 (08Z), bounce 48828.9/48806.1 (08/09Z) refused, NEW low 48214.8 (10Z), mark 48231.9.\n=> fresh lower-high shelf to OFFER into = 48800-48830. Breakdown-retest-fade, confirmed.", shape=box];
+
+  positioning [label="CLASS 1 — POSITIONING (Binance fresh 11:00Z)\nUSD OI FLAT $5.79B->$5.77B; coin-OI +1.07% into the breakdown = positions rolling, not covering.\nTop-trader position ratio 1.9095 -> 1.9274 = top accounts LONG-crowded ~1.93:1, adding longs (fuel).\nTaker buy/sell 10Z 0.6664 / 09Z 0.8237 / 07Z 0.7622 = SELL-side aggressive flow on the breakdown.\nAster mark BELOW index -0.071% = perps lead the selling. The bounce was covering; the breakdown has flow.", shape=box];
+
+  band [label="CLASS 1 — VENUE BAND (binding, CORRECTED). FULL exchangeInfo live 11:06Z (authoritative):\nBTC +/-2% (0.98-1.02), tick 0.1, step 0.001, trigProtect 0.02. The 09:44Z '+/-5%' label was WRONG;\nsingle-symbol ?symbol= endpoint returns generic defaults — NOT used.\nTP RESOLUTION (the 1411Z down-band TP veto): original TP 47700 < spawn floor 47824 at a 48800 fill.\nTAO precedent shows TP legs CAN spawn beyond the naive fill band (TAO TP -5.35% spawned under +/-5%),\nso the mechanic may be permissive — UNVERIFIED here (no write). DISCIPLINED choice = clean geometry:\nTP 47900 (>= spawn floor 47824, ABOVE the 47894.6 recovery-origin shelf, HYPE lesson).\nPlacement window mark in [48382.35, 48877.55]; at fill 48800 spawn [47824,49776]: TP 47900 IN, SL 49350 IN.\nCurrent mark 48231.9 BELOW window -> desk WAITS for a bounce to place; no bounce -> unfilled, expires (no chase).", shape=box];
+
+  learning [label="STAGE 3 — RECORD. BTC n=6, 2W/4L, -1.53% gross (anecdote). WIN+3.21%_2026-12-25 is THIS setup:\nfade a covering rally into a named supply shelf, stop ABOVE the falsification print (50720 vs 50666.6,\n53 pts above) survived two reclaims + a higher high; target the shelf the tape can reach.\nHYPE lesson: TP above the flush low (47900 > 47894.6 recovery origin > 47659.2 flush low).\nZEC lesson: falsifier 49245.4 and SL 49350 die together (105 pts / 0.21% apart; 67 pts above the 49282.8 wick).\nBook leak 28/111 never filled -> near-market offer (48800 = +0.26-0.86% over the placement window).", shape=box];
+
+  conflict [label="WHERE EVIDENCE DISAGREES (declared)\n- 4h EMA50 (~48121) is BELOW price and the week is +8%: the recovery trend is up; bases break up as often as down.\n- Top traders adding longs (1.93) can be right; crowding is not a timing signal.\n- The +/-2% band compresses R:R to 1.64 (from 2212Z's 2.17 at a higher mark) and forces a placement window.\nFOLLOWED: the OI/volume evidence (covering bounce, sell-side breakdown flow) + the named broken shelf +\nthe confirmed failed retest. WHY: the only read here with a checkable level, a falsifier 0.21% from the stop,\n~1.64 R:R, and $22.7M of ask depth within 1%. The trend argument has no level attached.\nINDEPENDENCE: ANT long (AI equity carry) is a DIFFERENT bet; book flat otherwise. Not concentration.", shape=box];
+
+  ticket [label="STAGE 4 TICKET\nBTCUSDT SHORT LIMIT 48800.0 | TP 47900.0 | SL 49350.0\ninterval 1h, chart_interval 1h. place_at 2026-12-29T11:06:00Z. expire_at 2026-12-30T12:00:00Z (before FOMC 19:00Z).\nSIZE (here, not in toml): 0.05 BTC ~$2,440 notional, 5x cross, IM ~$488.\nR:R = 900/550 = 1.64 gross. Stop risk $27.5 = 1.30% equity; reward $45 gross.\nEXPECTED RETURN if TP: +1.84% on notional ~+$45, net ~+$44 after taker exit; funding negligible.\nBINDING gap tail: +20% gap = -$488 = 23% equity (tradeable-tomorrow cap); 0.05 disciplined default.\nFALSIFIER: completed 1h close ABOVE 49245.4 that holds; SL 49350 above it + above the 49282.8 wick.\nVenue: TRADING, +/-2% band all legs in at placement (mark window) + spawn, depth 1% $29.2M/$22.7M,\none entry/TP/SL/venue. PLACEMENT CONDITION: mark in [48382, 48877] at submission.", shape=diamond];
+
+  forecast [label="STAGE 5 FORECAST (graphpoints.csv 15 rows)\nBounce FIRST: 48250 -> 48400 -> 48600 -> 48750 -> 48800 fill (29 Dec ~15:00Z), then fade\n48700/48550/48400/48200/48050/47950/47900 TP (30 Dec ~02:00-04:00Z). Endpoint is the forecast;\ntiming usually wrong (record). The fill may come earlier or not at all; 28/111 folders never filled.", shape=box];
+
+  handoff [label="HANDOFF TO MARK (fires on Eric's go): PLACE BTCUSDT SHORT LIMIT 0.05 @48800, OTOCO TP 47900 / SL 49350,\n5x cross, MARK_PRICE priceProtect, -1102-correct place_strategy_order schema (sentinel '0' drivers on entry,\nclosePosition BOOLEAN true, priceProtect STRING 'true', quantity STRING every leg, plain LIMIT entry NO\nworkingType/priceProtect). BAND CONDITION: submit only when mark in [48382, 48877] (all legs in +/-2% band);\nif mark never enters, do NOT force out-of-band — let it expire unfilled 30 Dec 12:00Z. At fill 48800 spawn\n[47824,49776]: TP 47900 IN, SL 49350 IN. Post-fill verify BOTH legs NEW with real orderIds; no naked position.\nIf a leg fails to spawn: manual protective leg at signed levels, else close at market. Independent of ANT long.", shape=box];
+
+  mandate -> s0 -> geometry -> positioning -> band -> learning -> conflict -> ticket -> forecast -> handoff;
+  geometry -> ticket [label="named shelf 48800 / falsifier 49245.4"];
+  positioning -> ticket [label="covering bounce, sell-side breakdown flow"];
+  learning -> ticket [label="stop above falsifier, TP at the shelf, near-market offer"];
+  band -> ticket [label="+/-2% forces TP 47900 + placement window, R:R 1.64"];
+}

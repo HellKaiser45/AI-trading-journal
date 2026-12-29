@@ -1,0 +1,15 @@
+time,open,high,low,close,note
+2026-12-28T22:00:00Z,48616.0,48800.0,48460.0,48691.8,completed; place_at 22:15:56Z inside this bar; ORDER NEVER PLACED (Mark read 2026-12-29: BTCUSDT positionAmt 0, openOrders [])
+2026-12-28T23:00:00Z,48689.4,49167.0,48551.7,49000.8,completed; H49167 > 49000 entry level — would have filled a resting offer; none was resting
+2026-12-29T00:00:00Z,49011.2,49123.5,48888.6,48914.8,completed; close 48914.8 < 49245.4 falsifier
+2026-12-29T01:00:00Z,48924.6,49282.8,48810.4,48951.6,completed; HIGH 49282.8 = the retest high, a WICK not a close; close 48951.6 < 49245.4
+2026-12-29T02:00:00Z,48946.9,49089.4,48681.4,48878.7,completed; close < 49245.4
+2026-12-29T03:00:00Z,48874.0,49206.9,48822.5,49127.3,completed; close < 49245.4
+2026-12-29T04:00:00Z,49117.1,49274.0,49094.8,49171.3,completed; highest 1h close 49171.3, still BELOW 49245.4 falsifier -> falsifier NOT fired
+2026-12-29T05:00:00Z,49171.3,49268.5,48975.8,49015.1,completed; close < 49245.4
+2026-12-29T06:00:00Z,49024.8,49039.4,48878.3,48915.0,completed; close < 49245.4
+2026-12-29T07:00:00Z,48923.1,48943.5,48440.4,48489.4,completed; retest FAILED, rolled over toward the flush low
+2026-12-29T08:00:00Z,48475.0,48828.9,48270.0,48681.3,completed; low 48270 > TP 47700 (TP never printed); covering-bounce thesis CONFIRMED by the failed 49282 retest
+2026-12-29T09:00:00Z,48662.0,48806.1,48643.5,48644.7,FORMING at fetch 2026-12-29T09:44Z; mark 48643.7, entry 49000 is +0.73% above market
+2026-12-29T09:00:00Z,48662.0,48806.1,48607.2,48635.9,completed CORRECTION (run 2026-12-29T1055Z fetch 10:57Z): final 09:00Z close 48635.9
+2026-12-29T10:00:00Z,48652.2,48666.0,48214.8,48337.9,completed; NEW session low 48214.8 < prior 48270, breakdown continuing; TP 47700 still not printed; falsifier (close>49245.4) still NOT fired; offer NEVER PLACED, superseded by repriced PENDING_2026-12-29T1055Z_BTCUSDT (entry 48800 / SL 49350 / TP 47700)

@@ -180,3 +180,51 @@ LINKS
 - venue GETs, all public, 22:03-22:13Z: /fapi/v1/{time,klines,depth,ticker/24hr,premiumIndex,
   openInterest,exchangeInfo} on fapi.asterdex.com; /futures/data/{openInterestHist,
   topLongShortPositionRatio,takerlongshortRatio} on fapi.binance.com; api.coingecko.com markets.
+
+[2026-12-29T09:44Z] STAGE 0 BOOK REVIEW (run 2026-12-29T0944Z, PM desk / Arthur) — VERDICT: KEPT.
+Thesis INTACT and CONFIRMED overnight; the offer was NEVER PLACED, so this is the new-trade candidate
+for Eric, re-underwritten fresh. Placement handed to Mark, fires on Eric's go (new position = needs his OK).
+
+DATA: Aster public 1h klines + premiumIndex + depth(1000), fetched 09:38-09:44Z. outcome_candles.csv
+created (22:00Z 28 Dec -> 09:00Z 29 Dec). Mark 48643.7, index 48668.9, funding +0.00001736 (neutral).
+1% depth: ASK $26.08M / BID $21.91M — far above the $0.5M gate; spread tight.
+
+FALSIFIER CHECK (ticket = 'a completed 1h close ABOVE 49245.4 that holds'): NOT FIRED. Highest 1h close
+since place_at = 49171.3 (04:00Z), below 49245.4. The 49282.8 print (01:00Z) is a WICK, not a close.
+TP 47700 never printed (lowest low 48270). expire_at 30 Dec 12:00Z not reached. -> KEEP per stage 0.
+
+THESIS CONFIRMED: the 23:00Z-04:00Z rally to 49282.8 WAS the retest of the broken 49000-49245 shelf,
+and it FAILED — price rolled to 48270 (07-08Z) then 48644. A covering bounce that rejects the broken
+shelf and rolls over is exactly the setup. Daily lower highs now 50666.6 -> 50409.2 -> 49906.2 -> 49282.8.
+The entry 49000 is +0.73% above the 48643.7 mark = inside the <=1% near-market band (95% fill, learning §2).
+
+ACCOUNT RECONCILIATION (Mark read-only 09:41Z): BTCUSDT positionAmt 0, openOrders [] -> the 2212Z offer
+was NEVER placed (last night's run had no account access; it was a proposal). Equity ~2108 = USDT wallet
+54.25 + USDF 2050.88 (dominant collateral). availableBalance 1965.67 = SHARED cross-margin capacity under
+Multi-Assets Mode, NOT a USDT balance. TAO is the only live position (being closed on its fired falsifier).
+
+SIZE (new, against ~2108 equity / ~1965 available): 0.05 BTC ~= 2450 USDT notional @49000, 5x cross,
+IM ~490. Stop risk (49600-49000)x0.05 = 30 USDT ~= 1.4% equity. Reward (49000-47700)x0.05 = 65 USDT.
+R:R 2.17 gross. BINDING CONSTRAINT IS THE GAP TAIL, not the 3.5% stop-risk target: a +20% adverse gap
+on 2450 notional = -490 USDT ~= 23% equity = the book's 'tradeable tomorrow' cap (matches the TAO ticket's
+~18-22% single-leg tail). Sizing to 3.5% stop risk on a tight 1.22% stop would force ~2.9x gross and a
+~-41% gap tail = NOT tradeable tomorrow, so the tail cap wins. Gross exposure 1.16x equity ~ the book's
+TAO ratio (0.9x). Mark may scale, but 0.05 is the disciplined default.
+
+FRESH SCAN THIS RUN (09:40Z, Aster 24h + 4h) — why BTC retest short is still the best NEW candidate:
+BTC +0.73% pos~48% rolling over from 49282 (clean lower-high retest short) | ETH +1.46% / SOL +1.67% /
+BNB +1.44% = bouncing, no clean lower-high retest, same view as BTC with worse structure | XRP -1.04%
+pos~27% / DOGE -0.34% pos~21% = weakest but AT RANGE LOWS (selling the low = the ZEC lesson) | ZEC +4.43%
+pos~73% = the real uptrend (Anthropic post-quantum privacy bid, OI expanding) but EXTENDED at 816 near
+the 832 high, and the book just lost -3.21% shorting it — flipping long the same day at the high is
+emotional, no clean pullback level right now | LTC $0.38M / LINK $0.42M 24h qvol = untradeable at fund
+size. Honest conclusion: the BTC retest short is the best risk-adjusted setup on the board; it happens
+to be last night's unplaced ticket, now CONFIRMED. Presented as such, not dressed up as a fresh discovery.
+
+HANDOFF TO MARK (fires on Eric's go): PLACE BTCUSDT SHORT LIMIT 0.05 @49000.0, OTOCO TP 47700.0 /
+SL 49600.0, 5x cross, MARK_PRICE priceProtect, expire_at 30 Dec 12:00Z (before FOMC minutes 19:00Z).
+Use the -1102-correct place_strategy_order schema (sentinel '0' drivers on entry, closePosition BOOLEAN
+true, priceProtect STRING 'true', quantity PRESENT as STRING on every leg, plain LIMIT entry carries NO
+workingType/priceProtect). Band at placement: BTCUSDT +/-5% (verify exchangeInfo); TP 47700 needs mark
+<= 50210, SL 49600 needs mark >= 47238 — both comfortably in band at 48643. Post-fill verify BOTH legs
+NEW with real orderIds; no naked position. On placement add fill_price when it fills; folder stays PENDING.

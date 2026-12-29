@@ -1,0 +1,16 @@
+symbol   = "ANTUSDT"
+side     = "LONG"
+
+[entry]
+type     = "LIMIT"
+interval = "1h"
+chart_interval = "1h"
+price    = 155.00
+
+[exit]
+tp       = 159.50
+sl       = 151.80
+
+[schedule]
+place_at  = 2026-12-29T11:06:00Z
+expire_at = 2026-12-30T18:00:00Z

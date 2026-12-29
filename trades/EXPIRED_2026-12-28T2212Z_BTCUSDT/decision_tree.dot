@@ -42,4 +42,9 @@ digraph decision {
   geometry -> ticket [label="named level 49,000 / falsifier 49,245.4"];
   learning -> ticket [label="stop above falsifier, target at the shelf, bid near market"];
   flat -> ticket [label="beaten by a checkable level + 2.17 R:R"];
+
+  // ---- run 2026-12-29T0944Z, PM desk (Arthur) — stage 0 + re-underwrite ----
+  s0_btc_0944Z [label="STAGE 0 (run 2026-12-29T0944Z) — KEPT. Falsifier (1h close > 49245.4) NOT fired:\n  highest close 49171.3 (04:00Z); 49282.8 (01:00Z) is a WICK. TP 47700 never printed (low 48270).\nTHESIS CONFIRMED: the 23:00Z-04:00Z rally to 49282.8 WAS the broken-shelf retest and it FAILED,\n  rolled to 48270. Daily lower highs 50666.6->50409.2->49906.2->49282.8. Covering bounce, not demand.\nOFFER NEVER PLACED (Mark read-only: BTC flat, openOrders []) -> this is Eric's NEW-trade candidate,\n  re-underwritten fresh, not a fresh discovery. Entry 49000 = +0.73% over mark 48643.7 (<=1% band).\nDEPTH 1% ask $26.08M / bid $21.91M (gate passes). Funding +0.0017% neutral.\nSIZE 0.05 BTC ~2450 notional, 5x cross, IM ~490; stop risk 30 USDT ~1.4% equity; reward 65; R:R 2.17.\n  BINDING = gap tail: +20% gap = -490 ~23% equity (tradeable-tomorrow cap). 3.5% stop-risk on a 1.22%\n  stop would force ~2.9x gross / ~-41% tail -> tail cap wins. Gross 1.16x ~ book's TAO 0.9x.\nSCAN: ETH/SOL/BNB bouncing (worse structure, same view); XRP/DOGE at range lows (ZEC lesson);\n  ZEC real uptrend but extended + just lost shorting it (no clean pullback); LTC/LINK illiquid.\n  BTC retest short = best risk-adjusted on the board.\nPLACEMENT pending Eric's go (new position). Mark: OTOCO SHORT LIMIT 0.05 @49000, TP 47700 / SL 49600,\n  5x cross, -1102-correct schema, band +/-5% in band at 48643, expire 30 Dec 12:00Z before FOMC 19:00Z.\n  Post-fill verify both legs NEW; no naked position. Folder stays PENDING.", shape=box];
+
+  ticket -> s0_btc_0944Z [label="overnight retest failed -> thesis confirmed; never placed"];
 }

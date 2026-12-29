@@ -1,0 +1,106 @@
+RESEARCH LOG — trades/IDEA_2026-12-29T1055Z_BTCUSDT (PM desk / Arthur, CIO of Podlet)
+Run 2026-12-29T1055Z. Mandate: Eric — best trade now, flat ~$2,110, carry first then directional R:R.
+This is the DIRECTIONAL pick (priority 2) and the repriced successor to the never-placed
+EXPIRED_2026-12-28T2212Z_BTCUSDT proposal. Append-only. Prompt: PM/CIO + trading-manual SKILL.md +
+record-format.md + strategies.md + sources.md. Skills: search-orchestrator, browsermcp-power-user. Model: Claude.
+No user image; charts rendered from fetched Aster 1h klines, read by OWN VISION (see_image), no OCR/pixel-sampling.
+ZERO venue writes; public market-data GETs only. Execution = Mark. Proposal, not placement.
+
+CHART PROVENANCE
+- chart.svg / chart_prediction.svg by run_2026-12-29T1055Z/gen_charts.py from /fapi/v1/klines?symbol=BTCUSDT&
+  interval=1h&limit=96 (fetched 10:56Z; k_BTCUSDT_1h.json). chart_interval = 1h. BTCUSDT_1h.png (72 bars) +
+  _4h.png (42 bars) READ WITH OWN VISION ~11:02Z.
+- graphpoints.csv = 48 fetched 1h closes (last 2026-12-29T10:00:00Z = 48337.9) + 15 forecast rows.
+- Cross-check: premiumIndex 11:05:42Z mark 48231.90 / index 48266.43; 24h ticker last 48337.6 H 49282.8 L 48214.8
+  (the retest wick / new session low read off the image match). No misread axis.
+
+[2026-12-29T10:57Z] CLASS 1 — SCREEN. BTCUSDT 24h qvol $409.45M (deepest on venue), chg +0.31%, funding
+-0.0005%/8h ~= neutral (shorts pay a negligible 0.0016%/day). This is a DIRECTIONAL trade, not a carry trade.
+depth(1000) 10:56Z: 1% bid $29,206,303 / ask $22,736,949 (gate $0.5M passes 45-58x), 0.5% $20.9M/$15.6M,
+spread 0.0002%. OI 5,518.414 BTC = $266,790,208. The liquidity is not a constraint here.
+
+[2026-12-29T11:02Z] CLASS 1 — OWN-VISION GEOMETRY (BTCUSDT_1h.png 72 bars + _4h.png 42 bars).
+4h: rolling structure off the 12-25 high 50666.6; lower highs 50409.2 (12-27 16:00Z) -> 49421.7 (12-28) ->
+49282.8 (12-29 01:00Z). The 12-28 08:00Z flush to 47659.2 on elevated volume, a bounce to 49282.8, then red
+bars rolling back to ~48300. 1h: 27 Dec 23:00Z broke the 49000-49245 shelf (O49547.7 H49627.7 L48896.6
+C49245.4 on 1254.7 contracts, the last close inside the old range); 28 Dec 07:00Z flush L47659.2 on 1324.1
+(~5x baseline); recovery 08:00Z-21:00Z on DECAYING volume; 28 Dec 23:00Z-29 Dec 04:00Z RETEST to 49282.8
+(01:00Z wick) that FAILED — highest 1h close 49171.3 (04:00Z) < 49245.4; rolled to 48489.4 (07:00Z), bounce
+48828.9 (08:00Z) / 48806.1 (09:00Z) refused, NEW session low 48214.8 (10:00Z), mark 48231.9 (11:05Z).
+=> The broken-shelf retest happened overnight and FAILED; price is making new lows. The fresh lower-high shelf
+to OFFER into is 48800-48830 (the 08/09Z bounce highs). Daily lower highs 50666.6 -> 50409.2 -> 49906.2 -> 49282.8.
+
+[2026-12-29T11:00Z] CLASS 1 — POSITIONING (Binance futures public data, fresh).
+/futures/data/openInterestHist 1h: contract OI 118,233 (00:00Z) -> 119,504 (11:00Z) (+1.07%) while USD OI
+$5.793B -> $5.772B (FLAT) and price 49127 -> 48231 (-1.8%): notional flat, coin-OI up modestly into the breakdown
+= positions rolling, not a covering rally. /topLongShortPositionRatio 1.9095 (00:00Z) -> 1.9274 (11:00Z):
+top accounts LONG-biased ~1.93:1 and ADDING longs into the breakdown = crowded on the side this short fades (fuel).
+/takerlongshortRatio: 10:00Z 0.6664, 09:00Z 0.8237, 07:00Z 0.7622 = aggressive flow SELL-side on the breakdown
+(08:00Z 1.1167 was the bounce). Aster mark BELOW index (-0.071%) = perps lead the selling. Net: the bounce was
+covering; the breakdown has sell-side taker flow and a long-crowded top book. Supports the short.
+
+[2026-12-29T11:06Z] CLASS 1 — VENUE BAND (the binding constraint, CORRECTED). FULL /fapi/v1/exchangeInfo live
+11:06:01Z (exinfo_live.json, matches exinfo.json 08:02Z): BTCUSDT PERCENT_PRICE 0.98-1.02 = +/-2%, tick 0.1,
+step 0.001, minNotional 5, triggerProtect 0.02. The 09:44Z append's "+/-5%" label was WRONG; the single-symbol
+?symbol= endpoint returns generic defaults (tick 0.0001/step 0.01/+/-2% for every symbol) and is NOT authoritative.
+At mark 48231.9 band [47267.26, 49196.54]. PLACEMENT WINDOW for the ticket (all legs in band at placement):
+  SL 49350 needs mark >= 49350/1.02 = 48382.35; TP 47700 needs mark <= 47700/0.98 = 48673.47;
+  entry 48800 needs mark >= 47843.14 (and <= 49795.92). => mark in [48382, 48673].
+Current mark 48231.9 is BELOW the window (breakdown continuing) -> the desk WAITS for a bounce into the window
+to place; if price breaks down without bouncing, the offer is not placed and expires unfilled (discipline: do not
+chase the low).
+RESOLVED TP GEOMETRY (the +/-2% down-band TP veto the 1411Z director named): the original TP 47700 sits BELOW the
+spawn floor at a 48800 fill (48800*0.98 = 47824 > 47700), so under the strict fill-referenced band reading it is
+not cleanly placeable. The TAO precedent shows the venue CAN spawn a TP beyond the naive fill band (TAO TP 167.16
+spawned at fill 176.60 = -5.35%, outside +/-5%), so stop/TP legs may use a different reference (triggerProtect /
+mark-at-spawn) — but that mechanic is UNVERIFIED here (no venue write this run). The DISCIPLINED choice is the
+conservative clean geometry: TP 47900 (>= spawn floor 47824 at a 48800 fill, and ABOVE the 47894.6 recovery-origin
+shelf — the HYPE 'target the shelf the tape can reach' lesson). Final ticket: entry 48800 / TP 47900 / SL 49350.
+Placement window mark in [48382.35, 48877.55] (SL 49350 needs mark>=48382.35; TP 47900 needs mark<=48877.55;
+entry 48800 needs mark>=47843.14). At fill 48800 spawn band [47824, 49776]: TP 47900 IN, SL 49350 IN. R:R 1.64.
+The band compresses R:R from the 2212Z's 2.17 (mark was higher then, band wider) — named, not smoothed.
+
+[2026-12-29T11:00Z] CLASS 3 — TAPE. Risk-off: US strikes on Cuba (28 Dec), Iran rejects direct talks (no negotiations
+unless sanctions lifted / naval blockade ends), tanker attacks in the Strait of Hormuz continue; Polymarket
+Hormuz-normal-by-31-Dec 0.25%, US-Iran ceasefire holding to 31 Dec 90% (28-Dec close-out, unchanged dampeners).
+Coinbase Christmas-Day hack headline; BTC -46% YTD 2026. This is a bear-market tape; the 7-day +8% bounce is a
+recovery inside it, not a new uptrend. ZEC is the idiosyncratic exception (Anthropic post-quantum privacy bid).
+
+[2026-12-29T11:00Z] CLASS 2 — SCHEDULED. FOMC minutes of the 8-9 Dec meeting: Wed 30 Dec 19:00Z (record-confirmed).
+expire_at 30 Dec 12:00Z is set BEFORE that print. No BTC unlock/expiry/listing in window. Year-end thin holiday
+liquidity (the 45-591 contract hourly prints) cuts both ways — thin books wick.
+
+[2026-12-29T11:00Z] STAGE 3 — LEARNING PASS. BTCUSDT n=6, 2W/4L, -1.53% gross (anecdote). The WIN+3.21%_2026-12-25
+is THIS setup: fade a covering rally into a named supply shelf, stop ABOVE the falsification print (50720 vs
+falsifier 50666.6, 53 pts above) survived two reclaims and a higher high; target the shelf the tape can reach.
+HYPE 25 Dec LOSS lesson: TP above the flush low (47700 > 47659.2, 41 pts above). ZEC 28 Dec LOSS lesson: falsifier
+and stop must die together (here falsifier 49245.4, SL 49350 = 105 pts / 0.21% above; the 49282.8 wick is 67 pts
+below the stop). Book leak 28/111 never filled -> near-market offer (48800 is +0.26-0.86% over the placement window).
+
+[2026-12-29T11:06Z] STAGE 4 — TICKET & SIZE (size here; toml has no size field).
+BTCUSDT SHORT LIMIT 0.05 @ 48800, 5x cross, IM ~$488. TP 47900 / SL 49350 (band-resolved, see above).
+R:R = (48800-47900)/(49350-48800) = 900/550 = 1.64 gross.
+Stop risk 550 x 0.05 = $27.5 = 1.30% of $2,110 equity; reward 900 x 0.05 = $45 gross.
+EXPECTED RETURN if TP: +1.84% price on notional ~= +$45 on $2,440, net of taker exit 0.04% (~$0.98) ~= +$44;
+funding negligible (-0.0016%/day to shorts). BINDING = gap tail: +20% adverse gap on $2,440 = -$488 = 23% equity
+= the book's tradeable-tomorrow cap (matches the 09:44Z sizing). Sizing to 3.5% stop risk on a ~1.1% stop would
+force ~2.9x gross / ~-41% tail -> tail cap wins; 0.05 is the disciplined default.
+FALSIFIER: a completed 1h close ABOVE 49245.4 that holds (back inside the 26-27 Dec range, breakdown-retest read
+dead); SL 49350 is 105 pts (0.21%) above it and 67 pts above the 49282.8 wick — thesis and stop die together.
+
+[2026-12-29T11:06Z] REJECTED. ETH/SOL/BNB short: same macro view, worse structure (bouncing, no clean lower-high
+retest), one expression not several. XRP/DOGE short: weakest names but AT range lows (ZEC lesson: selling the low).
+ZEC long: runner-up, aging catalyst / leverage-led / resistance ceiling / fights macro / recent loss (see ANT log).
+LTC/LINK: best charts but $0.38-0.62M venue turnover, untradeable at fund size. NO TRADE / stay flat: defensible
+(BTC between 4h EMA20/50, FOMC Wed) but beaten by a checkable level + confirmed retest + ~2.0 R:R + deepest book.
+
+ABSENCES (logged). No liquidation-heatmap / CoinGlass / Sharpe read this run (Class 1 forward map absent; the
+28-Dec close-out's TAO map is not BTC's). No Polymarket BTC price-level market read this run (Class 4 absent;
+macro crowd odds carried from 28-Dec). No ETF-flow / stablecoin / exchange-reserve read (Class 5 absent; not needed
+for a 24-48h technical ticket). The +/-2% band makes the TP/SL geometry tight — resolved in decision_tree.dot,
+named here so the next reader sees the constraint, not a smoothed ticket.
+
+LINKS: fapi.asterdex.com/fapi/v1/{time,ticker/24hr,premiumIndex,klines,depth,openInterest,exchangeInfo} (10:56-11:06Z);
+fapi.binance.com/futures/data/{openInterestHist,topLongShortPositionRatio,takerlongshortRatio} (11:00Z);
+exinfo.json + exinfo_live.json; record BTC 25-Dec WIN / 2212Z EXPIRED folders; 28-Dec TAO close-out (macro wires).
+Raw payloads + ledger: run_2026-12-29T1055Z/{fetch_log*.txt, k_BTCUSDT_*, depth_BTCUSDT.json, oi_BTCUSDT.json, btc_bin_*}.

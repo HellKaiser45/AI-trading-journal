@@ -1086,3 +1086,49 @@ CARRIED OBLIGATION for the execution desk: the entry was resting under spawn-on-
 on the fill BOTH legs must show NEW with real orderIds in the same read, else manual
 protective leg at 167.16 TP / 183.50 SL, else close at market. This desk has no account
 access and could NOT verify it.
+
+[2026-12-29T09:44Z] STAGE 0 BOOK REVIEW (run 2026-12-29T0944Z, PM desk / Arthur) — VERDICT:
+PRIMARY FALSIFIER FIRED OVERNIGHT -> RECOMMEND CLOSE AT MARKET. Execution held pending Eric's
+explicit go (his mandate this run was 'propose', not 'execute'); the bracket is intact so the
+position is protected while he decides. Position is currently IN PROFIT, not at risk.
+
+DATA: Aster public 1h/15m klines + premiumIndex + depth, fetched 09:38-09:44Z (serverTime
+1798537159819 = 09:39:19Z; premiumIndex time 09:44:07Z). Mark 175.77, index ~176.23,
+lastFunding -0.00002213 (short still paid). outcome_candles.csv extended 22:00Z(28 Dec)->09:00Z(29 Dec).
+
+THE FALSIFIER, PRINT BY PRINT (the ticket's primary = 'a completed 1h close ABOVE 177.66 that holds'):
+- 28 Dec 23:00Z H178.14 but C177.60 < 177.66 = a wick/refusal, NOT the falsifier.
+- 29 Dec 03:00Z C178.29 = FIRST completed 1h close above 177.66 (bar completes 04:00Z).
+- 29 Dec 04:00Z C180.48, HIGH 181.22, vol 2256.466 TAO (~10-30x the 30-300/hr baseline) = the close
+  HELD and EXTENDED, and 181.22 broke the last 4h lower high 180.40 INTRABAR. This is the squeeze of
+  the 180.5-181.5 short-liquidation magnet the 28 Dec close-out named (CoinGlass strength 127).
+- 29 Dec 05:00Z C178.15 and 06:00Z C177.93 = 3rd and 4th CONSECUTIVE completed 1h closes above 177.66.
+  FOUR consecutive closes above the ceiling = the falsifier fired decisively at 04:00Z and held 4 hours.
+- 29 Dec 07:00Z C176.05 back below; the squeeze fully retraced to ~176 by 08-09Z.
+- The STRONGER 4h falsifier (4h close > 180.40) NEVER fired: the 04-08Z 4h bar closed 176.05. But the
+  primary 1h falsifier already fired; the 4h give-back does not un-fire it.
+
+WHY CLOSE AND NOT HOLD/TIGHTEN/BE/ADD: the ticket's own contract is 'the sleeve exits on the reason
+before the venue exits on the price.' The reason (177.66 ceiling holding) is refuted on four consecutive
+closes. The return to ~176 is luck, not a re-underwriting; holding a fired-falsifier position because it
+came back is exactly the outcome-bias / ZEC-28-Dec discipline failure the record prices. The 04:00Z
+falsifier exit would have cost ~-1 to -2% (at 178-180); closing NOW at ~175.8-176.2 books ~+0.3 to +0.5%
+(entry 176.60, mark 175.77 = +0.47%, +3.3 USDT on 4 TAO). Take the gift. NOT a partial, NOT a BE stop
+that pretends the thesis is intact, NOT an add. If we want to be short TAO again it is a NEW ticket with
+a NEW falsifier above 181.22 — and the record's tight-stop-inside-the-sweep-envelope lesson plus the
+squeeze-path map (big magnet 189-191 beyond the 183.50 stop) argue against re-shorting at this size.
+
+ACCOUNT RECONCILIATION (Mark / Fund-Head-of-trading, READ-ONLY, 09:41Z): TAOUSDT positionAmt -4.0000
+@176.60, 5x cross, uPnL +2.91, liq 692.40. BOTH protective legs LIVE and SPAWNED: TP orderId 612938629
+TAKE_PROFIT_MARKET 167.160 NEW, SL orderId 612938630 STOP_MARKET 183.500 NEW, both closePosition/reduceOnly
+MARK_PRICE priceProtect, chain hash matches the entry fill. SPAWN-ON-FILL OBLIGATION DISCHARGED. (Caveat:
+legs are in the ordinary open-order book; a strategy-parent record was not positively confirmed, but the
+operational obligation — two live NEW reduceOnly legs at the signed prices — is satisfied.) ADL BOTH=3.
+BTCUSDT flat, openOrders [] -> the 2212Z BTC offer was NEVER placed. Account: USDT wallet 54.25, USDF
+2050.88 (dominant collateral), equity ~2108, availableBalance 1965.67 = SHARED cross capacity under
+Multi-Assets Mode, NOT a USDT balance. The 22:03Z spot lock is cleared. Only position on the book is TAO.
+
+HANDOFF TO MARK (fires on Eric's go): CLOSE TAOUSDT at market (BUY market 4, reduceOnly/closePosition),
+CANCEL legs 612938629 + 612938630, report fill + realized PnL, confirm flat + no resting orders. On the
+confirmed fill, rename this folder EXPIRED+0.xx% (position closed at market, premise refuted — NOT a TP),
+write review.md + recap.md. Until then the folder stays PENDING with this close-recommended verdict.
