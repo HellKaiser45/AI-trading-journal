@@ -104,3 +104,5 @@ LINKS: fapi.asterdex.com/fapi/v1/{time,ticker/24hr,premiumIndex,klines,depth,ope
 fapi.binance.com/futures/data/{openInterestHist,topLongShortPositionRatio,takerlongshortRatio} (11:00Z);
 exinfo.json + exinfo_live.json; record BTC 25-Dec WIN / 2212Z EXPIRED folders; 28-Dec TAO close-out (macro wires).
 Raw payloads + ledger: run_2026-12-29T1055Z/{fetch_log*.txt, k_BTCUSDT_*, depth_BTCUSDT.json, oi_BTCUSDT.json, btc_bin_*}.
+
+[2026-12-29T20:38Z] STAGE 0 (PM-review run) — BOOK REVIEW. Fetched Aster 1h klines 11:00Z->20:00Z. The 48800 SHORT LIMIT never filled (window high 48629.8 at 14:00Z, 170 below the offer); its TP 47900 already printed (18:00Z low 47762.4, 19:00Z low 47715.2). Per the 'never touched + own TP printed -> pull' rule, pulled -> EXPIRED (no fill, no %). Breakdown continued without the retest bounce the entry waited for. outcome_candles.csv / review.md / recap.md written; folder -> EXPIRED.

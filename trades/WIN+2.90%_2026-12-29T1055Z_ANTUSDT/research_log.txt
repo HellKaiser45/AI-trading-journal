@@ -144,3 +144,5 @@ LINKS: fapi.asterdex.com/fapi/v1/{time,ticker/24hr,premiumIndex,fundingInfo,fund
 exchangeInfo} (10:56-11:06Z); exinfo.json (08:02Z) + exinfo_live.json (11:06Z); news scope (Motley Fool/MSN,
 247wallst, thetechnews, Investopedia, ainvest, cryptobriefnews 12-28/29); record ANT folders (11-21, 11-30, 12-01,
 12-02, 12-18, 12-21). Raw payloads + ledger: run_2026-12-29T1055Z/{fetch_log*.txt, k_*, depth_*, oi_*, prem_*, screen_rows.json}.
+
+[2026-12-29T20:38Z] STAGE 0 (PM-review run) — BOOK REVIEW. Fetched Aster 1h klines 11:00Z->20:00Z. The 155.00 bid filled in the 11:00Z candle (low 154.89); TP 159.50 printed 15:00Z (high 159.57); no SL touch between. WIN+2.90%. fill_price=155.00 added. Tape then flushed to 149.60 (19:00Z), below the 152.19 falsifier — the TP banked the squeeze before the range broke down. outcome_candles.csv / review.md / recap.md written; folder -> WIN+2.90%.
