@@ -6,6 +6,7 @@ description: Operating manual for the AI trading journal. Use on every run, for 
 # What this journal is
 
 A pipeline you run every run, and a record you maintain. The record has a fixed shape - the folder grammar, the files each stage holds, `trade.toml` - and that shape is `record-format.md`. Nothing about the trade is fixed: no side, distance, order type, target, timing or book shape is preferred and no rule decides for you. You establish the trade yourself, out of everything the stages collect, and the answer is one or more folders in `trades/`. The record is what you learn from, in stage 3.
+Check `./available-orders.md` to see what kind of orders are possible.
 
 ## Pipeline order
 
@@ -79,15 +80,10 @@ What the record shows is evidence with a sample size attached. It is never a rul
 
 Reads: everything above. Writes: the forecast rows of `graphpoints.csv`, `trade.toml`, `decision_tree.dot`.
 
-Decide the ticket: side, order type, entry, TP, SL. There are no rules for this decision - no preferred side, distance, order type or book shape. Quote the cost of the order type to yourself: a `MARKET` / `STOP_MARKET` entry pays taker fees and slippage on entry, a `LIMIT` pays maker fees, so the same R:R is worth less on a stop entry than the ticket shows.
+Decide the ticket: side, order type, entry, TP, SL, strategy. There are no rules for this decision - no preferred side, distance, order type or book shape or strategy.
+But the strategy should fall into at least one of the strategies in `./strategies.md` because those are the approved strategies of the fund and must be specified exactly.
 
-A ticket is one entry, one TP and one SL on the user's venue. All three are mandatory and no setup exempts you from any of them. Where a setup as written rests several clips, takes partial exits, names no stop or sets no target, that is the setup's idea of the position, not the shape of your ticket: the ticket carries the entry you place now and the TP and SL you work out - the numbers are yours to establish.
-
-One entry, one TP, one SL also means one side of the book at a time: something that needs two live legs or two venues is two tickets, never one ticket carrying both.
-
-Where the chart, the research and the record disagree, say so in `decision_tree.dot` and say which one you followed and why.
-
-Check the ticket is one the user's venue can take (verify what the venue supports), that TP and SL sit on the correct sides of the entry, and that it is one full position - the record has no size field. Then write the forecast path as the remaining rows of `graphpoints.csv`, write `trade.toml` with `place_at` = the current UTC moment, and write the reasoning into `decision_tree.dot` as free-form Graphviz, with no classification line and no family id.
+One entry, one TP, one SL also means one side of the book at a time: something that needs two live legs or more or is X tickets, never one ticket carrying all.
 
 ### 5. Prediction chart and reply
 
@@ -97,20 +93,6 @@ Draw `chart_prediction.svg` from `graphpoints.csv` and `trade.toml`, exactly as 
 
 ## Output
 
-The reply is exactly two blocks, in this order, and nothing else.
-
-**BOOK** - one line per live folder: folder name, symbol, side, type, entry, TP, SL and what the run did with it. Shape, one folder per line:
-
-```
-BOOK
-PENDING_2026-12-26T0900Z_BTCUSDT  BTCUSDT LONG LIMIT 90000 TP 92000 SL 89000  kept, forecast stands
-```
-
-**TRADE** - one line per ticket the run is proposing: folder name, symbol, side, type, entry, TP, SL, `place_at`, reward/risk. Shape, one ticket per line:
-
-```
-TRADE
-PENDING_2026-12-26T1400Z_ETHUSDT  ETHUSDT SHORT STOP_MARKET 3120.5 TP 2980 SL 3210  place_at 2026-12-26T14:00:00Z  R:R 1.5  folder PENDING_2026-12-26T1400Z_ETHUSDT
-```
-
-No explanations, no commentary, no narratives, no tables beyond those two blocks.
+The reply must contain the trade or trades you proposing with the right order type and size in percentage available margin to use at which leverage (keep a high leverage so the trader has still room for other trades on its own. Min x3 max x20).
+Then you do a very small recap of why this/these trade(s) .
+And then you give the location of the new folder in the trading so the tree and everything could be examined.
