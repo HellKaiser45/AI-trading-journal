@@ -1,6 +1,6 @@
 # Orders Available
 
-## S2.0 — the venue, stated once
+## The venue, stated once
 
 **This protocol targets Aster USDⓈ-M perpetual futures**, traded through the **Aster Pro web**
 interface. Every order in the vocabulary below is an Aster order, or it is not available here.
@@ -16,9 +16,9 @@ Two layers, and they answer two different questions.
 
 **Precedence, stated once.** The UI wins for **how the user places an order**; the API wins for **what
 a ticket may declare**. Where the two disagree, the ticket keeps the API name, and the reply says
-which control the user must use instead. A ticket never declares something the user cannot place: if
-a type is not in Layer 2, the reply says so in one line rather than handing over a ticket that cannot
-be filled in on the page.
+which control the user must use instead. A ticket never declares something no client can place: if a
+type is not in Layer 2, the reply says so in one line, keeps the API name, and names the control — or
+the client — the user must use instead (rule 1).
 
 Facts tagged *(aster-orders)* come from `aster-mcp-better/skills/aster-orders/SKILL.md` — the API
 side. Everything in Layer 2 is attributed there.
@@ -77,6 +77,14 @@ quantity and price. The bracket shortcut, though, builds only fixed
 `TAKE_PROFIT_MARKET` / `STOP_MARKET` exits, applies **one** `workingType` to both legs, and rejects
 `priceProtect`; a trailing exit leg cannot be expressed by the shortcut at all and needs raw legs
 *(aster-orders)*.
+
+TP/SL are **not** fields on the entry order. They are a **strategy order**: placing the entry with a
+take-profit price, a stop-loss price, or both makes an **OTO** (two legs) or an **OTOCO** (three
+legs), and the exits the shortcut builds are fixed `TAKE_PROFIT_MARKET` / `STOP_MARKET`. Those legs
+are `closePosition: true` by default, or `quantity` + `reduceOnly: true` when an exit quantity is
+given, and they start `PENDING` with `orderId: 0`, going live only once the entry fills
+*(aster-orders)*. So an entry that has not filled can carry TP and SL — the venue holds them as a
+strategy object around the entry, not as fields on it.
 
 ### The type split — 7 futures, 6 spot
 
@@ -189,8 +197,7 @@ read it before typing.
 | `callbackRate` | `0.1`–`5.0` on the single-order endpoint, `0.1`–`4.0` in `batchOrders` *(aster-orders)*. |
 
 **Read them from the page and from the symbol's `exchangeInfo`; never guess a magnitude.** These are
-exchange facts, not policy. This protocol caps nothing: there is no per-ticket cap and no portfolio
-cap anywhere in it, so what the venue will refuse is the only limit there is.
+exchange facts, not policy: what the venue will refuse is the only limit there is.
 
 ### Things the page has and the API does not
 
@@ -220,22 +227,26 @@ portfolio summary**, and the reading is timestamped in `research_log.txt`.
 
 ### The traps — rules, not tips
 
-1. **A `Conditional` `Market` order with a slippage percent is not a `STOP_MARKET`.** It is sent as
-   `STOP` / `TAKE_PROFIT` with `IOC`, and its limit price is **frozen** at the moment you submit
-   (`current × (1 ± n %)`). It **cannot fill through a gap**. The one page control the wire capture
-   shows sending a real `STOP_MARKET` / `TAKE_PROFIT_MARKET` is `TP/SL for position` for the **whole**
-   position (`closePosition: true`, no quantity) — so for a partial exit or a standalone conditional
-   with a quantity, the page sends `STOP` / `TAKE_PROFIT`. A ticket that declares `STOP_MARKET` with a
-   quantity is a ticket the user cannot place: say so in the reply, and name the control to use
-   instead (`Conditional`, price type `Market`, **no** slippage percent — and read the freeze warning
-   above).
+1. **`STOP_MARKET` and `STOP` (a stop-limit) are both placeable — the two layers spell them
+   differently.** The ticket follows the API. On the **exchange API** *(aster-orders)*
+   `STOP_MARKET` carries a `quantity`: `stopPrice` is mandatory, a quantity is required unless
+   `closePosition: true`, and on a **strategy leg** a `STOP_MARKET` / `TAKE_PROFIT_MARKET` that
+   carries a quantity must also send `reduceOnly: true` (otherwise `-1102 Mandatory parameter
+   'reduceOnly'`). `closePosition: true` forbids a quantity. `STOP` carries a trigger and a limit
+   price.
+   The **page** spells it its own way. `TP/SL for position` sends `STOP_MARKET` /
+   `TAKE_PROFIT_MARKET` for the **whole** position (`quantity: 0` with `closePosition: true`).
+   `Conditional` is sent as `STOP` / `TAKE_PROFIT` with `IOC`, and its limit price is **frozen** at
+   the moment you submit (`current × (1 ± n %)`), so it cannot fill through a gap. For a standalone
+   conditional with a quantity or a partial exit: place it through the MCP, or on the page as
+   `Conditional`, and tell the user the frozen-price caveat applies.
 2. **TWAP minimum is not a small-ticket product.** Read `twapMinNotional` and the `Min` button before
    proposing one — the notional is of the order of 1,000 USDT. Never propose a TWAP for a small
    ticket. And a TWAP is placed by hand only: there is no API endpoint for it.
 3. **`Hidden Order` is sticky.** It stays ticked across tab switches and is on by default on some
    tabs. Re-read the checkbox before every submit.
 4. **The size unit is sticky** (USDT vs coin). Typing the same number in the wrong unit buys a
-   different position by the price. Read the unit selector back before typing (S1.5) and re-read
+   different position by the price. Read the unit selector back before typing, and re-read
    `Max`, which reflects the selected unit.
 5. **Cancel buttons re-index after every cancel.** Match a row by its text — symbol, type, price —
    never by index. After any cancel, re-read **Open Orders** and confirm the rows you meant to keep
@@ -244,7 +255,8 @@ portfolio summary**, and the reading is timestamped in `research_log.txt`.
    and confirm which module is actually in front of you before typing. The list is **open** — it ends
    in "and more".
 7. **The page signs with a session signer, not the MCP API key.** Same account, different client id.
-   Size from the account state you read, never from what the MCP last did (S1.4, check 0).
+   Size from the account state you read — the account read that feeds `E`, see `record-format.md`'s
+   preflight — never from what the MCP last did.
 8. **`Order will be triggered immediately.`** (code `90802021`) means the trailing **activation**
    price is on the wrong side of the market: a **BUY** activates **below** the market, a **SELL**
    **above**. It is the page telling you the order would fire at once, not a server fault. Correct

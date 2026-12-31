@@ -31,7 +31,7 @@ Work - no run may skip:
 - **I6 - The past is read.** Past `recap.md` and `review.md`, past forecasts against the `outcome_candles.csv` that followed, all normalised to the R-multiple so they are comparable across leverage and equity.
 - **I7 - Sources are browsed and cited.** Every claim carries a URL; nothing invented; nothing adjusted after the fact to match the market.
 - **I8 - The manual is read.** All five instruction files in this directory at least once per run: `SKILL.md`, `strategies.md`, `sources.md`, `record-format.md`, `available-orders.md`. Order and repetition free.
-- **I9 - The ticket stands on the manual.** Its strategy is named from `strategies.md`, its order type exists in `available-orders.md`, its chart marks come from `record-format.md`, and its `[size]` is a real block with `pct_equity`, `leverage` and `margin_mode`.
+- **I9 - The ticket stands on the manual.** Its `strategies` are named from `strategies.md` - one, or several when they cumulate - its order type exists in `available-orders.md`, its chart marks come from `record-format.md`, and its `[size]` is a real block with `pct_equity`, `leverage` and `margin_mode`.
 - **I10 - No ticket yet is a marker, not an outcome.** A pass that has not found a ticket is a prompt to widen the search - more sources, more symbols, another angle. The run ends with tickets.
 
 ## What may be written
@@ -145,7 +145,7 @@ Everything found goes in `research_log.txt` with a timestamp, a link and, for an
 
 Reads: past `recap.md` and `review.md`, past `graphpoints.csv` and `outcome_candles.csv`, past `trade.toml`, `./strategies.md`. Writes: `research_log.txt`.
 
-Read the last `recap.md` and `review.md` files, especially on the same symbol or the same geometry. Put your own past `graphpoints.csv` forecast against the `outcome_candles.csv` that followed: did the path occur, did the levels hold, where does your reading miss - direction, timing, distance, the level itself. Read `strategies.md` for the setups the record knows: six of them, written as instructions, none of them a rule you must follow.
+Read the last `recap.md` and `review.md` files, especially on the same symbol or the same geometry. Put your own past `graphpoints.csv` forecast against the `outcome_candles.csv` that followed: did the path occur, did the levels hold, where does your reading miss - direction, timing, distance, the level itself. Read `strategies.md` for the setups the record knows, written as instructions, none of them a rule you must follow.
 
 **Open `trade.toml` before you compare anything.** The `%` in a folder name is two different units: an equity % on a v2 folder (`schema = 2`, with a `[result]` block) and a price move on the 115 v1 folders. `ls | grep | sort` will add them together and the total means nothing. Read `schema` first, then the numbers.
 
@@ -153,20 +153,20 @@ Read the last `recap.md` and `review.md` files, especially on the same symbol or
 
 **A bucket that mixes v1 and v2 says so.** Write it in `research_log.txt` in as many words: how many folders of each version are in the bucket, which unit each was read in, and which folders were left out and why.
 
-What the record shows is evidence with a sample size attached. It is never a rule and never a gate; a bucket of four trades is an anecdote and you say so in `research_log.txt`.
+What the record shows is evidence with a sample size attached; a bucket of four trades is an anecdote and you say so in `research_log.txt`.
 
 ### Decision
 
 Reads: everything above. Writes: the forecast rows of `graphpoints.csv`, `trade.toml`, `decision_tree.dot`.
 
-Decide the ticket: side, order type, entry, TP, SL, size and strategy. There are no rules for this decision - no preferred side, distance, order type or book shape or strategy.
-But the strategy should fall into at least one of the strategies in `./strategies.md` because those are the approved strategies of the fund and must be specified exactly.
+Decide the ticket: side, order type, entry, TP, SL, size and strategies. The choice is yours.
+The trade rests on at least one of the techniques in `./strategies.md`, and what it rests on is named in its `strategies`.
 
-**One folder = one ticket = one entry, one TP, one SL, one size.** A structure that needs several entries - a ladder, a two-sided pair - is **several folders that share a `group`**. `group` is a plain label on the ticket; it never changes a price, a level or a size. Which setups want a group is `strategies.md`'s business.
+**One folder = one ticket = one entry, one TP, one SL, one size.** A structure that needs several entries - a ladder, a two-sided pair - is **several folders that share a `group`**. `group` is a plain label on the ticket. Which setups want a group is `strategies.md`'s business.
 
 **Multiple trades is the default posture, not a licence.** Propose **every** ticket that survives. Do not stop at the best one and do not rank them against each other. "I found the best one" is not a reason: the record is a sample, and a sample of one per run is the smallest possible sample.
 
-**The preflight comes before the ticket is written.** Run the three venue checks in `record-format.md` ("The preflight before a ticket is written"): first the account state the `E` is read from, then the symbol's own limits. There is no fourth check - no per-ticket cap, no aggregate cap, no range on the size and none on the leverage - and no number of that kind may be invented here. A candidate that fails a venue check is not a ticket: it is dropped, and the failing number is named in the reply.
+**The preflight comes before the ticket is written.** Run the three venue checks in `record-format.md` ("The preflight before a ticket is written"): first the account state the `E` is read from, then the symbol's own limits. A candidate that fails a venue check is not a ticket: it is dropped, and the failing number is named in the reply.
 
 ### Prediction chart and reply
 

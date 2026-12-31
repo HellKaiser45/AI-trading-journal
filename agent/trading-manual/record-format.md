@@ -131,10 +131,8 @@ Worked check, mandatory next to the formula: `s = 2, L = 10, p = +0.05` ->
 `2 * 10 * 0.05 = +1.00 %` of equity. A 5 % price move at 2 % of equity and 10x is 1 % of equity.
 The sign and the two factors are the easiest thing in the whole protocol to get wrong.
 
-**No bounds are applied.** `s` and `L` are the agent's call: no floor, no ceiling, no per-ticket
-cap, no portfolio cap, and no ratio demanded between them. The only ceiling is the venue's own
-maximum leverage for the symbol (`exchangeInfo`), which is a fact about the exchange and not a
-rule of this protocol. The ledger still records the totals; it does not gate on them.
+**`s` and `L` are the agent's call.** The symbol's maximum leverage (`exchangeInfo`) is a fact
+about the venue, and the only ceiling a ticket meets.
 
 ## trade.toml
 
@@ -151,6 +149,7 @@ The allowed fields are exactly these and nothing else - do not add a field:
 | `symbol` | required | uppercase, as the venue spells it, e.g. `ZECUSDT` |
 | `side` | required | `LONG` \| `SHORT` |
 | `group` | optional | a plain string. Two folders share a value to mean they are one idea - a ladder or a paired leg. Absent or empty when the ticket stands alone. |
+| `strategies` | required on a v2 ticket | one or more technique numbers from `strategies.md`, as a list, the setup first and any lens or second technique after it. A trade that cumulates two techniques writes both. |
 
 **`[entry]`** - how the position is opened, and the price everything is measured from.
 
@@ -233,6 +232,7 @@ schema = 2
 symbol = "ZECUSDT"
 side   = "SHORT"
 group  = "g1"                    # optional: ties folders into a ladder or a paired leg
+strategies = ["8", "2"]           # technique numbers from strategies.md, the setup first
 
 [entry]
 type           = "STOP_MARKET"
@@ -377,27 +377,21 @@ percent in a folder name".
 
 ## The preflight before a ticket is written
 
-Run before a folder is renamed out of `IDEA`. Three checks, all of them **venue
-facts**, and the ticket is not written unless all three pass. There is no fourth check: v2 applies
-no risk cap.
+Run before the ticket is written - and so before the folder is renamed out of `IDEA`. Three checks,
+all of them **venue facts**, and the ticket is not written unless all three pass. There is no fourth
+check: v2 applies no risk cap.
 
-0. **Read the account state, not the record**: available balance, open orders and open positions,
-   on the venue. This is not a guardrail - `E` is read from here and every number in "The numbers
-   in a ticket" depends on it, and the record is not the book: an order placed outside the journal
-   is invisible to it (the page signs with a session signer, the MCP with an API key - same
-   account, different client id). Say the count in the reply.
+0. **Read the account state first (this is the read the checks need, not a check of its own)**:
+   available balance, open orders and open positions, on the venue. This is not a guardrail - `E` is
+   read from here and every number in "The numbers in a ticket" depends on it, and the record is not
+   the book: an order placed outside the journal is invisible to it (the page signs with a session
+   signer, the MCP with an API key - same account, different client id). Say the count in the reply.
 1. `notional >= MIN_NOTIONAL` for the symbol, read from `exchangeInfo`.
 2. `quantity` rounded to `stepSize`, and `>= minQty`.
 3. `leverage <=` the symbol's maximum, read from `exchangeInfo`.
 
 If a candidate fails one of them it is not a ticket, and the reply says which check failed **and
 the number** - "notional 4.20 USDT below MIN_NOTIONAL 5", not "too small".
-
-**What v2 deliberately does not check.** No per-ticket loss cap, no aggregate exposure cap, no `s`
-range, no `L` range. If a run finds itself wanting to refuse a ticket because the position is
-"too big", that is not this protocol - write the ticket and let the user decide. There is no
-budget to fail, no verdict for a ticket that would have exceeded one, and no rule that a ticket
-may be trimmed to fit - because there is nothing to fit.
 
 **An `unledgered` v1 folder.** A v1 `PENDING` folder has no `[size]` and cannot be expressed in
 equity %; the run names it in the reply so the exposure is declared rather
@@ -488,15 +482,15 @@ the plan hoped.
 The ticket carries one position, and it carries its own size.
 
 **One folder = one ticket = one entry, one TP, one SL, one size.** A structure that needs several
-entries - a ladder, a two-sided pair - is **several folders that share a `group`**. Nothing caps
-the number of tickets in a run, and nothing caps exposure either; the only thing that limits a run
-is how many candidates survive its own filters.
+entries - a ladder, a two-sided pair - is **several folders that share a `group`**. A run writes
+as many tickets as survive its own filters.
 
 - `group` is a plain string. Two folders share a value to mean they are one idea; it is written in
   `trade.toml` (so a folder is readable on its own).
-- Tickets in a group are expected to share the `sl` they were reasoned with; if one leg is
-  stopped, the group is re-read in the same run.
-- A `group` never changes a price, a level or a size. It is a label.
+- Each folder writes its own `[exit].sl`. Where a technique puts every rung's stop at the same
+  price, each rung still writes its own `sl`, at that price. If one leg is stopped, the group is
+  re-read in the same run.
+- A `group` is a label.
 - A leg is a separate thing on the venue - placed, filled and closed separately - so one folder
   per leg is how the trade actually behaves.
 

@@ -12,9 +12,9 @@ You hand it a screenshot or ask it to find trades, the AI reads the chart and ma
 
 ## What it is
 
-This is a journal, not a trading bot. You give an AI a picture of a chart, or you ask it to go and find trades and it fetches the market data and draws its own charts; either way it reads the prices and levels and sketches where it thinks the price will go. The ticket is recorded in a folder with everything it thought along the way — and a run can end with several folders, or with none at all if nothing it looked at survived. When the real price reaches a take-profit or stop-loss, the ticket is graded against what actually happened. It is a way to test how well you (and the AI) read charts and make decisions. It is not a money printer, and a good result here is a sign of clear thinking, nothing more.
+This is a journal, not a trading bot. You give an AI a picture of a chart, or you ask it to go and find trades and it fetches the market data and draws its own charts; either way it reads the prices and levels and sketches where it thinks the price will go. The ticket is recorded in a folder with everything it thought along the way — and a run ends with the tickets it found. A run can end with several folders, and if nothing it looked at has survived yet it keeps searching rather than stopping. When the real price reaches a take-profit or stop-loss, the ticket is graded against what actually happened. It is a way to test how well you (and the AI) read charts and make decisions. It is not a money printer, and a good result here is a sign of clear thinking, nothing more.
 
-The journal keeps no house rules about where to put an order — no preferred entry distance, no target multiple, no stop band, no default order type, and no cap on how much of the account a ticket commits. The size and the leverage are the ticket's own numbers and the AI's call. Its only advantage is the record it builds: every ticket is written down with its forecast, graded against real prices, and read back before the next decision. What is fixed is the format, not the strategy.
+The journal has no house rules about where to put an order: entry distance, target multiple, stop band, order type, size and leverage are the AI's own numbers, written on the ticket. Its only advantage is the record it builds: every ticket is written down with its forecast, graded against real prices, and read back before the next decision. What is fixed is the format, not the strategy.
 
 ## Two ways to give it a trade
 
@@ -91,7 +91,7 @@ Create a trade folder under trades/ for each of them and fill in every file the 
 - Its forecast, drawn on a second chart over the first, so the guess is visible rather than hidden in words.
 - Its reasoning record: the research notes and the decision tree that led to the call.
 - The ticket's own numbers: the size as a percentage of your account equity committed as margin, the leverage on it, and the loss at the stop as a percentage of equity — the figures you type into the venue, in the order the venue asks for them.
-- The trade itself, stored in a folder whose name states the status, for example `PENDING_2026-10-19T0900Z_BTCUSDT` while it is live and `WIN+5.32%_2026-10-19T0900Z_BTCUSDT` after it is settled. One folder per ticket: a run can leave several folders, and a run that found nothing leaves none.
+- The trade itself, stored in a folder whose name states the status, for example `PENDING_2026-10-19T0900Z_BTCUSDT` while it is live and `WIN+5.32%_2026-10-19T0900Z_BTCUSDT` after it is settled. One folder per ticket: a run can leave several folders.
 - A written post-mortem once the real price has been checked, so each trade ends with a lesson.
 
 ## How the grading works
