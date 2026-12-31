@@ -1,33 +1,63 @@
 ---
 name: trading-manual
-description: Operating manual for the AI trading journal. Use on every run, and whenever the user asks about a trade: the fixed pipeline to review the live tickets, find the candidates or read the chart, research them, decide the tickets, draw the prediction and keep the record clean.
+description: Operating manual for the AI trading journal. Use on every run, and whenever the user asks about a trade: the obligations a run must meet, how to review live tickets, find candidates, read charts, research, decide tickets, draw the prediction and keep the record clean.
 ---
 
 # What this journal is
 
-A pipeline you run every run, and a record you maintain. The record has a fixed shape - the folder grammar, the files each stage holds, `trade.toml` - and that shape is `record-format.md`. Nothing about the trade is fixed: no side, distance, order type, target, timing or book shape is preferred and no rule decides for you. You establish the trade yourself, out of everything the stages collect, and the answer is one or more folders in `trades/`. The record is what you learn from, in stage 3.
+A protocol that aims at profitable trades, and a record you maintain. The record has a fixed shape - the folder grammar, the files each folder holds, `trade.toml` - and that shape is `record-format.md`. Nothing about the trade is fixed: no side, distance, order type, target, timing or book shape is preferred and no rule decides for you. You establish the trade yourself, out of everything a run collects, and the answer is one or more folders in `trades/`. The record is what you learn from - past recaps and reviews, past forecasts against the candles that followed.
 Check `./available-orders.md` for the venue this protocol trades on and what kind of orders are possible.
 
-## Pipeline order
+## The goal
 
-One fixed order, every run, and it is not reorderable. Do not skip a stage because it looks unnecessary.
+Find trades worth placing on Aster, write each one as a ticket folder, and leave the book true.
 
-```
-0   Book review        terminal folders: outcome_candles, status, review.md, recap.md,
-                       [result] when the folder carries a %
-0a  Live review        PENDING folders: re-read against the forecast, propose or park [[revision]]s
-0b  Trader registry    reference only
-1a  Discovery          DISCOVERY | USER_CHART | BOTH  ->  docs/runs/<ts>/discovery.md + data/
-1b  Chart reading      folder per survivor, graphpoints.csv, chart.svg
-2   Research           5 classes  ->  research_log.txt
-3   Learning pass      normalised to the R-multiple, trade.toml read before any name
-4   Decision           ticket + [size] + the preflight + the run manifest
-5   Prediction chart   chart_prediction.svg, then rename IDEA -> PENDING (the last write)
-```
+That is the whole objective. Nothing here says how many trades to look for, how many times to search, or in what order to work. A run that proposes nothing is a complete run.
 
-A run starts from whatever the user gives: one chart or several, a symbol, a written ask, or only a goal. Its evidence mode is settled in stage 1a: `USER_CHART`, `DISCOVERY` or `BOTH`. A run produces any number of folders, and it may produce none - every ticket that survives is proposed, and a run that proposes nothing is a recordable outcome, with the manifest saying why.
+## Invariants
 
-### 0. Book review
+Ten. Order-free: a run may do them in any order, any number of times. None may be skipped.
+
+Record - never violated:
+
+- **I1 - A folder named `PENDING` is complete.** The rename out of `IDEA` is the last write of that folder's creation. Anything the folder needs already exists before the name changes.
+- **I2 - The record is never rewritten.** Everything already written is append-only: corrections are new lines, never edits. Old folders, old reviews, old `graphpoints.csv` rows stay exactly as they were.
+- **I3 - A run writes only where it is allowed to.** See `## What may be written`.
+
+Work - no run may skip:
+
+- **I4 - The book comes first.** Every `PENDING` folder is re-read against the candles since placement; every terminal folder gets its `review.md`, its `recap.md`, and its `[result]` when the folder carries a `%`. A live review is available at any moment on request, and writes no new folder.
+- **I5 - The chart is read, deeply.** A ticket rests on a chart that was actually read: history rows in `graphpoints.csv`, a forecast, and the geometry behind the numbers. No ticket from a headline, a hunch or a screenshot you did not look at.
+- **I6 - The past is read.** Past `recap.md` and `review.md`, past forecasts against the `outcome_candles.csv` that followed, all normalised to the R-multiple so they are comparable across leverage and equity.
+- **I7 - Sources are browsed and cited.** Research filed into the five classes; every claim carries a URL; nothing invented; nothing adjusted after the fact to match the market.
+- **I8 - The manual is read.** All five instruction files in this directory at least once per run: `SKILL.md`, `strategies.md`, `sources.md`, `record-format.md`, `available-orders.md`. Order and repetition free. `reference/*.csv` is data, not instruction - it is not part of this obligation.
+- **I9 - The ticket stands on the manual.** Its strategy is named from `strategies.md`, its order type exists in `available-orders.md`, its chart marks come from `record-format.md`, and its `[size]` is a real block with `pct_equity`, `leverage` and `margin_mode`.
+- **I10 - A run may propose nothing.** Proposing nothing is a recordable outcome, not a failure.
+
+## What may be written
+
+A run may write:
+
+- a new folder under `trades/`, created as `IDEA` and renamed last;
+- inside a `PENDING` folder: an appended `[[revision]]` block, `outcome_candles.csv`, an appended `research_log.txt`;
+- inside a terminal folder: `outcome_candles.csv`, `review.md`, `recap.md`, and the `[result]` block once;
+- `registry/` - `traders_top10.json` and an appended line in `audit.log`;
+- the reply.
+
+A run may never write:
+
+- anything in `agent/trading-manual/` - including `reference/*.csv`. The manual is read, never edited; if a rule is wrong, say so in the reply and a human edits it;
+- `README.md`, `agent/system_prompt.md`;
+- anything in a ticket above the append-only marker of `trade.toml`: the forecast, `[size]`, `[exit]`, `[schedule]`;
+- `graphpoints.csv` history rows, `chart_source.png`, `chart.svg`, `chart_prediction.svg`;
+- `[result]` once it exists;
+- git history: no force-push, no rebase of published commits, no editing of an old commit's content.
+
+## Toolbox
+
+These are the instruments a run pulls on as the goal needs them. They are not steps, and there is no order.
+
+### Book review
 
 Reads: every `PENDING` folder in `trades/`. Writes: `outcome_candles.csv`, the folder status, and on terminal folders `review.md`, `recap.md` and the `[result]` block.
 
@@ -40,11 +70,11 @@ First thing every run, before the user's chart is read. For every live folder, f
 
 Every terminal folder gets `review.md` and `recap.md` in the same run, and a v2 folder that carries a `%` gets its `[result]` written in that same pass. No folder expires because it is old; it expires because the forecast was refuted, and the reason must name the level or the print that refuted it. "not going well" is not a reason; "the 452 shelf the forecast leaned on broke at 14:00Z" is. The levels walked are the plan as amended by the `APPLIED` revisions on the ticket; the grading rules and the `[result]` are in `record-format.md`.
 
-### 0a. Live review
+### Live review
 
-The user may ask about the open trades at **any** time - not only at the start of a run. "what do I do with my positions", "should I move my stop", "review what is open": that is this stage, and it runs on its own.
+The user may ask about the open trades at **any** time - not only at the start of a run. "what do I do with my positions", "should I move my stop", "review what is open": that is this review, and it runs on its own.
 
-Reads: every `PENDING` folder - `trade.toml` together with the revision chain already applied to it - against the candles since placement. Writes: `outcome_candles.csv` in the folder, a `[[revision]]` block on the ticket, and the narrative in `docs/runs/<ts>/book_review.md`.
+Reads: every `PENDING` folder - `trade.toml` together with the revision chain already applied to it - against the candles since placement. Writes: `outcome_candles.csv` in the folder and a `[[revision]]` block on the ticket.
 
 In the reply, per live folder, one line per position and then the recommendation:
 
@@ -53,47 +83,49 @@ PENDING_2026-11-24T0938Z_ZECUSDT  SHORT 2.0 % @ 10x   entry 738.9  now 726.0  (+
   → partial_exit 40 % at market, then sl → 738.9 (breakeven).   [APPLIED → [[revision]]]
 ```
 
-- The justification rule is stage 0's and applies unchanged: **name the level or the print** that justifies the change. "it's not going well" is not a reason; "the 452 shelf the forecast leaned on broke at 14:00Z" is.
+- The justification rule is the book review's and applies unchanged: **name the level or the print** that justifies the change. "it's not going well" is not a reason; "the 452 shelf the forecast leaned on broke at 14:00Z" is.
 - A proposal the user has not executed is written with `state = "PROPOSED"`, and the folder stays `PENDING` - grading ignores a proposed revision. Only an `APPLIED` revision changes how the folder is graded.
-- The review itself is narrative in `docs/runs/<ts>/book_review.md`, alongside what stage 0 did to the book. A live review writes **no new ticket folder** and **no manifest**: it amends the folders that already exist.
+- The narrative of the review goes in the reply, alongside what the book review did to the live folders. A live review writes **no new ticket folder**: it amends the folders that already exist.
 - **The possible actions are not a closed list.** Exit now, partial exit, move TP, move SL, tighten the trailing, cancel the resting entry, replace it, change the leverage or the margin mode, add, reduce, set breakeven, hedge, flip, convert to an OCO, extend the expiry - those are examples and only examples, and any combination of them, in any number, at any time, is a proposal too. The record accepts any action string; a change you cannot find a name for is still a proposal.
 - `do_nothing` is a recordable proposal, with the level or the print that justifies holding, so that "held" is distinguishable from "forgot".
 
 The block, its five fields and how a `[[revision]]` is graded are in `record-format.md`.
 
-### 0b. Trader registry
+### Trader registry
 
-Reads: `registry/traders_top10.json`, `registry/audit.log`, `./reference/trades_100pct_nolosspct.csv`. Writes: nothing.
+Reads: `registry/traders_top10.json`, `registry/audit.log`, `./reference/trades_100pct_nolosspct.csv`. Writes: `registry/traders_top10.json`, and one appended line in `registry/audit.log`.
 
-Reference only. `registry/traders_top10.json` ranks a win-rate selected cohort by `closed_trades x win_rate x cumulated_pct`; `registry/audit.log` is the dated record of each ranking. The cohort rows in `./reference/trades_100pct_nolosspct.csv` were selected on a 100% win rate, so they show what worked and cannot show what fails. Read it if it helps. Nothing requires refreshing it, and no number in it decides anything.
+A **watchlist, not a signal.** No wallet in the registry votes on a trade: size, leverage, strategy and every ticket decision come from the chart and this manual.
 
-### 1a. Discovery
+The registry is a **prefiltered, zero-loss cohort**: addresses with no losing closed position in the window. A refresh:
 
-Only in a `DISCOVERY` run, or the discovery half of a `BOTH` run. Reads: nothing yet. Writes: `docs/runs/<ts>/discovery.md`, the raw JSON into `docs/runs/<ts>/data/`, and the rendered PNGs into `docs/runs/<ts>/render/`.
+- **window** - the trailing month: today's date minus one month, never a calendar bucket;
+- **prefilter** - keep only addresses with zero losing closed positions in that window;
+- **rank** - by closed-trade count, descending (not pnl, not a blended score);
+- **venue** - Aster. A Hyperliquid address is a different venue from the one this protocol trades and is never mixed into the Aster ranking;
+- **record** - `registry/audit.log` takes one appended line per refresh: timestamp, endpoint, window, rows, addresses. It is append-only, so a correction is a new line and never an edit.
 
-A run's record lives in `docs/runs/<YYYY-MM-DDTHHMMZ>/`:
+The file states the date it was pulled and the window it covers. Its claim decays - that is why it is refreshed, and why no number in it decides anything.
 
-```
-manifest.toml      the run: equity, tickets, candidates, groups   (written in stage 4)
-discovery.md       rounds, filters, survivors - narrative only
-book_review.md     what stage 0 and stage 0a did to the live folders
-data/              the raw JSON as fetched: tickers, klines, funding, OI
-render/            the PNGs that were looked at, and the script that made them
-```
+`./reference/trades_100pct_nolosspct.csv` is the prefiltered cohort dump the registry was built from (4064 rows, 33 addresses). Its provenance is Hyperliquid fills, not Aster - it is a historical reference, not the Aster ranking. Read the digest, `registry/traders_top10.json`, not the dump.
+
+### Discovery
+
+Only in a `DISCOVERY` run, or the discovery half of a `BOTH` run. Reads: nothing yet. Writes: nothing to the repo - fetching, rendering and reading are ephemeral, only the folder a ticket produces survives.
 
 Five steps, in this order:
 
 1. **Search rounds.** Broad fetch first, then a shortlist. Round 1 is typically the all-symbol ticker; round 2 is the klines of the shortlist. Every call is logged in `research_log.txt`: timestamp, URL, status.
-2. **Filter.** A survivor must be filterable on something the later stages can speak to: geometry, funding or open interest, a scheduled catalyst, a liquidation shelf.
+2. **Filter.** A survivor must be filterable on something the chart reading, the research and the decision can speak to: geometry, funding or open interest, a scheduled catalyst, a liquidation shelf.
 3. **Render.** Render from the fetched klines and look at the PNG. A folder is started for a survivor only after it survives.
 4. **Delete the rest.** A symbol that does not survive never gets a folder. Nothing is ever left in `IDEA` - `IDEA` means only that a run is working on that folder.
-5. **Record.** `discovery.md` is the narrative: the rounds, the filters and their thresholds, the survivors and their one-line case. The rejections, with the number that killed each one, live in the manifest's `[[candidate]]` - never in both files.
+5. **Record.** The rounds, the filters and their thresholds, the survivors and their one-line case go into the `research_log.txt` of each folder that survives. A symbol that does not survive never gets a folder.
 
 `research_log.txt` is the one fetch ledger, and it carries a status column for anything fetched. There is no second `fetch_log.txt`.
 
-### 1b. Chart reading
+### Chart reading
 
-Reads: the user's attachment when there is one, the survivors of 1a when there are any. Writes: a folder per survivor, `graphpoints.csv` history rows, `chart.svg`, `chart_source.png` where the mode allows, `research_log.txt`, `decision_tree.dot`.
+Reads: the user's attachment when there is one, the survivors of the discovery search when there are any. Writes: a folder per survivor, `graphpoints.csv` history rows, `chart.svg`, `chart_source.png` where the mode allows, `research_log.txt`, `decision_tree.dot`.
 
 Start the folder with a plain copy of the template:
 
@@ -101,9 +133,9 @@ Start the folder with a plain copy of the template:
 cp -r trades/_template "trades/IDEA_$(date -u +%Y-%m-%dT%H%MZ)_SYMBOL"
 ```
 
-Replace `SYMBOL` with the uppercase symbol; the template holds the four IDEA files and there is no placeholder to substitute. Side, type, price and `place_at` are decided in stage 4.
+Replace `SYMBOL` with the uppercase symbol; the template holds the four IDEA files and there is no placeholder to substitute. Side, type, price and `place_at` are decided in the decision pass.
 
-**Two evidence modes.** The run states its mode in the manifest: `USER_CHART`, `DISCOVERY`, or `BOTH` - a user chart for one symbol, discovery for the others. The mode is per run; the rule is per source.
+**Two evidence modes.** The run states its mode in `research_log.txt`: `USER_CHART`, `DISCOVERY`, or `BOTH` - a user chart for one symbol, discovery for the others. The mode is per run; the rule is per source.
 
 **`USER_CHART` - the user supplied the image.** The image is the ground truth, read with your own vision and nothing else.
 - No pixel sampling, no axis calibration, no tracing candles in code, no cropping, no pre-processing: the image is already in your context, and code does not replace your read.
@@ -118,9 +150,9 @@ Replace `SYMBOL` with the uppercase symbol; the template holds the four IDEA fil
 
 Under either mode: several images mean numbered variants, `chart2.svg`, `graphpoints2.csv`, `chart_prediction2.svg`. Note the data source and timeframe the chart shows in `research_log.txt`, and the model / prompt identity of this run in `decision_tree.dot`. Never invent a number - every price, percentage and level you write down is read off the image in `USER_CHART`, or fetched and logged in `DISCOVERY`.
 
-`graphpoints.csv` holds the history rows now; the forecast rows are appended in stage 4, and `chart_prediction.svg` is drawn in stage 5.
+`graphpoints.csv` holds the history rows now; the forecast rows are appended in the decision pass, and `chart_prediction.svg` is drawn for the prediction chart.
 
-### 2. Research
+### Research
 
 Reads: the chart reading, `sources.md`. Writes: `research_log.txt`.
 
@@ -134,7 +166,7 @@ Classify everything you find into five classes. The classes are a filing system 
 
 `./sources.md` is where to look. Everything found goes in `research_log.txt` with its class, a timestamp, a link and, for anything fetched, the HTTP status; what could not be found is logged too. A scheduled print inside a ticket's life, or the absence of one, is a fact for the decision.
 
-### 3. Learning pass
+### Learning pass
 
 Reads: past `recap.md` and `review.md`, past `graphpoints.csv` and `outcome_candles.csv`, past `trade.toml`, `./strategies.md`, the cohort CSV in `./reference/`. Writes: `research_log.txt`.
 
@@ -148,26 +180,24 @@ Read the last `recap.md` and `review.md` files, especially on the same symbol or
 
 What the record shows is evidence with a sample size attached. It is never a rule and never a gate; a bucket of four trades is an anecdote and you say so in `research_log.txt`.
 
-### 4. Decision
+### Decision
 
-Reads: everything above. Writes: the forecast rows of `graphpoints.csv`, `trade.toml`, `decision_tree.dot`, and the run manifest `docs/runs/<ts>/manifest.toml`.
+Reads: everything above. Writes: the forecast rows of `graphpoints.csv`, `trade.toml`, `decision_tree.dot`.
 
 Decide the ticket: side, order type, entry, TP, SL, size and strategy. There are no rules for this decision - no preferred side, distance, order type or book shape or strategy.
 But the strategy should fall into at least one of the strategies in `./strategies.md` because those are the approved strategies of the fund and must be specified exactly.
 
-**One folder = one ticket = one entry, one TP, one SL, one size.** A structure that needs several entries - a ladder, a two-sided pair - is **several folders that share a `group`**. `group` is a plain label on the ticket, repeated in the manifest; it never changes a price, a level or a size. Which setups want a group is `strategies.md`'s business.
+**One folder = one ticket = one entry, one TP, one SL, one size.** A structure that needs several entries - a ladder, a two-sided pair - is **several folders that share a `group`**. `group` is a plain label on the ticket; it never changes a price, a level or a size. Which setups want a group is `strategies.md`'s business.
 
-**Multiple trades is the default posture, not a licence.** Propose **every** ticket that survives. Do not stop at the best one and do not rank them against each other. A run that proposes exactly one states in the manifest why the others died - the `[[candidate]]` list is where that answer already lives. "I found the best one" is not a reason: the record is a sample, and a sample of one per run is the smallest possible sample.
+**Multiple trades is the default posture, not a licence.** Propose **every** ticket that survives. Do not stop at the best one and do not rank them against each other. "I found the best one" is not a reason: the record is a sample, and a sample of one per run is the smallest possible sample.
 
-**The preflight comes before the ticket is written.** Run the three venue checks in `record-format.md` ("The preflight before a ticket is written"): first the account state the `E` is read from, then the symbol's own limits. There is no fourth check - no per-ticket cap, no aggregate cap, no range on the size and none on the leverage - and no number of that kind may be invented here. A candidate that fails a venue check is not a ticket: it becomes a `[[candidate]]` in the manifest with the failing number.
+**The preflight comes before the ticket is written.** Run the three venue checks in `record-format.md` ("The preflight before a ticket is written"): first the account state the `E` is read from, then the symbol's own limits. There is no fourth check - no per-ticket cap, no aggregate cap, no range on the size and none on the leverage - and no number of that kind may be invented here. A candidate that fails a venue check is not a ticket: it is dropped, and the failing number is named in the reply.
 
-**Stage 4 writes the manifest, and only stage 4 writes it.** `docs/runs/<YYYY-MM-DDTHHMMZ>/manifest.toml`: `schema`, `run`, `mode`, `equity_usdt`, `live_before`, `unledgered`, `account_unknown`, `proposed`; one `[[ticket]]` per folder the run proposes; one `[[candidate]]` per **shortlisted** symbol dropped, with the number that killed it; and `[exposure]` totals, which are arithmetic - they **state** exposure, they enforce nothing. `[[candidate]]` is bounded to the shortlist, the symbols data was actually fetched for: never the ticker sweep of round 1. A run that proposes nothing is a recordable outcome - a manifest with no `[[ticket]]` and the shortlist's reasons. The manifest is never rewritten afterwards; stage 5 only renames the folder.
-
-### 5. Prediction chart and reply
+### Prediction chart and reply
 
 Reads: `graphpoints.csv`, `trade.toml`. Writes: `chart_prediction.svg`, the folder rename, the reply.
 
-Draw `chart_prediction.svg` from `graphpoints.csv` and `trade.toml`, exactly as `record-format.md` describes the colours and the marks. Then rename each folder you are proposing `IDEA` -> `PENDING` as its last write, so a `PENDING` folder is always complete. A folder you are not proposing is deleted. Stage 5 only renames: it does not touch the manifest.
+Draw `chart_prediction.svg` from `graphpoints.csv` and `trade.toml`, exactly as `record-format.md` describes the colours and the marks. Then rename each folder you are proposing `IDEA` -> `PENDING` as its last write, so a `PENDING` folder is always complete. A folder you are not proposing is deleted. Only the rename happens here: nothing else in the folder is touched.
 
 The reply is one block per ticket as `Output` below, and the path of every folder this run proposes.
 

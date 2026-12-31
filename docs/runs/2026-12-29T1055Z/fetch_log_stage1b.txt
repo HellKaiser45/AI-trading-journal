@@ -1,7 +1,0 @@
-2026-12-29T11:02:35.832376Z GET https://fapi.asterdex.com/fapi/v1/fundingRate?symbol=ANTUSDT&limit=40 -> ant_fundingRate.json OK
-2026-12-29T11:02:36.096345Z GET https://fapi.asterdex.com/fapi/v1/premiumIndex?symbol=ZECUSDT -> prem_ZECUSDT.json OK
-2026-12-29T11:02:36.346875Z GET https://fapi.binance.com/futures/data/openInterestHist?symbol=BTCUSDT&period=1h&limit=16 -> btc_bin_oi.json OK
-2026-12-29T11:02:36.611594Z GET https://fapi.binance.com/futures/data/topLongShortPositionRatio?symbol=BTCUSDT&period=1h&limit=12 -> btc_bin_top.json OK
-2026-12-29T11:02:36.861444Z GET https://fapi.binance.com/futures/data/takerlongshortRatio?symbol=BTCUSDT&period=1h&limit=12 -> btc_bin_taker.json OK
-2026-12-29T11:02:37.108756Z GET https://fapi.binance.com/futures/data/openInterestHist?symbol=ANTUSDT&period=1h&limit=8 -> ant_bin_oi.json OK
-2026-12-29T11:02:37.351659Z GET https://api.llama.fi/unlocks -> FAIL HTTP Error 404: Not Found

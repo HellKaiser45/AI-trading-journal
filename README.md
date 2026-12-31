@@ -4,7 +4,7 @@ A trading journal where an AI reads a chart — one you screenshot, or one it re
 
 The tickets are intended to be placed manually by you on Aster USDⓈ-M perpetual futures, through the Aster Pro web interface. The journal itself never sends an order: it reads the account state only to size a ticket and to check the venue's own limits, records each ticket in a folder, and grades it on paper against real market candles. Nothing here is financial advice, and the recorded percentages are a paper record, not a proven track record.
 
-This README is only an introduction. `agent/trading-manual/SKILL.md` is the source of truth for the pipeline, `agent/trading-manual/record-format.md` is the source of truth for the shape of the record, and `agent/trading-manual/available-orders.md` is the statement of the venue and of what it can take.
+This README is only an introduction. `agent/trading-manual/SKILL.md` is the source of truth for what a run must do, `agent/trading-manual/record-format.md` is the source of truth for the shape of the record, and `agent/trading-manual/available-orders.md` is the statement of the venue and of what it can take.
 
 ![How it works](docs/assets/hero-flow.svg)
 
@@ -138,24 +138,23 @@ Then it has to say so: give a zone rather than a single number, or admit it cann
 <details>
 <summary>For developers and the curious</summary>
 
-The AI works through the same stages every time, in the same order:
+A run is not a fixed sequence of steps. It works towards one goal - find trades worth placing on Aster, write each one as a ticket folder, and leave the book true - and it meets a short list of obligations on the way, in whatever order the work needs:
 
-0. Book review: look at every live folder, compare what the price did against the forecast, and act on it; a folder that ends this way gets its outcome written into its ticket.
-0a. Live review: the stage behind "what do I do with my open trades". It re-reads each live position against its forecast and either applies a change to the ticket or parks the proposal unapplied. It writes no new folder and no new run manifest.
-0b. Trader registry: reference only. The record of top traders is there to read, and nothing in it decides anything.
-1a. Discovery: only when the run is finding its own trades — the search rounds, the shortlist, the filter, the render, and the reasons the rest were dropped.
-1b. Chart reading: read the chart (yours, or the one rendered in 1a) and write the reading down; a folder is started for a survivor, and nothing is left behind in `IDEA`.
-2. Research: research the chart with the five research classes, logging everything found.
-3. Learning pass: read what the record shows — past recaps and reviews, forecast against outcome — opening `trade.toml` before any folder name, because the `%` means one thing on an old folder and another on a new one.
-4. Decision: the ticket — side, order type, entry, take-profit, stop-loss, size and leverage — the venue checks that come before it is written, and the run manifest.
-5. Prediction chart and reply: the forecast is drawn on the second chart, the folder is renamed to `PENDING` last, and the reply is one block per ticket.
+- The book comes first: every live folder is re-read against what the price did since it was placed, and every closed folder gets its review and recap.
+- The chart is read, not guessed at: a ticket rests on a chart that was actually looked at and a forecast written down.
+- The past is read: what earlier folders got right and wrong, compared in R-multiples so leverage and equity do not distort it.
+- Sources are browsed and cited: every claim has a link behind it.
+- The manual is read: the five instruction files in the manual must be read at least once per run.
+- A run may propose nothing at all - that is a complete run.
 
-A run also leaves a record of itself in `docs/runs/<timestamp>/`: `manifest.toml` with the equity reading, the tickets this run proposed and the candidates it dropped, `discovery.md` with the narrative of the search, `book_review.md` with what stages 0 and 0a did to the live folders, `data/` with the raw market data as fetched, and `render/` with the chart images the run looked at. The manifest also totals the run's exposure — the sizes and the losses at the stop — as arithmetic: it states the exposure, it enforces nothing, and there is nothing to fail. Older folders under `docs/runs/` predate this shape and are left as they are.
+Two moments are worth naming. **Book review** is what happens to the folders already in `trades/`. **Live review** is what happens when you ask "what do I do with my open trades": it re-reads each live position against its forecast and either applies a change to the ticket or parks the proposal unapplied, and it writes no new folder.
+
+A run's record is its ticket folders: nothing else is written. The live folders under `trades/` are what the next run reads.
 
 A trade folder holds nine files: `chart.svg`, `graphpoints.csv`, `chart_prediction.svg`, `research_log.txt`, `decision_tree.dot`, `trade.toml`, `outcome_candles.csv`, `review.md` and `recap.md`. It may also carry the optional `chart_source.png`: your original screenshot in the screenshot mode, or the exact image the run looked at in the discovery mode, preserved byte-for-byte. `review.md` and `recap.md` are free-form reflection, not forms. Older folders that predate a change may be missing a file or two.
 
-- `agent/trading-manual/SKILL.md` is the operating manual. It is the spine; the reference files it names are read at the stage that names them.
-- `agent/trading-manual/record-format.md` is the shape of the record: the files per stage, the naming grammar, the statuses, `trade.toml` and the revision log.
+- `agent/trading-manual/SKILL.md` is the operating manual. It is the spine; the reference files it names are read during the run.
+- `agent/trading-manual/record-format.md` is the shape of the record: the files a folder holds, the naming grammar, the statuses, `trade.toml` and the revision log.
 - `agent/trading-manual/available-orders.md` is the venue (Aster USDⓈ-M perpetual futures, through Aster Pro web) and the orders it can take.
 - `agent/system_prompt.md` sets out the analyst's stance. It is optional, and only shapes tone and scepticism.
 

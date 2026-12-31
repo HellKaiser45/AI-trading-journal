@@ -20,3 +20,4 @@
 2026-12-25T20:16:36Z top 0x2ce71bafdbfe3789344ebd37affc0c2869b1cc8b n=94 score=26201.19
 2026-12-25T20:16:36Z top 0x9824ea5b68c7a21881beea702e82f2d4cf13be68 n=114 score=17314.18
 2026-12-25T20:16:36Z top 0xd0e3ffa906d807dd724f1b2c68efd45d33d01a40 n=117 score=14207.80
+2026-12-29T120000Z correction src=cohort_100pct.csv is agent/trading-manual/reference/trades_100pct_nolosspct.csv (prefiltered 0-loss cohort; 4064 rows, 33 addresses)

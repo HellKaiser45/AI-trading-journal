@@ -1,7 +1,7 @@
 # Record format reference
 
 The shape of the record only, never a rule about the trade. Read it when you create the
-trade folder and write the chart reading down, and again whenever a stage has to
+trade folder and write the chart reading down, and again whenever a run has to
 grade, rename or close a folder.
 
 Two ticket shapes live in `trades/`. The **v1** ticket is the shape of the 115 folders already
@@ -12,18 +12,18 @@ carries no `[result]`. Old folders are never rewritten: the v1 era stays exactly
 
 ## Folder contents
 
-One folder per trade, named by the grammar below. A folder's files depend on its stage:
+One folder per trade, named by the grammar below. A folder's files depend on where it is in its life:
 
 | File | What it is | Present at |
 | --- | --- | --- |
 | `chart_source.png` | Optional, strongly recommended: the user's original screenshot, preserved byte-for-byte; when present it is the ground truth the reconstruction was drawn from. | IDEA onward |
 | `chart.svg` | SVG replica of each chart image, original series in blue. | IDEA onward |
-| `graphpoints.csv` | `timestamp,close_price`, UTC. Rows up to the folder time are read off the chart; rows after it are the forecast path, appended in stage 4 - the close path only, never a candle. | IDEA onward |
+| `graphpoints.csv` | `timestamp,close_price`, UTC. Rows up to the folder time are read off the chart; rows after it are the forecast path, appended in the decision - the close path only, never a candle. | IDEA onward |
 | `research_log.txt` | Dated findings that bear on the forecast, with links and classes; what could not be found. Carries a status column for anything fetched. Append-only. | IDEA onward |
 | `decision_tree.dot` | Free-form reasoning record (Graphviz). | IDEA onward |
-| `chart_prediction.svg` | The chart completed with the forecast: history blue, prediction orange/magenta from a "now" line, entry yellow, TP green, SL red, support bands light green, resistance bands light red, invalidation dashed grey. Drawn in stage 5. | PENDING onward |
-| `trade.toml` | The ticket. Written in stage 4, amended in place only by appending a `[[revision]]` block, and closed by stage 0 with a `[result]` block when the folder carries a `%` (a bare `EXPIRED` gets none). | PENDING onward |
-| `outcome_candles.csv` | The candles walked to grade or monitor the ticket (the venue's OHLC candles with a `time` column, UTC). Written at each stage 0 read, required on terminal folders. | PENDING onward |
+| `chart_prediction.svg` | The chart completed with the forecast: history blue, prediction orange/magenta from a "now" line, entry yellow, TP green, SL red, support bands light green, resistance bands light red, invalidation dashed grey. Drawn last, after the ticket. | PENDING onward |
+| `trade.toml` | The ticket. Written at the decision, amended in place only by appending a `[[revision]]` block, and closed by the book review with a `[result]` block when the folder carries a `%` (a bare `EXPIRED` gets none). | PENDING onward |
+| `outcome_candles.csv` | The candles walked to grade or monitor the ticket (the venue's OHLC candles with a `time` column, UTC). Written at each book review, required on terminal folders. | PENDING onward |
 | `review.md` | What happened to this ticket. Free-form, no template. | terminal only |
 | `recap.md` | The reflection. Free-form, no template. | terminal only |
 
@@ -33,7 +33,7 @@ other file. `chart_source.png` is the one optional extra: not in the template, c
 unchanged from the user's attachment, and optional in the contract below - it is neither
 required nor an error.
 
-The folder also records, inside the existing stage files: the **data source and timeframe**
+The folder also records, inside the existing files: the **data source and timeframe**
 the chart shows (in `research_log.txt`, with the class and link of anything fetched) and the
 **model / prompt identity** of the run that produced the reading (in `decision_tree.dot`).
 
@@ -43,7 +43,7 @@ the chart shows (in `research_log.txt`, with the class and link of anything fetc
 timestamp. `research-logs/` run folders from research tools are git-ignored and must not be
 relied on. It is the one fetch ledger: there is no second `fetch_log.txt`.
 
-## Per-stage file contract
+## The file contract per folder state
 
 - `IDEA`: the four files `trades/_template/` holds - `chart.svg`, `graphpoints.csv`,
   `research_log.txt`, `decision_tree.dot` (`chart_source.png` is allowed, never required).
@@ -91,8 +91,8 @@ There is no `OPEN` state. A filled position and a resting order are both `PENDIN
 
 ```
 IDEA    -> PENDING -> WIN+x% | LOSS-x%
-PENDING -> EXPIRED                    (stage 0: the resting order was pulled)
-PENDING -> EXPIRED+x% | EXPIRED-x%    (stage 0: the position was closed at market)
+PENDING -> EXPIRED                    (the book review: the resting order was pulled)
+PENDING -> EXPIRED+x% | EXPIRED-x%    (the book review: the position was closed at market)
 ```
 
 A partial exit adds no status. A trade that was partially closed and is now finished is still a
@@ -100,7 +100,7 @@ A partial exit adds no status. A trade that was partially closed and is now fini
 
 ## The numbers in a ticket
 
-Defined once, used everywhere in this file and in the stages:
+Defined once, used everywhere in this file and in the manual:
 
 ```
 E   account equity in USDT, read from the venue at decision time   (never invented)
@@ -191,7 +191,7 @@ The allowed fields are exactly these and nothing else - do not add a field:
 | Field | Required | What it holds |
 | --- | --- | --- |
 | `place_at` | required | the moment the ticket was given to the user |
-| `expire_at` | optional | the moment the idea is dead and a resting order is pulled; when it is written down, stage 0 respects it |
+| `expire_at` | optional | the moment the idea is dead and a resting order is pulled; when it is written down, the book review respects it |
 
 **`[[revision]]`** - append-only, one block per live change. See "Live changes: the revision log".
 
@@ -205,7 +205,7 @@ The allowed fields are exactly these and nothing else - do not add a field:
 | `[revision.detail]` | required | any keys at all - the numbers the user types on the venue |
 
 **`[result]`** - required on a terminal v2 folder that carries a `%` (`WIN`, `LOSS`, `EXPIRED±%`),
-written by stage 0. A bare `EXPIRED` has none. See "`[result]`: the outcome, machine-readable".
+written by the book review. A bare `EXPIRED` has none. See "`[result]`: the outcome, machine-readable".
 
 | Field | Required | What it holds |
 | --- | --- | --- |
@@ -283,7 +283,7 @@ why    = "40 % banked - stop to breakeven removes the risk"
 [revision.detail]
 sl = 738.9
 
-[result]                        # REQUIRED on a terminal v2 folder that carries a %, written by stage 0
+[result]                        # REQUIRED on a terminal v2 folder that carries a %, written by the book review
 equity_pct = 0.67               # the number in the folder name, restated, signed, realized
 price_pct  = 4.59               # so v1 and v2 stay comparable (entry -> last exit)
 r_multiple = 0.75               # equity_pct / planned_risk_pct
@@ -347,7 +347,7 @@ percent in a folder name".
 - `[exit]` is the **plan as written**. A stop that was moved is a `[[revision]]`, never an edit of
   `sl` - the plan stays readable forever, and the difference between plan and outcome is the
   lesson.
-- `[[revision]]` and `[result]` are **append-only**: no stage ever rewrites one.
+- `[[revision]]` and `[result]` are **append-only**: nothing ever rewrites one.
 - Notes that belong to a pair of trades, or to an old cancel moment, live in `decision_tree.dot`,
   not in `trade.toml`.
 
@@ -377,7 +377,7 @@ percent in a folder name".
 
 ## The preflight before a ticket is written
 
-Run in stage 4, before the folder is renamed out of `IDEA`. Three checks, all of them **venue
+Run before a folder is renamed out of `IDEA`. Three checks, all of them **venue
 facts**, and the ticket is not written unless all three pass. There is no fourth check: v2 applies
 no risk cap.
 
@@ -385,24 +385,22 @@ no risk cap.
    on the venue. This is not a guardrail - `E` is read from here and every number in "The numbers
    in a ticket" depends on it, and the record is not the book: an order placed outside the journal
    is invisible to it (the page signs with a session signer, the MCP with an API key - same
-   account, different client id). Record the count of what the record does not know about in the
-   manifest.
+   account, different client id). Say the count in the reply.
 1. `notional >= MIN_NOTIONAL` for the symbol, read from `exchangeInfo`.
 2. `quantity` rounded to `stepSize`, and `>= minQty`.
 3. `leverage <=` the symbol's maximum, read from `exchangeInfo`.
 
-If a candidate fails one of them it is not a ticket: it becomes a `[[candidate]]` in the run
-manifest **with the failing number** - "notional 4.20 USDT below MIN_NOTIONAL 5", not "too small".
+If a candidate fails one of them it is not a ticket, and the reply says which check failed **and
+the number** - "notional 4.20 USDT below MIN_NOTIONAL 5", not "too small".
 
 **What v2 deliberately does not check.** No per-ticket loss cap, no aggregate exposure cap, no `s`
 range, no `L` range. If a run finds itself wanting to refuse a ticket because the position is
-"too big", that is not this protocol - write the ticket and let the user decide. The manifest
-still totals `sum_pct_equity` and `sum_loss_at_stop_pct` so the exposure is **stated**; it is
-never **enforced**. There is no budget to fail, no verdict for a ticket that would have exceeded
-one, and no rule that a ticket may be trimmed to fit - because there is nothing to fit.
+"too big", that is not this protocol - write the ticket and let the user decide. There is no
+budget to fail, no verdict for a ticket that would have exceeded one, and no rule that a ticket
+may be trimmed to fit - because there is nothing to fit.
 
 **An `unledgered` v1 folder.** A v1 `PENDING` folder has no `[size]` and cannot be expressed in
-equity %; the run names it in the manifest under `unledgered` so the exposure is declared rather
+equity %; the run names it in the reply so the exposure is declared rather
 than ignored. (There are 0 `PENDING` folders today.) It is never written as `pct_equity = 100`,
 which would misstate history.
 
@@ -411,10 +409,10 @@ which would misstate history.
 `[result]` is **required on a terminal v2 folder that carries a `%`** - that is `WIN`, `LOSS` and
 `EXPIRED±%`. A bare `EXPIRED` carries **no `[result]`**: it never filled, so it has no fill price,
 no `equity_pct` and no `%` to record - its story lives in `review.md` and the `[[revision]]` log.
-Stage 0 writes `[result]` when it closes a v2 folder that carries a `%`.
-It is not decoration: it is the only machine-readable outcome in the record (before it, stage 3
-read prose out of `review.md`), and it is what the v1/v2 bridge reads instead of parsing a
-filename.
+The book review writes `[result]` when it closes a v2 folder that carries a `%`.
+It is not decoration: it is the only machine-readable outcome in the record (before it, the
+learning pass read prose out of `review.md`), and it is what the v1/v2 bridge reads instead of
+parsing a filename.
 
 - `equity_pct` is the realised equity %, signed, and it is the number restated in the folder name.
 - `price_pct` is the price move from entry to the **last** exit, so a v2 folder can still be read
@@ -495,8 +493,7 @@ the number of tickets in a run, and nothing caps exposure either; the only thing
 is how many candidates survive its own filters.
 
 - `group` is a plain string. Two folders share a value to mean they are one idea; it is written in
-  `trade.toml` (so a folder is readable on its own) and repeated in the manifest for the run-level
-  view.
+  `trade.toml` (so a folder is readable on its own).
 - Tickets in a group are expected to share the `sl` they were reasoned with; if one leg is
   stopped, the group is re-read in the same run.
 - A `group` never changes a price, a level or a size. It is a label.
@@ -522,9 +519,9 @@ fills in `[result]`.
 
 ## Live changes: the revision log
 
-The user may ask, at any time and outside any run, what to do with an open trade. Stage 0a
+The user may ask, at any time and outside any run, what to do with an open trade. The live review
 answers it, and `[[revision]]` is how the answer is recorded. Modifying a live ticket is a
-first-class right of the pipeline, not an exception.
+first-class right of the protocol, not an exception.
 
 ### The block
 
@@ -615,8 +612,8 @@ needing no `s` and no `L` to exist at all. A v1 and a v2 folder can carry a byte
 shape (`WIN+5.01%_...`) with two different meanings.
 
 **Open `trade.toml` first.** The folder name alone is not a comparable unit, and `ls | grep |
-sort` will happily add the two units together. Any aggregate that crosses versions - in stage 3,
-in a README table, in `registry/` - **must open `trade.toml` first** and read `schema`. (Verified
+sort` will happily add the two units together. Any aggregate that crosses versions - in the
+learning pass, in a README table, in `registry/` - **must open `trade.toml` first** and read `schema`. (Verified
 so that this is safe: 0 of the 115 tickets contain any of `size`, `sizing`, `leverage`,
 `pct_equity` or `group`.)
 
@@ -660,33 +657,16 @@ why, where it diverged, and the lesson.
 
 Write the numbers that were measured, not a form filled in.
 
-## The stages that write the record
+## What writes what
 
-The order is fixed and not reorderable:
-
-```
-0   Book review        terminal folders: outcome_candles, status, review.md, recap.md,
-                       [result] when the folder carries a %
-0a  Live review        PENDING folders: outcome_candles.csv, re-read against the forecast,
-                       propose or park [[revision]]s
-0b  Trader registry    reference only
-1a  Discovery          DISCOVERY | USER_CHART | BOTH  ->  docs/runs/<ts>/discovery.md + data/
-1b  Chart reading      folder per survivor, graphpoints.csv, chart.svg
-2   Research           5 classes  ->  research_log.txt
-3   Learning pass      normalised to the R-multiple, trade.toml read before any name
-4   Decision           ticket + [size] + the preflight + the run manifest
-5   Prediction chart   chart_prediction.svg, then rename IDEA -> PENDING (the last write)
-```
-
-- **0a is the stage that makes the revision log work without a new status.** It is the only stage
-  that amends a live ticket - it appends `[[revision]]` blocks, while stage 0 reads a `PENDING`
-  folder and may close it but never amends its ticket - and 0a writes no new ticket folder and no
-  manifest.
-- **0 writes `[result]`** onto the terminal folder that carries a `%` (never onto a bare
-  `EXPIRED`), and **4 writes the manifest** at
-  `docs/runs/<YYYY-MM-DDTHHMMZ>/manifest.toml` - append-only, never rewritten.
-- **3 reads `trade.toml` before it reads any folder name**, because the `%` in a name is two
-  different units (see "The percent in a folder name").
+- **The live review is what makes the revision log work without a new status.** It is the only
+  thing that amends a live ticket - it appends `[[revision]]` blocks, while the book review reads
+  a `PENDING` folder and may close it but never amends its ticket - and the live review writes no
+  new ticket folder.
+- **The book review writes `[result]`** onto the terminal folder that carries a `%` (never onto a
+  bare `EXPIRED`).
+- **The learning pass reads `trade.toml` before it reads any folder name**, because the `%` in a
+  name is two different units (see "The percent in a folder name").
 - **`trades/_template/` stays at four files**: `chart.svg`, `graphpoints.csv`, `research_log.txt`,
   `decision_tree.dot` - and nothing else. Adding a `trade.toml.template` there would put a fifth
   file in every folder and break the file contract; the annotated `trade.toml` examples live in
