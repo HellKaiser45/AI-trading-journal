@@ -19,7 +19,6 @@
 | Sharpe liquidation heatmap | <https://www.sharpe.ai/liquidation-heatmap> | Price levels where leveraged positions get liquidated |
 | Sharpe positioning risk | <https://www.sharpe.ai/positioning-risk> | Short pressure and pump/dump scores |
 | Sharpe RWA perps | <https://www.sharpe.ai/rwa-perps> | Stock, ETF and commodity perpetuals |
-| Aster Smart Money | <https://www.asterdex.com/en/smart-money> | Top wallets on Aster and Hyperliquid (mostly shows winners) |
 | Deribit options | <https://www.deribit.com/statistics/BTC/metrics/options> | BTC expiries, strikes, put/call ratio, max pain |
 | + Hyperliquid oracle | <https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/oracle> | Index = weighted median of 9 venues (Binance 3, OKX 2, Bybit 2, six at 1). Validators publish every 3s; final oracle = stake-weighted median. Assets with <3 components get the venue's own external perp price added |
 | + Hyperliquid funding | <https://hyperliquid.gitbook.io/hyperliquid-docs/trading/funding> | `F = average premium + clamp(interest − P, ±0.05%)`; premium sampled every 5s, averaged over the hour, paid hourly |
@@ -96,7 +95,6 @@
 | --- | --- | --- |
 | Aster futures | <https://fapi.asterdex.com> | Base address for market data |
 | Binance futures | <https://fapi.binance.com> | Base address for market data |
-| Aster Smart Money | <https://www.asterdex.com/bapi/futures/v1/public/future/smart-money/> | Add large-profit-position, leaderboard, leaderboard-detail, user-position or open-orders; also listed: campaign/smart-money/portfolio |
 | DefiLlama stablecoins | `https://stablecoins.llama.fi/stablecoincharts/<Chain>` | Stablecoin supply on a chain |
 | DefiLlama chain DEXs | `https://api.llama.fi/overview/dexs/<Chain>` | DEX volume on a chain |
 | DefiLlama protocol DEX | `https://api.llama.fi/summary/dexs/<protocol>` | A protocol’s trading volume |

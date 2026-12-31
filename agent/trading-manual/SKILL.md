@@ -12,7 +12,7 @@ Check `./available-orders.md` for the venue this protocol trades on and what kin
 
 Find trades worth placing on Aster, write each one as a ticket folder, and leave the book true.
 
-That is the whole objective. Nothing here says how many trades to look for, how many times to search, or in what order to work. A run that proposes nothing is a complete run.
+That is the whole objective. Nothing here says how many trades to look for, how many times to search, or in what order to work. If a pass has not produced a ticket yet, that is a marker to keep searching - not an outcome.
 
 ## Invariants
 
@@ -29,10 +29,10 @@ Work - no run may skip:
 - **I4 - The book comes first.** Every `PENDING` folder is re-read against the candles since placement; every terminal folder gets its `review.md`, its `recap.md`, and its `[result]` when the folder carries a `%`. A live review is available at any moment on request, and writes no new folder.
 - **I5 - The chart is read, deeply.** A ticket rests on a chart that was actually read: history rows in `graphpoints.csv`, a forecast, and the geometry behind the numbers. No ticket from a headline, a hunch or a screenshot you did not look at.
 - **I6 - The past is read.** Past `recap.md` and `review.md`, past forecasts against the `outcome_candles.csv` that followed, all normalised to the R-multiple so they are comparable across leverage and equity.
-- **I7 - Sources are browsed and cited.** Research filed into the five classes; every claim carries a URL; nothing invented; nothing adjusted after the fact to match the market.
-- **I8 - The manual is read.** All five instruction files in this directory at least once per run: `SKILL.md`, `strategies.md`, `sources.md`, `record-format.md`, `available-orders.md`. Order and repetition free. `reference/*.csv` is data, not instruction - it is not part of this obligation.
+- **I7 - Sources are browsed and cited.** Every claim carries a URL; nothing invented; nothing adjusted after the fact to match the market.
+- **I8 - The manual is read.** All five instruction files in this directory at least once per run: `SKILL.md`, `strategies.md`, `sources.md`, `record-format.md`, `available-orders.md`. Order and repetition free.
 - **I9 - The ticket stands on the manual.** Its strategy is named from `strategies.md`, its order type exists in `available-orders.md`, its chart marks come from `record-format.md`, and its `[size]` is a real block with `pct_equity`, `leverage` and `margin_mode`.
-- **I10 - A run may propose nothing.** Proposing nothing is a recordable outcome, not a failure.
+- **I10 - No ticket yet is a marker, not an outcome.** A pass that has not found a ticket is a prompt to widen the search - more sources, more symbols, another angle. The run ends with tickets.
 
 ## What may be written
 
@@ -41,12 +41,11 @@ A run may write:
 - a new folder under `trades/`, created as `IDEA` and renamed last;
 - inside a `PENDING` folder: an appended `[[revision]]` block, `outcome_candles.csv`, an appended `research_log.txt`;
 - inside a terminal folder: `outcome_candles.csv`, `review.md`, `recap.md`, and the `[result]` block once;
-- `registry/` - `traders_top10.json` and an appended line in `audit.log`;
 - the reply.
 
 A run may never write:
 
-- anything in `agent/trading-manual/` - including `reference/*.csv`. The manual is read, never edited; if a rule is wrong, say so in the reply and a human edits it;
+- anything in `agent/trading-manual/`. The manual is read, never edited; if a rule is wrong, say so in the reply and a human edits it;
 - `README.md`, `agent/system_prompt.md`;
 - anything in a ticket above the append-only marker of `trade.toml`: the forecast, `[size]`, `[exit]`, `[schedule]`;
 - `graphpoints.csv` history rows, `chart_source.png`, `chart.svg`, `chart_prediction.svg`;
@@ -91,35 +90,17 @@ PENDING_2026-11-24T0938Z_ZECUSDT  SHORT 2.0 % @ 10x   entry 738.9  now 726.0  (+
 
 The block, its five fields and how a `[[revision]]` is graded are in `record-format.md`.
 
-### Trader registry
-
-Reads: `registry/traders_top10.json`, `registry/audit.log`, `./reference/trades_100pct_nolosspct.csv`. Writes: `registry/traders_top10.json`, and one appended line in `registry/audit.log`.
-
-A **watchlist, not a signal.** No wallet in the registry votes on a trade: size, leverage, strategy and every ticket decision come from the chart and this manual.
-
-The registry is a **prefiltered, zero-loss cohort**: addresses with no losing closed position in the window. A refresh:
-
-- **window** - the trailing month: today's date minus one month, never a calendar bucket;
-- **prefilter** - keep only addresses with zero losing closed positions in that window;
-- **rank** - by closed-trade count, descending (not pnl, not a blended score);
-- **venue** - Aster. A Hyperliquid address is a different venue from the one this protocol trades and is never mixed into the Aster ranking;
-- **record** - `registry/audit.log` takes one appended line per refresh: timestamp, endpoint, window, rows, addresses. It is append-only, so a correction is a new line and never an edit.
-
-The file states the date it was pulled and the window it covers. Its claim decays - that is why it is refreshed, and why no number in it decides anything.
-
-`./reference/trades_100pct_nolosspct.csv` is the prefiltered cohort dump the registry was built from (4064 rows, 33 addresses). Its provenance is Hyperliquid fills, not Aster - it is a historical reference, not the Aster ranking. Read the digest, `registry/traders_top10.json`, not the dump.
-
 ### Discovery
 
 Only in a `DISCOVERY` run, or the discovery half of a `BOTH` run. Reads: nothing yet. Writes: nothing to the repo - fetching, rendering and reading are ephemeral, only the folder a ticket produces survives.
 
-Five steps, in this order:
+What discovery does, as many times and in whatever order the search needs:
 
-1. **Search rounds.** Broad fetch first, then a shortlist. Round 1 is typically the all-symbol ticker; round 2 is the klines of the shortlist. Every call is logged in `research_log.txt`: timestamp, URL, status.
-2. **Filter.** A survivor must be filterable on something the chart reading, the research and the decision can speak to: geometry, funding or open interest, a scheduled catalyst, a liquidation shelf.
-3. **Render.** Render from the fetched klines and look at the PNG. A folder is started for a survivor only after it survives.
-4. **Delete the rest.** A symbol that does not survive never gets a folder. Nothing is ever left in `IDEA` - `IDEA` means only that a run is working on that folder.
-5. **Record.** The rounds, the filters and their thresholds, the survivors and their one-line case go into the `research_log.txt` of each folder that survives. A symbol that does not survive never gets a folder.
+- **Search rounds.** Broad fetch first, then a shortlist. Round 1 is typically the all-symbol ticker; round 2 is the klines of the shortlist. Every call is logged in `research_log.txt`: timestamp, URL, status.
+- **Filter.** A survivor must be filterable on something the chart reading, the research and the decision can speak to: geometry, funding or open interest, a scheduled catalyst, a liquidation shelf.
+- **Render.** Render from the fetched klines and look at the PNG. A folder is started for a survivor only after it survives.
+- **Delete the rest.** A symbol that does not survive never gets a folder. Nothing is ever left in `IDEA` - `IDEA` means only that a run is working on that folder.
+- **Record.** The rounds, the filters and their thresholds, the survivors and their one-line case go into the `research_log.txt` of each folder that survives. A symbol that does not survive never gets a folder.
 
 `research_log.txt` is the one fetch ledger, and it carries a status column for anything fetched. There is no second `fetch_log.txt`.
 
@@ -156,21 +137,15 @@ Under either mode: several images mean numbered variants, `chart2.svg`, `graphpo
 
 Reads: the chart reading, `sources.md`. Writes: `research_log.txt`.
 
-Classify everything you find into five classes. The classes are a filing system the record is sorted by; which class carries weight on a given chart is yours to weigh.
+Research is open: look wherever the chart points you. `./sources.md` is where to look, and its list is a starting point, not a limit - positioning and price geometry, scheduled catalysts, breaking news, crowd probabilities, on-chain and structural facts, and anything else that bears on the trade are all fair game, in whatever mix the chart calls for.
 
-1. **Class 1 - Positioning and price geometry**: multi-timeframe klines, session and multi-day VWAPs, ATR, funding rates, coin-denominated OI, long/short liquidation skew, implied volatility, and the registry traders' most recent orders on the same symbol (a watchlist entry, never a signal).
-2. **Class 2 - Scheduled catalysts**: economic calendar prints, earnings, splits, rolls, token unlocks.
-3. **Class 3 - Unscheduled catalysts and wires**: breaking regulatory and geopolitical news, exchange notices, primary filings.
-4. **Class 4 - Implied crowd probabilities**: prediction-market odds on discrete macro or price outcomes.
-5. **Class 5 - Structural and on-chain thesis**: TVL, DEX volume, fees, protocol research.
-
-`./sources.md` is where to look. Everything found goes in `research_log.txt` with its class, a timestamp, a link and, for anything fetched, the HTTP status; what could not be found is logged too. A scheduled print inside a ticket's life, or the absence of one, is a fact for the decision.
+Everything found goes in `research_log.txt` with a timestamp, a link and, for anything fetched, the HTTP status; what could not be found is logged too. A scheduled print inside a ticket's life, or the absence of one, is a fact for the decision.
 
 ### Learning pass
 
-Reads: past `recap.md` and `review.md`, past `graphpoints.csv` and `outcome_candles.csv`, past `trade.toml`, `./strategies.md`, the cohort CSV in `./reference/`. Writes: `research_log.txt`.
+Reads: past `recap.md` and `review.md`, past `graphpoints.csv` and `outcome_candles.csv`, past `trade.toml`, `./strategies.md`. Writes: `research_log.txt`.
 
-Read the last `recap.md` and `review.md` files, especially on the same symbol or the same geometry. Put your own past `graphpoints.csv` forecast against the `outcome_candles.csv` that followed: did the path occur, did the levels hold, where does your reading miss - direction, timing, distance, the level itself. Read `strategies.md` for the setups the record knows: six of them, written as instructions, none of them a rule you must follow. The cohort CSV in `reference/` is a sample, not a benchmark.
+Read the last `recap.md` and `review.md` files, especially on the same symbol or the same geometry. Put your own past `graphpoints.csv` forecast against the `outcome_candles.csv` that followed: did the path occur, did the levels hold, where does your reading miss - direction, timing, distance, the level itself. Read `strategies.md` for the setups the record knows: six of them, written as instructions, none of them a rule you must follow.
 
 **Open `trade.toml` before you compare anything.** The `%` in a folder name is two different units: an equity % on a v2 folder (`schema = 2`, with a `[result]` block) and a price move on the 115 v1 folders. `ls | grep | sort` will add them together and the total means nothing. Read `schema` first, then the numbers.
 

@@ -19,7 +19,7 @@ One folder per trade, named by the grammar below. A folder's files depend on whe
 | `chart_source.png` | Optional, strongly recommended: the user's original screenshot, preserved byte-for-byte; when present it is the ground truth the reconstruction was drawn from. | IDEA onward |
 | `chart.svg` | SVG replica of each chart image, original series in blue. | IDEA onward |
 | `graphpoints.csv` | `timestamp,close_price`, UTC. Rows up to the folder time are read off the chart; rows after it are the forecast path, appended in the decision - the close path only, never a candle. | IDEA onward |
-| `research_log.txt` | Dated findings that bear on the forecast, with links and classes; what could not be found. Carries a status column for anything fetched. Append-only. | IDEA onward |
+| `research_log.txt` | Dated findings that bear on the forecast, with links; what could not be found. Carries a status column for anything fetched. Append-only. | IDEA onward |
 | `decision_tree.dot` | Free-form reasoning record (Graphviz). | IDEA onward |
 | `chart_prediction.svg` | The chart completed with the forecast: history blue, prediction orange/magenta from a "now" line, entry yellow, TP green, SL red, support bands light green, resistance bands light red, invalidation dashed grey. Drawn last, after the ticket. | PENDING onward |
 | `trade.toml` | The ticket. Written at the decision, amended in place only by appending a `[[revision]]` block, and closed by the book review with a `[result]` block when the folder carries a `%` (a bare `EXPIRED` gets none). | PENDING onward |
@@ -34,7 +34,7 @@ unchanged from the user's attachment, and optional in the contract below - it is
 required nor an error.
 
 The folder also records, inside the existing files: the **data source and timeframe**
-the chart shows (in `research_log.txt`, with the class and link of anything fetched) and the
+the chart shows (in `research_log.txt`, with the link of anything fetched) and the
 **model / prompt identity** of the run that produced the reading (in `decision_tree.dot`).
 
 `graphpoints.csv` is the close path, read off the image by your own vision and written down as numbers so a forecast can be compared with what followed. It is not OHLC and cannot rebuild a candle: the candles in `chart.svg` and in `chart_prediction.svg` are drawn from the image you read, not from the CSV.
@@ -613,7 +613,7 @@ shape (`WIN+5.01%_...`) with two different meanings.
 
 **Open `trade.toml` first.** The folder name alone is not a comparable unit, and `ls | grep |
 sort` will happily add the two units together. Any aggregate that crosses versions - in the
-learning pass, in a README table, in `registry/` - **must open `trade.toml` first** and read `schema`. (Verified
+learning pass, in a README table - **must open `trade.toml` first** and read `schema`. (Verified
 so that this is safe: 0 of the 115 tickets contain any of `size`, `sizing`, `leverage`,
 `pct_equity` or `group`.)
 

@@ -26,7 +26,7 @@ A run can do both: one chart from you, and discovery for the rest. The manual ca
 
 ## More than one trade
 
-A run can propose any number of tickets. Proposing every ticket that survives is the default posture, not an exception: the AI does not stop at the best one and does not rank them against each other. A run can also legitimately propose nothing at all — and when it does, the reason is written down.
+A run can propose any number of tickets. Proposing every ticket that survives is the default posture, not an exception: the AI does not stop at the best one and does not rank them against each other.
 
 Sometimes one idea needs several entries: a ladder of resting orders, or a paired two-sided leg. That is several folders sharing a `group` label, and each of those folders is still exactly one entry, one take-profit, one stop-loss and its own size.
 
@@ -145,7 +145,7 @@ A run is not a fixed sequence of steps. It works towards one goal - find trades 
 - The past is read: what earlier folders got right and wrong, compared in R-multiples so leverage and equity do not distort it.
 - Sources are browsed and cited: every claim has a link behind it.
 - The manual is read: the five instruction files in the manual must be read at least once per run.
-- A run may propose nothing at all - that is a complete run.
+- A run does not stop at "no trade": if a pass has not produced a ticket yet, that is a marker to keep searching.
 
 Two moments are worth naming. **Book review** is what happens to the folders already in `trades/`. **Live review** is what happens when you ask "what do I do with my open trades": it re-reads each live position against its forecast and either applies a change to the ticket or parks the proposal unapplied, and it writes no new folder.
 
