@@ -1,0 +1,30 @@
+schema = 2
+symbol = "ANTUSDT"
+side   = "LONG"
+group  = "ant-exhaustion-nye"
+strategies = ["1", "2"]
+
+[entry]
+type           = "LIMIT"
+price          = 141.8
+interval       = "1h"
+chart_interval = "1h"
+time_in_force  = "GTC"
+reduce_only    = false
+
+[exit]
+tp = 151.5
+sl = 132.4
+tp_trigger_source = "MARK_PRICE"
+sl_trigger_source = "MARK_PRICE"
+
+[size]
+pct_equity  = 0.8
+leverage    = 5
+margin_mode = "CROSS"
+
+[schedule]
+place_at  = 2026-12-31T23:30:00Z
+expire_at = 2027-01-03T23:30:00Z
+
+# ---- append-only from here down ----

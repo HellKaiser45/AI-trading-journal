@@ -1,0 +1,15 @@
+digraph decision {
+  rankdir=TB;
+  // run 2026-12-31T2340Z, model claude-opus-4-8 / Kestrel, oracle jev-1.14.0 (TypeSafe)
+  // mode DISCOVERY; numbers from fetched Aster klines 23:30Z, PNG viewed by the run.
+  idea [label="HYPEUSDT LONG: relative strength +5.95% vs BTC -1.15% on the day;\n99% of fees + 90% of USDC yield into daily buybacks (burn regime);\nJan 6 distribution OUTSIDE the ticket window. Buy the ~52% retrace of the Dec 31 rally."];
+  geom [label="entry 68.90 (above Dec 27 4h low 68.561, ~52% retrace of 66.215->71.841)\nSL 65.80 below rally base 66.215 AND pre-rally print 65.89 (0.415 wick room under the base)\nTP 73.40 extension above 200h high 71.841. d=4.499% p=6.531% RR 1.45."];
+  venue [label="preflight PASS: maxlev 20x>=5; MIN_NOTIONAL 124.02>=5; qty 1.80>=0.01 step 0.01;\ntriggerProtect 2%: SL 6.06% from mark / 4.50% from fill, TP 4.79% from mark / 6.53% from fill;\nPERCENT_PRICE band [68.65,71.45] entry IN (place while last <= 70.306)."];
+  record [label="record: HYPE n=5 2W/3L avg win 2.02R (anecdote). Dec 25 loss = stop inside range\n(0.73 ATR4h) + TP above a 4x-rejected top. Fixes: SL below the whole rally base (1.63 ATR4h\nfrom entry), and the second half of the Dec 25 lesson as a standing bank plan below."];
+  oracle [label="jev_noul: SL 65.80 wick room 0.78; TP 73.40 carries target-one-shelf-too-far risk 0.79;\njev_decide refined_book P=0.89. Aoki SL 66.10 sat only 0.115 under the base -> widened to 65.80."];
+  size [label="s=1.2% margin 24.75 @ 5x CROSS, notional 124.02, qty 1.80.\nloss@stop 0.270% ($5.58), win@TP 0.393% ($8.10). Funding +0.005%/8h negligible."];
+  rejected [label="rejected: original 69.3/73.4/67.9 (SL inside 24h range, Dec 25 failure mode);\nAoki SL 66.10 (thin 0.115 buffer under base on holiday tape); interior TP 71.6 (RR 0.9 at\nplaceable entry -> incoherent); TURBO/ENJ/RED/BANANA/PROVE funding longs (JEV 0.86/0.92)."];
+  plan [label="standing management (revision, not plan): TP 73.40 is an extension target.\nIf 71.841 is retested and rejects again with a lower high < 71.5, bank 50-100% at market\nvia [[revision]] (Dec 25 lesson: take the excursion when the top rejects again).\nFalsifier = hourly close below 66.215. Expire Jan 2 23:40Z, before Jan 6 distribution."];
+  idea -> geom -> venue -> record -> oracle -> size -> plan;
+  rejected -> idea [style=dashed, label="superseded"];
+}

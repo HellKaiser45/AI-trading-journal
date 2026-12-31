@@ -1,0 +1,15 @@
+digraph decision {
+  rankdir=TB;
+  // run 2026-12-31T2340Z, model claude-opus-4-8 / Kestrel, oracle jev-1.14.0 (TypeSafe)
+  // mode DISCOVERY; numbers from fetched Aster klines 23:30Z, PNG viewed by the run.
+  idea [label="XAUUSDT LONG: buy the retest of the 200h low 3515.97, not a mid-bounce dip.\nIran-strike escalation + 15% copper tariff (Jan 1) = geopolitical/inflation bid;\nhawkish Fed ~87% Jan hike is the headwind. Mark 3585.65 at decision."];
+  geom [label="entry 3525 (9 above 200h low) / SL 3450 (66 below the low, 6.15 ATR1h from entry)\nTP 3665 just under 200h high 3668.3 / Dec 27 supply. d=2.128% p=3.972% RR 1.87."];
+  venue [label="preflight PASS: maxlev 20x>=8; MIN_NOTIONAL 246.75>=5; qty 0.070>=0.001 step 0.001;\ntriggerProtect 2%: SL 3.78% from mark / 2.13% from fill, TP 2.21% from mark / 3.97% from fill;\nPERCENT_PRICE band [3514.41,3657.85] entry IN (place while last <= 3596.94)."];
+  record [label="record lesson applied: envelope stop outside noise (Dec 25 BTC win stop above falsifier);\ninterior TP under the 200h high (Dec 25 HYPE loss: target one shelf too far).\n3647 Dec 27 shelf is the live-bank reference if the tape stalls under it."];
+  oracle [label="jev_verify XAU reprice legal: verified 0.86 auto.\njev_decide refined_book P=0.89 conf 0.87 (aoki_asis contradicted on placeability/stop-noise)."];
+  size [label="s=1.5% margin 30.94 @ 8x CROSS, notional 246.75, qty 0.070.\nloss@stop 0.254% ($5.25), win@TP 0.475% ($9.80).\nKelly on record ~0 -> fixed-fraction risk budget, no sizing lift."];
+  rejected [label="rejected: original 3565/3645/3512 (SL 1.49% and TP 1.66% inside triggerProtect 2%);\nXAGUSDT (same geopolitical bet, concentration); deeper entry 3535+ (RR falls to 1.53)."];
+  plan [label="standing management (revision, not plan): if 3647 shelf rejects twice with lower highs,\nbank the excursion at market via [[revision]]; falsifier = hourly close below 3515.97.\nExpire Jan 2 23:40Z; do not hold through Jan 4 cash open on leverage."];
+  idea -> geom -> venue -> record -> oracle -> size -> plan;
+  rejected -> idea [style=dashed, label="superseded"];
+}

@@ -1,0 +1,15 @@
+digraph decision {
+  rankdir=TB;
+  // run 2026-12-31T2340Z, model claude-opus-4-8 / Kestrel, oracle jev-1.14.0 (TypeSafe)
+  // mode DISCOVERY; numbers from fetched Aster klines 23:30Z, PNG viewed by the run.
+  idea [label="BTCUSDT SHORT: fade the bounce into supply after the Dec 31 failed rally\n(51703.5 -> 48773.7 in one impulse). Same geometry as the Dec 25 winner 49900/48300/50720.\nFunding -0.0048%/8h = mild tailwind to shorts. Mark 49218 at decision."];
+  geom [label="entry 50150 (under Dec 30 high 50160, inside current band) / SL 51350 (above Dec 31\n14:00Z swing 51223.9 + 126pt = 0.29 ATR1h buffer; above Aoki's 51166 lower high)\nTP 48300 = Dec 30 18:00Z close 48302 base. d=2.393% p=3.689% RR 1.54."];
+  venue [label="preflight PASS at fill: maxlev 20x>=5; MIN_NOTIONAL 150.45>=5; qty 0.003>=0.001;\ntriggerProtect 2% at fill 50150: SL 2.39%, TP 3.69% both legal.\nAT SUBMIT (mark 49218): entry band [48223.84,50192.16] IN (place while last >= 49166.7);\nSL 4.33% from mark OK; TP 48300 is 1.87% from mark -> INSIDE triggerProtect.\nBracket protocol: try showTpSl at submit; if TP leg refused, place entry alone and attach\nTP/SL for position at fill (both legal at fill) or earlier if mark >= 49286."];
+  record [label="record: BTC n=6 2W/4L (anecdote). Dec 25 win: stop above the falsification print\nsurvived two wounds, TP delivered 28h late -> draw the bounce first, endpoint is the forecast.\nDec 23 loss: post-squeeze shorts die on one impulse -> falsifier = hourly close above 51223.9."];
+  oracle [label="jev_verify: Aoki 50200 entry OUT of band + TP inside triggerProtect at current mark,\nverified 0.96 auto. jev_noul: refined geometry = Dec 25 winner 0.84.\njev_decide refined_book P=0.89 conf 0.87."];
+  size [label="s=1.5% margin 30.94 @ 5x CROSS, notional 150.45, qty 0.003.\nloss@stop 0.175% ($3.60), win@TP 0.269% ($5.55)."];
+  rejected [label="rejected: original 49900/48300/50750 (SL 1.70% inside triggerProtect 2%);\nAoki 50200/51250 (entry out of band at last 49208, TP 1.87% from mark, SL only 26pt above\n51223.9 swing); TP 48200 (passes submit now but razor-thin and moves target off the base)."];
+  plan [label="forecast draws the bounce to 50150 first (Jan 1 ~12:00Z), then the fade to 48300\n(Jan 2 ~12:00Z). Falsifier = hourly close above 51223.9. Expire Jan 2 23:40Z.\nIf the bounce never comes, the limit rests unfilled and expires: no fill, no risk."];
+  idea -> geom -> venue -> record -> oracle -> size -> plan;
+  rejected -> idea [style=dashed, label="superseded"];
+}

@@ -1,0 +1,11 @@
+digraph decision {
+  rankdir=TB; node [shape=box, fontsize=10];
+  run [label="run 2026-12-31T2307Z\nmodel claude-opus-4-8 (Kestrel)\noracle jev-1.14.0\nmode DISCOVERY"];
+  book [label="book flat, E=2062.91\n0 PENDING folders"];
+  learn [label="learning pass: 115 v1, WR 40.5%\nANT 5W/2L longs; ETH 0/7 avoided"];
+  disc [label="discovery: 650 tickers -> shortlist\nIran war + copper tariff + hawkish Fed"];
+  chart [label="XAUUSDT 1h/4h read from rendered PNG\nnumbers from fetched klines"];
+  jev [label="jev_noul facts verified\njev_decide crude -> bz_pullback_long"];
+  ticket [label="XAUUSDT LONG LIMIT 3565.0\nTP 3645.0 SL 3512.0\ns=2.5% L=8 group=-"];
+  run -> book -> learn -> disc -> chart -> jev -> ticket;
+}

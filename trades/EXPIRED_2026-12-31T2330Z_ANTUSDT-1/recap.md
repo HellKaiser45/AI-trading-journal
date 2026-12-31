@@ -1,0 +1,7 @@
+# Recap — PENDING_2026-12-31T2330Z_ANTUSDT-1
+
+The forecast was never tested: no fill, no candles walked against it beyond the forming 23:00Z bar. There is no R to grade and no outcome quadrant — this ticket died in preflight, not in the market.
+
+What was right: the exhaustion read itself (157.25→142.16 one-sided push, real shelf at 136.88/135.26/133) and the ladder structure. What was wrong: the ticket was built on a venue fact the run had already downloaded and not read. requiredMarginPercent 33.33 was in work/aster_exchangeInfo.json; max leverage 3x is 100/33.33, and preflight #3 says read it from exchangeInfo. The leverageBracket 401 became an excuse to guess "≤8x as a precaution" — the opposite of a precaution: it produced a ticket the venue rejects. Second miss: ANT is an Anthropic equity token (underlyingSubType STOCK). The discovery pass filtered QQQ/TSLA/SOXL for the Jan 1–3 cash closure and then let ANT through with a ticket life entirely inside that same closure. The tape is 24/7 quotes but market-hours liquidity (1,595 trades in the 14:00Z hour vs 8 at 23:00Z, prior run).
+
+Lesson, pointed at something the fund controls: run the three preflight checks against exchangeInfo BEFORE sizing, and apply the cash-calendar filter to every STOCK-subtype symbol, not just the obvious equity tickers. The audit caught this before a dollar was committed — the process worked; the ordering of the checks did not. Rung-1 RR 1.03 was also EV-negative at the record's 40.5% WR; a ladder's bottom rung must clear break-even WR on its own.
