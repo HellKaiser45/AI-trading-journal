@@ -1,0 +1,45 @@
+schema = 2
+symbol = "THEUSDT"
+side   = "LONG"
+group  = "the-exhaustion-0101"
+strategies = ["1", "2"]
+
+[entry]
+type           = "LIMIT"
+price          = 0.0199
+interval       = "1h"
+chart_interval = "1h"
+time_in_force  = "GTX"
+reduce_only    = false
+
+[exit]
+tp = 0.0223
+sl = 0.0168
+tp_trigger_source = "MARK_PRICE"
+sl_trigger_source = "MARK_PRICE"
+
+[size]
+pct_equity  = 0.3
+leverage    = 3
+margin_mode = "CROSS"
+
+[schedule]
+place_at  = 2027-01-01T12:10:00Z
+expire_at = 2027-01-03T12:00:00Z
+
+# ---- append-only from here down ----
+
+[[revision]]
+at     = 2027-01-01T12:45:00Z
+action = "withdraw_ticket"
+by     = "AGENT"
+state  = "APPLIED"
+why    = "Halden 'YOUR CALL: fix or drop' delegated to jev_decide 12:45Z: drop_group P=0.48 conf 0.38 (fix_legal_tp_otoco 0.30, fix_aoki_postfill 0.03) — BOTH fix variants CONTRADICTED the 48h-reachability requirement (TPs 21-30 ATR1h away at ATR1h 0.57%; Aoki: ~6 days of average range for a 48h ticket). As-written group RR 0.88 is negative edge; Aoki's fix RR 1.00/1.00/1.20 is breakeven-heavy ('RR 1.00 is breakeven, not indecent money' — Halden) and its r2/r3 TPs (7.601%/5.529% from mark 0.02027871) are refused at placement. Never placed (Duval: exactly 5 open orders, none THE). Folder closes EXPIRED bare; group margin 24.75 freed"
+[revision.detail]
+rung             = 1
+entry            = 0.01990
+qty              = 932.5
+as_written_rr    = 0.774
+aoki_fix_rr      = 1.00
+withdrawn        = true
+confirmation     = "never placed — Duval venue enumeration + Avbl arithmetic; no venue action needed"

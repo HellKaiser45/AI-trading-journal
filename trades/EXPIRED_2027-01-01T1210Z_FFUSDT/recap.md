@@ -1,0 +1,9 @@
+# Recap — PENDING_2027-01-01T1210Z_FFUSDT (EXPIRED bare)
+
+The forecast leaned on the $37.7k bid wall at 0.02391 holding: rung 1 posted one tick above it to fill before the wall absorbs, then ride the bounce to 0.02720. What printed: the wall broke. FF traded 0.02409 at 12:05Z and was 0.02339 by 12:25Z — straight through the rung, through the wall, in 20 minutes on 3-5 trades per bar. A wall 2× the day's quote volume is not a floor when the day's quote volume is $18k; it is a resting order that can be pulled or eaten, and this one was eaten.
+
+What was right: the withdrawal. The rung was never placed (the venue enumeration and the Avbl arithmetic prove it), so the drop cost nothing. And the geometry was honest about its problem — RR 0.74 was written in the ticket's own preflight. A top rung that cannot pay is not a ladder, it is a donation with extra steps.
+
+What was wrong: two things. (1) Front-running a wall on a -73%/30d name with an unresolved unlock is a liquidity-gap bet, not a mean-reversion edge — Aoki named it: "that is a liquidity/liquidity-gap risk." (2) The 10% triggerProtect floor makes the TOP rung of any wide-stop ladder structurally unable to reach RR 1; the ladder's edge lives in the deeper rungs, and the top rung should have been dropped at design time, not after the tape crossed it.
+
+Lesson (n=1, anecdote): on a 10%-floor venue, design the ladder from the deepest rung up and stop adding rungs when RR falls below 1 — the shared-SL geometry prices the top rung out before the market does. And a bid wall is a hypothesis until it absorbs; verify absorption, not presence. v2 bare EXPIRED: no [result], no R.

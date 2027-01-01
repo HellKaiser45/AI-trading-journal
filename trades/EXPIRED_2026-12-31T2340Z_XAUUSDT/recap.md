@@ -1,0 +1,9 @@
+# Recap — PENDING_2026-12-31T2340Z_XAUUSDT (EXPIRED bare)
+
+The forecast path (graphpoints.csv): dip to 3560 by 06:00Z, base, then a geopolitical-bid recovery toward 3665 inside the ticket life. What printed: nothing. Fourteen hours of 3582.5–3586.43 coil on 1–50 lots/h — the perp was quoting a frozen COMEX reference, not discovering a price. The dip leg was refuted at the first checkpoint (06:00Z close 3585.72 vs forecast 3560) and the recovery leg had no live catalyst to ride: the strike headlines de-escalated into five-nation FM talks, and the underlying market was shut until Sunday evening.
+
+What was right: the cancel, twice proposed (10:15Z P=0.97, 12:10Z reaffirmed) and now confirmed executed. A limit 1.7% below a stale reference is not a retest bid — it is a bet on a gap that the ticket life cannot contain. Pulling it before the Sunday reopen removed a two-sided binary the record has no edge on.
+
+What was wrong: the ticket was written at 23:40Z on a holiday eve with the COMEX closure already on the calendar (the 23:30Z sweep knew CME/COMEX shut to Jan 3). The session lens (strategy 2) should have killed the folder at birth: a perp whose underlying is closed for 72h of a 48h ticket is untradeable by construction, whatever the headline bid. The geopolitical catalyst was also second-hand headline momentum, not a positioned flow.
+
+Lesson (n=1 on this symbol, anecdote): when the underlying market is shut for most of the ticket life, the perp is a stale-reference coin flip — do not write the ticket, and cancel any resting order that predates the realization. The forecast-vs-tape grade here is "path never occurred, premise removed" — the cleanest kind of EXPIRED: no fill, no loss, capital free for the four crypto legs. v2 bare EXPIRED: no [result], no R.

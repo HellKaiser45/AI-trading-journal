@@ -28,3 +28,35 @@ place_at  = 2027-01-01T12:10:00Z
 expire_at = 2027-01-03T12:00:00Z
 
 # ---- append-only from here down ----
+
+[[revision]]
+at     = 2027-01-01T12:45:00Z
+action = "convert_to_otoco"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "Halden mandate: run rung 2 only (GTX 0.02340 qty 1189 3x TP 0.01950 SL 0.02650, RR 1.26) as OTOCO with MARK_PRICE exits; rung 1 dropped (TP 7.88% from mark refused at placement). Levels unchanged. At mark 0.022036 (12:38:33Z) TP 0.01950 = 11.508% and SL 0.02650 = 20.258% clear triggerProtect 10% at placement; at fill 16.667% / 13.248%; entry above best ask 0.022186 so GTX rests; jev_verify claim4 verified (review-grade), arithmetic recomputed"
+[revision.detail]
+strategy        = "OTOCO"
+entry_type      = "LIMIT"
+entry_tif       = "GTX"
+entry           = 0.02340
+qty             = 1189
+tp              = 0.01950
+tp_type         = "TAKE_PROFIT_MARKET"
+tp_working_type = "MARK_PRICE"
+tp_reduce_only  = true
+sl              = 0.02650
+sl_type         = "STOP_MARKET"
+sl_working_type = "MARK_PRICE"
+sl_reduce_only  = true
+exit_qty        = 1189
+leverage        = 3
+margin_mode     = "CROSS"
+margin_usdt     = 9.27
+notional_usdt   = 27.82
+loss_at_stop_pct = 0.179
+win_at_tp_pct    = 0.225
+rr               = 1.258
+worst_stop_tail_pct = 0.332
+funding_note    = "lastFundingRate +0.00056927 (+0.0569%/8h, 12:38Z read; Aoki corrected the stale +0.0496 claim) credits shorts ~$0.09 over 48h on this notional — garnish, not the thesis"
+placement_note  = "one OTOCO submission, exit quantity 1189 on both legs (reduceOnly); GTX ask rests above ask 0.022186; entry 1.2% under the 200h high 0.023678 — the fade level; group zerebro-stack-0101 is now this single rung"

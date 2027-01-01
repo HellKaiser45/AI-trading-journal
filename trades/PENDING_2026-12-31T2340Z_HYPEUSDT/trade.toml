@@ -76,3 +76,44 @@ trigger_zone = "71.841-72.208"
 condition    = "after a fill at 68.90, 1h touches the zone then closes back below 71.841"
 on_trigger   = "partial_exit 50% at market, then move_sl to breakeven 68.90 on the remainder"
 supersedes   = "do_nothing 10:33Z (adds the banking plan it lacked); keep_entry 68.90 tp 73.40 sl 65.80 unchanged"
+
+[[revision]]
+at     = 2027-01-01T12:45:00Z
+action = "confirm_keep_original"
+by     = "USER"
+state  = "APPLIED"
+why    = "Duval venue read + Halden table: order 2964184103 rests as plain LIMIT LONG 1.80 @ 68.90 with zero exit legs — the original ticket levels are the live venue state; the 10:15Z replace 70.20/67.90 was declined (10:33Z do_nothing confirmed by execution); since-placement low 69.527 > 68.90, never filled"
+[revision.detail]
+order_id = 2964184103
+entry    = 68.90
+tp_plan  = 73.40
+sl_plan  = 65.80
+qty      = 1.80
+leverage = 5
+
+[[revision]]
+at     = 2027-01-01T12:45:00Z
+action = "keep_resting_arm_post_fill"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "jev_decide keep_arm_post_fill P=0.95 conf 0.94 (12:45Z): the mandated cancel-and-rebuild at 68.90 is venue-impossible — PERCENT_PRICE floor last x 0.98 ≈ 70.31-70.43 > 68.90, a re-place is REFUSED (Aoki: 'can rest but cannot be re-placed'); cancelling destroys the only legal expression of the thesis. Keep resting; arm TP/SL from the Positions row the moment it fills: at fill 68.90 TP 73.40 = 6.531% / SL 65.80 = 4.499%, both clear 2% — this also removes the 0.04pp TP placement knife-edge (mark ceiling 71.9608). Re-place alternatives contradicted: 70.43/65.80 RR 0.64; 70.43/67.90 stop above the 67.194/67.704 swings (10:33Z precedent, Dec 25 lesson)"
+[revision.detail]
+keep_order_id   = 2964184103
+do_not_cancel   = true
+entry           = 68.90
+qty             = 1.80
+tp              = 73.40
+tp_type         = "TAKE_PROFIT_MARKET"
+sl              = 65.80
+sl_type         = "STOP_MARKET"
+tp_working_type = "MARK_PRICE"
+sl_working_type = "MARK_PRICE"
+close_position  = true
+arm_trigger     = "the moment the entry fills — Positions row → TP/SL for position (whole position), both legs Mark"
+margin_usdt     = 24.80
+notional_usdt   = 124.02
+loss_at_stop_pct = 0.270
+win_at_tp_pct    = 0.393
+rr               = 1.452
+naked_window    = "fill→arm only; a resting unfilled limit carries no position risk"
+bank_plan       = "standing_bank_plan 12:10Z unchanged: after fill, 1h touch of 71.841-72.208 then close back below 71.841 → partial_exit 50% + move_sl to breakeven 68.90"

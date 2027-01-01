@@ -1,0 +1,9 @@
+# Recap — PENDING_2027-01-01T1120Z_TRUSTUSDT (EXPIRED bare)
+
+The forecast in graphpoints.csv leaned on a cascade retest of the Dec 31 08:00Z crash floor 0.05879 — the bid at 0.05884 was posted five ticks above it to catch the wick-and-revert. What printed instead: TRUST held 0.0636-0.0646 through the whole window, a quiet distribution tape (11:00Z volume 100965, the day's largest, on a −0.9% bar) rather than a cascade. The retest never came within 8% of the bid. The path was wrong in the gentlest way: no fill, no loss, dead capital attention for 85 minutes.
+
+What was right: the one-sided correction. The 11:41Z pass read the audit honestly — the LONG leg's TP was outside the PERCENT_PRICE band at fill, its stop had 5.6 ticks of legal cushion, and one-way netting would have broken both legs' reduce-only brackets once the SHORT filled. Dropping the bid and keeping the unlock-aligned SHORT was the structurally correct call, and the venue state now confirms it executed.
+
+What was wrong: posting a two-sided band on a one-way-netting symbol at all. The strategy-8 template assumed the two legs could coexist; on Aster they net into each other. That is a venue-mechanics fact the screen should have filtered before the folder existed, not after the audit.
+
+Lesson (n=1, anecdote): on a one-way-netting venue, a "two-sided band" is one position with two entries, not two bracketed trades — check netting before quoting both sides. And a bid 8% below a quiet distribution tape is a forecast of violence the tape is not making; the SHORT into the unlock is the side the flow actually supports. v2 bare EXPIRED: no [result], no R to normalise.

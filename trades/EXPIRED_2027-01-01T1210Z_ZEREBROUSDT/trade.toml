@@ -1,0 +1,41 @@
+schema = 2
+symbol = "ZEREBROUSDT"
+side   = "SHORT"
+group  = "zerebro-stack-0101"
+strategies = ["8", "2"]
+
+[entry]
+type           = "LIMIT"
+price          = 0.0228
+interval       = "1h"
+chart_interval = "1h"
+time_in_force  = "GTX"
+reduce_only    = false
+
+[exit]
+tp = 0.0203
+sl = 0.0265
+tp_trigger_source = "MARK_PRICE"
+sl_trigger_source = "MARK_PRICE"
+
+[size]
+pct_equity  = 0.3
+leverage    = 3
+margin_mode = "CROSS"
+
+[schedule]
+place_at  = 2027-01-01T12:10:00Z
+expire_at = 2027-01-03T12:00:00Z
+
+# ---- append-only from here down ----
+
+[[revision]]
+at     = 2027-01-01T12:45:00Z
+action = "cancel_entry"
+by     = "USER"
+state  = "APPLIED"
+why    = "Halden mandate: 'Decision: Drop rung 1.' Never placed (Duval enumerates exactly 5 open orders, none ZEREBRO; Avbl arithmetic shows no new-batch margin). TP 0.02030 is 7.88% below mark 0.022036 (< 10% triggerProtect) — the bracket is REFUSED at placement (Aoki); RR 0.68 and group RR 0.998 — no edge. Funding carry is garnish, not the thesis. Folder closes EXPIRED bare; rung 2 carries the group"
+[revision.detail]
+cancel_price = 0.02280
+confirmation = "Halden mandate ~12:30Z 'Drop rung 1' + Duval venue enumeration"
+fill         = "none"

@@ -79,3 +79,46 @@ keep_entry = 0.06908
 tp         = 0.0610
 sl         = 0.0766
 pending    = "replace_exit TAKE_PROFIT_MARKET + resize_entry 0.4% (11:41Z)"
+
+[[revision]]
+at     = 2027-01-01T12:45:00Z
+action = "confirm_resize_executed"
+by     = "USER"
+state  = "APPLIED"
+why    = "Duval venue read + Halden table: order 553018401 rests as GTX SHORT 358 @ 0.06908 with zero exit legs — the 11:41Z resize 716→358 executed (margin 8.24 = 0.400% of E; Avbl 1947.4 ≈ 1948, Aoki section 4); the replace_exit post-fill TP/SL design remains the exit plan; since-placement high 0.06464 < 0.06908, never filled"
+[revision.detail]
+order_id   = 553018401
+entry      = 0.06908
+qty        = 358
+pct_equity = 0.4
+leverage   = 3
+margin_usdt = 8.24
+notional_usdt = 24.73
+note       = "venue order carries NO TP/SL legs; the exit plan is armed at fill per the revision below"
+
+[[revision]]
+at     = 2027-01-01T12:45:00Z
+action = "keep_resting_arm_post_fill"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "jev_decide keep_arm_post_fill P=0.61 conf 0.53 (12:45Z): the mandated OTOCO rebuild FAILS at placement — TP 0.0610 is 5.176% below mark 0.06433 (< 10% triggerProtect), the TP leg is refused today; legal at placement only when mark >= 0.067778 (+5.4% rally). The entry already rests correctly, so do NOT cancel 553018401; on fill arm Positions-row TP/SL: TAKE_PROFIT_MARKET 0.0610 / STOP_MARKET 0.0766, both MARK_PRICE, closePosition — at fill 0.06908 distances 11.697% / 10.886% both clear 10% (the 11:41Z design). Declined alternatives: deep TP 0.05740 (placement-legal 10.773%, RR 1.553 — changes the plan level, requirement contradicted); wait-for-mark (rebuild conditional on a rally that may not come inside the 48h life)"
+[revision.detail]
+keep_order_id   = 553018401
+do_not_cancel   = true
+entry           = 0.06908
+qty             = 358
+tp              = 0.0610
+tp_type         = "TAKE_PROFIT_MARKET"
+sl              = 0.0766
+sl_type         = "STOP_MARKET"
+tp_working_type = "MARK_PRICE"
+sl_working_type = "MARK_PRICE"
+close_position  = true
+arm_trigger     = "the moment the entry fills — Positions row → TP/SL for position (whole position), both legs Mark"
+sl_refuse_mark  = 0.069636
+loss_at_stop_pct = 0.131
+worst_stop_tail_pct = 0.264
+win_at_tp_pct    = 0.140
+rr               = 1.074
+naked_window    = "fill→arm only; a resting unfilled ask carries no position risk"
+note            = "worst legal stop fill 0.08426 (mtb 0.10) = 2.02x declared d — the 0.4% size caps the tail at 0.264% equity; Jan 5 unlock 19.44M TRUST decay thesis intact; expire Jan 3 12:00Z pre-unlock"

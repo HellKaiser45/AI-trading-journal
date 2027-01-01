@@ -1,0 +1,46 @@
+schema = 2
+symbol = "THEUSDT"
+side   = "LONG"
+group  = "the-exhaustion-0101"
+strategies = ["1", "2"]
+
+[entry]
+type           = "LIMIT"
+price          = 0.0195
+interval       = "1h"
+chart_interval = "1h"
+time_in_force  = "GTX"
+reduce_only    = false
+
+[exit]
+tp = 0.0218
+sl = 0.0168
+tp_trigger_source = "MARK_PRICE"
+sl_trigger_source = "MARK_PRICE"
+
+[size]
+pct_equity  = 0.4
+leverage    = 3
+margin_mode = "CROSS"
+
+[schedule]
+place_at  = 2027-01-01T12:10:00Z
+expire_at = 2027-01-03T12:00:00Z
+
+# ---- append-only from here down ----
+
+[[revision]]
+at     = 2027-01-01T12:45:00Z
+action = "withdraw_ticket"
+by     = "AGENT"
+state  = "APPLIED"
+why    = "Halden 'YOUR CALL: fix or drop' delegated to jev_decide 12:45Z: drop_group P=0.48 conf 0.38 — BOTH fix variants CONTRADICTED the 48h-reachability requirement (TPs 21-30 ATR1h away at ATR1h 0.57%). This rung's TP 0.02182 (Aoki fix) is 7.601% from placement mark 0.02027871 < 10% → refused at submission; as-written RR 0.852, group RR 0.88 negative edge. Never placed (Duval: exactly 5 open orders, none THE). Folder closes EXPIRED bare with the group"
+[revision.detail]
+rung             = 2
+entry            = 0.01950
+qty              = 1268.9
+as_written_rr    = 0.852
+aoki_fix_rr      = 1.00
+aoki_fix_tp_placement_distance_pct = 7.601
+withdrawn        = true
+confirmation     = "never placed — Duval venue enumeration + Avbl arithmetic; no venue action needed"

@@ -56,3 +56,50 @@ tp          = 63.00
 sl_plan     = 58.40
 sl_proposed = 57.90
 note        = "confirm the 57.90 move or the SL leg is refused when the entry fills"
+
+[[revision]]
+at     = 2027-01-01T12:45:00Z
+action = "confirm_move_sl"
+by     = "USER"
+state  = "APPLIED"
+why    = "Duval venue read + Halden table: order 5612747269 rests as plain LIMIT LONG 4.12 @ 60.10 with zero exit legs; the mandate carries SL 57.90 as the current plan — the 10:33Z move_sl is confirmed (58.40 was illegal: 2.829% < 3% triggerProtect floor 58.297); since-placement low 60.57 > 60.10, never filled"
+[revision.detail]
+order_id = 5612747269
+entry    = 60.10
+tp_plan  = 63.00
+sl_plan  = 57.90
+qty      = 4.12
+leverage = 8
+note     = "plan levels confirmed; the venue order carries NO TP/SL legs — the rebuild below implements them"
+
+[[revision]]
+at     = 2027-01-01T12:45:00Z
+action = "rebuild_as_otoco"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "Halden emergency mandate: naked book, every order OTOCO with MARK_PRICE exits. At mark 60.76 (12:38:33Z) TP 63.00 = 3.687% and SL 57.90 = 4.707% clear triggerProtect 3% at placement; at fill 4.825% / 3.661%; SL 57.90 below the 200h low 58.03 (structurally honest, Aoki PASS); entry 60.10 inside PP band at last 60.74 = [58.92, 62.56] and below bid 60.77 so GTX rests; jev_verify review-grade, arithmetic recomputed against fresh exchangeInfo"
+[revision.detail]
+cancel_order_id = 5612747269
+strategy        = "OTOCO"
+entry_type      = "LIMIT"
+entry_tif       = "GTX"
+entry           = 60.10
+qty             = 4.12
+tp              = 63.00
+tp_type         = "TAKE_PROFIT_MARKET"
+tp_working_type = "MARK_PRICE"
+tp_reduce_only  = true
+sl              = 57.90
+sl_type         = "STOP_MARKET"
+sl_working_type = "MARK_PRICE"
+sl_reduce_only  = true
+exit_qty        = 4.12
+leverage        = 8
+margin_mode     = "CROSS"
+margin_usdt     = 30.95
+notional_usdt   = 247.61
+loss_at_stop_pct = 0.440
+win_at_tp_pct    = 0.579
+rr               = 1.318
+placement_mark_window = "59.691 .. 61.165 — SL needs mark >= 59.691, TP needs mark <= 61.165; if a leg is refused at submit, place the GTX entry alone and arm TP/SL from the Positions row at fill (both legal at 60.10)"
+note = "cancel 5612747269 first, then ONE OTOCO submission; exit quantity on both legs forces reduceOnly (not closePosition); re-place resets time priority"

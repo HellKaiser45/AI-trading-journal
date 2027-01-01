@@ -1,0 +1,61 @@
+schema = 2
+symbol = "TRUSTUSDT"
+side   = "LONG"
+group  = "trust-band-0101"
+strategies = ["8", "2"]
+
+[entry]
+type           = "LIMIT"
+price          = 0.05884
+interval       = "1h"
+chart_interval = "1h"
+time_in_force  = "GTX"
+reduce_only    = false
+
+[exit]
+tp = 0.0660
+sl = 0.0529
+tp_trigger_source = "CONTRACT_PRICE"
+sl_trigger_source = "MARK_PRICE"
+
+[size]
+pct_equity  = 0.8
+leverage    = 3
+margin_mode = "CROSS"
+
+[schedule]
+place_at  = 2027-01-01T11:20:00Z
+expire_at = 2027-01-03T12:00:00Z
+
+# ---- append-only from here down ----
+
+[[revision]]
+at     = 2027-01-01T11:41:00Z
+action = "cancel_entry"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "audit blockers: TP 0.0660 = +12.17% from fill mark outside PERCENT_PRICE 1.10 ceiling (needs mark >=0.06000, +2.0% drift, before acceptance); SL 0.0529 clears the triggerProtect floor by 5.6 ticks only (refused if mark <0.05878 at placement, 0.11% below entry); entry 0.085% above the 200h low 0.05879 into Jan 5 unlock anticipation; worst legal stop fill 0.04761 = -19.1% = 1.9x declared risk; coexistence: after a SHORT fill this bid is -14.8% from mark (band 10%) and one-way netting breaks the reduce-only brackets; jev_decide short_only P=0.66 (both_oco venue-legality req contradicted, both_manual netting req contradicted, drop_both 0.06)"
+[revision.detail]
+cancel_price = 0.05884
+note         = "on user confirmation the resting GTX bid is pulled and the folder closes EXPIRED (bare, no [result]); no position ever filled; the SHORT leg (folder -2) carries the fixed ticket"
+
+[[revision]]
+at     = 2027-01-01T12:10:00Z
+action = "cancel_entry"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "12:00Z re-read: the 11:41Z audit blockers persist - TP 0.0660 = +12.17% from fill 0.05884 outside PERCENT_PRICE 1.10 at go-live; SL 0.0529 clears triggerProtect by 5.6 ticks only; entry 0.085% above the 200h low 0.05879 into the Jan 5 unlock; one-way netting with the SHORT leg breaks reduce-only brackets. The 11:50Z mandate omits the long leg - if already pulled, confirm and close EXPIRED bare; jev_noul closure-confirmation 0.34, stays PENDING until explicit confirmation"
+[revision.detail]
+cancel_price = 0.05884
+note         = "PROPOSED - the SHORT leg (folder -2) carries the thesis; on confirmation close EXPIRED (bare, no [result])"
+
+[[revision]]
+at     = 2027-01-01T12:45:00Z
+action = "cancel_entry"
+by     = "USER"
+state  = "APPLIED"
+why    = "confirmation received: Duval enumerates ALL open orders = exactly 5 (Halden mandate), the 0.05884 bid absent; Avbl 1948 ≈ E 2062 − 114.57 book margin (Aoki section 4) confirms off-book; 1h candles since placement low 0.06362 > 0.05884 — never filled; the 11:41Z/12:10Z PROPOSED cancels are executed; folder closes EXPIRED bare (the SHORT leg carries the thesis; this bid's CONTRACT_PRICE TP also violated the Mark-only rule and must not be revived)"
+[revision.detail]
+cancel_price = 0.05884
+confirmation = "Halden mandate ~12:30Z + Duval venue enumeration + Avbl arithmetic"
+fill         = "none"

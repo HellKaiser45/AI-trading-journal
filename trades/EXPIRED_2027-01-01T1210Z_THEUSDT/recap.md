@@ -1,0 +1,9 @@
+# Recap — PENDING_2027-01-01T1210Z_THEUSDT (EXPIRED bare)
+
+The forecast: the fully-retraced Dec 27 pump bases at 0.01908–0.01920, rising trade counts carry a mean-reversion bounce into the 0.0216–0.0227 decay shelf within 48h. What printed: the base held — and nothing else. THE froze at 0.02035 from 12:05Z onward on 0–3 trades per bar. The bounce leg never started; the activity that justified the ladder (834/918/663 trades/h in the morning) evaporated by afternoon. Path grade: direction untested, timing dead.
+
+What was right: the drop, and the honesty of the original ticket — it wrote "HONEST RR 0.774" in its own log. A trade that knows it is negative-expectancy at design time should not survive the decision pass; the 12:10Z run proposed it anyway on flow momentum, and the audit caught it. The 11:20Z screen had already named the same fact ("at a ±4% rung the 10% stop floor gives RR 0.47... re-screen when volume returns").
+
+What was wrong: the 12:10Z re-addition treated rising trade counts as an edge that overrides geometry. It is not — flow is a filter, RR is the trade. And the Aoki fix, while arithmetically correct, buys RR 1.00 with a stop one tick from the legal limit and targets 21+ ATR1h away inside a 48h life: breakeven geometry plus unreachable targets is still not a trade. The venue's 10% floor on BOTH legs is the structural fact — on a 0.57%-ATR name it forces ~12% stops and ~12% targets, and the shelf that pays is 6 days of average range away.
+
+Lesson (n=1 on THE, anecdote; the second THE drop in two sessions): when triggerProtect forces both legs wide, check the target's ATR-distance against the ticket life BEFORE writing the ladder — if TP distance > ~life-hours × ATR1h, the trade is a hope, not a setup. Re-screen THE when volume returns with a structure that pays, per the 11:20Z note. v2 bare EXPIRED: no [result], no R.

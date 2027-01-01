@@ -1,0 +1,28 @@
+RUN 2027-01-01T12:10Z — Kestrel (PM/CIO persona), Halden mandate "advanced order architectures". Mode: DISCOVERY (no user chart).
+Model/prompt identity: Kestrel run brief 2027-01-01 ~11:50Z (scaled entries / post-only maker stacks; max 5x thin, 10% triggerProtect, PERCENT_PRICE). E=$2,062, Avbl=$1,948 user-stated 11:50Z. Judgments delegated to TypeSafe Jev (jev-1.14.0). No script files crafted; curl + inline one-offs only (jev_decide inline_oneoffs P=0.94).
+Chart source/timeframe: Aster fapi klines THEUSDT 1h x200 + 4h x180 fetched 12:03Z HTTP 200; depth/premiumIndex 12:03Z. Rendered work/run3/charts/THEUSDT.png LOOKED AT via see_image 12:04Z; chart_source.png is that exact PNG. Numbers from fetched data, not pixels.
+
+THESIS (this folder = RUNG 3/3 of group the-exhaustion-0101, strategies [1,2])
+Deepest catch: GTX 0.01910 sits at the top of the twice-tested base 0.01908-0.01920 (Dec 29 and Dec 31). If the mean-reversion bounce fails first and price retests the 200h low, rung 3 averages the capitulation with the largest size (s=0.50% L=3) and the best RR (1.000): TP 0.02140 TPM Mark (+12.04%, the lowest step of the Dec 28-29 decay shelf), shared SL 0.01680 SM Mark (d=12.04%). Invalidation: sustained trade below 0.01680 = base gone, decay resumes.
+Same edge as the group: fully-retraced Dec 27 pump, rising trade counts (834/918/663/316 per h), balanced deep book (1% $11.5k/$11.8k), avg trade $3.1. Flow-matched: $30.93 = ~10 avg trades. Never-filled = EXPIRED bare.
+
+FETCH LEDGER (timestamp | URL | status)
+2027-01-01T11:52Z | https://fapi.asterdex.com/fapi/v1/exchangeInfo | 200
+2027-01-01T11:52Z | https://fapi.asterdex.com/fapi/v1/ticker/24hr | 200
+2027-01-01T12:03Z | https://fapi.asterdex.com/fapi/v1/klines?symbol=THEUSDT&interval=1h&limit=200 | 200
+2027-01-01T12:03Z | https://fapi.asterdex.com/fapi/v1/klines?symbol=THEUSDT&interval=4h&limit=180 | 200
+2027-01-01T12:03Z | https://fapi.asterdex.com/fapi/v1/depth?symbol=THEUSDT&limit=50 | 200
+2027-01-01T12:03Z | https://fapi.asterdex.com/fapi/v1/premiumIndex?symbol=THEUSDT | 200 | mark 0.020310
+2027-01-01T12:00Z | book-review klines+premium x6 symbols | 200 x12
+
+SCREEN: 318 survivors fresh 12:00Z, 35 score 95; THEUSDT rank 1. Survivors: FF group, PREDICT chase, ZEREBRO stack, THE stack (this). Filtered with reasons: 哈基米, BABY, HANA, PEARL, BAT (see group folder).
+
+RESEARCH (RESEARCH agent 11:57Z): THE = Thena thena.fi, onboard 2026-07-09, identity cross-check ✓; no window events; General fees 0%/0.04%, GTX, tp 0.10, mtb 0.10, max 3x, mmp 16.66 (liquidation ~33% away at 3x cross, outside SL). Macro Jan 1-3 holiday+weekend. Sources: thena.fi, docs.asterdexcorp.com .md, nowflation.com/fed-watch. NOT FOUND: THE unlock in window, Dec 27 pump cause.
+
+LEARNING PASS (I6): Dec 31 HYPE (structural SL + wick room — this rung's SL cushion is the thinnest of the group at 2.3%, the same weakness the first FF jev_decide call contradicted; accepted here because THE's ATR 0.55% is a quarter of FF's 2.18%, so a >2.3% mark-under-bid print at fill is a much rarer event — and if the SL leg is refused at go-live the fallback is immediate manual re-place from the Positions row). Dec 25 HYPE (TPs below the pump top), Dec 20 (unfilled 20%), TRUST audit (triggerProtect at fill, triggers exempt from PP, one-sided groups). v1/v2 % never summed.
+
+PREFLIGHT (E=2062): notional 30.93 >= 5 ✓; qty 1619.3 step 0.1 >= minQty 0.1 ✓; leverage 3 <= 3 ✓. d=12.04%, loss_at_stop 0.181%, win_at_TP 0.181%, RR 1.000. SL refuse-mark 0.018667 (2.3% below rung), TP refuse-mark 0.019455 (1.9% above). Worst TP fill 0.01926 locks +0.013%; worst stop fill 0.01512 tail 0.313%. Group totals: risk 0.487%, tail 0.799%, win at TPs 0.432%. jev_verify expanded arithmetic verified 0.91 auto.
+
+RUN 2027-01-01T12:45Z — Kestrel EMERGENCY FIX (Halden two-part mandate ~12:30Z). Book review closure: THE group dropped (full jev_decide record in the group folder: drop_group P=0.48 conf 0.38; both fixes contradicted 48h TP reachability; as-written group RR 0.88; Aoki fix breakeven-heavy, r2/r3 TPs refused at placement). Mode DISCOVERY continuation. No script files crafted; curl + inline bun -e one-offs. E=2062 desk-reported (401), Avbl=1948 user-stated.
+FETCH LEDGER: 12:38Z https://fapi.asterdex.com/fapi/v1/exchangeInfo 200; 12:38Z /fapi/v1/premiumIndex (all) 200 → THE mark 0.02027871; 12:39Z /fapi/v1/klines?symbol=THEUSDT&interval=1h&limit=30 + 5m&limit=24 200; 12:41Z /fapi/v1/depth?symbol=THEUSDT&limit=20 + bookTicker 200 → bid 0.02026 / ask 0.02029.
+BOOK REVIEW (I4): outcome_candles.csv created (12:00Z forming bar flat 0.02035). Since-placement low 0.02035 > 0.01910: rung untouched (6.5% above the low). This rung's Aoki-fix TP 0.02140 is 5.529% from the placement mark < 10% → refused at submission; the shared SL 0.01718 at this rung's fill is 10.052% — 1 tick / 0.05pp above the legal floor, the thinnest cushion in the group. RR 1.000 as written = breakeven before fees on a 0.148%-spread name. withdraw_ticket APPLIED by AGENT (never placed); folder renamed EXPIRED bare, no [result].

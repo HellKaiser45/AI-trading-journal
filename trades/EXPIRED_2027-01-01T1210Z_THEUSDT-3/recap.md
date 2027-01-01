@@ -1,0 +1,9 @@
+# Recap — PENDING_2027-01-01T1210Z_THEUSDT-3 (EXPIRED bare)
+
+The forecast for this rung: if the bounce fails first and price retests the 200h low 0.01908, the deepest GTX bid 0.01910 averages the capitulation with the largest size and the best RR (1.000), then rides the full mean-reversion to 0.02140. What printed: neither leg — THE froze at 0.02035, no capitulation and no bounce. The base held exactly as the thesis said it would, and the thesis still had no trade: holding a base is not a catalyst for leaving it.
+
+What was right: the withdrawal. This rung's RR 1.000 is the group's best and it is still breakeven before fees on a name with a 0.148% spread and $3.1 average trades. The Aoki fix improves it to 1.198 only by moving the TP to a level that is 5.529% from the placement mark — unplaceable as an OTOCO — while the shared stop lands one tick from the legal limit at this rung's fill. Every improvement path costs either placeability or cushion.
+
+What was wrong: sizing the largest rung at the level with the thinnest legal stop cushion. The 12:10Z log itself flagged it ("this rung's SL cushion is the thinnest of the group at 2.3%") and accepted it on an ATR-ratio argument; the audit's at-fill recomputation (10.052%, 1 tick) shows the acceptance was optimistic. Increasing size down a ladder is strategy 1's shape, but the size should increase toward cushion, not toward the legal boundary.
+
+Lesson (n=1, anecdote): the deepest rung is where the venue's stop floor binds hardest — check the at-fill triggerProtect distance at the LOWEST entry before sizing the ladder's largest rung, and treat RR 1.00 as a drop, not a keeper. v2 bare EXPIRED: no [result], no R.

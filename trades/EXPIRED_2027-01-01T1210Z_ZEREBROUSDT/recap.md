@@ -1,0 +1,9 @@
+# Recap — PENDING_2027-01-01T1210Z_ZEREBROUSDT (EXPIRED bare)
+
+The forecast: a squeeze into the ask vacuum (1% ask depth $731 at 12:03Z) fills the 0.02280 quote, then a breakdown cascade pays the 0.02030 TP inside 48h while funding accrues. What printed: nothing. ZEREBRO sat at 0.022036 for the entire window on one trade — the quiet 0.44%-ATR staircase the ticket itself named as the honest probability. No spike, no fill, no cascade. The forecast's tail scenario simply did not arrive, and the ticket was honest that it was a tail scenario (jev_decide conf 0.40 at design).
+
+What was right: the drop, and the funding-sign check. Shorts do receive (+0.0569%/8h fresh, direction ✓), but $0.09–0.13 over 48h on ~$46 notional cannot carry a 0.68-RR rung — the mandate's "garnish, not the thesis" is the correct accounting. The 12:10Z log's +0.0496%/8h figure was stale (Aoki matched it to no print); the fresh lastFundingRate corrects it.
+
+What was wrong: the TP was checked at fill (10.96% ✓) but not at the PLACEMENT mark (7.88% ✗). On this venue the bracket is validated when it is accepted, so a rung whose TP is legal only after a favorable drift is not placeable as an OTOCO at all — the same failure mode as the 23:30Z XAU ticket, one layer deeper. And the two-rung group's blended RR 0.998 was below 1 before fees; rung 1 was subsidizing nothing.
+
+Lesson (n=1, anecdote): check triggerProtect at BOTH marks — placement and fill — before writing any bracket; a post-fill-only arming path is a different trade with an unprotected window, and should be priced as one. Rung 2 survives because its TP clears 10% at the current mark (11.508%) and its RR is 1.26: the fade level under the 200h high was always the better rung. v2 bare EXPIRED: no [result], no R.

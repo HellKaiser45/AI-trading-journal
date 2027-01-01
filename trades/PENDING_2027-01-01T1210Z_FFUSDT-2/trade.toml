@@ -28,3 +28,36 @@ place_at  = 2027-01-01T12:10:00Z
 expire_at = 2027-01-03T12:00:00Z
 
 # ---- append-only from here down ----
+
+[[revision]]
+at     = 2027-01-01T12:45:00Z
+action = "convert_to_otoco"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "Halden mandate: keep rung 2 (GTX 0.02330 qty 1327 3x TP 0.02840 SL 0.01950, RR 1.34 risk 0.50%) with its OWN reduceOnly TP/SL legs — no closePosition, or this rung's TP closes rung 3's position too (Aoki section 3.1). Levels unchanged from the plan. At mark 0.02342353 (12:38:33Z) TP 0.02840 = 21.246% and SL 0.01950 = 16.750% clear triggerProtect 10% at placement; at fill 21.888% / 16.309%; entry below best bid 0.02338 so GTX rests; jev_verify claim3 verified (review-grade), arithmetic recomputed"
+[revision.detail]
+strategy        = "OTOCO"
+entry_type      = "LIMIT"
+entry_tif       = "GTX"
+entry           = 0.02330
+qty             = 1327
+tp              = 0.02840
+tp_type         = "TAKE_PROFIT_MARKET"
+tp_working_type = "MARK_PRICE"
+tp_reduce_only  = true
+sl              = 0.01950
+sl_type         = "STOP_MARKET"
+sl_working_type = "MARK_PRICE"
+sl_reduce_only  = true
+exit_qty        = 1327
+close_position  = false
+leverage        = 3
+margin_mode     = "CROSS"
+margin_usdt     = 10.31
+notional_usdt   = 30.92
+loss_at_stop_pct = 0.245
+win_at_tp_pct    = 0.328
+rr               = 1.342
+worst_stop_tail_pct = 0.370
+placement_note  = "place while best bid > 0.02330 (GTX post-only); one OTOCO submission via the strategy order with exit quantity = 1327 on both legs (forces reduceOnly, NOT closePosition — the web showTpSl shortcut defaults to closePosition and is forbidden for this ladder); algo legs 6 <= 10 for the two-rung group"
+group_note      = "ff-exhaustion-0101 now rungs 2+3: group margin 25.77, risk 0.553%, worst tail 0.873%, win at both TPs 1.105%"

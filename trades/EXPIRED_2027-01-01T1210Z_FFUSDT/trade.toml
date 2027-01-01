@@ -1,0 +1,41 @@
+schema = 2
+symbol = "FFUSDT"
+side   = "LONG"
+group  = "ff-exhaustion-0101"
+strategies = ["1", "2"]
+
+[entry]
+type           = "LIMIT"
+price          = 0.02392
+interval       = "1h"
+chart_interval = "1h"
+time_in_force  = "GTX"
+reduce_only    = false
+
+[exit]
+tp = 0.0272
+sl = 0.0195
+tp_trigger_source = "MARK_PRICE"
+sl_trigger_source = "MARK_PRICE"
+
+[size]
+pct_equity  = 0.35
+leverage    = 3
+margin_mode = "CROSS"
+
+[schedule]
+place_at  = 2027-01-01T12:10:00Z
+expire_at = 2027-01-03T12:00:00Z
+
+# ---- append-only from here down ----
+
+[[revision]]
+at     = 2027-01-01T12:45:00Z
+action = "cancel_entry"
+by     = "USER"
+state  = "APPLIED"
+why    = "Halden mandate: 'Rung 1 entry 0.02392: FF printed 0.02351 at 12:20Z — either already filled or GTX rejects. DROP IT.' Never placed (Duval enumerates exactly 5 open orders, none FF; Avbl 1948 ≈ E 2062 − 114.57 shows no FF margin, so no fill either); the 12:00Z 1h bar crossed 0.02392 (H 0.02410 → L 0.02339) so a GTX place now is refused; RR 0.74 anyway. Folder closes EXPIRED bare; rungs 2+3 carry the group"
+[revision.detail]
+cancel_price = 0.02392
+confirmation = "Halden mandate ~12:30Z 'DROP IT' + Duval venue enumeration + Avbl arithmetic"
+fill         = "none"

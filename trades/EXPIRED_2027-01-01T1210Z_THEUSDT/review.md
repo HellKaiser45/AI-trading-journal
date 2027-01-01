@@ -1,0 +1,9 @@
+# Review — PENDING_2027-01-01T1210Z_THEUSDT → EXPIRED
+
+**Outcome: EXPIRED (bare). Rung 1 withdrawn with the whole THE group; never placed, never filled; no %.**
+
+Window walked: 2027-01-01T12:10Z → 12:45Z. The forming 12:00Z 1h bar overlaps (O/H/L/C 0.02035, vol 2.4 as of the 12:39Z fetch). The tape froze at 0.02035 from 12:05Z on 0–3 trades per 5m bar — the morning's rising activity (834/918/663/316 trades/h) did not persist. Entry 0.01990 untouched, 2.2% below the flat print.
+
+Why it ended: Halden delegated the fix-or-drop call; jev_decide (12:45Z) selected drop_group P=0.48 (fix_legal_tp_otoco 0.30, fix_aoki_postfill 0.03). The decisive requirement checks: BOTH fix variants contradicted 48h TP reachability — the TPs sit 21–30 ATR1h away at ATR1h 0.57% (Aoki: ~6 days of average range for a 48h ticket). As written the group books RR 0.77/0.85/1.00, group RR 0.88 at 100% fill and 100% TP hit: negative expectancy on geometry alone. Aoki's fix (SL 0.01718, TPs 0.02261/0.02182/0.02140) lifts RR to 1.00/1.00/1.20 but leaves two breakeven rungs, and this rung's TP 0.02261 is the only one legal at the placement mark (11.50%); rungs 2/3 (7.60%/5.53%) would be refused at submission. The placement-legal variant (all TPs ≥ 0.02240) fixes acceptance but not reachability, and puts the targets in the upper half of the decay shelf. Halden's own frame: "RR 1.00 is breakeven, not 'indecent money'."
+
+Never placed — Duval enumerates exactly 5 open orders, none THE; the Avbl arithmetic confirms. withdraw_ticket APPLIED by AGENT at 12:45Z; bare EXPIRED, no [result]. The 11:20Z screen had dropped THE for the same geometry; the record now agrees with itself. Group margin 24.75 freed.

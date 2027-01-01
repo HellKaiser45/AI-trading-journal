@@ -27,3 +27,39 @@ place_at  = 2027-01-01T12:10:00Z
 expire_at = 2027-01-03T12:00:00Z
 
 # ---- append-only from here down ----
+
+[[revision]]
+at     = 2027-01-01T12:45:00Z
+action = "replace_entry_move_sl_otoco"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "Aoki: SL 0.6580 needs fill >= 0.731111; mark 0.73151 at 12:27Z had 0.06% room and the 12:25Z print 0.7295 would REFUSE the SL at fill — a chase following a falling bid makes refusal certain. jev_decide 12:45Z gtx_07300_otoco P=0.55 conf 0.46 (chase_0648 P=0.27, drop 0.06), all 3 requirements supported for both fixes: plain GTX near mark chosen — RR 1.159 vs 1.09 at the current bid, full OTOCO at submission, no spread paid on a $957 top-5 book; the 20% archive LIMIT unfilled rate is the accepted cost. The 11:50Z chase preference is superseded by this mandate's explicit plain-limit option. GTX 0.7354 was never placed and is now above the market (bid 0.7326) — refused today; superseded"
+[revision.detail]
+supersedes      = "LIMIT GTX 0.7354 / SL 0.6580 (never placed)"
+strategy        = "OTOCO"
+entry_type      = "LIMIT"
+entry_tif       = "GTX"
+entry           = 0.7300
+qty             = 50.8
+tp              = 0.8250
+tp_type         = "TAKE_PROFIT_MARKET"
+tp_working_type = "MARK_PRICE"
+tp_reduce_only  = true
+sl              = 0.6480
+sl_type         = "STOP_MARKET"
+sl_working_type = "MARK_PRICE"
+sl_reduce_only  = true
+exit_qty        = 50.8
+pct_equity      = 0.6
+leverage        = 3
+margin_mode     = "CROSS"
+margin_usdt     = 12.36
+notional_usdt   = 37.08
+loss_at_stop_pct = 0.202
+win_at_tp_pct    = 0.234
+rr               = 1.159
+worst_stop_tail_pct = 0.362
+entry_floor     = 0.7200
+placement_note  = "place while best bid > 0.7300 (GTX post-only; bid 0.7326 at 12:41Z); TP 12.387% / SL 11.725% from mark 0.7340683 at placement, 13.014% / 11.233% at fill — all clear 10%; SL legal down to a 0.7200 fill (1.39% cushion below entry)"
+thesis_note     = "TP 0.8250 unchanged — a breakout-continuation bet 6.85% above the 200h high 0.7721 and above the 0.76-0.77 triple top (Dec 28/29/30), named not hidden; SL 0.6480 is 5.0% below the 200h low 0.6823; momentum prints 0.6846→0.7361 with volume expansion, 12:25Z flush 0.7295 then 0.7322 recovery"
+chase_alternative_declined = "Chase Order best bid, maxChaseDistance 0.5% (cap ~0.7363), size 37.12 USDT notional, post-only, cancel if bid < 0.7200 — specified per mandate but declined by jev_decide (P=0.27 vs 0.55): pays the spread, RR ~1.09 at current bid, bracket-at-submission uncertain on the chase module"
