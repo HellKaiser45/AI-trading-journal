@@ -1,0 +1,29 @@
+schema = 2
+symbol = "PREDICTUSDT"
+side   = "LONG"
+strategies = ["3", "2"]
+
+[entry]
+type           = "LIMIT"
+price          = 0.7354
+interval       = "1h"
+chart_interval = "1h"
+time_in_force  = "GTX"
+reduce_only    = false
+
+[exit]
+tp = 0.825
+sl = 0.658
+tp_trigger_source = "MARK_PRICE"
+sl_trigger_source = "MARK_PRICE"
+
+[size]
+pct_equity  = 0.6
+leverage    = 3
+margin_mode = "CROSS"
+
+[schedule]
+place_at  = 2027-01-01T12:10:00Z
+expire_at = 2027-01-03T12:00:00Z
+
+# ---- append-only from here down ----

@@ -1,0 +1,13 @@
+digraph decision {
+  rankdir=TB;
+  // Run identity: Kestrel (PM/CIO), Halden mandate 2027-01-01 ~11:50Z. Oracle: TypeSafe Jev jev-1.14.0. Mode DISCOVERY. No script files crafted; inline one-offs (jev_decide P=0.94).
+  edge [label="Funding +0.0496%/8h = 54%/yr RISING (morning 40%/yr);\nOI $604k vs 24h vol $7.9k = 76x crowded longs;\n1% book bid $5,929 / ask $731 (8:1) — ask vacuum spikes into our quotes"];
+  structure [label="One-sided take-bound band (strategy 8 variant), asks only:\nGTX 0.02280 (~45% of band) / 0.02340 (~72%),\nshared SL 0.02650 (200h high 0.023678 + 11.9%),\nTPs 0.02030 / 0.01950 (below 200h low 0.020701);\nTRUST precedent: no two-sided same-symbol (netting breaks brackets)"];
+  jev [label="jev_decide: ask_stack_2rung P=0.50 conf 0.40\n(skip 0.23, single 0.15); req0/req1 supported, req2 unknown\n-> thesis names funding/crowding prints AND the low TP-hit odds"];
+  honesty [label="ATR1h 0.44%, zero >=4% wick bars in 200h:\n-11%/-16.7% TPs inside 48h need a cascade, not drift;\nnever-filled GTX expires bare (archive unfilled rate 20%);\nfunding carry ~0.446%/day of margin only while filled"];
+  ticket [label="RUNG 1/2: s=0.30 L=3 CROSS, qty 813, notional 18.56;\nTP 0.02030 TPM Mark (-10.96%), SL 0.02650 SM Mark (d=16.23%);\nstrategies [8,2], group zerebro-stack-0101, expire 2027-01-03T12:00Z"];
+  numbers [label="loss 0.146%, win 0.099%, RR 0.676 + funding carry;\nworst TP buy-back 0.02233 locks +0.019%;\nworst stop buy 0.02915 tail 0.251% (group 0.583%);\njev_verify verified (review-grade), arithmetic recomputed"];
+  mechanics [label="GTX 0.02280 > best ask 0.022031 (no cross),\n< pp ceiling 0.0240053; showTpSl OTOCO both Mark;\nSL fill-cushion 5.7%, TP cushion 2.1% (mark~mid sits BELOW\nthe ask at fill — effective cushion larger); maxAlgo 10 (4 legs group);\nstop tail 1.7x declared d -> size capped, not stop-limit (naked risk)"];
+  edge -> structure -> jev -> ticket -> numbers -> mechanics;
+  honesty -> jev;
+}

@@ -1,0 +1,16 @@
+digraph decision {
+  rankdir=TB;
+  // Run identity: Kestrel (PM/CIO), Halden mandate 2027-01-01 ~11:50Z. Oracle: TypeSafe Jev jev-1.14.0. Mode DISCOVERY. No script files crafted; inline one-offs (jev_decide P=0.94).
+  mandate [label="Investor: CHASE where momentum is confirmed"];
+  confirmation [label="Prints: bottom 0.6846 01:00Z -> 0.7343 11:00Z (+7.4%),\nvolume 10:00 n=240 / 11:00 v=10377 vs ~100-350/h overnight,\n0.72 shelf reclaimed; OI $1.21M, spread 16bps, balanced depth"];
+  risk [label="0.76-0.77 triple top (Dec 28/29/30); 200h high 0.7721;\ntriggerProtect 0.10 forces TP >= +10% -> TP 0.8250 is a\nBREAKOUT BET above the range high — named, not hidden"];
+  jev [label="jev_decide: chase_long P=0.66 conf 0.59 all reqs supported;\npullback_stack req0 contradicted (entries may never fill,\nsame breakout TPs); skip_predict 0.28"];
+  ticket [label="Chase Order: chase best bid, max chase diff 0.5% (cap 0.7391),\npost-only maker 0% (Group B taker 0.10% avoided);\nref 0.7354, s=0.60 L=3 CROSS, qty 50.4;\nTP 0.8250 TPM Mark (+12.18%), SL 0.6580 SM Mark (d=10.52%);\nstrategies [3,2], standalone, expire 2027-01-03T12:00Z"];
+  numbers [label="margin 12.37, notional 37.12; loss 0.189%, win 0.219%, RR 1.158;\nworst TP fill 0.7425 > cap entry 0.7391 (locks +0.46% at cap);\nworst stop fill 0.5922 tail 0.351%; jev_verify verified (review-grade)"];
+  mechanics [label="Ticket keeps API name LIMIT/GTX (chase sends post-only limits);\nUI control: order-type chevron -> Chase Order, size in USDT,\nchase best bid, gap cap 0.5%; Hidden on by default — re-read;\nattach TP/SL via showTpSl (OTOCO, both Mark) or Positions row after fill;\nchase cannot modify — cancel+replace; auto-cancels past the cap;\nmax 5 chase/pair (1 used); maxAlgo 10 (2 legs used)"];
+  invalidation [label="SL 0.6580 = 200h low 0.6823 broken by 3.6%;\nif the range low goes the reversal failed;\nSL fill-cushion at ref 0.6% (mark~mid sits above bid at fill),\nat cap 1.08% — if the SL leg is refused at go-live, re-place from Positions"];
+  mandate -> confirmation -> jev;
+  risk -> jev;
+  jev -> ticket -> numbers -> mechanics;
+  ticket -> invalidation;
+}

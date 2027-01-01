@@ -1,0 +1,41 @@
+research_log.txt — run 2027-01-01T1000Z (BOTH mode: live review of 3 PENDING + discovery for new tickets), model claude-opus-4-8 / Kestrel, oracle jev-1.14.0
+E read from user-reported account state: prior run 2026-12-31T23:07Z E=2062.91 (2051 USDF cross-collateral + 11.91 USDT), book flat; this turn user reports available margin ~$1,976 = E minus ~$86.6 reserved by the 3 resting OTOCO entries. No fills since placement, so E unchanged at 2062.91. Venue account endpoint not accessed (no API key); E user-reported, timestamped per record-format preflight step 0. Open orders: 3 resting OTOCO (XAU 3525, HYPE 68.90, BTC 50150), 0 positions.
+
+FETCH LEDGER (all HTTP 200 unless noted, fetched 2027-01-01T10:02Z from https://fapi.asterdex.com):
+  /fapi/v1/exchangeInfo -> 655 symbols (work/aster_exchangeInfo.json)
+  /fapi/v1/ticker/24hr -> 650 rows (work/aster_ticker24h.json)
+  /fapi/v1/klines?symbol=SOLUSDT&interval=1h&limit=200 and 4h&limit=180 (work/klines/SOLUSDT_*.json)
+  /fapi/v1/premiumIndex?symbol=SOLUSDT -> mark 60.730 index 60.739 funding +0.0040%/8h next 1798819200000
+  /fapi/v1/leverageBracket?symbol=SOLUSDT -> HTTP 401 Unauthorized (auth required); max leverage read from exchangeInfo requiredMarginPercent 5.00 = 20x
+  (also fetched the full shortlist: ANT XAU XAG XCU ZEC HYPE BTC SOXL MSTR CL BZ NATGAS QQQ NVDA TSLA SKHYNIX TAO ASTER 1h/4h + premiumIndex)
+CHART SOURCE: work/charts/SOLUSDT.png rendered from fetched 1h/4h klines (matplotlib, work/render_charts.py), viewed by the run with its own vision; chart_source.png is that exact PNG. Numbers come from the fetched klines, not the image (DISCOVERY rule). chart_interval 1h, 120 bars history + 90 bars 4h.
+
+THESIS (Multi-Factor Hybrid, strategy 3 + session lens 2): SOL relative-strength range long. SOL flat (+0.07%) on a BTC -2.7% day; 4h higher lows 58.03 (Dec28) / 58.44 (Dec30 16:00) / 58.83 (Dec30 04:00) / 59.03 (Dec31 16:00); 1h range 58–63 for a week, Dec31 spike 63.10 rejected to 59.03 then recovery to 60.7. First spot-ETF inflow since early Dec: +$5.4M Dec30 (all Bitwise BSOL); Dec net still -$12.6M; 21Shares closing TSOL (last trading day Jan28) — no fresh overhang. Entry 60.10 = -1.04% pullback inside the overnight recovery range; SL 58.40 below the 58.44/58.83/59.03 swing stack (envelope outside noise); TP 63.00 just below the 63.10 rejection high (interior TP banks before the bounce). Invalidation: a 1h close below 58.40 breaks the higher-low structure. Session lens: holiday thin tape, crypto trades 24/7 (no cash-open gap), 48h life expires Jan3 before the Jan4 US reopen.
+
+DATA CHECKED
+- news (research sweep 2027-01-01T10:03-10:08Z, full report + URLs: research-logs/20270101T1005Z_nye-day-sweep/REPORT_20270101T1008Z.md):
+  SOL no fresh overnight catalyst; relative strength is flow + low beta. Solana Compass https://solanacompass.com/news (10:06:17Z): Dec30 spot ETF +$5.4M all Bitwise BSOL, first inflow since early Dec; December net -$12.6M; 21Shares closing TSOL last trading day Jan28. The 'approved inflation cut' headline is OLD (SIMD-0550 passed 28 Aug 2026, still not live; devs target February for PQ signatures). 2026 txns +43% to 32.08bn, SOL -52%.
+  macro: BTC -2.7% = Fed Jan hike odds 85-87.3%, 10y UST 5.21%, 24h liq $90.7M 85% longs, OI -10%/7d; US cash shut Jan1 reopen Mon Jan4; CME/COMEX shut till Sun Jan3 18:00 ET. No Jan1-3 scheduled crypto catalyst.
+- prices: SOL mark 60.73 last 60.71 (10:02Z); 24h H/L 63.10/59.03; 200h H/L 63.10/58.03; ATR1h ~0.5%.
+- other assets: BTC 49483 (-2.7%), ETH 1611 (-1.4%), ZEC 1028 (-2.1%), HYPE 71.05 (+1.6%).
+- forums: none fetched this run (gap).
+
+GEOMETRY: entry 60.10 tp 63.00 sl 58.40; d=|60.10-58.40|/60.10=2.8286% p=(63.00-60.10)/60.10=4.8253% RR=p/d=1.706
+SIZING: s=1.5% margin=E*1.5/100=30.94 L=8 notional=margin*8=247.55 qty=247.55/60.10=4.1189 round step 0.01=4.12 notional=4.12*60.10=247.61; loss_at_stop=s*L*d=1.5*8*0.028286=0.339% win_at_tp=1.5*8*0.048253=0.579%
+WORKED CHECK: s=1.5 L=8 p=+0.048253 -> 1.5*8*0.048253=+0.579% of equity (a 4.83% price move at 1.5% margin and 8x).
+PREFLIGHT (exchangeInfo 10:02Z): notional 247.61>=MIN_NOTIONAL 5 PASS; qty 4.12>=minQty 0.01 on stepSize 0.01 PASS; leverage 8<=max 20 (requiredMarginPercent 5.00) PASS. PERCENT_PRICE band at last 60.71 = 58.89-62.53, entry 60.10 inside PASS. triggerProtect 0.03: SL 58.40 is 3.84% below mark 60.73 (>=3%) PASS; TP 63.00 is 3.74% above mark (>=3%) PASS. marketTakeBound 0.03 (MARKET TP/SL legs clear within band). jev_verify: verified, supports 0.60 contradicts 0.39 says_nothing 0.01 (verdict verified, 0 contradicted; arithmetic independently confirmed).
+FILTERS: PRICE_TICK=0.01 LOT_step=0.01 minQty=0.01 MIN_NOTIONAL=5 marketTakeBound=0.03 triggerProtect=0.0300 requiredMarginPercent=5.00 (max 20x) funding +0.0040%/8h
+
+LEARNING PASS (R-normalized, schema read first): record 74 decided 30W/44L WR 40.5% avg win +1.41R sum R -4.41 Kelly -0.017 -> modest size (s1.5). LIMIT unfilled rate 12/59=20%. SOL v1 WIN+3.26%_2026-12-25T2050Z (the Dec25 BTC/SOL/ZEC fade batch). Lessons applied: near-market entries fill (entry -1.04%); envelope stop outside noise (SL below the swing stack, not a template %); interior TP banks before the bounce (TP 63.00 below the 63.10 rejection); venue filters are live facts (re-fetched at decision). Bucket note: SOL bucket is 1 v1 folder (anecdote, sample size 1) — not a statistical edge, geometry stands on its own.
+
+ORACLE jev-1.14.0: jev_noul setup proposition P=0.42 (uncertain — overloaded compound proposition); jev_decide new-ticket basket selected sol_zec P=0.99 conf 0.99, all 3 requirements supported (placeable / near-market fill / modest book risk); ANT basket variant contradicted the fill-this-session requirement. jev_verify preflight verified (above).
+
+FILTER DROPPED (no folder): ANTUSDT short (needs +1.89% bounce in a no-bounce downtrend, cash gap, max 3x — jev_decide contradicted fill requirement); TAOUSDT (post-exploit network health UNVERIFIED); BZUSDT (COMEX frozen stale reference, Sunday binary, RR 1.21); XAGUSDT (concentration with XAU + frozen underlying); XCUUSDT (tariff regime two-sided, frozen COMEX); equity perps QQQ/TSLA/SOXL/MSTR (Jan4 cash-open gap); ETHUSDT (record 0W/7L).
+
+FINAL CALL 2027-01-01T10:33Z (live review, run 20270101T1000Z cont., model claude-opus-4-8 / Kestrel, oracle jev-1.14.0)
+FETCH LEDGER (HTTP 200, 2027-01-01T10:28Z, https://fapi.asterdex.com via RESEARCH): premiumIndex?symbol=SOLUSDT mark 60.62 index 60.6487 funding +0.003983%/8h next 16:00Z; ticker/price last 60.62; klines 1h limit=3; exchangeInfo triggerProtect 0.0300 PERCENT_PRICE 1.03/0.97 marketTakeBound 0.03 requiredMarginPercent 5.00 (max20x) MIN_NOTIONAL 5 LOT step/minQty 0.01/0.01 tick 0.01.
+outcome_candles.csv written: 10:00Z bar o60.65 h60.85 l60.63 c60.63 vol24774.95 (in progress, overlaps place_at 10:15Z). Entry 60.10 untouched (low 60.63 > 60.10). No fill.
+AUDIT VERIFY: SOL kill verified supports 0.99 conf 0.98 AUTO - SL 58.40 is 2.829% below fill 60.10, inside the 3% triggerProtect floor 58.297 -> SL leg refused at fill. The 10:02Z preflight checked 3% only against the placement mark 60.73 (3.84% PASS) and missed the at-fill check. SL 57.90 fix verified supports 0.88 conf 0.82 AUTO (below 200h low 58.03, 3.661% from entry, RR 1.318, loss 0.439%).
+DECISION (jev_decide): selected sl_5790 P=0.99 conf 0.99; sl_5829 P=0 (req0 cushion + req1 outside-noise CONTRADICTED - 0.007 below floor, 0.26 above 58.03 wick magnet), entry_6030 P=0 (req1 CONTRADICTED - SL 58.40 only 0.04 below the 58.44 swing), drop_sol P=0.01. All 3 requirements supported for sl_5790.
+ACTION: move_sl 58.40 -> 57.90 (PROPOSED revision appended). Entry 60.10 / TP 63.00 unchanged. SL 57.90 below the 200h low 58.03 = structurally honest, survives range-floor retests, robust to fill variance (legal for fills >= ~59.69). d 3.661%, RR 1.318, loss 0.439%, win 0.579%. qty 4.12 s1.5 L8 CROSS notional 247.61.
+BOOK: full corrected four (full_four P=0.98). SOL is the highest-BTC-correlation leg (0.852 / beta 0.898) and largest single risk (0.439%) - concentration declared in the reply; the ruthless two would drop it, but it survives venue + structure so it is proposed.

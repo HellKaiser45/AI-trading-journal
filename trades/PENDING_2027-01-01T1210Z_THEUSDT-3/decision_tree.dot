@@ -1,0 +1,14 @@
+digraph decision {
+  rankdir=TB;
+  // Run identity: Kestrel (PM/CIO), Halden mandate 2027-01-01 ~11:50Z. Oracle: TypeSafe Jev jev-1.14.0. Mode DISCOVERY. No script files crafted; inline one-offs (jev_decide P=0.94).
+  group [label="Group the-exhaustion-0101: 3 GTX rungs, increasing size,\nshared SL 0.01680, staggered TPs 0.02230/0.02180/0.02140"];
+  thesis [label="Rung 3/3: deepest catch at the twice-tested base top 0.01910\n(200h low 0.01908); largest size 0.50%, best RR 1.000;\naverages the capitulation retest if the bounce fails first"];
+  jev [label="jev_decide bid_stack_3rung P=0.69 conf 0.63 all supported"];
+  cushion [label="Thinnest SL fill-cushion of the group: 2.3%\n(same weakness the first FF call contradicted at 2.2%);\naccepted: THE ATR1h 0.55% = quarter of FF 2.18%, so a >2.3%\nmark-under-bid print at fill is far rarer; fallback = immediate\nmanual SL re-place from Positions row if refused at go-live"];
+  ticket [label="s=0.50 L=3 CROSS, qty 1619.3, notional 30.93;\nTP 0.02140 TPM Mark (+12.04%), SL 0.01680 SM Mark (d=12.04%);\nstrategies [1,2], expire 2027-01-03T12:00Z"];
+  numbers [label="loss 0.181%, win 0.181%, RR 1.000;\nworst TP fill 0.01926 locks +0.013%; worst stop tail 0.313%;\njev_verify 0.91 auto"];
+  mechanics [label="GTX 0.01910 < best bid 0.02028, > pp floor 0.018279;\nshowTpSl OTOCO both Mark; flow-matched ~10 avg trades;\nmaxAlgo 10 (6 legs group); batch <=5/request"];
+  group -> thesis -> jev -> ticket;
+  cushion -> ticket;
+  ticket -> numbers -> mechanics;
+}

@@ -27,3 +27,33 @@ place_at  = 2026-12-31T23:40:20Z
 expire_at = 2027-01-02T23:40:20Z
 
 # ---- append-only from here down ----
+
+[[revision]]
+at     = 2027-01-01T10:15:00Z
+action = "replace_entry"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "forecast bounce to 50150 by 12:00Z not occurring (09:00Z high 49583.8, overnight range 49049.6-49583.8); bearish macro intact (Fed Jan hike 85-87.3%, 24h liq 85% longs, OI -10%/7d); re-price to the 49800 broken-shelf retest, SL 50850 above falsifier 50666.6 and Dec27 swing 50409.2 (jev_decide lower_49800 P=0.98)"
+[revision.detail]
+cancel_price = 50150.0
+entry        = 49800.0
+tp           = 48300.0
+sl           = 50850.0
+quantity     = 0.003
+pct_equity   = 1.5
+leverage     = 5
+loss_at_stop_pct = 0.158
+win_at_tp_pct    = 0.226
+rr           = 1.43
+
+[[revision]]
+at     = 2027-01-01T12:10:00Z
+action = "do_nothing"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "jev_decide keep_50150 P=0.84 conf 0.81 all reqs supported (12:08Z): no refuting print - 11:00Z high 49635.2 < entry 50150, lower highs 49704/49635.2, range 49049.6-49635.2; bearish macro intact (Fed Jan 27 hike odds Kalshi 87.1%/Polymarket 89.5%/OIS 88.0%, 24h liq 85% longs, OI -10%/7d); a short limit above market fills on a bounce, no bounce = no fill = no loss; drifting away is not a refutation"
+[revision.detail]
+keep_entry = 50150.0
+tp         = 48300.0
+sl         = 51350.0
+note       = "the 10:15Z replace_entry 49800 proposal stays parked for the user; this do_nothing recommends the original while it is unconfirmed"

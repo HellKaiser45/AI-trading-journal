@@ -1,0 +1,13 @@
+digraph decision {
+  rankdir=TB;
+  // Run identity: Kestrel (PM/CIO), Halden mandate 2027-01-01 ~11:50Z. Oracle: TypeSafe Jev jev-1.14.0. Mode DISCOVERY. No script files crafted; inline one-offs (jev_decide P=0.94).
+  group [label="Group ff-exhaustion-0101: 3 GTX rungs, increasing size,\nshared SL 0.01950, staggered TPs = multi-level scale-out across the group;\npartial banking later is a [[revision]], never a plan field"];
+  thesis [label="Rung 2/3: GTX 0.02330 = Jan 1 08:00-10:00 shelf\n(08:00 low 0.02352 / 10:00 low 0.02331);\ncatches the wall break if the $32.6k 0.02391 bid pulls or breaks"];
+  jev [label="jev_decide: 1st call ladder_3rung req0 contradicted\n(rung-3 cushion 2.2%) -> wide-SL fix ->\nladder_3rung_wide P=0.85 conf 0.82, all reqs supported"];
+  ticket [label="s=0.50 L=3 CROSS, TP 0.02840 TPM Mark (+21.89%),\nSL 0.01950 SM Mark (d=16.31%), strategies [1,2],\nexpire 2027-01-03T12:00Z"];
+  numbers [label="margin 10.31, notional 30.93, qty 1327;\nloss 0.245%, win 0.328%, RR 1.342;\nworst TP fill 0.02556 locks +0.145%, worst stop tail 0.370%;\njev_verify 0.94 auto"];
+  mechanics [label="showTpSl at submit -> OTOCO TAKE_PROFIT_MARKET/STOP_MARKET\nclosePosition both Mark; triggers exempt from PERCENT_PRICE;\nlegs validated at fill: SL cushion 7.0%, TP cushion 10.8%;\nGTX 0.02330 < best bid 0.02399 (no cross), > pp floor 0.0216198"];
+  unlock [label="Unlock disputed Jan 1 vs Jan 28-29 — investor accepts;\nticket life ends Jan 3 12:00Z before the Tokenomist date;\na Jan 1 event is today, priced into the -73% profile"];
+  group -> thesis -> jev -> ticket -> numbers -> mechanics;
+  unlock -> ticket;
+}

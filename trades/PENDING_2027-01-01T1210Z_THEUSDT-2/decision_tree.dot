@@ -1,0 +1,11 @@
+digraph decision {
+  rankdir=TB;
+  // Run identity: Kestrel (PM/CIO), Halden mandate 2027-01-01 ~11:50Z. Oracle: TypeSafe Jev jev-1.14.0. Mode DISCOVERY. No script files crafted; inline one-offs (jev_decide P=0.94).
+  group [label="Group the-exhaustion-0101: GTX bids 0.01990/0.01950/0.01910,\nsizes 0.30/0.40/0.50 increasing, shared SL 0.01680,\nTPs 0.02230/0.02180/0.02140 = multi-level exits across the group"];
+  thesis [label="Rung 2/3: mid-base 0.01950 between Dec 31 16:00 low 0.01968\nand 200h low 0.01908; averages the deeper retest of the\nfully-retraced Dec 27 pump base on rising activity"];
+  jev [label="jev_decide bid_stack_3rung P=0.69 conf 0.63 all supported;\nRR 0.852 acknowledged (<1 forced by triggerProtect 10% stop floor)"];
+  ticket [label="s=0.40 L=3 CROSS, qty 1268.9, notional 24.74;\nTP 0.02180 TPM Mark (+11.79%), SL 0.01680 SM Mark (d=13.85%);\nstrategies [1,2], expire 2027-01-03T12:00Z"];
+  numbers [label="loss 0.166%, win 0.142%; worst TP fill 0.01962 locks +0.007%;\nworst stop fill 0.01512 tail 0.270%; jev_verify 0.91 auto"];
+  mechanics [label="GTX 0.01950 < best bid 0.02028, > pp floor 0.018279;\nshowTpSl OTOCO both Mark; SL fill-cushion 4.3%, TP cushion 1.6%;\nflow-matched ~8 avg trades; maxAlgo 10 (6 legs group)"];
+  group -> thesis -> jev -> ticket -> numbers -> mechanics;
+}

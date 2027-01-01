@@ -1,0 +1,81 @@
+schema = 2
+symbol = "TRUSTUSDT"
+side   = "SHORT"
+group  = "trust-band-0101"
+strategies = ["8", "2"]
+
+[entry]
+type           = "LIMIT"
+price          = 0.06908
+interval       = "1h"
+chart_interval = "1h"
+time_in_force  = "GTX"
+reduce_only    = false
+
+[exit]
+tp = 0.0610
+sl = 0.0766
+tp_trigger_source = "CONTRACT_PRICE"
+sl_trigger_source = "MARK_PRICE"
+
+[size]
+pct_equity  = 0.8
+leverage    = 3
+margin_mode = "CROSS"
+
+[schedule]
+place_at  = 2027-01-01T11:20:00Z
+expire_at = 2027-01-03T12:00:00Z
+
+# ---- append-only from here down ----
+
+[[revision]]
+at     = 2027-01-01T11:41:00Z
+action = "replace_exit"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "audit blocker: TP limit 0.0610 = -11.70% from fill-time mark is outside PERCENT_PRICE 0.90 floor (accepted only after mark <=0.06778, a -1.9% favorable drift); TAKE_PROFIT_MARKET trigger 0.0610 clears triggerProtect 10% at fill (11.697%) and its worst legal buy-back 0.0610x1.10 = 0.0671 still locks +2.87% price profit; jev_decide tpm_0610 P=0.94 (limit_0622 RR 0.915 contradicts RR>=1; conditional-limit 0.0610 cascade-fill contradicted)"
+[revision.detail]
+tp                = 0.0610
+tp_mechanism      = "TAKE_PROFIT_MARKET"
+tp_trigger_source = "MARK_PRICE"
+sl                = 0.0766
+sl_mechanism      = "STOP_MARKET"
+sl_trigger_source = "MARK_PRICE"
+close_position    = true
+note              = "place after fill via Positions row 'TP/SL for position': the shortcut builds exactly TAKE_PROFIT_MARKET/STOP_MARKET closePosition legs; both legs Mark; TP trigger source changes CONTRACT_PRICE -> MARK_PRICE (harder to wick)"
+
+[[revision]]
+at     = 2027-01-01T11:41:00Z
+action = "resize_entry"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "audit slippage finding applied to this side: STOP_MARKET 0.0766 worst legal fill 0.08426 = +21.97% = 2.02x declared d; halving margin caps the worst tail at 0.264% equity while keeping the guaranteed exit and the 61-tick triggerProtect cushion; jev_decide halve_sm P=0.95 (full size contradicted the tail requirement; stop-limit 0.0780 contradicted the naked-position requirement)"
+[revision.detail]
+cancel_qty         = 716
+entry              = 0.06908
+type               = "LIMIT"
+time_in_force      = "GTX"
+pct_equity         = 0.4
+leverage           = 3
+margin_mode        = "CROSS"
+qty                = 358
+margin_usdt        = 8.25
+notional_usdt      = 24.73
+loss_at_stop_pct   = 0.131
+worst_stop_tail_pct = 0.264
+win_at_tp_pct      = 0.140
+rr                 = 1.074
+note               = "cancel the resting 716-lot GTX ask 0.06908 and re-place 358 lots at the same price (re-place resets time priority); band at 11:35Z mark 0.06379 = [0.057411, 0.070169], entry +8.29% inside, placeable while mark >= 0.0628; loss at stop $2.69, worst tail $5.44, win at TP $2.89 on E=2062"
+
+[[revision]]
+at     = 2027-01-01T12:10:00Z
+action = "do_nothing"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "jev_noul 0.82 (12:05Z): since-placement high 0.06409 never touched 0.06908; mark 0.06385; Jan 5 unlock 19.44M TRUST (1.8% supply, 10.8% mcap) confirmed by 4 trackers - decay thesis intact; 11:00Z volume 100965 (day's largest) on a -0.9% bar = distribution. TPM exit + resize to 0.4% (PROPOSED 11:41Z) pending confirmation; mandate Avbl 1948 vs E 2062 implies ~114 margin in use, matching the resized book (115.47) not the unresized (123.72) - likely executed, please confirm"
+[revision.detail]
+keep_entry = 0.06908
+tp         = 0.0610
+sl         = 0.0766
+pending    = "replace_exit TAKE_PROFIT_MARKET + resize_entry 0.4% (11:41Z)"

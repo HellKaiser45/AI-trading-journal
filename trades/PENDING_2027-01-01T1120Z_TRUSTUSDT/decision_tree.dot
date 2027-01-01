@@ -1,0 +1,37 @@
+digraph decision {
+  rankdir=TB;
+  // Run identity: Kestrel (PM/CIO persona), 2027-01-01T11:20Z, brief "LOW LIQUIDITY PAIR STRATEGIES", E=2062 user-stated.
+  // Judgment model: TypeSafe Jev jev-1.14.0 (rerank / decide / verify). No new scripts crafted; existing fetch scripts reused; renders+screen delegated inline.
+  // Folder: BID rung (LONG) of group trust-band-0101. Sister folder -2 is the ASK rung (SHORT).
+
+  screen [label="319 thin survivors ($2k-$100k qVol)\n228 with marketTakeBound 0.10\nall MIN_NOTIONAL 5, triggerProtect=mtb"];
+  archetype [label="jev_rerank 11:16Z\ntake_bound_band 0.96 #1\nspread_capture 0.89 (RR~0.08 under 10% stop floor)\nspoof_fade 0.32 (no tick feed)"];
+  catalyst [label="catalyst filter 11:12Z\nTRUST: Jan 5 unlock 10.8-14.3% circ -> expiry Jan 3 12:00Z\nFF dropped: ~203M unlock date unresolved (Dec 29 vs Jan 1)\nTHE dropped: 0 bars >=8% wick, RR 0.47 at ±4%\nPEARL/ZEREBRO/HANA/BABY dropped (see research_log)"];
+  chart [label="chart read 11:12Z (PNG looked at)\ncrash floor 0.05879 Dec 31 08:00Z\nbounce ceiling 0.07008-0.07023\n36 wick bars >=4% / 7d; 13.2% down-tail Dec 28 09:00Z\nsame-hour reversions +9.5..+13.2%, -11.2..-18.0%"];
+  structure [label="jev_decide 11:18Z\nband8_wide P=0.72 (no_trade 0.24)\nreq RR>=1: supported (1.205 / 1.074)\nreq SL>=10% from fill: supported\nreq risk<=0.6% + post-only TP: supported\nband8_marktp / band6: RR<1 contradicted"];
+  preflight [label="jev_verify 11:19Z 6/6 verified\nqty 841, notional 49.48 >= 5\nL3 <= max 3 (reqMargin 33.33)\nPP band [0.057564, 0.070356] at last 0.06396\nloss@stop 0.242%, RR 1.205"];
+  ticket [label="TICKET: LONG LIMIT GTX 0.05884\nTP 0.0660 post-only limit, SL 0.0529 STOP_MARKET Mark\ns=0.8% L=3 CROSS, margin 16.50, qty 841\nexpire 2027-01-03T12:00Z"];
+
+  screen -> archetype -> catalyst -> chart -> structure -> preflight -> ticket;
+
+  // Venue mechanics honored (SOL 3% / ZEC 5% triggerProtect precedents, jev_verify 0.99):
+  // triggerProtect 0.10 on TRUST => a bracket TP at mark distance would be REFUSED at submit,
+  // and a post-fill SL must sit >=10% from fill-time mark. Therefore:
+  // 1) entry rests ALONE as LIMIT GTX (post-only; refused rather than crossing if price already below 0.05884).
+  // 2) on fill: place TP as a resting post-only LIMIT sell at 0.0660 (maker 0%, no trigger constraint;
+  //    tp_trigger_source CONTRACT_PRICE is nominal for a resting limit).
+  // 3) on fill: place SL as STOP_MARKET closePosition, workingType MARK_PRICE, stopPrice 0.0529
+  //    (10.095% below fill 0.05884; legal while mark at fill >= 0.058778).
+  // FALLBACK: if mark at fill < 0.058778 the 0.0529 trigger is inside the 10% floor -> place SL at
+  //    0.9 x mark_at_fill (wider, same invalidation logic) and recompute risk, or manage exit post-only.
+  //    The position must never sit unprotected: SL placement is the first action after fill.
+  // tp_trigger_source on a resting limit is nominal; the SL is the only truly conditional leg.
+  // No OCO needed: one entry, one TP limit, one SL stop-market per folder (manual #8 shape).
+  // Group trust-band-0101 ties the two rungs; each folder carries its own side/entry/exit/size.
+  // Invalidation of the WHOLE group: sustained trade below 0.0529 (crash floor gave way ahead of
+  //    the Jan 5 unlock) -> re-read both folders in the same run; ask rung invalidated above 0.0766.
+  // Forecast base path (graphpoints): weekend coil 0.0605-0.0640 with unlock-overhang drift;
+  //    the band harvests DEVIATIONS from that path (wick fills), not the path itself.
+  // Honest fill probability: 8% wicks printed ~3x in 7d; a 48h weekend rest may not fill.
+  //    Unfilled post-only costs nothing; expiry Jan 3 12:00Z precedes unlock Jan 5 and COMEX reopen.
+}

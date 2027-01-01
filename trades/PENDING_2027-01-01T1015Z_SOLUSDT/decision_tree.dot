@@ -1,0 +1,12 @@
+digraph decision {
+  rankdir=TB; node [shape=box, fontsize=10];
+  run [label="run 2027-01-01T1000Z\nmodel claude-opus-4-8 (Kestrel)\noracle jev-1.14.0\nmode BOTH (live review + discovery)"];
+  book [label="book: 3 PENDING unfilled 10.3h\nE=2062.91 (user-reported), avbl $1976\nBTC 50150 / XAU 3525 / HYPE 68.90"];
+  review [label="live review (jev_decide):\nBTC -> replace_entry 49800 P=0.98\nXAU -> cancel_entry P=0.96 (catalyst de-escalating, COMEX frozen 72h)\nHYPE -> replace_entry 70.20 P=0.47 (near-tie 69.90 P=0.45)\nall PROPOSED, user executes"];
+  learn [label="learning pass: 74 decided 30W/44L\nWR 40.5% avg win 1.41R Kelly -0.017\nLIMIT unfilled 12/59=20%\nlessons: near-market fill, envelope stop, interior TP"];
+  disc [label="discovery: 650 tickers -> shortlist\nIran DE-escalating, copper tariff live Jan1\nFed Jan hike 85-87%, BTC -2.7% long flush\nSOL relative strength + first ETF inflow\nZEC PQ roadmap + ETF inflows, funding not stretched"];
+  chart [label="SOLUSDT 1h/4h read from rendered PNG\nrange 58-63, higher lows 58.03/58.44/58.83/59.03\nnumbers from fetched klines"];
+  jev [label="jev_noul setup P=0.42 (uncertain, compound)\njev_decide basket -> sol_zec P=0.99 conf 0.99\njev_verify preflight verified (0 contradicted)\nANT variant contradicted fill-this-session"];
+  ticket [label="SOLUSDT LONG LIMIT 60.10\nTP 63.00 SL 58.40\ns=1.5% L=8 CROSS qty 4.12\nloss 0.339% win 0.579% RR 1.71\nstrategies 3+2, no group"];
+  run -> book -> review -> learn -> disc -> chart -> jev -> ticket;
+}

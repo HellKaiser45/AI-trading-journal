@@ -1,0 +1,22 @@
+digraph decision {
+  rankdir=TB;
+  // Run identity: Kestrel (PM/CIO), Halden mandate 2027-01-01 ~11:50Z "advanced order architectures".
+  // Oracle: TypeSafe Jev jev-1.14.0 via jev_decide / jev_noul / jev_verify. Mode DISCOVERY. No script files crafted (operator constraint); inline one-offs only (jev_decide P=0.94).
+  mandate [label="Investor: FFUSDT exhaustion catch, accept unlock uncertainty;\nfull arsenal: chase / scaled / post-only / multi-level;\nmax 5x thin, triggerProtect 10%, PERCENT_PRICE"];
+  chart [label="Chart read 12:04Z: -73.6% 30d decay stalled,\ndouble bottom 0.02199/0.02203, higher lows,\nvolume climax faded, 24h +4.99%"];
+  wall [label="Live depth 11:52Z: $32,624 bid 0.02391 + $5,044 0.02397\n= $37.7k within 1% vs $1,349 asks (30:1);\n~2x 24h volume — spoof OR accumulation, unverified"];
+  unlock [label="Unlock disputed: CMC/CoinGlass Jan 1 203.06M vs\nTokenomist/DefiLlama Jan 28-29 ~208.9M;\nDec 29 settlement unconfirmed; investor accepts"];
+  decide [label="jev_decide FF architecture", shape=diamond];
+  first_call [label="1st call: ladder_3rung SL 0.01990\nreq0 CONTRADICTED (rung-3 fill cushion 2.2% too thin)\nescaped none P=0.51"];
+  fix [label="Fix: SL 0.01950 (cushion 4.1% at rung 3),\nTP1 0.02720 (cushion 3.4%), sizes 0.35/0.5/0.75"];
+  final [label="jev_decide ladder_3rung_wide P=0.85 conf 0.82\nall requirements supported"];
+  ticket [label="RUNG 1/3: GTX 0.02392 (1 tick above wall)\ns=0.35 L=3 CROSS, TP 0.02720 TPM Mark, SL 0.01950 SM Mark\ngroup ff-exhaustion-0101, strategies [1,2]"];
+  rejected [label="Rejected: ladder_2rung (no deep catch; req0 contradicted\nin refined call), chase_now (crosses wall, RR 0.64, taker fee),\nscaled_5rung (venue computes sub-prices, no per-rung brackets),\nno_ff (investor explicitly wants it)"];
+  mechanics [label="Venue mechanics: GTX post-only maker 0%;\nattach TP/SL at submit via showTpSl -> OTOCO builds\nTAKE_PROFIT_MARKET/STOP_MARKET closePosition, both Mark;\ntriggers not bound by PERCENT_PRICE (ZEC Dec 6 precedent);\nlegs validated at fill (TRUST audit precedent);\nbatch <=5 orders/request; maxAlgo 10 (6 legs used);\nModify resets time priority; chase not used here"];
+  risk [label="Group risk: declared 0.748% equity ($15.4),\nworst stop tail 1.153% ($23.8), win at all TPs 1.249%;\njev_verify expanded arithmetic verified 0.94 auto;\nspoof risk: if wall pulls, rung 1 fills alone into rungs 2/3"];
+  mandate -> chart -> wall -> decide;
+  unlock -> decide;
+  decide -> first_call -> fix -> final -> ticket;
+  decide -> rejected;
+  ticket -> mechanics -> risk;
+}

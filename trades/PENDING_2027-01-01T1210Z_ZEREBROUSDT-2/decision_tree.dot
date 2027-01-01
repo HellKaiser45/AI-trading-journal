@@ -1,0 +1,11 @@
+digraph decision {
+  rankdir=TB;
+  // Run identity: Kestrel (PM/CIO), Halden mandate 2027-01-01 ~11:50Z. Oracle: TypeSafe Jev jev-1.14.0. Mode DISCOVERY. No script files crafted; inline one-offs (jev_decide P=0.94).
+  group [label="Group zerebro-stack-0101: GTX asks 0.02280/0.02340,\nsizes 0.30/0.45, shared SL 0.02650, TPs 0.02030/0.01950;\nfunding 54%/yr harvested while filled; one-sided (TRUST netting precedent)"];
+  thesis [label="Rung 2/2: deeper ask ~72% of band, below 200h high 0.023678;\nfades a squeeze making a new local high without a range breakout;\nask vacuum $731 per 1% means small buys spike into the quote"];
+  jev [label="jev_decide ask_stack_2rung P=0.50 conf 0.40;\nlow confidence acknowledged: 0.44% ATR, zero wick bars,\nTP -16.67% in 48h is a tail scenario; bare EXPIRED if unfilled"];
+  ticket [label="s=0.45 L=3 CROSS, qty 1189, notional 27.84;\nTP 0.01950 TPM Mark, SL 0.02650 SM Mark (d=13.25%);\nstrategies [8,2], expire 2027-01-03T12:00Z"];
+  numbers [label="loss 0.179%, win 0.225%, RR 1.258 + funding carry;\nworst TP buy-back 0.02145 locks +0.113%;\nworst stop buy 0.02915 tail 0.332%; jev_verify verified (review-grade)"];
+  mechanics [label="GTX 0.02340 > best ask 0.022031, < pp ceiling 0.0240053;\nshowTpSl OTOCO both Mark; SL fill-cushion 3.0%\n(mark must stay <= 0.024091 at go-live; if a spike prints mark above it\nthe SL leg is refused -> re-place from Positions row immediately);\nTP cushion 8.3%; maxAlgo 10 (4 legs group)"];
+  group -> thesis -> jev -> ticket -> numbers -> mechanics;
+}

@@ -27,3 +27,52 @@ place_at  = 2026-12-31T23:40:20Z
 expire_at = 2027-01-02T23:40:20Z
 
 # ---- append-only from here down ----
+
+[[revision]]
+at     = 2027-01-01T10:15:00Z
+action = "replace_entry"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "forecast dip to 68.9 by 10:00Z not occurring (10:00Z 71.065, overnight low 69.527 then rally to 71.114); 68.90 is below the current PERCENT_PRICE band floor 69.64 so a re-place there is rejected; trend + buyback bid intact (4h higher lows 63.54/64.2/69.5, $2.78M/day buybacks); raise to the 70.20 06:00-08:00 shelf, SL 67.90 above the 67.194/67.704 swings (jev_decide raise_7020 selected P=0.47, near-tie with raise_6990 P=0.45; 70.20 chosen for the user's fill-this-session priority, 69.90 is the better-RR alternative at 1.75)"
+[revision.detail]
+cancel_price = 68.90
+entry        = 70.20
+tp           = 73.40
+sl           = 67.90
+quantity     = 1.76
+pct_equity   = 1.2
+leverage     = 5
+loss_at_stop_pct = 0.197
+win_at_tp_pct    = 0.274
+rr           = 1.39
+alternative_entry = 69.90
+alternative_rr    = 1.75
+
+[[revision]]
+at     = 2027-01-01T10:33:00Z
+action = "do_nothing"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "Decline the 70.20/67.90 replace: SL 67.90 sits in front of the 67.194/67.704 swings (jev_decide req0 contradicted; raise_6990 also unplaceable, 10:00Z high 71.352 > 71.33 ceiling). Original resting LIMIT 68.90/73.40/65.80 is structurally honest (SL below rally base 66.215 and swings), legal at fill (SL 4.50% TP 6.53% >=2%), RR 1.45; jev_decide keep_6890 P=0.84. Accept fill uncertainty (Dec20 lesson). Caveat: assumes bracket still rests per Aoki section8; if pulled, re-place 68.90 rejected below floor 69.729 -> fallback cancel."
+[revision.detail]
+keep_entry = 68.90
+tp         = 73.40
+sl         = 65.80
+qty        = 1.80
+pct_equity = 1.2
+leverage   = 5
+loss_at_stop_pct = 0.270
+rr         = 1.45
+supersedes = "replace_entry 70.20/67.90 (PROPOSED 10:15Z)"
+
+[[revision]]
+at     = 2027-01-01T12:10:00Z
+action = "standing_bank_plan"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "jev_decide keep_with_bank_plan P=0.84 conf 0.81 (12:08Z): keep 68.90/73.40/65.80 (SL below rally base 66.215 + pre-rally 65.89, 1.63 ATR4h) but formalize the Dec 31 review's standing plan - TP 73.40 sits above the multiply-rejected 71.841/72.208 top (11:00Z high 72.208 then close 71.463 rejection wick), the Dec 25 failure mode without a banking plan; entry untouched since placement (lo 69.527)"
+[revision.detail]
+trigger_zone = "71.841-72.208"
+condition    = "after a fill at 68.90, 1h touches the zone then closes back below 71.841"
+on_trigger   = "partial_exit 50% at market, then move_sl to breakeven 68.90 on the remainder"
+supersedes   = "do_nothing 10:33Z (adds the banking plan it lacked); keep_entry 68.90 tp 73.40 sl 65.80 unchanged"

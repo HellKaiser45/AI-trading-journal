@@ -1,0 +1,13 @@
+digraph decision {
+  rankdir=TB;
+  // Run identity: Kestrel (PM/CIO), Halden mandate 2027-01-01 ~11:50Z. Oracle: TypeSafe Jev jev-1.14.0. Mode DISCOVERY. No script files crafted; inline one-offs (jev_decide P=0.94).
+  group [label="Group ff-exhaustion-0101: 3 GTX rungs 0.02392/0.02330/0.02260,\nsizes 0.35/0.50/0.75 increasing, shared SL 0.01950,\nTPs 0.02720/0.02840/0.03040 staggered = multi-level exits"];
+  thesis [label="Rung 3/3: deepest catch above the 0.02199/0.02203 double bottom;\naverages the capitulation retest if the $37.7k wall breaks;\nlargest size per strategy 1, deepest TP (+34.51%)"];
+  jev [label="jev_decide 1st call: THIS rung's SL cushion 2.2%\ncontradicted req0 -> escaped none P=0.51;\nrefined call ladder_3rung_wide (SL 0.01950, cushion 4.1%)\nP=0.85 conf 0.82 all supported"];
+  ticket [label="s=0.75 L=3 CROSS, GTX 0.02260, TP 0.03040 TPM Mark,\nSL 0.01950 SM Mark (d=13.72%), strategies [1,2],\nexpire 2027-01-03T12:00Z"];
+  numbers [label="margin 15.46, notional 46.39, qty 2052;\nloss 0.309%, win 0.777%, RR 2.516;\nworst TP fill 0.02736 locks +0.474%, worst stop tail 0.503%;\njev_verify 0.94 auto"];
+  mechanics [label="GTX 0.02260 < best bid 0.02399, > pp floor 0.0216198;\nshowTpSl OTOCO both Mark; SL fill-cushion 4.1%\n(mark must stay >= 0.021667 at go-live), TP cushion 22.3%;\nif mark prints >4.1% below the rung in a fast cascade the SL leg\nis refused -> re-place exits manually from Positions row"];
+  unlock [label="Unlock disputed Jan 1 vs Jan 28-29 — investor accepts;\nworst case a Jan 1 cliff is today and the -73% profile prices it;\nthe wide SL 0.01950 is the unlock-gap insurance"];
+  group -> thesis -> jev -> ticket -> numbers -> mechanics;
+  unlock -> ticket;
+}

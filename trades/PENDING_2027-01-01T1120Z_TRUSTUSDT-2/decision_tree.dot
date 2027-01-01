@@ -1,0 +1,34 @@
+digraph decision {
+  rankdir=TB;
+  // Run identity: Kestrel (PM/CIO persona), 2027-01-01T11:20Z, brief "LOW LIQUIDITY PAIR STRATEGIES", E=2062 user-stated.
+  // Judgment model: TypeSafe Jev jev-1.14.0 (rerank / decide / verify). No new scripts crafted; existing fetch scripts reused; renders+screen delegated inline.
+  // Folder: ASK rung (SHORT) of group trust-band-0101. Sister folder (no suffix) is the BID rung (LONG).
+
+  screen [label="319 thin survivors ($2k-$100k qVol)\n228 with marketTakeBound 0.10\nall MIN_NOTIONAL 5, triggerProtect=mtb"];
+  archetype [label="jev_rerank 11:16Z\ntake_bound_band 0.96 #1\nno directional view: both sides quoted"];
+  catalyst [label="catalyst filter 11:12Z\nTRUST: Jan 5 unlock 10.8-14.3% circ -> expiry Jan 3 12:00Z\nunlock overhang is a TAILWIND for the ask rung\n(squeeze fades into supply); Nov 5 unlock -> -34% in 12d"];
+  chart [label="chart read 11:12Z (PNG looked at)\nbounce ceiling closes 0.07008-0.07023 (Dec 31 17:00Z-Jan 1 01:00Z)\nup-tails 16.64% Dec 29 16:00Z, 12.64% Dec 31 00:00Z\nsame-hour fades -18.0% and -11.2% from those highs"];
+  structure [label="jev_decide 11:18Z\nband8_wide P=0.72 (no_trade 0.24)\nask rung: entry 0.06908 (+8%, below ceiling)\nTP 0.0610 (-11.70% from fill, inside observed fades)\nSL 0.0766 (+10.89% from fill), RR 1.074"];
+  preflight [label="jev_verify 11:19Z 6/6 verified\nqty 716, notional 49.46 >= 5\nL3 <= max 3; PP band legal while last >= 0.062800\nloss@stop 0.261%, win 0.281%"];
+  ticket [label="TICKET: SHORT LIMIT GTX 0.06908\nTP 0.0610 post-only limit, SL 0.0766 STOP_MARKET Mark\ns=0.8% L=3 CROSS, margin 16.50, qty 716\nexpire 2027-01-03T12:00Z"];
+
+  screen -> archetype -> catalyst -> chart -> structure -> preflight -> ticket;
+
+  // Venue mechanics honored (SOL 3% / ZEC 5% triggerProtect precedents, jev_verify 0.99):
+  // triggerProtect 0.10 => entry rests ALONE as LIMIT GTX (refused rather than crossing if price
+  //    already above 0.06908 — no toxic short fill into a squeeze).
+  // on fill: TP = resting post-only LIMIT buy at 0.0610 (maker 0%; tp_trigger_source CONTRACT_PRICE nominal).
+  // on fill: SL = STOP_MARKET closePosition, workingType MARK_PRICE, stopPrice 0.0766
+  //    (10.886% above fill 0.06908; legal while mark at fill <= 0.069636).
+  // FALLBACK: if mark at fill > 0.069636 the 0.0766 trigger is inside the 10% floor -> place SL at
+  //    1.1 x mark_at_fill (wider) and recompute risk, or manage exit post-only. SL placement is the
+  //    first action after fill; the position never sits unprotected.
+  // A maker stop above market for a short cannot rest (a buy limit above the ask crosses; GTX refuses)
+  //    — this is why the SL is conditional and wide, and why spread-capture at the touch (PEARL) was dropped.
+  // Group trust-band-0101 ties the two rungs; each folder carries its own side/entry/exit/size.
+  // Invalidation of the WHOLE group: sustained trade below 0.0529 (bid side) or above 0.0766 (ask side)
+  //    -> re-read both folders in the same run.
+  // Funding +0.00005/8h: the short RECEIVES ~0.015%/day on notional — negligible, noted not relied on.
+  // Honest fill probability: +8% squeeze wicks printed ~2-3x in 7d (16.64%, 12.64%, 7.29% tails);
+  //    a 48h weekend rest may not fill. Unfilled post-only costs nothing.
+}
