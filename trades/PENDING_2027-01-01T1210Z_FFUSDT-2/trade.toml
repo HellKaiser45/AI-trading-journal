@@ -61,3 +61,36 @@ rr               = 1.342
 worst_stop_tail_pct = 0.370
 placement_note  = "place while best bid > 0.02330 (GTX post-only); one OTOCO submission via the strategy order with exit quantity = 1327 on both legs (forces reduceOnly, NOT closePosition — the web showTpSl shortcut defaults to closePosition and is forbidden for this ladder); algo legs 6 <= 10 for the two-rung group"
 group_note      = "ff-exhaustion-0101 now rungs 2+3: group margin 25.77, risk 0.553%, worst tail 0.873%, win at both TPs 1.105%"
+
+[[revision]]
+at     = 2027-01-01T14:38:00Z
+action = "convert_to_otoco_closeposition"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "User-reported venue fact ~14:25Z: FFUSDT forces closePosition=true on reduceOnly exits — the 12:45Z qty-bearing reduceOnly legs are unplaceable. jev_decide 14:36Z keep_both_align_tp P=1.0 conf 1.0, all 3 requirements supported (keep_both_asis reachability CONTRADICTED; single_r2 and single_r3 ladder-smoothing CONTRADICTED): keep both rungs, accept the quirk, align rung 3's TP to 0.02840 so the group declares ONE reachable target. Rung 2 untouched since placement (low 0.02334 at 14:15Z, 0.17% above the rung); the wall moved down to 0.02344 x1,184,196 ($27.8k) with 0.02350 x157,743 above it; mark 0.02350869, bid 0.02352 so GTX rests; TP 20.806% / SL 17.052% clear triggerProtect 10% at placement, 21.888% / 16.309% at fill; jev_verify claims 4/5/6 verified (review-grade, arithmetic recomputed inline)"
+[revision.detail]
+supersedes      = "convert_to_otoco 12:45Z PROPOSED (qty-bearing reduceOnly legs refused by the venue's closePosition forcing)"
+strategy        = "OTOCO"
+entry_type      = "LIMIT"
+entry_tif       = "GTX"
+entry           = 0.02330
+qty             = 1327
+tp              = 0.02840
+tp_type         = "TAKE_PROFIT_MARKET"
+tp_working_type = "MARK_PRICE"
+tp_close_position = true
+sl              = 0.01950
+sl_type         = "STOP_MARKET"
+sl_working_type = "MARK_PRICE"
+sl_close_position = true
+leverage        = 3
+margin_mode     = "CROSS"
+pct_equity      = 0.5
+margin_usdt     = 10.31
+notional_usdt   = 30.92
+loss_at_stop_pct = 0.245
+win_at_tp_pct   = 0.328
+rr              = 1.342
+worst_stop_tail_pct = 0.370
+placement_note  = "one OTOCO submission via showTpSl — the shortcut builds exactly TAKE_PROFIT_MARKET/STOP_MARKET closePosition legs, now the REQUIRED form on this pair; place while best bid > 0.02330 (bid 0.02352 at 14:30:21Z); group algo legs 4 <= 10"
+group_note      = "ff-exhaustion-0101 rungs 2+3, ONE aligned target 0.02840: both-fill blended entry 0.0228749, group win 0.906%, risk 0.553%, RR 1.637, worst tail 0.873%. closePosition quirk accepted: this rung's TP closes the WHOLE position; when it fires, cancel rung 3's resting entry (if unfilled) and all residual exit legs. The shared SL already closed everything, so the quirk adds no stop risk — it only truncates rung 3's unreachable 0.03040 upside (declared win 1.105% was fantasy; executable 0.906%)"

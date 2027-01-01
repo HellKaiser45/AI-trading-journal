@@ -61,3 +61,36 @@ rr               = 2.516
 worst_stop_tail_pct = 0.503
 placement_note  = "one OTOCO submission via the strategy order with exit quantity = 2052 on both legs (forces reduceOnly, NOT closePosition); GTX rests below bid 0.02338; algo legs 6 <= 10 for the two-rung group"
 group_note      = "ff-exhaustion-0101 now rungs 2+3: group margin 25.77, risk 0.553%, worst tail 0.873%, win at both TPs 1.105%; rung 3 is 2.8% above the 200h low 0.02199, SL 11.3% below it"
+
+[[revision]]
+at     = 2027-01-01T14:38:00Z
+action = "move_tp_align_closeposition_otoco"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "jev_decide 14:36Z keep_both_align_tp P=1.0 conf 1.0: with closePosition=true forced on FFUSDT exits (user-reported ~14:25Z), rung 2's TP 0.02840 fires first on any rally and closes the WHOLE position, so this rung's declared TP 0.03040 is unreachable whenever rung 2 is filled — price must pass 0.02330 to reach 0.02260, so rung 3 can never fill while rung 2 rests unfilled. Align TP to 0.02840: the declared plan becomes the executable plan (keep_both_asis reachability requirement CONTRADICTED). Entry/SL/size unchanged; GTX 0.02260 rests below bid 0.02352; at fill TP 25.664% / SL 13.717% clear triggerProtect 10%; jev_verify claims 4/5 verified (review-grade, arithmetic recomputed)"
+[revision.detail]
+supersedes      = "convert_to_otoco 12:45Z PROPOSED (qty-bearing legs unplaceable under the closePosition forcing); plan TP 0.03040 unreachable while rung 2 rests"
+strategy        = "OTOCO"
+entry_type      = "LIMIT"
+entry_tif       = "GTX"
+entry           = 0.02260
+qty             = 2052
+tp              = 0.02840
+tp_type         = "TAKE_PROFIT_MARKET"
+tp_working_type = "MARK_PRICE"
+tp_close_position = true
+sl              = 0.01950
+sl_type         = "STOP_MARKET"
+sl_working_type = "MARK_PRICE"
+sl_close_position = true
+leverage        = 3
+margin_mode     = "CROSS"
+pct_equity      = 0.75
+margin_usdt     = 15.46
+notional_usdt   = 46.38
+loss_at_stop_pct = 0.309
+win_at_tp_pct   = 0.577
+rr              = 1.871
+worst_stop_tail_pct = 0.503
+placement_note  = "one OTOCO submission via showTpSl (closePosition legs, the REQUIRED form on this pair); place while best bid > 0.02260; group algo legs 4 <= 10; if rung 2's TP fires first and closes all, cancel this entry if still resting and any residual legs"
+group_note      = "ff-exhaustion-0101 rungs 2+3, ONE aligned target 0.02840: both-fill blended entry 0.0228749, group win 0.906%, risk 0.553%, RR 1.637, worst tail 0.873%; this rung alone at the aligned TP: win 0.577%, risk 0.309%, RR 1.871; rung 3 is 2.8% above the 200h low 0.02199, SL 11.3% below it"
