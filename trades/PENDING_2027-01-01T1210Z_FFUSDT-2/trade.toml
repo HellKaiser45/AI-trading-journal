@@ -94,3 +94,30 @@ rr              = 1.342
 worst_stop_tail_pct = 0.370
 placement_note  = "one OTOCO submission via showTpSl — the shortcut builds exactly TAKE_PROFIT_MARKET/STOP_MARKET closePosition legs, now the REQUIRED form on this pair; place while best bid > 0.02330 (bid 0.02352 at 14:30:21Z); group algo legs 4 <= 10"
 group_note      = "ff-exhaustion-0101 rungs 2+3, ONE aligned target 0.02840: both-fill blended entry 0.0228749, group win 0.906%, risk 0.553%, RR 1.637, worst tail 0.873%. closePosition quirk accepted: this rung's TP closes the WHOLE position; when it fires, cancel rung 3's resting entry (if unfilled) and all residual exit legs. The shared SL already closed everything, so the quirk adds no stop risk — it only truncates rung 3's unreachable 0.03040 upside (declared win 1.105% was fantasy; executable 0.906%)"
+
+[[revision]]
+at     = 2027-01-01T15:04:00Z
+action = "confirm_entry_filled_arm_exits"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "14:00 finalized bar L 0.02301 (5m 14:45Z touch 0.02330 n2, then 0.02314/0.02301) touched the resting GTX LONG 0.02330 rung 2 — FILLED 0.02330 at 14:45Z per the LIMIT touch rule; 14:32Z snapshot L 0.02334 was forming (correction logged per I2). No bracket touch (H 0.02352 < TP 0.02840, L 0.02301 > SL 0.01950). mark 0.02296 = -0.02% equity unrealized. Exit legs unconfirmed on venue (14:38Z convert_to_otoco_closeposition PROPOSED): arm/confirm TP 0.02840 / SL 0.01950 MARK_PRICE closePosition (forced quirk) from Positions row"
+[revision.detail]
+fill_price      = 0.02330
+fill_at         = 2027-01-01T14:45:00Z
+qty             = 1327
+leverage        = 3
+margin_mode     = "CROSS"
+tp              = 0.02840
+tp_type         = "TAKE_PROFIT_MARKET"
+tp_working_type = "MARK_PRICE"
+tp_close_position = true
+sl              = 0.01950
+sl_type         = "STOP_MARKET"
+sl_working_type = "MARK_PRICE"
+sl_close_position = true
+arm_trigger     = "immediately — Positions row -> TP/SL for position, both legs Mark, closePosition (the REQUIRED form on this pair)"
+loss_at_stop_pct = 0.245
+win_at_tp_pct   = 0.328
+rr              = 1.342
+unrealized_equity_pct = -0.02
+group_note      = "rung 3 (0.02260) still resting unfilled, approaching; r2's closePosition TP closes the WHOLE FF position — on r2 TP fire, cancel r3 resting entry (if unfilled) + all residual legs (14:38Z rule). Shared SL 0.01950 already closes everything"

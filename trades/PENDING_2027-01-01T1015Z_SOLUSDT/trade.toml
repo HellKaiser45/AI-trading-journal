@@ -103,3 +103,29 @@ win_at_tp_pct    = 0.579
 rr               = 1.318
 placement_mark_window = "59.691 .. 61.165 — SL needs mark >= 59.691, TP needs mark <= 61.165; if a leg is refused at submit, place the GTX entry alone and arm TP/SL from the Positions row at fill (both legal at 60.10)"
 note = "cancel 5612747269 first, then ONE OTOCO submission; exit quantity on both legs forces reduceOnly (not closePosition); re-place resets time priority"
+
+[[revision]]
+at     = 2027-01-01T15:04:00Z
+action = "confirm_entry_filled_arm_exits"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "14:00 finalized bar L 60.02 (5m 14:30Z print 60.03 n380, 14:35Z 60.02) touched the resting GTC LONG 60.10 (order 5612747269) — FILLED 60.10 at 14:30Z per the LIMIT touch rule; the 14:32Z snapshot L 60.60 was forming (correction logged per I2). Venue order carries NO TP/SL legs (12:45Z Duval) -> position NAKED; the 12:45Z rebuild_as_otoco cancel+replace is moot once filled. Arm TP 63.00 / SL 57.90 MARK_PRICE closePosition from the Positions row now; no bracket touch (H 61.06 < TP, L 60.02 > SL 57.90 APPLIED). mark 60.70 = +0.12% equity unrealized"
+[revision.detail]
+fill_price      = 60.10
+fill_at         = 2027-01-01T14:30:00Z
+qty             = 4.12
+leverage        = 8
+margin_mode     = "CROSS"
+tp              = 63.00
+tp_type         = "TAKE_PROFIT_MARKET"
+tp_working_type = "MARK_PRICE"
+sl              = 57.90
+sl_type         = "STOP_MARKET"
+sl_working_type = "MARK_PRICE"
+close_position  = true
+arm_trigger     = "immediately — Positions row -> TP/SL for position (whole position), both legs Mark, closePosition"
+loss_at_stop_pct = 0.439
+win_at_tp_pct   = 0.579
+rr              = 1.318
+unrealized_equity_pct = 0.12
+note            = "SOL mtb 0.03 bounds the stop-market fill to mark x 0.97; triggerProtect 0.03 is a trigger-time priceProtect guard (audit), legs legal at fill 4.825% / 3.661%. Supersedes rebuild_as_otoco 12:45Z (cancel+replace moot post-fill)"

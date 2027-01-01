@@ -101,3 +101,45 @@ leverage_note   = "user requested 5x; venue max 3x (requiredMarginPercent 33.33,
 placement_note  = "place while best bid > 0.7260 (bid 0.7319 at 14:30:21Z); entry inside PP band [0.65979, 0.80641] at last 0.7331; arm BOTH exits the moment the entry fills (naked window fill->arm, the HYPE/TRUST accepted pattern); cancel the residual exit when either fills"
 fallback_if_trail_refused = "trail acceptance unverified (jev_noul P=0.46; triggerProtect/trail interaction unknown on this venue): if the venue refuses the 3.6% trail, market-close 127.7 lots reduceOnly (keep 70.6), arm STOP_MARKET 0.6530 MARK_PRICE closePosition (legal at fill: 10.055% >= 10%; placement needs mark >= 0.725556) + the same TP LIMIT 0.7770; resized risk 0.250%, win 0.175%, RR 0.70, tail 0.474% (jev_decide floor_sl_tp_limit P=0.09)"
 thesis_note     = "TP 0.7770 is the user's honest breakout bet just above the 0.76-0.77 triple top (Dec 28 0.763 / Dec 29 0.760 / Dec 30 0.753) and the 200h high 0.7721; SL ~0.7000 sits below the reclaimed 0.72 shelf; higher lows 0.6846->0.7340, volume expansion 10:00Z n=240 / 11:00Z v=10377, 24h high 0.7396 at 14:05Z; breakout plausibility jev_noul 0.35 — named, not hidden"
+
+[[revision]]
+at     = 2027-01-01T15:04:00Z
+action = "resize_cap_cascade_tail_audit_corrections"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "Quant audit acknowledged + jev_decide 15:02Z resize_75 P=0.75 conf 0.71 (resize_37 0.24, keep_198 0.00 contradicted the <=0.50% tail budget, drop 0.00): declared 0.25% risk is honest for the planned ~0.7000 stop but marketTakeBound 0.10 makes the worst legal CASCADE stop fill ~1.33% equity (5.3x, jev_verify 0.95 auto) — cut notional to cap the ABSOLUTE cascade tail at 0.50% equity. The 5.3x tail/declared RATIO is structural (mtb 0.10 vs d 3.58%), invariant under size; only the absolute drawdown is capped. Audit corrections: (1) 3x is a sizing CHOICE not the venue cap — rmp/mmp are spec-'ignore', 10x user-reported not publicly verifiable; (2) triggerProtect is a trigger-time mark-vs-last guard gated by priceProtect default FALSE, NOT a placement distance — OTOCO TPM 0.7770/SM 0.7000 would have been legal (jev_verify 0.92 auto); TP LIMIT (maker 0%, avoids cascade TP-fill-below-entry) + ratcheting trail kept on their own merits; (4) workingType set explicit MARK_PRICE (default CONTRACT_PRICE; initial stop ~0.7000 last-based vs ~0.7053-0.7083 mark-based); (5) trail carries explicit qty 74.7 reduceOnly (closePosition only on SM/TPM, jev_verify 0.96 auto). Shelf 0.88 / momentum-stalling 0.87 / breakout ~0.35 (jev_noul). Fresh turnover $16,665 = ~116x notional (NOT audit's ~24x); current 545-lot bid wall 0.7333 absorbs the ticket at ~0.1% slippage — tail is a cascade scenario, not the expected fill"
+[revision.detail]
+supersedes      = "replace_entry_resize_trail_tp_limit 14:38Z PROPOSED size (qty 198.3 / s 2.3273 / margin 47.99); entry/TP/trail mechanics unchanged"
+entry_type      = "LIMIT"
+entry_tif       = "GTX"
+entry           = 0.7260
+qty             = 74.7
+leverage        = 3
+margin_mode     = "CROSS"
+pct_equity      = 0.877
+margin_usdt     = 18.08
+notional_usdt   = 54.23
+tp              = 0.7770
+tp_type         = "LIMIT"
+tp_tif          = "GTC"
+tp_reduce_only  = true
+tp_qty          = 74.7
+tp_arm          = "post-fill: resting reduceOnly LIMIT sell 0.7770 x74.7, maker 0% (Group B); inside PP band at mark 0.73473 [0.66126, 0.80820]"
+sl_type         = "TRAILING_STOP_MARKET"
+sl_callback_rate = 3.6
+sl_working_type = "MARK_PRICE"
+sl_reduce_only  = true
+sl_qty          = 74.7
+sl_arm          = "post-fill: Trailing Stop tab, callback 3.6%, workingType MARK_PRICE explicit (default CONTRACT_PRICE), NO activation price, Reduce-Only ticked, qty 74.7 coin; initial stop = arm_mark x 0.964 (~0.7000 at mark 0.7260, ~0.7083 at mark 0.73473), ratchets up only; read the venue's displayed initial stop after arming (tracked-series doc-uncertain)"
+sl_initial_approx = 0.7000
+loss_at_stop_pct = 0.094
+win_at_tp_pct   = 0.185
+rr              = 1.962
+worst_cascade_tail_pct = 0.500
+worst_cascade_fill = 0.5881
+worst_stop_tail_pct = 0.348
+worst_stop_fill = 0.6300
+leverage_note   = "3x kept as a sizing choice (legal); audit reports venue max 10x — not publicly verifiable (rmp/mmp spec-'ignore', leverageBrackets auth-only); leverage does not change the notional-driven tail"
+placement_note  = "place while best bid > 0.7260 (bid 0.7345 at 14:58Z); GTX rests; arm BOTH exits the moment the entry fills (naked window fill->arm); cancel the residual exit when either fills"
+audit_note      = "Audit finding 3 (5.3R tail) is the resize driver; findings 1/2/4/5 acknowledged and corrected here. Manual available-orders.md 'triggerProtect = distance a stop trigger must keep from mark' line is inconsistent with the venue docs (trigger-time priceProtect guard) — flagged for human edit per I3, not edited by the run"
+thesis_note     = "TP 0.7770 unchanged — named breakout bet above the 0.76-0.77 triple top and 200h high 0.7721; trail ~0.7000 below the reclaimed 0.72 shelf; higher lows 0.6846->0.7331, breakout plausibility ~0.35 — an honest bet at 0.094% declared risk, 0.50% cascade-tail cap"
