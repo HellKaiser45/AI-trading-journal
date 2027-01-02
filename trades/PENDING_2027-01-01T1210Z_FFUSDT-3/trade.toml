@@ -94,3 +94,18 @@ rr              = 1.871
 worst_stop_tail_pct = 0.503
 placement_note  = "one OTOCO submission via showTpSl (closePosition legs, the REQUIRED form on this pair); place while best bid > 0.02260; group algo legs 4 <= 10; if rung 2's TP fires first and closes all, cancel this entry if still resting and any residual legs"
 group_note      = "ff-exhaustion-0101 rungs 2+3, ONE aligned target 0.02840: both-fill blended entry 0.0228749, group win 0.906%, risk 0.553%, RR 1.637, worst tail 0.873%; this rung alone at the aligned TP: win 0.577%, risk 0.309%, RR 1.871; rung 3 is 2.8% above the 200h low 0.02199, SL 11.3% below it"
+
+[[revision]]
+at     = 2027-01-02T10:08:00Z
+action = "exit_now"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "Group exit (see rung 2 exit_now 10:08Z): jev_decide exit_now P=0.99. FF = Falcon Finance emission-drift decay, thesis 0.16 leaning dead, mark 0.021557 below 200h low 0.02199. closePosition quirk means rung 2's market close exits this rung too — both rungs are ONE position now (blended 0.0228749, qty 3379). This rung filled 0.02260 at Jan1 16:25Z (5m n2). Realized on this rung at 0.02156: (0.02156-0.02260)/0.02260 x 0.75 x 3 = -0.104% equity."
+[revision.detail]
+exit_type        = "MARKET"
+exit_reduce_only = true
+this_rung_qty    = 2052
+this_rung_entry  = 0.02260
+exit_ref_price   = 0.02156
+this_rung_realized_equity_pct_approx = -0.104
+note             = "PROPOSED — closed together with rung 2 by the single whole-position MARKET reduceOnly (closePosition forced). On confirmation -> EXPIRED-0.10%. No separate exit order needed; cancel any residual legs."

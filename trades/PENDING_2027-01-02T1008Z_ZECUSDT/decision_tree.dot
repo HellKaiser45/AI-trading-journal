@@ -1,0 +1,15 @@
+digraph decision {
+  rankdir=TB;
+  // Run 2027-01-02T10:08Z. Model/prompt identity: Kestrel (PM/CIO) full-book brief 2027-01-02 ~09:50Z; oracle TypeSafe jev-1.14.0; mode DISCOVERY. No script files crafted.
+  macro [label="Iran/Hormuz crash Jan1->2\n$532M long liqs PEAKED ($28M last4h)\nExtreme Fear 12, Fed hike 91-93%"];
+  screen [label="Round1 650 tickers -> shortlist 12\nRound2 exchangeInfo+klines+depth+OI"];
+  zec_obs [label="ZEC -12.1% 16.2M vol\n881.78 capitulation ABSORBED\n62.7% taker-buy, 882.56 retest held, 919 reclaimed"];
+  thesis [label="Liquidation-wick reversal catch [6,2]\nGTX LONG 885 retest of absorbed shelf\nTP 964 / SL 838"];
+  noul [label="jev_noul P=0.70 (uncertain, highest tied)\nbounce>break within 48h"];
+  verify [label="jev_verify AUTO conf 0.94\nSL corrected 855->838 (triggerProtect 5% at fill)\nRR 1.68, loss 0.266%, win 0.446%"];
+  preflight [label="notional 99.63>=5; qty 0.113 step 0.001; L5<=max5\nentry inside PP [859.47,949.94]; GTX rests below bid 905.09"];
+  rejected [label="REJECTED: catch mid-cascade (prior 1005 LONG LOSS-0.28%)\nREJECTED: SL 855 (3.39% at fill < 5% triggerProtect)\nDec28 lesson: wait for confirmed absorption"];
+  ticket [label="PENDING_2027-01-02T1008Z_ZECUSDT\nLONG GTX 885 TP 964 SL 838 s1.0 L5 CROSS", shape=box];
+  macro -> screen -> zec_obs -> thesis -> noul -> verify -> preflight -> ticket;
+  rejected -> thesis [style=dashed, label="lessons"];
+}

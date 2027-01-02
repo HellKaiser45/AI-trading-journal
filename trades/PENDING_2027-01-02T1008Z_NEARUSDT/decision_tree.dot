@@ -1,0 +1,15 @@
+digraph decision {
+  rankdir=TB;
+  // Run 2027-01-02T10:08Z. Model/prompt identity: Kestrel (PM/CIO) full-book brief 2027-01-02 ~09:50Z; oracle TypeSafe jev-1.14.0; mode DISCOVERY. No script files crafted.
+  macro [label="Iran crash; NEAR -7.77% mid-range (rangePos 53%)"];
+  obs [label="DEEPEST book on shortlist (median ~$34k)\nbid wall 2.415 x80,235 (~$47.8k) = today's low defended\nNO unlock (100% unlocked); funding +0.01%"];
+  thesis [label="Multi-Factor Hybrid [3,2]\nGTX LONG 2.415 at the wall\nTP 2.542 / SL 2.360"];
+  noul [label="jev_noul P=0.62 (uncertain)\nwall-defense bounce > break below 2.370"];
+  verify [label="jev_verify AUTO conf 0.96\nSL 2.370->2.360 (triggerProtect 2% at fill)\nRR 2.31, loss 0.114%, win 0.263%"];
+  preflight [label="notional 99.63>=5; qty 41 step 1; L5<=max20\nentry inside PP [2.37356,2.47044]; GTX rests below bid 2.420"];
+  caveat [label="NAMED: mid-range, no capitulation signature (vs ZEC)\nlower-conviction mechanical wall bounce\nmain attraction = deep liquid book (low slippage)"];
+  learning [label="TRUST/ZEREBRO this run: dust books = non-trade\n-> NEAR chosen for deepest book + real wall\nbounce AFTER cascade peaked, not continuation into it"];
+  ticket [label="PENDING_2027-01-02T1008Z_NEARUSDT\nLONG GTX 2.415 TP 2.542 SL 2.360 s1.0 L5 CROSS", shape=box];
+  macro -> obs -> thesis -> noul -> verify -> preflight -> ticket;
+  caveat -> thesis [style=dashed]; learning -> obs [style=dashed];
+}

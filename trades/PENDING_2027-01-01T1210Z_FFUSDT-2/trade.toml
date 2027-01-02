@@ -121,3 +121,22 @@ win_at_tp_pct   = 0.328
 rr              = 1.342
 unrealized_equity_pct = -0.02
 group_note      = "rung 3 (0.02260) still resting unfilled, approaching; r2's closePosition TP closes the WHOLE FF position — on r2 TP fire, cancel r3 resting entry (if unfilled) + all residual legs (14:38Z rule). Shared SL 0.01950 already closes everything"
+
+[[revision]]
+at     = 2027-01-02T10:08:00Z
+action = "exit_now"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "jev_decide exit_now P=0.99 conf 0.99 (10:04Z), all 3 reqs supported; hold_01950 + tighten_02130 req0 thesis-validity CONTRADICTED. Thesis prior 0.16 leaning dead: mark 0.021557 BELOW the 200h low 0.02199 (broke Jan2 01:00Z, low 0.02137) = double-bottom break. FF = Falcon Finance (USDf): -74.17% 30d EMISSION DRIFT (Dec29 unlock 208.86M + FIP-2 framework + monthly ~68M release), next unlock Jan28/29 OUTSIDE window, no delist/exploit/catalyst (CoinGecko falcon-finance-ff). Book extremely thin: 24h qv $4651, spread 0.556%, top ask 554 units; bid 10.8x ask-skew is the only defense and the thesis no longer rests on it. Wide SL 0.01950 risks 0.572% equity vs -0.223% realized exit. closePosition quirk -> this is ONE position now; a single MARKET reduceOnly closes both rungs."
+[revision.detail]
+exit_type        = "MARKET"
+exit_reduce_only = true
+exit_qty_total   = 3379
+exit_ref_price   = 0.02156
+exit_ref_at      = 2027-01-02T10:07:56Z
+this_rung_qty    = 1327
+this_rung_entry  = 0.02330
+this_rung_realized_equity_pct_approx = -0.112
+group_realized_equity_pct_approx = -0.223
+group_realized_usdt_approx = -4.44
+note             = "PROPOSED — user executes ONE market close of the whole FF position (3379, reduceOnly) from the Positions row; closePosition forces both rungs out together. On confirmation this folder -> EXPIRED-0.11% and rung 3 -> EXPIRED-0.10% (market close, realized split by rung). Supersedes convert_to_otoco_closeposition + confirm_entry_filled_arm_exits. Cancel any residual TP/SL legs after the close."

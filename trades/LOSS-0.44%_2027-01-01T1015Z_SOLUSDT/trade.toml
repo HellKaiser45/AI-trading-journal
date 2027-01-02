@@ -1,0 +1,158 @@
+schema = 2
+symbol = "SOLUSDT"
+side   = "LONG"
+strategies = ["3", "2"]
+
+[entry]
+type           = "LIMIT"
+price          = 60.10
+interval       = "1h"
+chart_interval = "1h"
+time_in_force  = "GTC"
+reduce_only    = false
+
+[exit]
+tp = 63.00
+sl = 58.40
+tp_trigger_source = "MARK_PRICE"
+sl_trigger_source = "MARK_PRICE"
+
+[size]
+pct_equity  = 1.5
+leverage    = 8
+margin_mode = "CROSS"
+
+[schedule]
+place_at  = 2027-01-01T10:15:00Z
+expire_at = 2027-01-03T10:15:00Z
+
+# ---- append-only from here down ----
+
+[[revision]]
+at     = 2027-01-01T10:33:00Z
+action = "move_sl"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "SL 58.40 refused at fill: 2.829% below entry 60.10, inside SOL triggerProtect 3% floor 58.297 (jev_verify 0.99 auto). Move to 57.90 below the 200h low 58.03 - structurally honest, robust to fill variance; jev_decide sl_5790 P=0.99 (sl_5829 knife-edge+wick-magnet contradicted, entry_6030 stop-in-noise contradicted)."
+[revision.detail]
+sl         = 57.90
+entry      = 60.10
+tp         = 63.00
+qty        = 4.12
+pct_equity = 1.5
+leverage   = 8
+loss_at_stop_pct = 0.439
+win_at_tp_pct    = 0.579
+rr         = 1.318
+[[revision]]
+at     = 2027-01-01T12:10:00Z
+action = "do_nothing"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "jev_noul 0.89 likely (12:05Z): since-placement low 60.57 (10:00 bar) never touched 60.10; 1h higher lows 59.44/59.49/59.84/60.10/60.57; mark 60.678; thesis intact. move_sl 57.90 (PROPOSED 10:33Z) still pending user confirmation - original SL 58.40 is inside the triggerProtect 3% floor (58.297) and would be refused at go-live"
+[revision.detail]
+keep_entry  = 60.10
+tp          = 63.00
+sl_plan     = 58.40
+sl_proposed = 57.90
+note        = "confirm the 57.90 move or the SL leg is refused when the entry fills"
+
+[[revision]]
+at     = 2027-01-01T12:45:00Z
+action = "confirm_move_sl"
+by     = "USER"
+state  = "APPLIED"
+why    = "Duval venue read + Halden table: order 5612747269 rests as plain LIMIT LONG 4.12 @ 60.10 with zero exit legs; the mandate carries SL 57.90 as the current plan — the 10:33Z move_sl is confirmed (58.40 was illegal: 2.829% < 3% triggerProtect floor 58.297); since-placement low 60.57 > 60.10, never filled"
+[revision.detail]
+order_id = 5612747269
+entry    = 60.10
+tp_plan  = 63.00
+sl_plan  = 57.90
+qty      = 4.12
+leverage = 8
+note     = "plan levels confirmed; the venue order carries NO TP/SL legs — the rebuild below implements them"
+
+[[revision]]
+at     = 2027-01-01T12:45:00Z
+action = "rebuild_as_otoco"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "Halden emergency mandate: naked book, every order OTOCO with MARK_PRICE exits. At mark 60.76 (12:38:33Z) TP 63.00 = 3.687% and SL 57.90 = 4.707% clear triggerProtect 3% at placement; at fill 4.825% / 3.661%; SL 57.90 below the 200h low 58.03 (structurally honest, Aoki PASS); entry 60.10 inside PP band at last 60.74 = [58.92, 62.56] and below bid 60.77 so GTX rests; jev_verify review-grade, arithmetic recomputed against fresh exchangeInfo"
+[revision.detail]
+cancel_order_id = 5612747269
+strategy        = "OTOCO"
+entry_type      = "LIMIT"
+entry_tif       = "GTX"
+entry           = 60.10
+qty             = 4.12
+tp              = 63.00
+tp_type         = "TAKE_PROFIT_MARKET"
+tp_working_type = "MARK_PRICE"
+tp_reduce_only  = true
+sl              = 57.90
+sl_type         = "STOP_MARKET"
+sl_working_type = "MARK_PRICE"
+sl_reduce_only  = true
+exit_qty        = 4.12
+leverage        = 8
+margin_mode     = "CROSS"
+margin_usdt     = 30.95
+notional_usdt   = 247.61
+loss_at_stop_pct = 0.440
+win_at_tp_pct    = 0.579
+rr               = 1.318
+placement_mark_window = "59.691 .. 61.165 — SL needs mark >= 59.691, TP needs mark <= 61.165; if a leg is refused at submit, place the GTX entry alone and arm TP/SL from the Positions row at fill (both legal at 60.10)"
+note = "cancel 5612747269 first, then ONE OTOCO submission; exit quantity on both legs forces reduceOnly (not closePosition); re-place resets time priority"
+
+[[revision]]
+at     = 2027-01-01T15:04:00Z
+action = "confirm_entry_filled_arm_exits"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "14:00 finalized bar L 60.02 (5m 14:30Z print 60.03 n380, 14:35Z 60.02) touched the resting GTC LONG 60.10 (order 5612747269) — FILLED 60.10 at 14:30Z per the LIMIT touch rule; the 14:32Z snapshot L 60.60 was forming (correction logged per I2). Venue order carries NO TP/SL legs (12:45Z Duval) -> position NAKED; the 12:45Z rebuild_as_otoco cancel+replace is moot once filled. Arm TP 63.00 / SL 57.90 MARK_PRICE closePosition from the Positions row now; no bracket touch (H 61.06 < TP, L 60.02 > SL 57.90 APPLIED). mark 60.70 = +0.12% equity unrealized"
+[revision.detail]
+fill_price      = 60.10
+fill_at         = 2027-01-01T14:30:00Z
+qty             = 4.12
+leverage        = 8
+margin_mode     = "CROSS"
+tp              = 63.00
+tp_type         = "TAKE_PROFIT_MARKET"
+tp_working_type = "MARK_PRICE"
+sl              = 57.90
+sl_type         = "STOP_MARKET"
+sl_working_type = "MARK_PRICE"
+close_position  = true
+arm_trigger     = "immediately — Positions row -> TP/SL for position (whole position), both legs Mark, closePosition"
+loss_at_stop_pct = 0.439
+win_at_tp_pct   = 0.579
+rr              = 1.318
+unrealized_equity_pct = 0.12
+note            = "SOL mtb 0.03 bounds the stop-market fill to mark x 0.97; triggerProtect 0.03 is a trigger-time priceProtect guard (audit), legs legal at fill 4.825% / 3.661%. Supersedes rebuild_as_otoco 12:45Z (cancel+replace moot post-fill)"
+
+[[revision]]
+at     = 2027-01-02T00:10:00Z
+action = "confirm_sl_exit"
+by     = "USER"
+state  = "APPLIED"
+why    = "User full-book report 2027-01-02: SOL filled 60.10, APPLIED SL 57.90 touched 00:10Z Jan2 (00:00 bar L 57.16 through 57.90), LOSS ~-0.44%. The 10:33Z move_sl 57.90 (12:45Z APPLIED) is the live stop that fired; 200h low 58.03 broken overnight in the Iran-driven cascade."
+[revision.detail]
+fill_price = 60.10
+fill_at    = 2027-01-01T14:30:00Z
+sl_exit_price = 57.90
+sl_exit_at = 2027-01-02T00:10:00Z
+qty        = 4.12
+leverage   = 8
+
+[result]
+equity_pct = -0.44
+price_pct  = -3.66
+r_multiple = -1.29
+planned_risk_pct = 0.34
+exit_at    = 2027-01-02T00:10:00Z
+
+[[result.exit]]
+at         = 2027-01-02T00:10:00Z
+price      = 57.90
+qty_pct    = 100
+equity_pct = -0.44

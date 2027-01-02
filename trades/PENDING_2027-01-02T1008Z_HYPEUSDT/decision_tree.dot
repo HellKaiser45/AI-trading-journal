@@ -1,0 +1,15 @@
+digraph decision {
+  rankdir=TB;
+  // Run 2027-01-02T10:08Z. Model/prompt identity: Kestrel (PM/CIO) full-book brief 2027-01-02 ~09:50Z; oracle TypeSafe jev-1.14.0; mode DISCOVERY (re-entry leg of HYPE live review). No script files crafted.
+  prior [label="Original HYPE LONG 68.90 filled Jan2 00:10Z\nladder BROKEN (73.834->67.137), TP 73.40 SPENT (printed unfilled Jan1 17:00Z)\njev_decide exit_reenter_6630 P=1.0 conf 1.0 -> EXIT at market ~67.35 (-0.135%)"];
+  structural [label="Buyback bid INTACT, non-discretionary\n$2.78M/day fee-funded (99% of fees)\nfund 5.10% supply ~$3.48B, $1.57B cum avg $30.78\nladder broke on MACRO, not HYPE-specific"];
+  obs [label="09:00Z wick 67.137 bought back, vol climax 23741 (taker-buy 42.3%)\nbid walls 67.351/67.343 (~$46k each)\nrally base 66.215, pre-rally 65.89, rejected top 71.841/72.208"];
+  thesis [label="Multi-Factor Hybrid re-entry [3,2]\nGTX LONG 66.30 rally-base retest\nTP 71.80 (reachable shelf) / SL 64.90"];
+  noul [label="jev_noul re-entry P=0.70 (highest tied)\nbounce to 71.80 > break below 65.00"];
+  verify [label="jev_verify AUTO conf 0.96\nSL 65.00->64.90 (triggerProtect 2% at fill)\nRR 3.93, loss 0.127%, win 0.498%"];
+  preflight [label="notional 119.56>=5; qty 1.80 step 0.01; L5<=max20\nentry inside PP [66.001,68.695]; GTX rests below bid 67.350"];
+  rejected [label="REJECTED hold_6580_tp7340: TP spent above rejected top (req0)\nREJECTED tighten_6600: SL 1.97% below sinking mark < 2% (req2)\nDec25 lesson: target the shelf 71.80, not the top 73.40"];
+  ticket [label="PENDING_2027-01-02T1008Z_HYPEUSDT\nLONG GTX 66.30 TP 71.80 SL 64.90 s1.2 L5 CROSS", shape=box];
+  prior -> structural -> obs -> thesis -> noul -> verify -> preflight -> ticket;
+  rejected -> thesis [style=dashed, label="lessons"];
+}

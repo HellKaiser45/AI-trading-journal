@@ -1,0 +1,41 @@
+RUN 2027-01-02T10:08Z — Kestrel (PM/CIO), full-book run after the overnight Iran crash. Mode: DISCOVERY (no user chart). Model/prompt identity: Kestrel run brief 2027-01-02 ~09:50Z; judgments delegated to TypeSafe Jev (jev-1.14.0). No script files crafted; data via RESEARCH agent searches; charts hand-authored SVG rendered with the existing rsvg-convert binary. E=1992.6 USDT desk-derived (user Avbl 1942 + HYPE margin 24.80 + FF margin 25.77; account endpoints 401 — estimate logged, not invented).
+
+THESIS (strategies [6,2] — liquidation-wick catch reversal + session lens)
+ZEC -12.1% 24h (16.2M USDT volume, genuine capitulation not a thin artefact), +12% 7d. The 07:00Z Jan2 bar printed the low 881.78 with taker-buy 647.246/1032.494 = 62.7% (sellers hit bids and got ABSORBED); the 08:00Z low 882.56 held the retest; the 09:00Z bar reclaimed 919.31 (closed 902.31). This is the absorption signature the Dec28 ZEC recap said was missing from the failed breakdown catch. The long-liquidation cascade has PEAKED: CoinGlass 24h $532.64M (87% longs) but only $28M in the last 4h vs $292M in the last 12h. Fear&Greed 12 Extreme Fear (contrarian). Entry: GTX LONG 885 — the retest of the absorbed 881.78/882.56 capitulation shelf, 2.2% below mark 904.71. TP 964 (the 03:00Z reclaim high 964.24 / pre-crash consolidation). SL 838 (5.31% below entry, below the capitulation low 881.78 with wick room; clears triggerProtect 5% at fill). Invalidation: a sustained break below 881.78 that does NOT reclaim = the absorption failed, cascade resumes.
+Why not catch mid-cascade like the prior 1005 long (LOSS-0.28%): this entry waits for the confirmed absorption (62.7% taker-buy + held retest + reclaim) and rests BELOW market at the retest, not above a falling knife.
+
+DATA CHECKED
+- prices: Aster fapi klines ZEC 1h x200 + 4h x12 (09:55Z), premiumIndex mark 903.92→904.71 (10:07Z), bookTicker bid 905.09 x35.102 / ask 905.14 x13.183, depth median ~$11.9k (no walls), OI 4935.875 ZEC ~$4.45M, funding +0.0001 next 16:00Z. 200h high 1078.00 (Dec31 11:00), low 766.44 (Dec28 07:00). ATR14 1h 2.35%.
+- news: ZEC -12% is a leverage unwind off a +47% run (Dec22 low→1054), long liqs $20.34M=81%, OI -9.57% mostly longs closing; NO new catalyst (no regulation/unlock/miner-selling). Overhangs: Sapling withdrawal pause soft fork Jan12; Dec30 co-founder "infinite minting" warning (rebutted by Mert Mumtaz). Macro: US/Israel strikes on Iran Jan1→2, Hormuz risk, Gulf terminals shut; crypto only open risk market (Wall Street closed).
+- other assets: BTC -5.08% (46381 low), SOL -5.26%, energy +9% (CL/BZ) — macro-synchronous risk-off, not crypto-idiosyncratic.
+- tokenomics: ZEC PoW, no vesting/unlock.
+
+LINKS (fetch ledger: timestamp | URL | status)
+2027-01-02T09:52Z | https://fapi.asterdex.com/fapi/v1/ticker/24hr | 200 | ZEC -12.099% last 901.56 hi 1053.92 lo 881.78 qv 16,242,696 n20645
+2027-01-02T09:55Z | https://fapi.asterdex.com/fapi/v1/exchangeInfo | 200 | ZEC pp 1.05/0.95 tp 0.05 mtb 0.05 tick 0.01 step/minQty 0.001 MIN_NOTIONAL 5 rmp 20% max5x
+2027-01-02T09:55Z | https://fapi.asterdex.com/fapi/v1/klines?symbol=ZECUSDT&interval=1h&limit=200 | 200
+2027-01-02T09:55Z | https://fapi.asterdex.com/fapi/v1/klines?symbol=ZECUSDT&interval=4h&limit=12 | 200
+2027-01-02T09:55Z | https://fapi.asterdex.com/fapi/v1/depth?symbol=ZECUSDT&limit=10 | 200 ; bookTicker 200 ; openInterest 200 (4935.875) ; premiumIndex 200
+2027-01-02T10:07Z | https://fapi.asterdex.com/fapi/v1/premiumIndex?symbol=ZECUSDT | 200 | mark 904.70565 ; bookTicker bid 905.09/ask 905.14 ; klines 1h limit=2 (09:00 finalized C902.31 V1467.972, 10:00 forming C905.81)
+2027-01-02T09:56Z | https://www.coinglass.com/LiquidationData | 200 | 24h $532.64M 87% longs, last4h $28M, last12h $292M (cascade peaked)
+2027-01-02T09:57Z | https://alternative.me/crypto/fear-and-greed-index/ | 200 | 12 Extreme Fear
+2027-01-02T09:58Z | https://www.coinglass.com/currencies/ZEC | reported | -12.1%, +12% 7d, long liqs $20.34M 81%, OI -9.57%
+2027-01-02T09:56Z | https://tree.news/ | 200 | Iran strikes / Hormuz / Gulf terminals shut
+2027-01-02T09:56Z | https://kalshi.com/markets/kxfeddecision | 200 | Jan27 hike 91c ; https://polymarket.com/event/fed-decision-in-january-20260729233815502 | 200 | 91.5%
+NOT FOUND: ZEC-specific crash catalyst (leverage unwind only); CME FedWatch unreachable (Kalshi/Polymarket substituted); openInterestHist 404 on Aster (Binance-only path).
+
+ORACLE (jev-1.14.0)
+jev_noul thesis-validity (10:03Z): "881.78 capitulation absorbed + cascade peaked → bounce to 964 more likely than break below 855 within 48h" P=0.70 (uncertain, highest tied).
+jev_verify preflight (10:06Z, corrected at-fill levels): verified AUTO conf 0.94 same_subject 0.97. (First pass measured SL from current mark and failed at fill — corrected SL 855→838 to clear triggerProtect 5% from entry 885; re-verified.)
+
+PREFLIGHT (E=1992.6, three venue checks)
+0. account state: user-reported Avbl 1942, 2 live positions (HYPE 1.80, FF 3379) both being exited this run; E derived 1992.6 (401 on account endpoint).
+1. notional = margin 19.93 × L5 = 99.63 >= MIN_NOTIONAL 5 ✓
+2. qty = 99.63/885 = 0.1126 → 0.113 on step 0.001, >= minQty 0.001 ✓
+3. leverage 5 <= max 5 (rmp 20%) ✓
+d = 47/885 = 5.311%, loss_at_stop = 1.0×5×0.05311 = 0.266% equity (~$5.30). p_tp = 79/885 = 8.927%, win_at_tp = 0.446% (~$8.89). RR = 79/47 = 1.68.
+Legality at mark 904.71: entry 885 inside PP [859.47, 949.94]; SL 838 = 7.37% below / TP 964 = 6.55% above (>= tp 5%). At fill 885: SL 5.31% / TP 8.93% (>= 5%). GTX bid 885 rests below bid 905.09 (post-only, does not cross).
+
+LEARNING PASS (I6): Dec28 ZEC LOSS-3.21% recap ("level tested repeatedly before it breaks is a magnet"; falsifier and stop 1.7% apart traded in one hour) + this run's ZEC 1005 LOSS-0.28% recap (breakdown catch into cascade failed; the 881.78 absorption later showed the signature this ticket waits for). ZEC most-traded symbol; recent level-catches fail in trending tape — this entry waits for confirmed absorption + rests below market. v1 % = price, v2 % = equity; never summed. R-normalised: this ticket planned RR 1.68.
+
+SESSION LENS (2): weekend/holiday thin tape, no US prints Jan2-4 (Fed speakers Mon Jan4, ISM Tue Jan5, EIA Wed Jan6 — all outside the 48h life except Jan4 speakers). Funding 16:00Z. Entry rests for the retest; expire Jan4 10:08Z pre-Jan5 ISM.

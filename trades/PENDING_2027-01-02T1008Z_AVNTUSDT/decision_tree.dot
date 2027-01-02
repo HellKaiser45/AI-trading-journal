@@ -1,0 +1,14 @@
+digraph decision {
+  rankdir=TB;
+  // Run 2027-01-02T10:08Z. Model/prompt identity: Kestrel (PM/CIO) full-book brief 2027-01-02 ~09:50Z; oracle TypeSafe jev-1.14.0; mode DISCOVERY. No script files crafted.
+  macro [label="Iran crash tape; AVNT is the INVERSE\n+28.9% vertical squeeze 0.03939->0.05940"];
+  obs [label="AVNT funding -0.335% (shorts pay, 2nd extreme)\nmark -100bps under index (perp discount)\nfee-funded buyback+burn (Nov rev $288k)\n200h high 0.05940 made TODAY 06:00Z"];
+  thesis [label="Multi-Factor Hybrid [3,2]\nGTX LONG 0.0520 pullback shelf\nTP 0.0600 / SL 0.0465"];
+  noul [label="jev_noul P=0.65 (uncertain)\nsqueeze continuation > breakdown"];
+  verify [label="jev_verify AUTO conf 0.96\nSL 0.0475->0.0465, TP 0.0594->0.0600\n(triggerProtect 10% at fill AND rallied mark)\nRR 1.45, loss 0.254%, win 0.369%"];
+  preflight [label="notional 47.82>=5; qty 920 step 1; L3<=max3\nentry inside PP [0.049041,0.059939]; GTX rests below bid 0.05453"];
+  caveats [label="NAMED: +29% already, vertical; pullback may not fill (~20%)\nTP 0.0600 = new-high stretch; no named catalyst (mechanical)\nthin ~$1k/side MM book -> modest 0.8% size\nfunding sign convention assumed shorts-pay (verify Aster docs)"];
+  ticket [label="PENDING_2027-01-02T1008Z_AVNTUSDT\nLONG GTX 0.0520 TP 0.0600 SL 0.0465 s0.8 L3 CROSS", shape=box];
+  macro -> obs -> thesis -> noul -> verify -> preflight -> ticket;
+  caveats -> thesis [style=dashed];
+}

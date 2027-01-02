@@ -117,3 +117,20 @@ win_at_tp_pct    = 0.393
 rr               = 1.452
 naked_window    = "fill→arm only; a resting unfilled limit carries no position risk"
 bank_plan       = "standing_bank_plan 12:10Z unchanged: after fill, 1h touch of 71.841-72.208 then close back below 71.841 → partial_exit 50% + move_sl to breakeven 68.90"
+
+[[revision]]
+at     = 2027-01-02T10:08:00Z
+action = "exit_now"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "jev_decide exit_reenter_6630 P=1.0 conf 1.0 (10:05Z): the higher-low ladder the thesis leaned on is BROKEN (73.834 Jan1 17:00 -> 67.137 Jan2 09:00 wick); TP 73.40 PRINTED Jan1 17:00Z while unfilled (spent, above the multiply-rejected 71.841/72.208 top — Dec25 lesson 'target the reachable shelf not the top'); hold_6580_tp7340 req0 reachable-target CONTRADICTED, tighten_6600_tp7180 req2 robust-triggerProtect CONTRADICTED (SL 66.00 only 1.97% below a sinking mark 67.33 < 2%). Exit at market ~67.35 realizes -0.135% equity; re-enter the rally base on a new ticket (66.30/64.90/71.80 RR 3.93). Buyback bid intact ($2.78M/day fee-funded, fund 5.10% supply) so the re-entry is structural, not a chase."
+[revision.detail]
+exit_type        = "MARKET"
+exit_reduce_only = true
+qty              = 1.80
+exit_ref_price   = 67.35
+exit_ref_at      = 2027-01-02T10:07:56Z
+realized_equity_pct_approx = -0.135
+realized_usdt_approx = -2.69
+reentry_ticket   = "PENDING_2027-01-02T1008Z_HYPEUSDT (LONG GTX 66.30 SL 64.90 TP 71.80 s1.2 L5 RR 3.93)"
+note             = "PROPOSED — user executes the market close from the Positions row (MARKET reduceOnly 1.80). On confirmation this folder becomes EXPIRED-0.13% (position closed at market). The 12:45Z keep_resting_arm_post_fill and standing_bank_plan are superseded by the exit. Naked-window caveat moot once closed."

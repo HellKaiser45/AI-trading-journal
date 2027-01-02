@@ -1,0 +1,15 @@
+digraph decision {
+  rankdir=TB;
+  // Run 2027-01-02T10:08Z. Model/prompt identity: Kestrel (PM/CIO) full-book brief 2027-01-02 ~09:50Z; oracle TypeSafe jev-1.14.0; mode DISCOVERY. No script files crafted.
+  macro [label="Iran crash; Extreme Fear 12; cascade peaked"];
+  obs [label="ENA -10.7%, 200h low 0.11076 MADE TODAY\nbid wall 0.11195 x731,372 (~$80.7k, 26.5x median)\nfunding +0.0032% (mid, not crowded long)"];
+  overhang [label="NAMED OVERHANG: unlock TODAY Jan2\n(40.63M-94.18M, providers conflict) + Jan5 large\nbounce is counter-trend vs supply"];
+  thesis [label="Liquidation-wick oversold reversal [6,2]\nGTX LONG 0.1110 wall/low retest\nTP 0.1180 / SL 0.1050"];
+  noul [label="jev_noul P=0.63 (uncertain)\nwall+fear bounce > break, despite unlock"];
+  verify [label="jev_verify AUTO conf 0.89\nSL 0.1060->0.1050 (triggerProtect 5% at fill)\nRR 1.17, loss 0.216%, win 0.252%"];
+  preflight [label="notional 79.70>=5; qty 718 step 1; L5<=max20\nentry inside PP [0.106419,0.117621]; GTX rests below bid 0.11190"];
+  learning [label="Dec19 ENA WIN+7.71% was a breakout long (rising tape);\nTHIS is the mirror oversold bounce at the 200h low + wall\nmid-clamp funding tell supports bounce"];
+  ticket [label="PENDING_2027-01-02T1008Z_ENAUSDT\nLONG GTX 0.1110 TP 0.1180 SL 0.1050 s0.8 L5 CROSS", shape=box];
+  macro -> obs -> thesis; overhang -> thesis [style=dashed, label="weighed"];
+  thesis -> noul -> verify -> preflight -> ticket; learning -> thesis [style=dashed];
+}
