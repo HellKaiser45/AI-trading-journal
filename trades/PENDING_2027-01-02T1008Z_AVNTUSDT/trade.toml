@@ -27,3 +27,30 @@ place_at  = 2027-01-02T10:08:00Z
 expire_at = 2027-01-04T10:08:00Z
 
 # ---- append-only from here down ----
+
+[[revision]]
+at     = 2027-01-02T14:43:00Z
+action = "confirm_entry_filled_arm_exits"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "5m bar 10:45-10:50Z printed LOW 0.05089, through the resting GTX LONG 0.0520 — FILLED per the LIMIT touch rule; since then max high 0.05405 (10:10Z) is below TP 0.0600 and min low 0.04874 (12:40Z) is above SL 0.0465, so the bracket is untouched and the folder stays PENDING"
+[revision.detail]
+fill_price    = 0.0520
+fill_bar      = "2027-01-02T10:45:00Z-10:49:59Z (5m, LOW 0.05089)"
+qty           = 920
+leverage      = 3
+margin_mode   = "CROSS"
+pct_equity    = 0.8
+margin_usdt   = 15.94
+notional_usdt = 47.84
+tp              = 0.0600
+tp_type         = "TAKE_PROFIT_MARKET"
+tp_working_type = "MARK_PRICE"
+sl              = 0.0465
+sl_type         = "STOP_MARKET"
+sl_working_type = "MARK_PRICE"
+arm_trigger   = "immediately — Positions row -> TP/SL for position, both legs Mark"
+mark_at_read  = 0.05083000
+unrealized_equity_pct = -0.054
+venue_confirmed = false
+note = "PROPOSED, not user-confirmed. The fill is candle-derived because the venue account read is unavailable (14:43Z: /fapi/v3/positionRisk 400 -1000 Signature check failed; /fapi/v3/openOrders 400 -1102 mandatory nonce missing; /fapi/v3/balance 400 -1000). No fill_price and no arming revision existed on this ticket before this line, so the position is presumed NAKED until Trade History and Open Orders confirm TP 0.0600 / SL 0.0465 are armed."
