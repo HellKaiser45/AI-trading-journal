@@ -1,0 +1,11 @@
+digraph decision {
+  rankdir=TB;
+  // Run identity: Kestrel (PM/CIO), run 2027-01-02T16:40Z, DISCOVERY. Oracle: TypeSafe Jev jev-1.14.0.
+  // Chart: Aster perp BANUSDT 5m klines limit=200 fetched 16:28Z HTTP 200, rendered to chart_source.png and read.
+  astr   [label="ASTRUSDT is NOT listed on Aster (ASTERUSDT mtb 0.02, ASTEROIDUSDT SETTLING) - BANUSDT substituted from the 0.10-band sweep"];
+  group  [label="group ban-takebound-0102: 4 GTX rungs at 40%/80% of marketTakeBound 0.10 on both sides, 60% rungs dropped (MAX_NUM_ALGO_ORDERS 10 = 4 rungs x 2 legs = 8)"];
+  rung   [label="this folder is rung 4: SHORT GTX 0.13877 (80% of the 0.10 band ABOVE mark (ask))"];
+  exit   [label="target 0.115 = the opposite band edge; stop 0.15293 = 10.2% beyond this rung's own fill"];
+  gate   [label="triggerProtect 0.10 at placement and at fill; PERCENT_PRICE 0.90/1.10; leverage 3 = cap"];
+  astr -> group -> rung -> exit -> gate;
+}

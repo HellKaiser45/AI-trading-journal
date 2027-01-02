@@ -1,0 +1,30 @@
+schema = 2
+symbol = "BANUSDT"
+side   = "LONG"
+group  = "ban-takebound-0102"
+strategies = ["8", "2"]
+
+[entry]
+type           = "LIMIT"
+price          = 0.12335
+interval       = "15m"
+chart_interval = "5m"
+time_in_force  = "GTX"
+reduce_only    = false
+
+[exit]
+tp = 0.14198
+sl = 0.11076
+tp_trigger_source = "MARK_PRICE"
+sl_trigger_source = "MARK_PRICE"
+
+[size]
+pct_equity  = 0.3
+leverage    = 3
+margin_mode = "CROSS"
+
+[schedule]
+place_at  = 2027-01-02T16:40:00Z
+expire_at = 2027-01-04T16:40:00Z
+
+# ---- append-only from here down ----

@@ -1,0 +1,10 @@
+digraph decision {
+  rankdir=TB;
+  // Run identity: Kestrel (PM/CIO), run 2027-01-02T16:40Z, DISCOVERY. Oracle: TypeSafe Jev jev-1.14.0.
+  // Chart: Aster perp ZECUSDT 1h klines limit=200 fetched 16:21Z HTTP 200, rendered to chart_source.png and read.
+  group  [label="group zec-exhaustion-0102: 3 GTX rungs 895/885/875, sizes 0.20/0.30/0.45, ONE shared invalidation 830, one target 964"];
+  rung   [label="this folder is rung 3: GTX 875, s 0.45, qty 0.053, L 5 CROSS"];
+  why    [label="exhaustion ladder (strategy 1): the 881.78 low held at 07:00Z and the base is making higher lows (890.00 at 15:25Z)"];
+  gate   [label="triggerProtect 0.05 at placement and at fill; PERCENT_PRICE 0.95/1.05; leverage 5 = cap"];
+  group -> rung -> why -> gate;
+}

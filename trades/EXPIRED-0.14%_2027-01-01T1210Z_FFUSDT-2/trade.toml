@@ -185,3 +185,40 @@ hold_to_sl_equity_pct = -0.553
 bracket_on_venue = "TP 0.02840 719356741 / SL 0.01950 719356742, OTOCO 40118233 — one whole-position bracket for the 3379 (venue-confirmed 15:20Z). Both legs stay live while the position stands; the SL leg is grandfathered inside the 10% triggerProtect band, it simply cannot be replaced."
 alternative_measured = "retarget_tp 0.02430 = +14.3% from mark for +0.234% equity; at the current legal floor 0.02340 = +10.1% for +0.086% equity. Both are worse than the -0.275% accepted now against a -0.553% tail at the plan stop."
 note = "PROPOSED, user closes the whole 3379 at market from the Positions row (one MARKET reduceOnly; the bracket closes with it). On confirmation this folder becomes EXPIRED-0.14% and rung 3 becomes EXPIRED-0.14%. Supersedes the 15:25Z exit_now in its reference price (0.02169 becomes 0.02120) and in its reason: the base is no longer merely 'thin', it is broken at 0.02129 and the book has stopped printing. Third run for the same recommendation."
+
+[[revision]]
+at     = 2027-01-02T16:20:00Z
+action = "exit_now"
+by     = "USER"
+state  = "APPLIED"
+why    = "Duval confirmed the market close, and the venue tape carries it: the 16:20Z 5m bar printed 3,379 units - the whole position - between 0.02119 and 0.02118, after eight consecutive zero-volume 5m bars (15:40Z-16:15Z). Executed at the bid the 16:18Z/16:21Z book quoted, 0.02119 x8,213 (2.4x the size). Premise as written in the 16:20Z PROPOSED block: the 15:00Z 1h bar closed 0.021290, under the 0.02137 Jan 2 01:00Z low the higher-low base sat on."
+[revision.detail]
+supersedes       = "exit_now 2027-01-02T16:20:00Z PROPOSED - same recommendation, same moment; this block records its execution"
+exit_type        = "MARKET"
+exit_reduce_only = true
+exit_qty_total   = 3379
+this_rung_qty    = 1327
+this_rung_entry  = 0.02330
+fill_price       = 0.02119
+fill_at          = 2027-01-02T16:20:00Z
+fill_evidence    = "FFUSDT klines 5m: 16:20Z O 0.02119 H 0.02119 L 0.02118 C 0.02118 V 3,379 (exactly the position); 15:40Z-16:15Z all V 0; 16:30Z V 319 at 0.02133. Fill is in [0.02118, 0.02119]; 0.02119 recorded (the quoted bid), 0.02118 is the bar low"
+price_pct        = -9.06
+realized_equity_pct = -0.14
+realized_usdt    = -2.80
+group_realized_equity_pct = -0.276
+group_realized_usdt = -5.69
+note             = "The whole-position bracket (TP 0.02840 719356741 / SL 0.01950 719356742, OTOCO 40118233) closes with the position; cancel any residual leg that survives on the venue."
+
+[result]
+equity_pct       = -0.14
+price_pct        = -9.06
+r_multiple       = -0.57
+planned_risk_pct = 0.245
+exit_at          = 2027-01-02T16:20:00Z
+
+[[result.exit]]
+at         = 2027-01-02T16:20:00Z
+price      = 0.02119
+qty_pct    = 100
+equity_pct = -0.14
+

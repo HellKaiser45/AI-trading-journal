@@ -1,0 +1,30 @@
+schema = 2
+symbol = "ZECUSDT"
+side   = "LONG"
+group  = "zec-exhaustion-0102"
+strategies = ["1", "2"]
+
+[entry]
+type           = "LIMIT"
+price          = 885
+interval       = "1h"
+chart_interval = "1h"
+time_in_force  = "GTX"
+reduce_only    = false
+
+[exit]
+tp = 964
+sl = 830
+tp_trigger_source = "MARK_PRICE"
+sl_trigger_source = "MARK_PRICE"
+
+[size]
+pct_equity  = 0.3
+leverage    = 5
+margin_mode = "CROSS"
+
+[schedule]
+place_at  = 2027-01-02T16:40:00Z
+expire_at = 2027-01-04T16:40:00Z
+
+# ---- append-only from here down ----

@@ -1,0 +1,11 @@
+digraph decision {
+  rankdir=TB;
+  // Run identity: Kestrel (PM/CIO), run 2027-01-02T16:40Z, DISCOVERY mode. Oracle: TypeSafe Jev jev-1.14.0.
+  // Chart: Aster perp BTCUSDT 15m klines, limit=200, fetched 16:21Z HTTP 200; rendered to chart_source.png and read.
+  screen [label="ROUND1 617 USDT pairs -> 53 qv>500k -> displacement screen -> 4 symbols kept"];
+  setup  [label="BTCUSDT LONG: LONG the retest of the V-reclaim base, against the 46,088 wa"];
+  ticket [label="s=1.58 L=10 CROSS, entry LIMIT 46450, TP 48800, SL 45450"];
+  risk   [label="margin 32.55, notional 325.48, qty 0.007; stop 2.153% from the fill"];
+  gates  [label="triggerProtect checked at placement and at fill; PERCENT_PRICE checked at the last price; leverage <= cap"];
+  screen -> setup -> ticket -> risk -> gates;
+}

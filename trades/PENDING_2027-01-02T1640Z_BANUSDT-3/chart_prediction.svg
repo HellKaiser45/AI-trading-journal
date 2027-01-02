@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="450">
+<rect width="900" height="450" fill="white"/>
+<text x="70" y="18" font-size="13" font-family="sans-serif">BANUSDT SHORT - history blue, forecast orange, entry yellow, TP green, SL red, invalidation dashed grey</text>
+<rect x="70" y="349.6" width="810" height="9.0" fill="#ccffcc" opacity="0.5"/>
+<rect x="70" y="303.4" width="810" height="5.4" fill="#ffcccc" opacity="0.5"/>
+<polyline points="70.0,124.8 77.6,119.1 85.3,125.8 92.9,115.9 100.6,65.5 108.2,113.4 115.8,176.1 123.5,212.7 131.1,224.0 138.8,261.6 146.4,297.4 154.1,317.1 161.7,334.5 169.3,384.5 177.0,374.0 184.6,365.2 192.3,346.7 199.9,366.5 207.5,353.8 215.2,339.7 222.8,339.3 230.5,340.6 238.1,343.6 245.8,344.8 253.4,336.3 261.0,323.8 268.7,330.6 276.3,333.6 284.0,313.4 291.6,325.0 299.2,322.8 306.9,321.9 314.5,313.7 322.2,299.7 329.8,283.1 337.5,292.1 345.1,289.6 352.7,284.1 360.4,282.6 368.0,297.1 375.7,284.6 383.3,287.8 390.9,287.9 398.6,309.0 406.2,284.2 413.9,282.8 421.5,282.3 429.2,295.2 436.8,296.1 444.4,300.2 452.1,289.5 459.7,313.1 467.4,344.4 475.0,339.8 482.6,318.1 490.3,320.0 497.9,308.5 505.6,308.0 513.2,323.9 520.8,322.0 528.5,327.4 536.1,326.8 543.8,355.3 551.4,347.8 559.1,340.1 566.7,332.0 574.3,331.9 582.0,338.2 589.6,343.1 597.3,340.0 604.9,325.2 612.5,326.7 620.2,320.3 627.8,326.6 635.5,325.9 643.1,325.8 650.8,326.4 658.4,324.6 666.0,324.9 673.7,322.8 681.3,325.3 689.0,318.0 696.6,329.8 704.2,318.3 711.9,320.1 719.5,323.0 727.2,318.1 734.8,320.7 742.5,321.4 750.1,322.9 757.7,323.2 765.4,326.2 773.0,321.5 780.7,317.0 788.3,316.7 795.9,317.8" fill="none" stroke="#1f77b4" stroke-width="1.6"/>
+<line x1="795.9" y1="30" x2="795.9" y2="410" stroke="#888" stroke-width="1" stroke-dasharray="2,2"/><text x="798.9" y="42" font-size="10" fill="#888" font-family="sans-serif">now 16:40Z</text>
+<polyline points="795.9,322.4 803.6,330.6 811.2,334.9 818.9,341.4 826.5,346.9 834.2,340.1 841.8,327.9 849.4,317.0 857.1,307.2 864.7,295.3 872.4,300.7 880.0,317.0" fill="none" stroke="#ff7f0e" stroke-width="1.8"/>
+<line x1="70" y1="307.1" x2="880" y2="307.1" stroke="#e6c200" stroke-width="1.4"/><text x="620" y="304.1" font-size="10" fill="#e6c200" font-family="sans-serif">entry 0.13363</text>
+<line x1="70" y1="357.7" x2="880" y2="357.7" stroke="#2ca02c" stroke-width="1.4"/><text x="700" y="354.7" font-size="10" fill="#2ca02c" font-family="sans-serif">TP 0.115</text>
+<line x1="70" y1="270.1" x2="880" y2="270.1" stroke="#d62728" stroke-width="1.4"/><text x="700" y="267.1" font-size="10" fill="#d62728" font-family="sans-serif">SL 0.14726</text>
+<line x1="70" y1="321.1" x2="880" y2="321.1" stroke="#777" stroke-width="1.2" stroke-dasharray="6,4"/><text x="74" y="318.1" font-size="10" fill="#777" font-family="sans-serif">mark at placement 0.128491</text>
+<text x="4" y="414.0" font-size="10" font-family="sans-serif">0.095768</text>
+<text x="4" y="44.0" font-size="10" font-family="sans-serif">0.231952</text>
+<text x="70" y="442" font-size="10" font-family="sans-serif">01-02 08:30Z</text>
+<text x="770" y="442" font-size="10" font-family="sans-serif">01-03 15:00Z</text>
+</svg>

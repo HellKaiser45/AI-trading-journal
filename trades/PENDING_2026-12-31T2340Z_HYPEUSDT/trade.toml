@@ -172,3 +172,32 @@ unrealized_equity_pct = 0.015
 bracket          = "TP 73.40 2968314642 / SL 65.80 2968314643, OTOCO 40114301 — venue-confirmed armed, MARK_PRICE, closePosition"
 tp_note          = "TP 73.40 left as written. It needs the multiply-rejected 71.841/72.208 top (Jan 1 11:00Z rejection wick) to break, and the Dec 25 lesson says target the reachable shelf — but move_tp down to 71.80 cuts RR from 1.45 to 0.94 (win 4.21% vs plan risk 4.50%: 0.253% vs 0.270% equity), and move_sl to breakeven 68.90 is venue-illegal (triggerProtect 2%: an SL must sit at or below mark x 0.98 = 67.69, which is ABOVE the 67.221 higher low). Neither is worth taking today."
 exit_path        = "standing_bank_plan 12:10Z reinstated as the operative exit: first 1h touch of 71.841-72.208 followed by a 1h close back below 71.841 -> partial_exit 50% at market, then move_sl to breakeven 68.90 on the remainder"
+
+[[revision]]
+at     = 2027-01-02T16:20:00Z
+action = "do_nothing"
+by     = "USER"
+state  = "APPLIED"
+why    = "Held, not forgotten: the 16:20Z do_nothing is confirmed executed against the venue position - the 67.137/67.172 double bottom held with a higher low at 67.221 (15:35Z 5m) and the 15:00Z 1h bar closed 69.410 on 41,734 volume, the heaviest 1h bar of the day, so the descending swing ladder 68.145/68.550/68.650/68.979/69.786/70.064 was broken at 69.932 (16:05Z). The 16:00Z 1h bar has since printed H 69.932 L 68.817 C 69.077 on 19,429 volume - holding above the 68.90 entry."
+[revision.detail]
+position         = "LONG 1.80 HYPEUSDT"
+fill_price       = 68.90
+fill_at          = 2027-01-02T00:10:00Z
+qty              = 1.80
+leverage         = 5
+margin_mode      = "CROSS"
+margin_usdt      = 24.80
+notional_usdt    = 124.02
+pct_equity       = 1.2
+tp               = 73.40
+sl               = 65.80
+bracket_on_venue = "TP 73.40 2968314642 / SL 65.80 2968314643, OTOCO 40114301 - both legs armed, MARK_PRICE, closePosition (venue-confirmed 15:20Z)"
+mark_1633        = 69.0985
+unrealized_equity_pct = 0.017
+unrealized_usdt  = 0.35
+loss_at_stop_pct = 0.270
+win_at_tp_pct    = 0.393
+invalidation     = "1h close below 67.221 (the 15:35Z higher low); a third test of 67.137/67.172 would then be the last defense before the 65.80 plan stop"
+exit_path        = "standing_bank_plan 12:10Z remains the operative exit: first 1h touch of 71.841-72.208 followed by a 1h close back below 71.841 -> partial_exit 50% at market, then move_sl to breakeven 68.90 on the remainder"
+note             = "The 15:25Z exit_now and the 10:08Z exit_now are both dead on this read. One live ticket in the book after this run's FF close."
+

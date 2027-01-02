@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="450">
+<rect width="900" height="450" fill="white"/>
+<text x="70" y="18" font-size="13" font-family="sans-serif">BTCUSDT LONG - history blue, forecast orange, entry yellow, TP green, SL red, invalidation dashed grey</text>
+<rect x="70" y="302.2" width="810" height="33.4" fill="#ccffcc" opacity="0.5"/>
+<rect x="70" y="205.3" width="810" height="32.6" fill="#ffcccc" opacity="0.5"/>
+<polyline points="70.0,93.6 77.9,84.4 85.9,65.5 93.8,74.0 101.8,75.1 109.7,80.7 117.6,92.2 125.6,87.0 133.5,92.4 141.5,96.5 149.4,96.2 157.4,88.6 165.3,86.1 173.2,89.8 181.2,92.8 189.1,104.5 197.1,103.3 205.0,108.7 212.9,142.5 220.9,185.5 228.8,206.5 236.8,192.0 244.7,198.8 252.6,189.0 260.6,218.0 268.5,213.3 276.5,235.8 284.4,250.2 292.4,233.9 300.3,229.3 308.2,266.7 316.2,286.5 324.1,285.1 332.1,273.9 340.0,261.0 347.9,248.5 355.9,242.1 363.8,243.8 371.8,240.0 379.7,239.2 387.6,236.8 395.6,241.8 403.5,240.9 411.5,235.0 419.4,232.1 427.4,236.1 435.3,248.1 443.2,244.9 451.2,257.6 459.1,260.8 467.1,256.2 475.0,271.3 482.9,270.3 490.9,270.1 498.8,258.7 506.8,260.6 514.7,269.3 522.6,265.7 530.6,260.8 538.5,261.4 546.5,271.6 554.4,276.5 562.4,268.9 570.3,266.6 578.2,271.7 586.2,264.0 594.1,260.0 602.1,257.0 610.0,257.7 617.9,265.2 625.9,257.5 633.8,239.8 641.8,247.1 649.7,246.0 657.6,248.5 665.6,241.9 673.5,247.8 681.5,245.5 689.4,243.8 697.4,253.3 705.3,259.7 713.2,258.6 721.2,262.8 729.1,251.1 737.1,252.0 745.0,268.4 752.9,282.2 760.9,275.4 768.8,277.2 776.8,284.8 784.7,281.8 792.6,302.6 800.6,320.2 808.5,264.5 816.5,261.1 824.4,275.6" fill="none" stroke="#1f77b4" stroke-width="1.6"/>
+<line x1="824.4" y1="30" x2="824.4" y2="410" stroke="#888" stroke-width="1" stroke-dasharray="2,2"/><text x="827.4" y="42" font-size="10" fill="#888" font-family="sans-serif">now 16:40Z</text>
+<polyline points="824.4,282.7 832.4,297.4 840.3,300.6 848.2,254.2 856.2,213.5 864.1,172.8 872.1,140.2 880.0,111.7" fill="none" stroke="#ff7f0e" stroke-width="1.8"/>
+<line x1="70" y1="303.1" x2="880" y2="303.1" stroke="#e6c200" stroke-width="1.4"/><text x="620" y="300.1" font-size="10" fill="#e6c200" font-family="sans-serif">entry 46450</text>
+<line x1="70" y1="111.7" x2="880" y2="111.7" stroke="#2ca02c" stroke-width="1.4"/><text x="700" y="108.7" font-size="10" fill="#2ca02c" font-family="sans-serif">TP 48800</text>
+<line x1="70" y1="384.5" x2="880" y2="384.5" stroke="#d62728" stroke-width="1.4"/><text x="700" y="381.5" font-size="10" fill="#d62728" font-family="sans-serif">SL 45450</text>
+<line x1="70" y1="332.5" x2="880" y2="332.5" stroke="#777" stroke-width="1.2" stroke-dasharray="6,4"/><text x="74" y="329.5" font-size="10" fill="#777" font-family="sans-serif">invalidation 46088.6</text>
+<text x="4" y="414.0" font-size="10" font-family="sans-serif">45136.6</text>
+<text x="4" y="44.0" font-size="10" font-family="sans-serif">49680.4</text>
+<text x="70" y="442" font-size="10" font-family="sans-serif">01-01 16:30Z</text>
+<text x="770" y="442" font-size="10" font-family="sans-serif">01-03 12:00Z</text>
+</svg>

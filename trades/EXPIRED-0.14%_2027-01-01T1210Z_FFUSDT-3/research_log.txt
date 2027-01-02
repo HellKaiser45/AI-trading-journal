@@ -56,3 +56,10 @@ RECOMMENDATION: exit_now (one whole-position MARKET reduceOnly for 3379 closes b
 LEDGER: 16:16Z | https://fapi.asterdex.com/fapi/v1/klines?symbol=FFUSDT&interval=1h&limit=3 | 200 | 15:00Z C0.02129 V3,366 ; 16:00Z V0
 LEDGER: 16:18Z | https://fapi.asterdex.com/fapi/v1/premiumIndex?symbol=FFUSDT | 200 | mark 0.021261
 LEDGER: 16:18Z | https://fapi.asterdex.com/fapi/v1/ticker/bookTicker?symbol=FFUSDT | 200 | bid 0.02120 / ask 0.02129
+
+BOOK REVIEW + CLOSE 2027-01-02T16:35Z (Kestrel, DISCOVERY run; oracle jev-1.14.0). Duval confirmed the FF market close; this folder is terminal.
+FETCH LEDGER: as rung 2 (same fetches, 16:21Z-16:33Z, all HTTP 200 https://fapi.asterdex.com): klines FFUSDT 5m limit=200 (last print 0.02129 at 15:35Z, eight zero-volume bars after), 5m limit=8 (16:20Z V3,379 at 0.02118-0.02119; 16:30Z V319 at 0.02133), 1h limit=4 (15:00Z C0.02129 V3,366; 16:00Z forming C0.02133 V3,698), premiumIndex (mark 0.02122864 -> 0.02135747), bookTicker (bid 0.02119 x8,213 -> 0.02132 x8,213), depth limit=20.
+THE FILL: the 16:20Z 5m bar printed 3,379 units - the whole position, both rungs, not a partial - at 0.02118/0.02119. Recorded 0.02119. The venue carries ONE whole-position bracket for the 3379 (TP 0.02840 719356741 / SL 0.01950 719356742, OTOCO 40118233), so rung 2 and rung 3 left together.
+REALIZED: entry 0.02260 -> 0.02119, price -6.24%, equity 0.75x3x(-0.062389) = -0.140% (name -0.14%), -2.89 USDT on E=2,060; planned_risk_pct 0.309, R -0.454 (-0.45 on recorded values).
+[result] WRITTEN: equity_pct -0.14, price_pct -6.24, r_multiple -0.45, planned_risk_pct 0.309, exit_at 2027-01-02T16:20:00Z, one exit fill 100% at 0.02119.
+RENAME: PENDING -> EXPIRED-0.14%_2027-01-01T1210Z_FFUSDT-3.
