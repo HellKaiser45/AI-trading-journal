@@ -1,0 +1,11 @@
+# Recap — BANUSDT rung 1 (group ban-takebound-0102)
+
+The geometry was sound and it never got the chance to be tested. Strategy 8 asks for rungs inside the venue's own `marketTakeBound`, and BANUSDT was the best-evidenced 0.10-band name in the sweep: 3.18M USD/24h, 22,476 trades, 42 of the last 200 5m bars beyond ±4 %, a 16.18 % maximum 5m range, 16.6k/19.1k of 1 %-band depth. The rung at 0.12335 sat 0.84 % inside the `PERCENT_PRICE` edge, cleared `triggerProtect` 0.10 at placement (SL 13.79 % away, TP 10.50 % away) and at the fill (10.20 % / 15.10 %), and cleared the 3x leverage ceiling. Every check the ticket could pass, it passed.
+
+What it could not pass was the venue's **openable notional for the symbol**: -5018, `remainingOpenableNotionalValue "0"`. Note what that means structurally — the symbol is listed, its filters read clean, `marketTakeBound` is 0.10, its book shows depth, and yet no new notional may be opened on it at all. A take-bound band is the one strategy that cannot be expressed in a symbol whose notional budget is exhausted, because the whole trade is new notional resting in the band.
+
+**The lesson, and it is a preflight lesson.** `record-format.md`'s preflight has three venue checks — MIN_NOTIONAL, stepSize/minQty, leverage ceiling — and all three can pass on a symbol that refuses every order with -5018. The missing read is the symbol's own `OPENABLE_NOTIONAL`. This run lost four folders and eight algo legs to a limit that was readable before a single level was written; the four folders were created, renamed PENDING and only then refused. For the next strategy-8 sweep the openable-notional read belongs in the preflight, ahead of the rungs, not after them. (The manual is not edited here — flagged for a human, per the rule that the manual is read and never rewritten.)
+
+Second, smaller note: `marketTakeBound`, `triggerProtect`, `PERCENT_PRICE` and required margin are per-symbol **venue state**, re-verified on the day. This one is the same family of fact, and it was the one that bit.
+
+No cost: no fill, no fee, no funding, no `[result]`. The four rungs left no trace on the account, and the book went into the refusal at HYPE 0.273 % and came out at HYPE 0.273 % — the whole BAN leg (0.367 % of equity at stop, group) simply never existed.

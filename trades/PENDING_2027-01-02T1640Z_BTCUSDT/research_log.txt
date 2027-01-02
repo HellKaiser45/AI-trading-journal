@@ -69,3 +69,9 @@ triggerProtect at placement 2.72% (SL) / 4.45% (TP) >= 0.02  OK ; at fill 2.153%
 PERCENT_PRICE at placement: 46,450 inside [45,780.0, 47,648.5] - RESTS (limit below the bid 46,719.0, not marketable)  OK
 margin 32.55, notional 325.48, loss at stop 0.340% of equity, win at TP 0.799%, R 2.35
 worst-case fill: none - a resting LIMIT fills at its price; the same-price SL is 2.153% away
+
+2027-01-02T17:00Z EXECUTION REPORT (appended, append-only). PLACED and resting unfilled: orderId 35941142932, strategy 40125751, status NEW, executedQty 0, LONG LIMIT GTC 46450, qty 0.007 BTC, 10x CROSS. Bracket armed around the entry: TP 48800 and SL 45450 both PENDING, trigger source MARK_PRICE, closePosition - the venue holds a strategy leg with orderId 0 until the entry fills, so no exit-leg id exists yet to record. No fill_price is written (the position is not filled) and the folder stays PENDING.
+
+Account after the batch: wallet -10.62, available 1901.33, margin locked 138.73 (open-order 113.91 + HYPE 24.82), maint 0.25; only position HYPE LONG 1.80 @ 68.90 (2968314642 / 2968314643). Realised book risk at stop with the refused BANUSDT group out: HYPE 0.273 + BTC 0.343 + CL 0.157 + ZEC 0.285 = 1.06% of equity restated on 2040.3 (the Quant's number, not the 2051.3 of the discovery).
+
+The BANUSDT group of this batch (four legs) was refused at the symbol level: code -5018 "You've reached the maximum notional value limit for this symbol.", OPENABLE_NOTIONAL for BANUSDT remainingOpenableNotionalValue "0". Those four folders are closed EXPIRED.

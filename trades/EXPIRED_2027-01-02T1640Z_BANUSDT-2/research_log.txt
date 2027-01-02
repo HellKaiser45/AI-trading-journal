@@ -57,15 +57,21 @@ MEASURED CONSTRAINTS: triggerProtect 0.10 at placement - SL 0.11076 is 13.79% be
 SIZE: s 0.30 on each rung, L 3 (the venue ceiling), CROSS. Margin 6.18 and notional 18.54 per rung; qty 150 / 157 / 139 / 134 BAN (step 1). loss at stop 0.092% of E each, group 0.367%; win at target 0.136% / 0.181% / 0.126% / 0.154%, group 0.596%; R 1.48 / 1.97 / 1.37 / 1.68. Algo legs 4 x 2 = 8 <= MAX_NUM_ALGO_ORDERS 10.
 WHY SO SMALL: the size is set by the book's risk budget, not by the depth - the 1%-band depth (16.6k bid / 19.1k ask) caps a rung at a quarter of it (4.1k), and 18.54 of notional is far under that. The binding constraint is the 1.5% whole-book at-stop ceiling.
 
-THIS FOLDER: rung 3 of 4 - SHORT GTX LIMIT 0.13363 (40% of the 0.10 band ABOVE mark (ask)), TP 0.115, SL 0.14726, s 0.30, margin 6.18, notional 18.57, qty 139 BAN, loss at stop 0.092% of equity, win at target 0.126%, R 1.37.
+THIS FOLDER: rung 2 of 4 - LONG GTX LIMIT 0.11821 (80% of the 0.10 band BELOW mark (bid)), TP 0.14198, SL 0.10615, s 0.30, margin 6.18, notional 18.56, qty 157 BAN, loss at stop 0.092% of equity, win at target 0.181%, R 1.97.
 
 PREFLIGHT (E = 2,060 USDT, desk-derived; venue account endpoints 400 -1000 without a signed key):
 0. account state: unavailable (see ledger). E desk-derived 2,060.
-1. notional 18.57 >= MIN_NOTIONAL 5  OK
-2. quantity 139 rounded to stepSize 1, >= minQty 1  OK
+1. notional 18.56 >= MIN_NOTIONAL 5  OK
+2. quantity 157 rounded to stepSize 1, >= minQty 1  OK
 3. leverage 3 <= maximum 3 (requiredMarginPercent 33.33)  OK
-triggerProtect 0.10 at placement: SL 0.14726 is 14.61% from the mark, TP 0.115 is 10.50% from the mark  OK
-triggerProtect 0.10 at the fill: stop 10.20% from 0.13363, target 13.94%  OK
-PERCENT_PRICE 0.90/1.10 around the last 0.12867 = [0.115803, 0.141537]: 0.13363 is inside; above the ask 0.12866, so the GTX rests  OK
-margin 6.18, notional 18.57, loss at stop 0.092% of equity, win at target 0.126%, R 1.37
+triggerProtect 0.10 at placement: SL 0.10615 is 17.39% from the mark, TP 0.14198 is 10.50% from the mark  OK
+triggerProtect 0.10 at the fill: stop 10.20% from 0.11821, target 20.11%  OK
+PERCENT_PRICE 0.90/1.10 around the last 0.12867 = [0.115803, 0.141537]: 0.11821 is inside; below the bid 0.12851, so the GTX rests  OK
+margin 6.18, notional 18.56, loss at stop 0.092% of equity, win at target 0.181%, R 1.97
 maintenance 16.66%: isolated liquidation at 3x sits at entry x (1 - 0.3333 + 0.1666) = 0.833 x fill - far outside the 10.2% stop; CROSS mode
+
+2027-01-02T17:00Z EXECUTION REPORT (appended, append-only). REFUSED - BANUSDT, all four legs of group ban-takebound-0102. Verbatim venue error: code -5018 "You've reached the maximum notional value limit for this symbol." The venue's OPENABLE_NOTIONAL for BANUSDT returns remainingOpenableNotionalValue "0", and the account carries no BANUSDT order and no BANUSDT position - a symbol-level venue cap, not this run's filter and not a sizing error (preflight had passed: notional 18.56 >= MIN_NOTIONAL 5, qty 157 >= minQty 1, leverage 3 <= 3). The rung was never placed: the entry never existed on the book, never filled, and the pull is nominal. Folder closed EXPIRED (bare, no [result]); review.md and recap.md written; outcome_candles.csv = the one finalized 15m bar overlapping placement (2027-01-02T16:30:00Z, O 0.12990 H 0.13227 L 0.12669 C 0.13140 V 374,574; /fapi/v1/klines?symbol=BANUSDT&interval=15m&startTime=1798907400000, 200; venue serverTime 1798908420480 = 16:47:00Z, so the 16:45Z bar was still forming and is not written).
+
+BOOK AFTER THE BATCH (user execution report, 17:00Z): the five placed tickets rest unfilled - CLUSDT order 480198522 / strategy 40125749, BTCUSDT 35941142932 / 40125751, ZECUSDT 3074822832 / 3074822984 / 3074823135 / strategies 40125752-40125754 - all executedQty 0, brackets armed MARK_PRICE closePosition with both exit legs PENDING. Account: wallet -10.62, available 1901.33, margin locked 138.73 (open-order 113.91 + HYPE 24.82), maint 0.25; only position HYPE LONG 1.80 @ 68.90 (2968314642 / 2968314643). Realised book risk at stop with BAN out: HYPE 0.273 + BTC 0.343 + CL 0.157 + ZEC 0.285 = 1.06% of equity restated on 2040.3 (the Quant's number, not the 2051.3 of the discovery).
+
+LESSON FOR THE PREFLIGHT: OPENABLE_NOTIONAL is a per-symbol venue fact the three preflight checks do not cover - a listed, TRADING symbol with clean MIN_NOTIONAL, stepSize and leverage ceiling can still refuse every new order with -5018 at remainingOpenableNotionalValue 0. Read it before the rungs on any strategy-8 band. The manual is not edited here; flagged for a human.

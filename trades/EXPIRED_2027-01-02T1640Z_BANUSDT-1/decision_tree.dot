@@ -9,3 +9,13 @@ digraph decision {
   gate   [label="triggerProtect 0.10 at placement and at fill; PERCENT_PRICE 0.90/1.10; leverage 3 = cap"];
   astr -> group -> rung -> exit -> gate;
 }
+
+  // ---- append-only from here down ----
+  // 2027-01-02T17:00Z EXECUTION: the venue refused the symbol. All four legs of group
+  // ban-takebound-0102 came back -5018 "You've reached the maximum notional value limit for
+  // this symbol."; OPENABLE_NOTIONAL for BANUSDT returns remainingOpenableNotionalValue "0",
+  // and no BANUSDT order and no BANUSDT position exist on the account.
+  // The strategy-8 geometry above was sound - marketTakeBound 0.10, triggerProtect 0.10,
+  // PERCENT_PRICE 0.90/1.10 and the 3x margin cap all cleared at placement and at the fill.
+  // The venue's symbol-level notional cap shut the door before a single rung could rest.
+  // Folder closed EXPIRED: never placed, never filled, no cost, no [result].

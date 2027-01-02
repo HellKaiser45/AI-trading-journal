@@ -1,0 +1,48 @@
+schema = 2
+symbol = "BANUSDT"
+side   = "SHORT"
+group  = "ban-takebound-0102"
+strategies = ["8", "2"]
+
+[entry]
+type           = "LIMIT"
+price          = 0.13877
+interval       = "15m"
+chart_interval = "5m"
+time_in_force  = "GTX"
+reduce_only    = false
+
+[exit]
+tp = 0.115
+sl = 0.15293
+tp_trigger_source = "MARK_PRICE"
+sl_trigger_source = "MARK_PRICE"
+
+[size]
+pct_equity  = 0.3
+leverage    = 3
+margin_mode = "CROSS"
+
+[schedule]
+place_at  = 2027-01-02T16:40:00Z
+expire_at = 2027-01-04T16:40:00Z
+
+# ---- append-only from here down ----
+
+[[revision]]
+at     = 2027-01-02T17:00:00Z
+action = "cancel_entry"
+by     = "AGENT"
+state  = "APPLIED"
+why    = "venue refused the symbol, not the ticket: BANUSDT returned -5018 \"You've reached the maximum notional value limit for this symbol.\" and OPENABLE_NOTIONAL for BANUSDT reports remainingOpenableNotionalValue 0 - the rung was never placed and is pulled"
+[revision.detail]
+venue_error_code   = -5018
+venue_error_message = "You've reached the maximum notional value limit for this symbol."
+openable_notional_endpoint = "OPENABLE_NOTIONAL"
+remaining_openable_notional_value = "0"
+placed             = false
+filled             = false
+orders_on_venue    = 0
+positions_on_venue = 0
+refused_at         = 2027-01-02T17:00:00Z
+note               = "symbol-level venue cap: no BANUSDT orders or positions exist on the account, so neither the preflight filter nor the sizing is implicated. All four legs of group ban-takebound-0102 were refused the same way."

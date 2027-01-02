@@ -27,3 +27,32 @@ place_at  = 2027-01-02T16:40:00Z
 expire_at = 2027-01-04T16:40:00Z
 
 # ---- append-only from here down ----
+
+[[revision]]
+at     = 2027-01-02T17:00:00Z
+action = "entry_placed_resting"
+by     = "AGENT"
+state  = "APPLIED"
+why    = "user execution report 17:00Z: the LONG LIMIT GTC 46450 rests NEW on the venue as order 35941142932 (executedQty 0), bracket armed with TP 48800 and SL 45450 both PENDING - the entry is unfilled, so the folder stays PENDING"
+[revision.detail]
+order_id        = 35941142932
+strategy_id     = 40125751
+order_status    = "NEW"
+executed_qty    = 0
+entry_unfilled  = true
+entry_price     = 46450
+quantity        = 0.007
+tp              = 48800
+tp_leg_status   = "PENDING"
+tp_leg_order_id = 0
+sl              = 45450
+sl_leg_status   = "PENDING"
+sl_leg_order_id = 0
+trigger_source  = "MARK_PRICE"
+close_position  = true
+leverage        = 10
+margin_mode     = "CROSS"
+loss_at_stop_pct = 0.340
+book_risk_at_stop_pct = 1.06
+book_risk_note  = "realised book at stop after BANUSDT fell out: HYPE 0.273 + BTC 0.343 + CL 0.157 + ZEC 0.285 = 1.06% of equity restated on 2040.3 (the Quant's number, not the 2051.3 of the discovery)"
+note            = "exit-leg order ids / client ids were not in the report: the venue holds a strategy leg PENDING with orderId 0 until the entry fills, so no leg id exists yet to record"
