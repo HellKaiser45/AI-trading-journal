@@ -1,0 +1,5 @@
+The forecast was a bounce off the absorbed 881.78 shelf: 925 by 22:00Z, 940 by 02:00Z, 955 by 06:00Z, 964 by 10:00Z (the TP). What price did was a 903-922 chop: 922.50 high at 13:00Z, 899.04 low at 15:00Z, 903.77 at the 15:22Z snapshot. Direction right (the 881.78 low held and price stayed above it), path and pace wrong — price stalled 4.5% short of the first forecast waypoint.
+
+The entry died because it was 2.2% below the mark. That is not a stale-limit failure like the 10:08Z predecessor's other tickets: the level was structurally correct (881.78 was in fact defended on the retest), the distance was simply never offered in the 5 hours the ticket lived. The cheapest correction is not a higher entry — the absorbed retest zone 882-899 is where the buyers actually were — but that is a 3%-below-mark entry and the record has now spent two runs watching 2%-plus-below limits die unfilled.
+
+Lesson for the next ZEC ticket: after a capitulation candle the retest is usually shallow (here 898-904, 1.0-1.6% above the low, not 885). Buy the shallow retest or buy the reclaim, not the mid-zone between them.

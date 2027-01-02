@@ -140,3 +140,48 @@ this_rung_realized_equity_pct_approx = -0.112
 group_realized_equity_pct_approx = -0.223
 group_realized_usdt_approx = -4.44
 note             = "PROPOSED — user executes ONE market close of the whole FF position (3379, reduceOnly) from the Positions row; closePosition forces both rungs out together. On confirmation this folder -> EXPIRED-0.11% and rung 3 -> EXPIRED-0.10% (market close, realized split by rung). Supersedes convert_to_otoco_closeposition + confirm_entry_filled_arm_exits. Cancel any residual TP/SL legs after the close."
+
+[[revision]]
+at     = 2027-01-02T15:25:00Z
+action = "exit_now"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "Mark 0.02175 is 4.9% below the 0.0228749 blended entry and the venue will not let the plan be tightened: triggerProtect 10% and PERCENT_PRICE plus/minus 10% mean any new SL must sit at or below 0.01958 and any new TP at or above 0.02393, so the bracket is frozen at its tightest legal level (TP 0.02840 is +30.6% away). The 01:00Z base (low 0.02137, higher lows 0.02148/0.02152/0.02155) is real, but the book is 4,754 USD over 24h in 535 trades (about 9 USD per trade) and 3379 units cannot be managed in it. jev_decide 15:25Z: exit_now P=0.45 conf 0.36 vs retarget_tp P=0.23; hold_asis contradicted on the venue-forbids-tightening requirement. FACT CORRECTION: Tokenomist 14:38Z shows monthly cliff unlocks only, next 29 Jan 208.86M FF (+5.53% of released supply), no linear emission - the 10:08Z emission-drift premise was wrong; the macro is the whole of the case against."
+[revision.detail]
+exit_type        = "MARKET"
+exit_reduce_only = true
+exit_qty_total   = 3379
+this_rung_qty    = 1327
+this_rung_entry  = 0.02330
+exit_ref_price   = 0.02169
+exit_ref_at      = 2027-01-02T15:22:00Z
+this_rung_realized_equity_pct_approx = -0.104
+this_rung_realized_usdt_approx = -2.14
+group_realized_equity_pct_approx = -0.195
+group_realized_usdt_approx = -4.00
+bracket_on_venue = "TP 0.02840 719356741 / SL 0.01950 719356742, OTOCO 40118233, one whole-position bracket for 3379 (venue-confirmed 15:20Z)"
+alternative      = "retarget_tp: move_tp 0.02840 to 0.02430 (lowest level the 10% triggerProtect permits, +11.7% from mark, under the Jan1 11:00-12:00Z congestion 0.02401/0.02410), SL 0.01950 unchanged; win +0.234% equity if hit"
+note             = "PROPOSED, user closes the whole 3379 at market from the Positions row (one MARKET reduceOnly; the bracket closes with it). On confirmation this folder becomes EXPIRED-0.10% and rung 3 becomes EXPIRED-0.09%. Supersedes the 10:08Z exit_now only in its reference price (0.02156 becomes 0.02169); the recommendation is unchanged and has now stood for two runs."
+
+[[revision]]
+at     = 2027-01-02T16:20:00Z
+action = "exit_now"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "The 15:00Z 1h bar CLOSED at 0.021290 — undercutting the 0.02137 Jan2 01:00Z low the higher-low base (0.02148/0.02152/0.02155) was built on — and the 16:00Z hour has printed ZERO volume for 40 minutes (last trade 15:35Z at 0.02129, bid 0.02120 x8213, mark 0.021261). The ladder's premise is broken and the position cannot be worked in a book that is not trading. The SL 0.01950 is now only 8.3% under mark and so can never be re-placed or modified (triggerProtect 10%: legal floors are SL <= 0.01914, TP >= 0.02339), which makes the retarget_tp alternative +10.1% of price for +0.086% of equity. Exit."
+[revision.detail]
+exit_type        = "MARKET"
+exit_reduce_only = true
+exit_qty_total   = 3379
+this_rung_qty    = 1327
+this_rung_entry  = 0.02330
+exit_ref_price   = 0.02120
+exit_ref_at      = 2027-01-02T16:18:09Z
+this_rung_realized_equity_pct_approx = -0.135
+this_rung_realized_usdt_approx = -2.76
+group_realized_equity_pct_approx = -0.275
+group_realized_usdt_approx = -5.61
+hold_to_sl_equity_pct = -0.553
+bracket_on_venue = "TP 0.02840 719356741 / SL 0.01950 719356742, OTOCO 40118233 — one whole-position bracket for the 3379 (venue-confirmed 15:20Z). Both legs stay live while the position stands; the SL leg is grandfathered inside the 10% triggerProtect band, it simply cannot be replaced."
+alternative_measured = "retarget_tp 0.02430 = +14.3% from mark for +0.234% equity; at the current legal floor 0.02340 = +10.1% for +0.086% equity. Both are worse than the -0.275% accepted now against a -0.553% tail at the plan stop."
+note = "PROPOSED, user closes the whole 3379 at market from the Positions row (one MARKET reduceOnly; the bracket closes with it). On confirmation this folder becomes EXPIRED-0.14% and rung 3 becomes EXPIRED-0.14%. Supersedes the 15:25Z exit_now in its reference price (0.02169 becomes 0.02120) and in its reason: the base is no longer merely 'thin', it is broken at 0.02129 and the book has stopped printing. Third run for the same recommendation."

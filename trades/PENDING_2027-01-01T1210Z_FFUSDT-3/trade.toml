@@ -109,3 +109,45 @@ this_rung_entry  = 0.02260
 exit_ref_price   = 0.02156
 this_rung_realized_equity_pct_approx = -0.104
 note             = "PROPOSED — closed together with rung 2 by the single whole-position MARKET reduceOnly (closePosition forced). On confirmation -> EXPIRED-0.10%. No separate exit order needed; cancel any residual legs."
+
+[[revision]]
+at     = 2027-01-02T15:25:00Z
+action = "exit_now"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "Group exit, same read as rung 2 (15:25Z): mark 0.02175 against the 0.02260 rung entry; triggerProtect 10% freezes the bracket (no SL above 0.01958, no TP below 0.02393 at this mark); TP 0.02840 is +30.6% away and the 24h book is 4,754 USD over 535 trades. jev_decide 15:25Z exit_now P=0.45 vs retarget_tp P=0.23. The venue carries ONE whole-position bracket for the 3379 units (TP 0.02840 719356741 / SL 0.01950 719356742, OTOCO 40118233), so both rungs exit together."
+[revision.detail]
+exit_type        = "MARKET"
+exit_reduce_only = true
+this_rung_qty    = 2052
+this_rung_entry  = 0.02260
+exit_ref_price   = 0.02169
+exit_ref_at      = 2027-01-02T15:22:00Z
+this_rung_realized_equity_pct_approx = -0.091
+this_rung_realized_usdt_approx = -1.87
+group_realized_equity_pct_approx = -0.195
+group_realized_usdt_approx = -4.00
+alternative      = "retarget_tp: move_tp 0.02840 to 0.02430 (legal floor under 10% triggerProtect, +11.7% from mark), SL 0.01950 unchanged; group win +0.234% equity"
+note             = "PROPOSED, closed with rung 2 by the single whole-position MARKET reduceOnly; on confirmation -> EXPIRED-0.09%."
+
+[[revision]]
+at     = 2027-01-02T16:20:00Z
+action = "exit_now"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "Group exit, same read as rung 2: the 15:00Z 1h bar closed 0.021290, under the 0.02137 Jan2 01:00Z low the ladder's higher-low base sat on, and the 16:00Z hour has printed ZERO volume for 40 minutes (last trade 15:35Z, bid 0.02120 x8213, mark 0.021261). With the base broken and the book silent, the 2052 units cannot be worked; the SL 0.01950 is now 8.3% under mark and therefore unmodifiable under triggerProtect 10% (legal floors SL <= 0.01914, TP >= 0.02339), so the frozen bracket is the only exit management left. The venue carries ONE whole-position bracket for the 3379, so both rungs leave together."
+[revision.detail]
+exit_type        = "MARKET"
+exit_reduce_only = true
+exit_qty_total   = 3379
+this_rung_qty    = 2052
+this_rung_entry  = 0.02260
+exit_ref_price   = 0.02120
+exit_ref_at      = 2027-01-02T16:18:09Z
+this_rung_realized_equity_pct_approx = -0.139
+this_rung_realized_usdt_approx = -2.85
+group_realized_equity_pct_approx = -0.275
+group_realized_usdt_approx = -5.61
+hold_to_sl_equity_pct = -0.553
+alternative_measured = "retarget_tp 0.02430 = +14.3% from mark for +0.234% group equity; at the current legal floor 0.02340 = +10.1% for +0.086%. Both worse than the -0.275% accepted now against a -0.553% tail at the plan stop."
+note = "PROPOSED, closed with rung 2 by the single whole-position MARKET reduceOnly; on confirmation -> EXPIRED-0.14%. Supersedes the 15:25Z exit_now (ref 0.02120, base broken at 0.02129, book not printing)."

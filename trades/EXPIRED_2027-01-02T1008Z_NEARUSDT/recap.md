@@ -1,0 +1,5 @@
+Forecast: 2.475 by 22:00Z, 2.542 (TP) by 10:00Z. Price: max 2.4880 at 12:30Z (half a waypoint), then 2.4600, 2.4350, and a 2.4040 flush at 14:00Z — it broke the entry level instead of leaving it behind. The forecast was wrong on direction: NEAR was -8.55% on the day and the ticket bought a 2.5% dip in a market that was still falling.
+
+This is the third straight run in which a 2%-ish-below-mark limit was filled by (or nearly filled by) a flush that kept going. The pattern in the record is consistent: the limit gets touched because the market is falling, not because it is basing. An entry under a falling market needs the flush to be over at the moment of the fill — which means waiting for the reclaim candle, or for a wick-and-recover, not for the touch.
+
+Also note what the 14:43Z run did and what it cost: with the account read unavailable it inferred a fill from the candle and wrote a PROPOSED "arm your exits now" line on a position that did not exist. The venue truth of 15:20Z is the only source that counts. A candle can prove a limit was touched; it cannot prove a limit was there.

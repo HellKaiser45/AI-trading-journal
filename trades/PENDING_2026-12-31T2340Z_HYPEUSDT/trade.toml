@@ -134,3 +134,41 @@ realized_equity_pct_approx = -0.135
 realized_usdt_approx = -2.69
 reentry_ticket   = "PENDING_2027-01-02T1008Z_HYPEUSDT (LONG GTX 66.30 SL 64.90 TP 71.80 s1.2 L5 RR 3.93)"
 note             = "PROPOSED — user executes the market close from the Positions row (MARKET reduceOnly 1.80). On confirmation this folder becomes EXPIRED-0.13% (position closed at market). The 12:45Z keep_resting_arm_post_fill and standing_bank_plan are superseded by the exit. Naked-window caveat moot once closed."
+
+[[revision]]
+at     = 2027-01-02T15:25:00Z
+action = "exit_now"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "Every 1h swing high since the 00:10Z fill is lower (70.064, 69.786, 68.979, 68.650, 68.550, 68.145, 67.890) off the Jan1 17:00Z 73.834 top; the only support left is the 67.137/67.172 double bottom, and TP 73.40 is +8.13% above mark 67.88 while the plan stop is -3.06% away. jev_decide 15:25Z: exit_now P=0.53 conf 0.41 vs re-anchor 70.00/66.40 P=0.33, all three requirements supported for both. Tape: BTC -4.56% and printing a new session low 46,457 at 14:00Z; 24h crypto liquidations 556M USD 86.6% longs; Fear & Greed 12; Arthur Hayes sold 75,060 HYPE (~5.12M USD) 10:41Z; no ceasefire, Hormuz declared closed 13:22Z."
+[revision.detail]
+exit_type        = "MARKET"
+exit_reduce_only = true
+qty              = 1.80
+exit_ref_price   = 67.851
+exit_ref_at      = 2027-01-02T15:22:00Z
+realized_equity_pct_approx = -0.091
+realized_usdt_approx = -1.89
+bracket_on_venue = "TP 73.40 TAKE_PROFIT_MARKET 2968314642 / SL 65.80 STOP_MARKET 2968314643, OTOCO 40114301 (venue-confirmed 15:20Z): the 14:43Z naked-position caveat is CLOSED, both legs are armed"
+alternative      = "re-anchor instead: move_sl 66.40 (below the 67.137/67.172 double bottom, 2.24% under mark, clears triggerProtect 2%) + move_tp 70.00 (Jan 2 00:00Z breakdown origin 70.064); loss at stop 0.218% equity, win at TP 0.096% equity, RR 1.37 from mark"
+note             = "PROPOSED, user closes 1.80 HYPE at market from the Positions row (MARKET reduceOnly). On confirmation this folder becomes EXPIRED-0.09% (closed at market); the TP/SL legs close with the position. Supersedes the 10:07Z exit_now only in its reference price (67.35 becomes 67.85), the recommendation is unchanged and has now stood for two runs. The 10:08Z re-entry leg (66.30) is gone from the venue: EXPIRED_2027-01-02T1008Z_HYPEUSDT this run."
+
+[[revision]]
+at     = 2027-01-02T16:20:00Z
+action = "do_nothing"
+by     = "AGENT"
+state  = "PROPOSED"
+why    = "The 15:25Z exit_now read is refuted by the tape since 15:25Z: the 67.137/67.172 double bottom HELD with a HIGHER low at 67.221 (15:35Z 5m), and the 15:00Z 1h bar closed 69.410 on 41,734 volume (heaviest 1h bar of the day, vs 14,450 the hour before) — the 16:05Z high 69.932 cleared the last lower high 69.786, so the descending ladder 70.064/69.786/68.979/68.650/68.550/68.145/67.890 is broken to the upside and the bracket is armed: holding costs nothing but option value. Invalidated on a 1h close below 67.221."
+[revision.detail]
+supersedes       = "exit_now 15:25Z PROPOSED (ref 67.851) — refuted by the 67.221 higher low and the 69.410 1h close; the 10:08Z exit_now is likewise dead"
+hold_above       = 67.221
+invalidation     = "1h close below 67.221 (the 15:35Z higher low); a third test of 67.137/67.172 would then be the last defense before the 65.80 plan stop"
+mark_1620        = 69.068
+entry            = 68.90
+tp               = 73.40
+sl               = 65.80
+qty              = 1.80
+unrealized_equity_pct = 0.015
+bracket          = "TP 73.40 2968314642 / SL 65.80 2968314643, OTOCO 40114301 — venue-confirmed armed, MARK_PRICE, closePosition"
+tp_note          = "TP 73.40 left as written. It needs the multiply-rejected 71.841/72.208 top (Jan 1 11:00Z rejection wick) to break, and the Dec 25 lesson says target the reachable shelf — but move_tp down to 71.80 cuts RR from 1.45 to 0.94 (win 4.21% vs plan risk 4.50%: 0.253% vs 0.270% equity), and move_sl to breakeven 68.90 is venue-illegal (triggerProtect 2%: an SL must sit at or below mark x 0.98 = 67.69, which is ABOVE the 67.221 higher low). Neither is worth taking today."
+exit_path        = "standing_bank_plan 12:10Z reinstated as the operative exit: first 1h touch of 71.841-72.208 followed by a 1h close back below 71.841 -> partial_exit 50% at market, then move_sl to breakeven 68.90 on the remainder"

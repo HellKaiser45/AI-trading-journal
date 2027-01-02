@@ -1,0 +1,5 @@
+Forecast: 0.1145 by 22:00Z, 0.1180 (TP) by 10:00Z — a continuation long after a -10.8% day. Price traced the first waypoint exactly and then stopped: 0.11450 printed at 11:00Z, then 0.11440, 0.11350, 0.11320, 0.11260. The direction was right for two hours and the pace was far too slow for a two-day ticket.
+
+The entry missed by 0.54% — the closest miss of the day, and the honest read is that 0.1110 was a fair level in the right zone (the -10.8% low was 0.11076) that the tape simply did not re-offer. Nothing about the level was wrong; the ticket asked a falling market to come back 2.5% for a fill while the forecast asked it to rally. Those two requirements pull against each other: an entry below the market AND a forecast up means only the pullback path can fill the order, and a market that is bouncing rarely gives the pullback.
+
+Lesson: when the forecast is "bounce from here", the entry has to be at or above the mark (a reclaim stop or a small dip), not 2.5% below it. Also note the 5 Jan unlock was inside the life of the ticket — for the next ENA ticket, the unlock is the trade, not a footnote.

@@ -1,0 +1,5 @@
+Forecast: 68.50 by 22:00Z, 69.50 by 02:00Z, 70.80 by 06:00Z, 71.80 (TP) by 10:00Z — a reclaim of the 71.80 shelf off the 66.215 rally base. Price: 67.172-68.550 for the next five hours, no reclaim at all. Direction wrong, and the 66.215 base the entry leaned on was never even tested.
+
+The structural read at 10:08Z was that the buyback bid ($2.78M/day fee-funded, 50.9M HYPE removed cumulatively) would hold the rally base. It did hold 67.137 — but the ticket priced that hold at 66.30, i.e. 1.5% below where the buyers actually stood, and the bounce it forecast never left the room. Meanwhile the parent position at 68.90 stayed open through the whole of it, so the two folders together were a long at 68.90 plus a bid at 66.30 — the same idea twice, one of which the desk had already recommended closing.
+
+Lesson: a re-entry ticket written in the same run as an exit recommendation on the same symbol is a contradiction unless the exit is confirmed executed first. The record should treat "user has not confirmed the exit" as blocking the re-entry leg.
